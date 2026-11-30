@@ -62,10 +62,12 @@ from product.gateway import product_gateway
 print('BOOT: after product_gateway', flush=True)
 try:
     from revenue.runtime import ingest_verified_event, status as revenue_status, authorize_ingest
+    from revenue.preflight import preflight as revenue_preflight
 except Exception as _revenue_import_error:
     ingest_verified_event = None
     revenue_status = lambda: {"engine":"UNAVAILABLE","error":str(_revenue_import_error)}
     authorize_ingest = lambda headers: False
+    revenue_preflight = None
 
 
 
@@ -241,6 +243,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
+            if self.path == "/revenue/preflight":
+                if revenue_preflight is None or not authorize_ingest(self.headers):
+                    self.send_json({"ok":False,"error":"revenue_preflight_unauthorized"})
+                    return
+                size = int(self.headers.get("Content-Length",0))
+                raw = self.rfile.read(size)
+                data = json.loads(raw)
+                result = revenue_preflight(data)
+                self.send_json(result)
+                return
+
             if self.path == "/revenue/ingest":
                 if ingest_verified_event is None or not authorize_ingest(self.headers):
                     self.send_json({"ok":False,"error":"revenue_ingest_unauthorized"})
