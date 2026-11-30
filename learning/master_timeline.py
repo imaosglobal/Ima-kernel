@@ -21,7 +21,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STORE = ROOT / ".ima" / "timeline" / "MASTER_TIMELINE.jsonl"
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"
+SUBSYSTEMS = ("core","chat","memory","learning","self_improvement","verification","interop","models","tools","browser","live_001","device","auth","privacy","security","ux","website","accessibility","i18n","revenue","profitability","partners","observability","deployment","research","knowledge","performance","reliability")
 
 
 def _now() -> datetime:
@@ -60,28 +61,80 @@ def _load(limit: int = 500):
     return rows[-limit:]
 
 
+
+def _subsystem_store(subsystem: str) -> Path:
+    safe = "".join(ch if ch.isalnum() or ch in "_-" else "_" for ch in str(subsystem).lower())
+    if safe not in SUBSYSTEMS:
+        safe = "core"
+    return ROOT / ".ima" / "timeline" / "components" / (safe + ".jsonl")
+
+
+def _write_event(store: Path, event: dict):
+    store.parent.mkdir(parents=True, exist_ok=True)
+    with store.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(event, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
+def _make_event(*, kind, source, summary, happened_at=None, status="recorded",
+                evidence=None, user_id=None, links=None, subsystem="core",
+                correlation_id=None):
+    timestamp = happened_at or _iso()
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "id": hashlib.sha256(f"{time.time_ns()}|{subsystem}|{kind}|{source}|{summary}".encode()).hexdigest()[:24],
+        "happened_at": timestamp, "recorded_at": _iso(),
+        "year": int(timestamp[:4]), "subsystem": subsystem,
+        "kind": str(kind)[:80], "source": str(source)[:160],
+        "summary": str(summary)[:1000], "status": str(status)[:80],
+        "evidence": _safe_json(evidence or {}), "user_scope": bool(user_id),
+        "links": [str(x)[:300] for x in (links or [])[:20]],
+        "correlation_id": correlation_id,
+    }
+
+
+def append_component_event(*, subsystem, kind, source, summary, happened_at=None,
+                           status="recorded", evidence=None, user_id=None,
+                           links=None, correlation_id=None):
+    event = _make_event(kind=kind, source=source, summary=summary,
+                        happened_at=happened_at, status=status,
+                        evidence=evidence, user_id=user_id, links=links,
+                        subsystem=subsystem, correlation_id=correlation_id)
+    _write_event(_subsystem_store(subsystem), event)
+    _write_event(STORE, event)
+    return event
+
+
+def component_context(subsystem, *, now=None, horizon_years=5, limit=100):
+    now = now or _now()
+    store = _subsystem_store(subsystem)
+    rows = []
+    if store.exists():
+        try:
+            with store.open("r", encoding="utf-8") as f:
+                rows = [json.loads(line) for line in f if line.strip()]
+        except Exception:
+            rows = []
+    year = now.year
+    return {
+        "subsystem": subsystem, "as_of": _iso(now),
+        "past": [e for e in rows if e.get("year", year) < year][-limit:],
+        "present": [e for e in rows if e.get("year") == year][-limit:],
+        "future": [e for e in rows if e.get("year", year) > year][-limit:],
+        "planning_horizon": {"from_year": year, "to_year": year + max(1, int(horizon_years))}
+    }
+
+
+def all_component_context(*, now=None, horizon_years=5, limit=100):
+    return {name: component_context(name, now=now, horizon_years=horizon_years, limit=limit)
+            for name in SUBSYSTEMS}
+
 def append_event(*, kind: str, source: str, summary: str, happened_at: str | None = None,
                  status: str = "recorded", evidence: dict | None = None,
                  user_id: str | None = None, links: list[str] | None = None):
-    event = {
-        "schema_version": SCHEMA_VERSION,
-        "id": hashlib.sha256(
-            f"{time.time_ns()}|{kind}|{source}|{summary}".encode()
-        ).hexdigest()[:24],
-        "happened_at": happened_at or _iso(),
-        "recorded_at": _iso(),
-        "year": int((happened_at or _iso())[:4]),
-        "kind": str(kind)[:80],
-        "source": str(source)[:160],
-        "summary": str(summary)[:1000],
-        "status": str(status)[:80],
-        "evidence": _safe_json(evidence or {}),
-        "user_scope": bool(user_id),
-        "links": [str(x)[:300] for x in (links or [])[:20]],
-    }
-    STORE.parent.mkdir(parents=True, exist_ok=True)
-    with STORE.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(event, ensure_ascii=False, separators=(",", ":")) + "\n")
+    event = _make_event(kind=kind, source=source, summary=summary,
+                        happened_at=happened_at, status=status, evidence=evidence,
+                        user_id=user_id, links=links, subsystem="core")
+    _write_event(STORE, event)
     return event
 
 
