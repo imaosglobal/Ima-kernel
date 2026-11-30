@@ -19,7 +19,7 @@ const BASE = '/Ima-kernel/';
 const GOOGLE_CAMPAIGN_URL = BASE + '?utm_source=google&utm_medium=cpc&utm_campaign=ima_initial_100ils&campaignId=24409551537';
 const CLEAN_LOGO_URL = 'https://dynamic.heygen.ai/image/f057cd08143342f2994f85d847572fa8/original.png';
 const SUPPORTED_LOCALES = [
-  ['he','עברית'],['en','English'],['ar','العربية'],['fa','فارسی'],['ur','اردو'],['es','Español'],['fr','Français'],['pt','Português'],['de','Deutsch'],['it','Italiano'],['nl','Nederlands'],['pl','Polski'],['tr','Türkçe'],['uk','Українська'],['ru','Русский'],['hi','हिन्दी'],['bn','বাংলা'],['zh','中文'],['ja','日本語'],['ko','한국어'],['th','ไทย'],['vi','Tiếng Việt'],['id','Bahasa Indonesia']
+  ['he','עברית'],['en','English']
 ];
 const RTL = new Set(['he','ar','fa','ur']);
 
