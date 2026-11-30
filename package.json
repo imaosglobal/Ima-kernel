@@ -4,11 +4,7 @@
   "version": "1.0.0",
   "description": "IMA is a modular AI architecture designed for collaborative evolution.",
   "main": "_tmp_server.js",
-  "directories": {
-    "doc": "docs",
-    "example": "examples",
-    "test": "tests"
-  },
+  "directories": {"doc": "docs", "example": "examples", "test": "tests"},
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "7.0.0",
     "@thirdweb-dev/sdk": "4.0.99",
@@ -18,6 +14,7 @@
   },
   "scripts": {
     "test": "node tests/ima_core.test.cjs",
+    "test:revenue": "node tests/partner_revenue_engine.test.mjs",
     "start": "node server.js",
     "ima:integrity": "node kernel/runtime/CANONICAL/IMA_SYSTEM_INTEGRITY.js",
     "ima:runtime": "node kernel/runtime/CANONICAL/IMA_RUNTIME.js",
@@ -44,18 +41,11 @@
     "test:path-intelligence-runtime": "node tests/path_intelligence_runtime.test.cjs",
     "test:path-pr-integration": "node tests/path_pr_integration.test.cjs"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/imaosglobal/Ima-kernel.git"
-  },
+  "repository": {"type": "git", "url": "git+https://github.com/imaosglobal/Ima-kernel.git"},
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/imaosglobal/Ima-kernel/issues"
-  },
+  "bugs": {"url": "https://github.com/imaosglobal/Ima-kernel/issues"},
   "homepage": "https://github.com/imaosglobal/Ima-kernel#readme",
-  "dependencies": {
-    "solc": "0.8.19"
-  }
+  "dependencies": {"solc": "0.8.19"}
 }
