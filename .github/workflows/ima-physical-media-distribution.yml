@@ -1,0 +1,23 @@
+name: IMA Physical Media Distribution Contract
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "distribution/physical-media/**"
+      - "tests/physical_media_distribution.test.mjs"
+      - ".github/workflows/ima-physical-media-distribution.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/physical_media_distribution.test.mjs
