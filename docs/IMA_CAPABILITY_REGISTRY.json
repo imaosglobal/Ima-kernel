@@ -544,7 +544,22 @@
       "market_status": "MARKET_READY_PENDING_VALIDATION"
     }
   ],
-  "updated_at": "2026-11-21",
+      {
+      "id": "continuity_balance_and_repair",
+      "label": "Continuity, balance and repair",
+      "status": "IMPLEMENTED_IN_CODE / TESTED_PENDING_CI",
+      "boundary": "Canonical review frame keeps strengths, successes, failures, harms, learning, change and unknowns visible across IMA, people, relationships, communities and humanity; it is not a score of human worth and live deployment remains separately verified.",
+      "evidence": [
+        "core/continuity_balance.py",
+        "docs/IMA_CONTINUITY_BALANCE_AND_REPAIR_MODEL.md",
+        "tests/test_continuity_balance.py",
+        ".github/workflows/ima-continuity-core.yml",
+        "core/human_intelligence.py"
+      ],
+      "test_verified": false,
+      "deployment_verified": false
+    },
+"updated_at": "2026-11-21",
   "audit_dimensions": [
     "product specification and information architecture",
     "every navigation item, button, link, form and fallback",
