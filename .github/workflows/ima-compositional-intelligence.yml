@@ -1,0 +1,31 @@
+name: IMA compositional intelligence tests
+
+on:
+  push:
+    paths:
+      - "core/compositional_intelligence.py"
+      - "core/human_intelligence.py"
+      - "tests/test_compositional_intelligence.py"
+      - "docs/IMA_COMPOSITIONAL_INTELLIGENCE_MODEL.md"
+      - "docs/IMA_CAPABILITY_REGISTRY.json"
+      - ".github/workflows/ima-compositional-intelligence.yml"
+  pull_request:
+    paths:
+      - "core/compositional_intelligence.py"
+      - "core/human_intelligence.py"
+      - "tests/test_compositional_intelligence.py"
+      - "docs/IMA_COMPOSITIONAL_INTELLIGENCE_MODEL.md"
+      - "docs/IMA_CAPABILITY_REGISTRY.json"
+      - ".github/workflows/ima-compositional-intelligence.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run compositional intelligence tests
+        run: python -m unittest tests/test_compositional_intelligence.py
