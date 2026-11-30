@@ -7,6 +7,12 @@ and keeps or reverts the change. No provider credentials are stored in the repos
 """
 from __future__ import annotations
 import json, os, subprocess, tempfile
+
+try:
+    from learning.master_timeline import evolution_prompt_context, append_event
+except Exception:
+    evolution_prompt_context = lambda: "{}"
+    append_event = None
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 STATE=ROOT/".ima/evolution/SELF_APPLICATION_STATE.json"
@@ -43,7 +49,11 @@ the public UI. Do not change credentials, secrets, payments, auth policy, deploy
 workflows, provider registry, or safety policy. Return ONLY a unified git diff.
 Allowed source areas: ima-ui/, scripts/, tests/, learning/, connectors/, docs/.
 The public product should remain: user arrives, sees IMA, talks to IMA; internals stay hidden.
-Diagnostics:"""
+Diagnostics:
+Temporal context (mandatory; historical, current and future):
+""" + evolution_prompt_context() + """
+Use this temporal context when selecting the improvement. Preserve historical evidence,
+describe current reality accurately, and treat future items as forecasts/uncertainty."""
     result=gateway(prompt)
     if result.get("status")!="OK":
         state={"status":"BLOCKED","reason":"NO_AUTHORIZED_PROVIDER","gateway":result.get("reason")}
@@ -68,7 +78,19 @@ Diagnostics:"""
         if test.returncode:
             run(["git","reset","--hard","HEAD"])
             return write({"status":"REVERTED","reason":"canonical tests failed","evidence":test.stdout[-2500:]+test.stderr[-2500:]})
-        write({"status":"APPLIED_AND_TESTED","provider":result.get("provider"),"changed":run(["git","diff","--name-only"]).stdout.splitlines(),"previous_worktree":before})
+        changed=run(["git","diff","--name-only"]).stdout.splitlines()
+        if append_event:
+            try:
+                append_event(
+                    kind="IMA_EVOLUTION",
+                    source=".ima/evolution/self_improvement_controller.py",
+                    summary="Self-improvement patch applied and canonical tests passed",
+                    status="verified",
+                    evidence={"provider": result.get("provider"), "changed": changed},
+                )
+            except Exception:
+                pass
+        write({"status":"APPLIED_AND_TESTED","provider":result.get("provider"),"changed":changed,"previous_worktree":before})
         return 0
     finally:
         try: Path(patch).unlink()
