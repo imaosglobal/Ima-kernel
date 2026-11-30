@@ -3,7 +3,7 @@
 המסמך נבנה מחדש בכל מחזור מתוך Git, יומן הפיתוח, היומנים היומיים, עוגני ההיסטוריה וארכיון הקוד.
 
 ## מצב נוכחי
-- נוצר: 2026-11-30T21:16:33+00:00
+- נוצר: 2026-11-30T21:52:43+00:00
 - פערי יכולת פתוחים: 12
 - פריטי ארכיון/גיבוי שנסרקו: 1210
 - Issues פתוחים שנאספו: UNAVAILABLE
@@ -43,10 +43,10 @@
 - 2026-11-13T18:26:00+02:00 — canonical_daily_visual_regression_restoration — Restored the canonical IMA public visual language toward the previously verified warm visual baseline without creating a parallel site or deployment path. Preserved the current application logic, Google session flow, cha
 - 2026-11-29 — daily_summary — ## IMA — סיכום למידה יומי
 - 2026-11-30 — daily_summary — ## IMA — סיכום למידה יומי
-- 2026-11-30T21:16:32+00:00 — TEST — journal test
-- 2026-11-30T21:16:32+00:00 — REFLECTION — תשובת IMA בטוחה
-- 2026-11-30T21:16:32+00:00 — REFLECTION — A claim without evidence
-- 2026-11-30T23:15:07+02:00 — commit — IMA: integrate continuous timeline and preservation into canonical README
+- 2026-11-30T21:52:41+00:00 — TEST — journal test
+- 2026-11-30T21:52:42+00:00 — REFLECTION — תשובת IMA בטוחה
+- 2026-11-30T21:52:42+00:00 — REFLECTION — A claim without evidence
+- 2026-11-30T23:51:45+02:00 — commit — Add global reality audit for distribution and public-entry gaps
 
 ## פערי יכולת
 
