@@ -3,7 +3,7 @@
 המסמך נבנה מחדש בכל מחזור מתוך Git, יומן הפיתוח, היומנים היומיים, עוגני ההיסטוריה וארכיון הקוד.
 
 ## מצב נוכחי
-- נוצר: 2026-11-30T10:43:14+00:00
+- נוצר: 2026-11-30T19:32:07+00:00
 - פערי יכולת פתוחים: 12
 - פריטי ארכיון/גיבוי שנסרקו: 1210
 - Issues פתוחים שנאספו: UNAVAILABLE
@@ -17,9 +17,6 @@
 6. מה צריך להיבדק מחדש מחר?
 
 ## נקודות ציון אחרונות
-- 2026-11-03T16:30:43+02:00 — canonical_loop_task — Canonical IMA loop task capability_contract completed with PASS
-- 2026-11-03T16:30:43+02:00 — canonical_loop_task — Canonical IMA loop task growth_cycle completed with PASS
-- 2026-11-03T16:30:43+02:00 — canonical_loop_task — Canonical IMA loop task monetization_readiness completed with PASS
 - 2026-11-03T16:30:43+02:00 — canonical_loop_cycle — Canonical whole-IMA cycle completed; task-level evidence recorded.
 - 2026-11-05T07:04:23+00:00 — canonical_sync_reconciliation — Daily canonical IMA reconciliation: repository, deployment, connected systems, recent project signals, and known gaps reviewed.
 - 2026-11-05T09:10:41+02:00 — ima_browser_and_project_scan — Daily scan of canonical IMA repository/public site and browser-agent/live-browser/WebMCP ecosystem; actionable gaps recorded without claiming unverified deployment or runtime success.
@@ -43,10 +40,13 @@
 - 2026-11-13T13:47:50Z — daily_ima_stewardship_run_6 — Completed canonical daily AGI/vision, ecosystem, LIVE-001, repository, outreach and evidence review. Current external evidence strengthens IMA v1.1 but does not justify replacing it. OpenAI support confirms LIVE-001 rend
 - 2026-11-13T18:26:00+02:00 — canonical_daily_visual_regression_restoration — Restored the canonical IMA public visual language toward the previously verified warm visual baseline without creating a parallel site or deployment path. Preserved the current application logic, Google session flow, cha
 - 2026-11-29 — daily_summary — ## IMA — סיכום למידה יומי
-- 2026-11-30T01:45:14Z — commit — chore: record unified IMA loop cycle [skip ci]
-- 2026-11-30T10:43:12+00:00 — TEST — journal test
-- 2026-11-30T10:43:13+00:00 — REFLECTION — תשובת IMA בטוחה
-- 2026-11-30T10:43:14+00:00 — REFLECTION — A claim without evidence
+- 2026-11-30T19:32:02+00:00 — TEST — journal test
+- 2026-11-30T19:32:02+00:00 — REFLECTION — תשובת IMA בטוחה
+- 2026-11-30T19:32:03+00:00 — REFLECTION — A claim without evidence
+- 2026-11-30T21:28:29+02:00 — commit — timeline: expose Git reconciliation command
+- 2026-11-30T21:28:49+02:00 — commit — timeline: record Git reconciliation automation
+- 2026-11-30T21:28:55+02:00 — commit — timeline: add observability component history
+- 2026-11-30T21:28:57+02:00 — commit — timeline: add deployment component history
 
 ## פערי יכולת
 
