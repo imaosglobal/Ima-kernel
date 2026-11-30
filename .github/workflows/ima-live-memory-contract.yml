@@ -1,0 +1,19 @@
+name: IMA Live Memory Contract
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app.py"
+      - ".ima/memory/universal_interaction_memory.py"
+      - "scripts/verify-live-memory-contract.mjs"
+      - ".github/workflows/ima-live-memory-contract.yml"
+  workflow_dispatch:
+
+jobs:
+  live-memory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify live user-scoped memory contract
+        run: node scripts/verify-live-memory-contract.mjs
