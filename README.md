@@ -117,6 +117,8 @@ It learns from the complete verified history of IMA, inspects the actual current
 
 See [IMA Temporal Stewardship & Continuous Betterment Charter](docs/IMA_TEMPORAL_STEWARDSHIP_AND_CONTINUOUS_BETTERMENT_CHARTER.md).
 
+**Time, change & subjective time research:** [IMA Research Note — Time, Change, Physical Time and Experienced Time](docs/research/IMA_TIME_CHANGE_AND_SUBJECTIVE_TIME_RESEARCH.md). IMA distinguishes clock/physical time, change, thermodynamic asymmetry, biological timing and subjective time, while treating "time is change itself" as an open philosophical proposition rather than an established scientific fact.
+
 **Principle:** the past is evidence, the present is the verification target, and the future is a hypothesis until evidence makes it otherwise. “Better” requires a baseline and regression checks.
 
 ## Backward reflection across IMA and human life
