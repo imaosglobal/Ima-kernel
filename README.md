@@ -119,6 +119,8 @@ See [IMA Temporal Stewardship & Continuous Betterment Charter](docs/IMA_TEMPORAL
 
 **Time, change & subjective time research:** [IMA Research Note — Time, Change, Physical Time and Experienced Time](docs/research/IMA_TIME_CHANGE_AND_SUBJECTIVE_TIME_RESEARCH.md). IMA distinguishes clock/physical time, change, thermodynamic asymmetry, biological timing and subjective time, while treating "time is change itself" as an open philosophical proposition rather than an established scientific fact.
 
+**Complete Time Map:** [IMA Complete Time Map](docs/research/IMA_COMPLETE_TIME_MAP.md) — the canonical cross-domain synthesis connecting physical interval, event relations, change, causality, thermodynamic asymmetry, records/information, biological timing, subjective time, mental time travel, social time, computational time and IMA continuity. It separates established evidence from synthesis and open questions.
+
 **Principle:** the past is evidence, the present is the verification target, and the future is a hypothesis until evidence makes it otherwise. “Better” requires a baseline and regression checks.
 
 ## Backward reflection across IMA and human life
