@@ -1,0 +1,40 @@
+name: IMA Continuity Core
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  continuity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Continuity and humanity tests
+        run: |
+          python -m unittest tests/test_global_humanity_process.py
+          python -m unittest tests/test_whole_person_development_contract.py
+          python -m unittest tests/test_continuity_balance.py
+      - name: Core import and prompt smoke test
+        run: |
+          python - <<'PY'
+          from core.human_intelligence import compose_prompt
+          prompt = compose_prompt("Test continuity, whole-person development and humanity scope.")
+          required = (
+              "[IMA GLOBAL HUMANITY FRAME]",
+              "[IMA CONTINUITY BALANCE]",
+              "central issue",
+              "not dependence on IMA",
+          )
+          missing = [item for item in required if item not in prompt]
+          if missing:
+              raise SystemExit(f"Missing canonical policy fragments: {missing}")
+          print("IMA continuity core smoke test: PASS")
+          PY
