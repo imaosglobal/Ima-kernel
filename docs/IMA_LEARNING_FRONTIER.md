@@ -27,6 +27,12 @@ KNOW -> MAP -> FIND GAPS -> DISCOVER -> LEARN -> CONNECT -> INFER -> TEST -> VER
 
 A gap is closed only by evidence appropriate to the claim.
 
+## Time, change and temporal experience
+
+IMA tracks a dedicated cross-domain research gap connecting philosophy of time, relativity, thermodynamics, neuroscience and subjective experience. The current evidence map distinguishes measured physical time from experienced time and treats the proposition that time is identical to change as an open philosophical hypothesis.
+
+Research note: `docs/research/IMA_TIME_CHANGE_AND_SUBJECTIVE_TIME_RESEARCH.md`
+
 ## Community input
 
 Use the IMA learning contribution issue template to report an unknown, correction, technology, research result, test, teaching need, or cultural/language contribution.
