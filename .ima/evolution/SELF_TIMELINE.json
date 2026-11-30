@@ -1,12 +1,12 @@
 {
   "schema": "IMA-SELF-TIMELINE-1.0",
-  "generated_at": "2026-11-29T19:38:09+00:00",
+  "generated_at": "2026-11-30T01:40:58+00:00",
   "principle": "remember without becoming trapped by memory; preserve history while continuously reassessing it",
   "sources": {
     "conversation_history_seed": 8,
     "git_commits": 1,
     "development_journal": 250,
-    "daily_summaries": 5
+    "daily_summaries": 6
   },
   "archive_inventory": {
     "files": 1210,
@@ -2019,28 +2019,34 @@
       "source": "IMA canonical daily super-task; user-authorized visual restoration; GitHub Actions deployment evidence"
     },
     {
-      "commit": "6fe3618d12b26af0b164da7441c0e94c798355f7",
-      "timestamp": "2026-11-29T11:14:20Z",
+      "date": "2026-11-29",
+      "event": "daily_summary",
+      "summary": "## IMA — סיכום למידה יומי\n\n**2026-11-29**\n\n- שאלה יומית: מה עוד ניתן לשפר באמא היום?\n- תשובה: החולשה המרכזית שנמצאה היום: סיכום הלמידה לא הבחין בין ידע סטטי לבין למידה חדשה ומוכחת. זה תוקן כעת: הסיכום מפיק ממצאים מיומן הפיתוח, סופר שינויים שנצפו בפועל, ומציג אזור שיפור אמיתי במקום רשימת ממדים קבועה.\n- שינויים שנצפו היום: 187\n- אירועי פיתוח: 6\n- פריטי ציר התפתחות: 264\n- פערי יכולת פתוחים: 12\n- תרבות אנושית: VALID; תחומים=19; סוגי ידע=8\n\n**מה נלמד בפועל:**\n- journal test [VERIFIED]\n- תשובת IMA בטוחה [VERIFIED]\n- A claim without evidence [VERIFIED]\n- test [VERIFIED]\n- IMA worldview expansion self-test [VERIFIED]\n\n**מה שופר בפועל:**\n- הוחלף סיכום הלמידה היומי ממדדים סטטיים לממצאים מתוך הראיות היומיות.\n- תאריך הסיכום הוגדר במפורש לפי Asia/Jerusalem ולא לפי אזור הזמן של runner.\n- נוספו מדדי changed_today ו-status_counts כדי להבדיל בין פעילות לבין למידה מוכחת.\n",
+      "source": "/home/runner/work/Ima-kernel/Ima-kernel/.ima/journal/daily/2026-11-29.md"
+    },
+    {
+      "commit": "3f7c3b905bdb0b15c1a99159817e9879dc1349e1",
+      "timestamp": "2026-11-29T19:42:45Z",
       "event": "commit",
       "summary": "chore: record unified IMA loop cycle [skip ci]",
       "source": "git"
     },
     {
-      "timestamp": "2026-11-29T19:38:06+00:00",
+      "timestamp": "2026-11-30T01:40:57+00:00",
       "event": "TEST",
       "summary": "journal test",
       "status": "VERIFIED",
       "source": "unit-test"
     },
     {
-      "timestamp": "2026-11-29T19:38:07+00:00",
+      "timestamp": "2026-11-30T01:40:58+00:00",
       "event": "REFLECTION",
       "summary": "תשובת IMA בטוחה",
       "status": "VERIFIED",
       "source": "ima_runtime.reflection_runtime"
     },
     {
-      "timestamp": "2026-11-29T19:38:07+00:00",
+      "timestamp": "2026-11-30T01:40:58+00:00",
       "event": "REFLECTION",
       "summary": "A claim without evidence",
       "status": "VERIFIED",
