@@ -588,9 +588,28 @@
       "test_verified": false,
       "deployment_verified": false,
       "provider_neutral": true
+    },
+    {
+      "id": "physical_media_distribution",
+      "label": "Physical, personal-device and media distribution layer",
+      "status": "IMPLEMENTED_IN_CODE / TESTED_PENDING_CI",
+      "boundary": "Canonical distribution contract for physical public spaces, personal devices, press/media, institutional channels and partner ecosystems. It prepares lawful assets and measurement paths but does not claim paid placement, publication, partnership, reach or revenue without external evidence.",
+      "evidence": [
+        "distribution/physical-media/README.md",
+        "distribution/physical-media/channel-manifest.json",
+        "distribution/physical-media/PRESS_KIT.md",
+        "distribution/physical-media/MEASUREMENT.md",
+        "tests/physical_media_distribution.test.mjs",
+        ".github/workflows/ima-physical-media-distribution.yml"
+      ],
+      "test_verified": false,
+      "deployment_verified": false,
+      "external_delivery_verified": false,
+      "revenue_verified": false,
+      "authorization_boundary": "External publication, paid placement, binding commitments and spending remain explicitly authorized actions."
     }
   ],
-  "updated_at": "2026-11-21",
+  "updated_at": "2026-12-01",
   "audit_dimensions": [
     "product specification and information architecture",
     "every navigation item, button, link, form and fallback",
