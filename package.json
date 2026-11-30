@@ -44,7 +44,8 @@
     "test:path-intelligence": "node tests/path_intelligence.test.cjs",
     "test:path-intelligence-runtime": "node tests/path_intelligence_runtime.test.cjs",
     "test:path-pr-integration": "node tests/path_pr_integration.test.cjs",
-    "test:revenue-runtime": "node tests/revenue_runtime.test.mjs"
+    "test:revenue-runtime": "node tests/revenue_runtime.test.mjs",
+    "test:profitability": "node tests/profitability_guard.test.mjs"
   },
   "repository": {
     "type": "git",
