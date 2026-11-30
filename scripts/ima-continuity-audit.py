@@ -52,13 +52,14 @@ def main() -> int:
         "tests/test_whole_person_development_contract.py",
         "tests/test_continuity_balance.py",
     ]
-    result = subprocess.run(
-        [sys.executable, "-m", "unittest", *tests],
-        cwd=ROOT,
-        text=True,
-    )
-    if result.returncode:
-        fail("continuity contract tests failed")
+    for test in tests:
+        result = subprocess.run(
+            [sys.executable, "-m", "unittest", test],
+            cwd=ROOT,
+            text=True,
+        )
+        if result.returncode:
+            fail(f"continuity contract test failed: {test}")
 
     unfinished = [
         item for item in data["capabilities"]
