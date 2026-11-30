@@ -1,10 +1,10 @@
 {
   "schema": "IMA-SELF-TIMELINE-1.0",
-  "generated_at": "2026-11-30T21:05:51+00:00",
+  "generated_at": "2026-11-30T21:16:33+00:00",
   "principle": "remember without becoming trapped by memory; preserve history while continuously reassessing it",
   "sources": {
     "conversation_history_seed": 8,
-    "git_commits": 2,
+    "git_commits": 1,
     "development_journal": 250,
     "daily_summaries": 7
   },
@@ -2031,38 +2031,31 @@
       "source": "/home/runner/work/Ima-kernel/Ima-kernel/.ima/journal/daily/2026-11-30.md"
     },
     {
-      "commit": "69fa86ca7842e3b64207775ce9f2afb8c21b4670",
-      "timestamp": "2026-11-30T21:03:43Z",
-      "event": "commit",
-      "summary": "chore: record unified IMA loop cycle [skip ci]",
-      "source": "git"
-    },
-    {
-      "timestamp": "2026-11-30T21:05:49+00:00",
+      "timestamp": "2026-11-30T21:16:32+00:00",
       "event": "TEST",
       "summary": "journal test",
       "status": "VERIFIED",
       "source": "unit-test"
     },
     {
-      "timestamp": "2026-11-30T21:05:50+00:00",
+      "timestamp": "2026-11-30T21:16:32+00:00",
       "event": "REFLECTION",
       "summary": "תשובת IMA בטוחה",
       "status": "VERIFIED",
       "source": "ima_runtime.reflection_runtime"
     },
     {
-      "timestamp": "2026-11-30T21:05:50+00:00",
+      "timestamp": "2026-11-30T21:16:32+00:00",
       "event": "REFLECTION",
       "summary": "A claim without evidence",
       "status": "VERIFIED",
       "source": "ima_runtime.reflection_runtime"
     },
     {
-      "commit": "17dd29698b94ef8a3dab38f6a4440e621bdea6d6",
-      "timestamp": "2026-11-30T22:58:32+02:00",
+      "commit": "565b0872cfa1bfee3fe11fed507e82930a2d2135",
+      "timestamp": "2026-11-30T23:15:07+02:00",
       "event": "commit",
-      "summary": "docs: add time and change to IMA learning frontier",
+      "summary": "IMA: integrate continuous timeline and preservation into canonical README",
       "source": "git"
     }
   ]
