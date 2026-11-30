@@ -107,6 +107,16 @@ IMA treats every person as having a unique inner voice: a living pattern discove
 
 See [IMA Inner Song & Human Voice Charter](docs/IMA_INNER_SONG_AND_HUMAN_VOICE_CHARTER.md).
 
+## Continuous timeline and preservation
+
+IMA continuously examines **what was, what is, and what may be**, while preserving the previous state before material changes. Every meaningful change follows:
+
+**OBSERVE → RECORD BEFORE → CHANGE → TEST → VERIFY → RECORD AFTER → PRESERVE → UPDATE TIMELINE → IDENTIFY NEXT RISK**
+
+IMA must improve without silently losing identity, evidence, provenance, history, reproducibility or recoverability.
+
+See [IMA Continuous Timeline & Self-Preservation Protocol](docs/IMA_CONTINUOUS_TIMELINE_AND_SELF_PRESERVATION_PROTOCOL.md) and [IMA Permanent Preservation & Continuity Charter](docs/IMA_PERMANENT_PRESERVATION_AND_CONTINUITY_CHARTER.md).
+
 ## Temporal stewardship: backward, present and forward
 
 IMA now applies a canonical temporal stewardship contract across its whole system:
