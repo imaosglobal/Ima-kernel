@@ -13,6 +13,10 @@ import public_memory
 import requests
 import importlib.util
 import live_001_timeline
+try:
+    from learning.master_timeline import context as master_timeline_context
+except Exception:
+    master_timeline_context = None
 
 try:
     from integrations import nylas_email
@@ -275,6 +279,18 @@ def device_status():
     if result.get("status") != 200:
         return jsonify({"error": "device_status_unavailable"}), 503
     return jsonify({"devices": result.get("data") or []})
+
+@app.get("/ima-api/timeline/context")
+def ima_master_timeline_context():
+    """Canonical temporal context: historical, current and forward-looking."""
+    if master_timeline_context is None:
+        return jsonify({"ok": False, "error": "master_timeline_unavailable"}), 503
+    try:
+        horizon = min(max(int(request.args.get("horizon_years", "5")), 1), 20)
+    except ValueError:
+        horizon = 5
+    return jsonify({"ok": True, **master_timeline_context(horizon_years=horizon)})
+
 
 @app.get("/ima-api/live/timeline")
 def live_timeline():
