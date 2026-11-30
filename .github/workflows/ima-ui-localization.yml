@@ -1,0 +1,27 @@
+name: IMA UI Localization Check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ima-ui/src/App.jsx"
+      - "ima-ui/scripts/verify-localization.mjs"
+      - "ima-ui/package.json"
+      - ".github/workflows/ima-ui-localization.yml"
+  pull_request:
+    paths:
+      - "ima-ui/src/App.jsx"
+      - "ima-ui/scripts/verify-localization.mjs"
+      - "ima-ui/package.json"
+      - ".github/workflows/ima-ui-localization.yml"
+
+jobs:
+  localization:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ima-ui
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify advertised locale coverage
+        run: npm run verify:localization
