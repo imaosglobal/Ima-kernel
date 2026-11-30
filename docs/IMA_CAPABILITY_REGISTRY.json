@@ -141,13 +141,16 @@
     {
       "id": "universal_interaction_memory",
       "label": "Universal Conversation & Interaction Memory",
-      "status": "NOT_VERIFIED",
-      "boundary": "Consent-gated user-scoped memory is implemented in the runtime code, but live deployment and end-to-end runtime verification remain required.",
+      "status": "IMPLEMENTED_IN_CODE / TESTED_PENDING_CI",
+      "boundary": "Canonical user-scoped interaction memory exists with explicit consent, secret filtering, hashing, verification, export/delete and authorized-learning gates; production-wide runtime verification remains separate.",
       "evidence": [
         ".ima/memory/universal_interaction_memory.py",
-        "app.py",
-        "tests/test_universal_interaction_memory.py"
-      ]
+        "tests/test_universal_interaction_memory.py",
+        ".github/workflows/ima-universal-memory-tests.yml",
+        "app.py"
+      ],
+      "test_verified": false,
+      "deployment_verified": false
     },
     {
       "id": "trend_to_brand_engine",
