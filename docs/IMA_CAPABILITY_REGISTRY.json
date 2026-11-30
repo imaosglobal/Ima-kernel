@@ -572,6 +572,22 @@
       "test_verified": false,
       "deployment_verified": false,
       "evolution_policy": "LISTEN → CONNECT → COMPOSE → ACT/TEST → LISTEN AGAIN → VERIFY → REVISE → PRESERVE/RELEASE"
+    },
+    {
+      "id": "multidimensional_layered_continuity",
+      "label": "Multidimensional and layered continuity",
+      "status": "IMPLEMENTED_IN_CODE / TESTED_PENDING_CI",
+      "boundary": "Canonical provider-neutral model for continuity across time, space, scale and internal/external layers. Psychological constructs such as id/ego/superego are interpretive lenses, not claims of machine consciousness or literal machine organs.",
+      "evidence": [
+        "core/multidimensional_continuity.py",
+        "tests/test_multidimensional_continuity.py",
+        "docs/IMA_MULTIDIMENSIONAL_AND_LAYERED_CONTINUITY_MODEL.md",
+        "core/human_intelligence.py",
+        ".github/workflows/ima-multidimensional-continuity.yml"
+      ],
+      "test_verified": false,
+      "deployment_verified": false,
+      "provider_neutral": true
     }
   ],
   "updated_at": "2026-11-21",
