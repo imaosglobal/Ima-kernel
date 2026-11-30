@@ -60,6 +60,12 @@ print('BOOT: after conversation_layer', flush=True)
 print('BOOT: before product_gateway', flush=True)
 from product.gateway import product_gateway
 print('BOOT: after product_gateway', flush=True)
+try:
+    from revenue.runtime import ingest_verified_event, status as revenue_status, authorize_ingest
+except Exception as _revenue_import_error:
+    ingest_verified_event = None
+    revenue_status = lambda: {"engine":"UNAVAILABLE","error":str(_revenue_import_error)}
+    authorize_ingest = lambda headers: False
 
 
 
@@ -213,6 +219,9 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path=="/supabase/status":
             self.send_json(supabase_status())
 
+        elif self.path=="/revenue/status":
+            self.send_json(revenue_status())
+
         elif self.path=="/intelligence/status":
             if universal_intelligence_route is not None:
                 try:
@@ -232,6 +241,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
+            if self.path == "/revenue/ingest":
+                if ingest_verified_event is None or not authorize_ingest(self.headers):
+                    self.send_json({"ok":False,"error":"revenue_ingest_unauthorized"})
+                    return
+                size = int(self.headers.get("Content-Length",0))
+                raw = self.rfile.read(size)
+                data = json.loads(raw)
+                result = ingest_verified_event(data)
+                self.send_json(result)
+                return
+
             if self.path == "/browser/session":
                 result=create_live_browser_session(self.user_id())
                 self.send_json(result)
