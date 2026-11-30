@@ -13,6 +13,7 @@ import public_memory
 import requests
 import importlib.util
 import live_001_timeline
+from learning.timeline_guard import ingress as timeline_ingress
 try:
     from learning.master_timeline import context as master_timeline_context, component_context as master_component_context, all_component_context as master_all_component_context
 except Exception:
@@ -23,7 +24,54 @@ try:
 except Exception:
     nylas_email = None
 
+
 app = Flask(__name__)
+
+_TIMELINE_ROUTE_MAP = {
+    "/ask": "chat",
+    "/ima-api/live/timeline": "live_001",
+    "/ima-api/live/timeline/event": "live_001",
+    "/ima-api/device/register": "device",
+    "/ima-api/device/status": "device",
+    "/ima-api/device/command": "device",
+    "/ima-api/device/mcp-command": "device",
+}
+
+@app.before_request
+def _ima_timeline_ingress():
+    """Record every HTTP request entering the Flask IMA runtime.
+
+    The payload itself is never copied into the timeline; only route, method,
+    user scope and bounded request metadata are recorded.
+    """
+    try:
+        path = request.path
+        subsystem = _TIMELINE_ROUTE_MAP.get(path)
+        if subsystem is None:
+            if path.startswith("/ima-api/timeline"):
+                subsystem = "observability"
+            elif path.startswith("/ima-api/webhooks"):
+                subsystem = "interop"
+            elif path.startswith("/ima-api"):
+                subsystem = "core"
+            else:
+                subsystem = "website"
+        request._ima_timeline_ingress = timeline_ingress(
+            subsystem,
+            "flask:" + path,
+            "http_request_received",
+            kind="source_ingress",
+            evidence={
+                "method": request.method,
+                "path": path,
+                "has_authorization": bool(request.headers.get("Authorization")),
+                "has_device_key": bool(request.headers.get("X-IMA-Device-Key")),
+            },
+            user_id=request.headers.get("Authorization"),
+        )
+    except Exception as exc:
+        request._ima_timeline_ingress = {"recorded": False, "error": str(exc)[:300]}
+
 
 # Canonical public-web CORS: GitHub Pages is the public frontend and Render is the API.
 # Keep this explicit and origin-scoped so browser preflight can reach the chat/session APIs.
