@@ -557,6 +557,21 @@
       ],
       "test_verified": false,
       "deployment_verified": false
+    },
+    {
+      "id": "compositional_intelligence",
+      "label": "Compositional Intelligence — create, listen and revise",
+      "status": "IMPLEMENTED_IN_CODE / TESTED_PENDING_CI",
+      "boundary": "Canonical multi-voice composition, feedback listening, evidence-bounded revision and future-scenario handling; this does not prove autonomous real-world execution.",
+      "evidence": [
+        "core/compositional_intelligence.py",
+        "core/human_intelligence.py",
+        "tests/test_compositional_intelligence.py",
+        "docs/IMA_COMPOSITIONAL_INTELLIGENCE_MODEL.md"
+      ],
+      "test_verified": false,
+      "deployment_verified": false,
+      "evolution_policy": "LISTEN → CONNECT → COMPOSE → ACT/TEST → LISTEN AGAIN → VERIFY → REVISE → PRESERVE/RELEASE"
     }
   ],
   "updated_at": "2026-11-21",
