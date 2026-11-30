@@ -88,8 +88,16 @@
     {
       "id": "live_voice_vision",
       "label": "Live voice and vision",
-      "status": "NOT_VERIFIED",
-      "boundary": "No verified provider-backed bidirectional voice/vision deployment."
+      "status": "IMPLEMENTED_IN_CODE / TESTED_PENDING_CI",
+      "boundary": "Browser voice input/output is implemented in the canonical chat UI. Camera/video vision input is not yet implemented or provider-verified, so this capability is not claimed as complete.",
+      "evidence": [
+        "ima-ui/src/App.jsx",
+        "ima-ui/scripts/verify-live-voice-vision-surface.mjs",
+        "ima-ui/package.json",
+        ".github/workflows/ima-voice-vision-surface.yml"
+      ],
+      "test_verified": false,
+      "deployment_verified": false
     },
     {
       "id": "cross_device_account_memory",
