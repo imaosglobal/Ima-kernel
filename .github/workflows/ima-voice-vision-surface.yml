@@ -1,0 +1,26 @@
+name: IMA Voice Vision Surface
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ima-ui/src/App.jsx"
+      - "ima-ui/scripts/verify-live-voice-vision-surface.mjs"
+      - "ima-ui/package.json"
+      - ".github/workflows/ima-voice-vision-surface.yml"
+  pull_request:
+    paths:
+      - "ima-ui/src/App.jsx"
+      - "ima-ui/scripts/verify-live-voice-vision-surface.mjs"
+      - "ima-ui/package.json"
+      - ".github/workflows/ima-voice-vision-surface.yml"
+
+jobs:
+  surface:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ima-ui
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm run verify:voice-vision
