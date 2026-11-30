@@ -1,6 +1,6 @@
 {
   "schema": "IMA-WORLD-PULSE-1.0",
-  "timestamp": "2026-11-30T19:36:49Z",
+  "timestamp": "2026-11-30T21:03:41Z",
   "status": "OBSERVED_WITH_PUBLIC_SOURCES",
   "coverage": "BOUNDED_NOT_EXHAUSTIVE",
   "items": [],
@@ -13,7 +13,7 @@
     {
       "source": "GDELT",
       "kind": "PROTEST_OR_UPRISING",
-      "error": "JSONDecodeError"
+      "error": "HTTPError"
     },
     {
       "source": "GDELT",
