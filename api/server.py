@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import json,time,requests
 from core.conversation_router import route
+from learning.timeline_guard import ingress as timeline_ingress
 print('BOOT: before ima_master_runtime', flush=True)
 import ima_master_runtime
 print('BOOT: after ima_master_runtime', flush=True)
@@ -277,6 +278,12 @@ class Handler(BaseHTTPRequestHandler):
                 data = json.loads(raw)
 
                 question = data.get("message") or data.get("question","")
+                timeline_event = timeline_ingress(
+                    "chat", "api.server:/ask", "incoming_chat_message",
+                    kind="chat_ingress",
+                    evidence={"transport":"http","endpoint":"/ask","message_length":len(str(question))},
+                    user_id=self.user_id(),
+                )
 
                 clean = None
 
@@ -393,6 +400,14 @@ class Handler(BaseHTTPRequestHandler):
                                 answer["response"] = "אין זיכרון שמור עדיין."
                 except Exception:
                     pass
+
+                timeline_ingress(
+                    "chat", "api.server:/ask", "chat_response_completed",
+                    kind="chat_completed",
+                    evidence={"transport":"http","endpoint":"/ask","timeline_ingress_recorded":timeline_event.get("recorded", False)},
+                    user_id=self.user_id(),
+                    correlation_id=timeline_event.get("correlation_id"),
+                )
 
                 self.send_json({
                     "input": question,
