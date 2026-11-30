@@ -1,0 +1,29 @@
+name: IMA Universal Interaction Memory Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".ima/memory/universal_interaction_memory.py"
+      - "tests/test_universal_interaction_memory.py"
+      - "tests/public_memory.py"
+      - "public_memory.py"
+      - ".github/workflows/ima-universal-memory-tests.yml"
+  pull_request:
+    paths:
+      - ".ima/memory/universal_interaction_memory.py"
+      - "tests/test_universal_interaction_memory.py"
+      - "tests/public_memory.py"
+      - "public_memory.py"
+      - ".github/workflows/ima-universal-memory-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run universal interaction memory tests
+        run: python -m unittest tests/test_universal_interaction_memory.py
