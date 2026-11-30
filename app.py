@@ -328,6 +328,63 @@ def device_status():
         return jsonify({"error": "device_status_unavailable"}), 503
     return jsonify({"devices": result.get("data") or []})
 
+@app.get("/ima-api/timeline/status")
+def ima_timeline_status():
+    """Runtime proof surface for the canonical timeline guard."""
+    try:
+        from learning.master_timeline import STORE, SUBSYSTEMS
+        component_dir = STORE.parent / "components"
+        existing = []
+        if component_dir.exists():
+            existing = sorted(p.stem for p in component_dir.glob("*.jsonl"))
+        return jsonify({
+            "ok": True,
+            "active": True,
+            "mode": "synchronous_component_plus_master_mirror",
+            "master_store": str(STORE),
+            "registered_subsystems": list(SUBSYSTEMS),
+            "component_timelines_present": existing,
+            "missing_component_timelines": [x for x in SUBSYSTEMS if x not in existing],
+            "contract": "every instrumented ingress is written to its component timeline and Master Timeline in the same operation",
+        })
+    except Exception as exc:
+        return jsonify({"ok": False, "active": False, "error": str(exc)}), 503
+
+
+@app.post("/ima-api/timeline/ingest")
+def ima_timeline_ingest():
+    """Universal authenticated ingress for external sources not yet natively instrumented."""
+    owner = _session_user_id()
+    if not owner:
+        return jsonify({"error": "valid Google/IMA session required"}), 401
+    body = request.get_json(silent=True) or {}
+    subsystem = str(body.get("subsystem") or "core").strip()
+    source = str(body.get("source") or "").strip()
+    summary = str(body.get("summary") or "").strip()
+    if not source or not summary:
+        return jsonify({"error": "source_and_summary_required"}), 400
+    if subsystem not in __import__("learning.master_timeline", fromlist=["SUBSYSTEMS"]).SUBSYSTEMS:
+        return jsonify({"error": "unknown_subsystem", "subsystem": subsystem}), 400
+    result = timeline_ingress(
+        subsystem,
+        source,
+        summary[:1000],
+        kind=str(body.get("kind") or "external_ingress")[:80],
+        evidence=body.get("evidence") if isinstance(body.get("evidence"), dict) else {},
+        user_id=owner,
+        correlation_id=body.get("correlation_id"),
+    )
+    if not result.get("recorded"):
+        return jsonify({"ok": False, "error": "timeline_record_failed", "detail": result.get("error")}), 503
+    return jsonify({
+        "ok": True,
+        "active": True,
+        "event_id": result["event"]["id"],
+        "correlation_id": result["correlation_id"],
+        "mirrored_to_master": True,
+    }), 201
+
+
 @app.get("/ima-api/timeline/context")
 def ima_master_timeline_context():
     """Canonical temporal context: historical, current and forward-looking."""
