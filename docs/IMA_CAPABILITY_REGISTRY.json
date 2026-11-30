@@ -94,8 +94,17 @@
     {
       "id": "cross_device_account_memory",
       "label": "Authenticated cross-device memory",
-      "status": "NOT_VERIFIED",
-      "boundary": "Installation continuity is not authenticated account synchronization."
+      "status": "IMPLEMENTED_IN_CODE / TESTED_PENDING_LIVE",
+      "boundary": "Google-authenticated user identity is mapped to a stable user id and the canonical memory endpoints are user-scoped; live end-to-end cross-device verification remains required.",
+      "evidence": [
+        "app.py",
+        ".ima/memory/universal_interaction_memory.py",
+        "ima-ui/src/services/imaChat.js",
+        "scripts/verify-live-memory-contract.mjs",
+        ".github/workflows/ima-live-memory-contract.yml"
+      ],
+      "test_verified": true,
+      "deployment_verified": false
     },
     {
       "id": "computer_use",
