@@ -3,7 +3,7 @@
 המסמך נבנה מחדש בכל מחזור מתוך Git, יומן הפיתוח, היומנים היומיים, עוגני ההיסטוריה וארכיון הקוד.
 
 ## מצב נוכחי
-- נוצר: 2026-11-30T01:40:58+00:00
+- נוצר: 2026-11-30T10:43:14+00:00
 - פערי יכולת פתוחים: 12
 - פריטי ארכיון/גיבוי שנסרקו: 1210
 - Issues פתוחים שנאספו: UNAVAILABLE
@@ -43,10 +43,10 @@
 - 2026-11-13T13:47:50Z — daily_ima_stewardship_run_6 — Completed canonical daily AGI/vision, ecosystem, LIVE-001, repository, outreach and evidence review. Current external evidence strengthens IMA v1.1 but does not justify replacing it. OpenAI support confirms LIVE-001 rend
 - 2026-11-13T18:26:00+02:00 — canonical_daily_visual_regression_restoration — Restored the canonical IMA public visual language toward the previously verified warm visual baseline without creating a parallel site or deployment path. Preserved the current application logic, Google session flow, cha
 - 2026-11-29 — daily_summary — ## IMA — סיכום למידה יומי
-- 2026-11-29T19:42:45Z — commit — chore: record unified IMA loop cycle [skip ci]
-- 2026-11-30T01:40:57+00:00 — TEST — journal test
-- 2026-11-30T01:40:58+00:00 — REFLECTION — תשובת IMA בטוחה
-- 2026-11-30T01:40:58+00:00 — REFLECTION — A claim without evidence
+- 2026-11-30T01:45:14Z — commit — chore: record unified IMA loop cycle [skip ci]
+- 2026-11-30T10:43:12+00:00 — TEST — journal test
+- 2026-11-30T10:43:13+00:00 — REFLECTION — תשובת IMA בטוחה
+- 2026-11-30T10:43:14+00:00 — REFLECTION — A claim without evidence
 
 ## פערי יכולת
 
