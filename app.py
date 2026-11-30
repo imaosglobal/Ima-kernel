@@ -14,7 +14,7 @@ import requests
 import importlib.util
 import live_001_timeline
 try:
-    from learning.master_timeline import context as master_timeline_context
+    from learning.master_timeline import context as master_timeline_context, component_context as master_component_context, all_component_context as master_all_component_context
 except Exception:
     master_timeline_context = None
 
@@ -290,6 +290,24 @@ def ima_master_timeline_context():
     except ValueError:
         horizon = 5
     return jsonify({"ok": True, **master_timeline_context(horizon_years=horizon)})
+
+
+@app.get("/ima-api/timeline/components")
+def ima_component_timelines():
+    if master_all_component_context is None:
+        return jsonify({"ok": False, "error": "master_timeline_unavailable"}), 503
+    try:
+        horizon = min(max(int(request.args.get("horizon_years", "5")), 1), 20)
+    except ValueError:
+        horizon = 5
+    return jsonify({"ok": True, "components": master_all_component_context(horizon_years=horizon)})
+
+
+@app.get("/ima-api/timeline/components/<subsystem>")
+def ima_component_timeline(subsystem):
+    if master_component_context is None:
+        return jsonify({"ok": False, "error": "master_timeline_unavailable"}), 503
+    return jsonify({"ok": True, **master_component_context(subsystem)})
 
 
 @app.get("/ima-api/live/timeline")
