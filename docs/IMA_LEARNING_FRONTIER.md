@@ -31,7 +31,9 @@ A gap is closed only by evidence appropriate to the claim.
 
 IMA tracks a dedicated cross-domain research gap connecting philosophy of time, relativity, thermodynamics, neuroscience and subjective experience. The current evidence map distinguishes measured physical time from experienced time and treats the proposition that time is identical to change as an open philosophical hypothesis.
 
-Research note: `docs/research/IMA_TIME_CHANGE_AND_SUBJECTIVE_TIME_RESEARCH.md`
+Research notes: `docs/research/IMA_TIME_CHANGE_AND_SUBJECTIVE_TIME_RESEARCH.md` and `docs/research/IMA_COMPLETE_TIME_MAP.md`.
+
+The complete-time synthesis now connects physical interval, event relations, change, causality, thermodynamic asymmetry, records/information, biological timing, subjective time, mental time travel, social time, computational time, and IMA continuity. It remains evidence-graded: established findings are separated from synthesis and open questions.
 
 ## Community input
 
