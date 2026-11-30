@@ -511,9 +511,13 @@
       "status": "IMPLEMENTED_IN_CODE / TESTED_PENDING_CI",
       "evidence": [
         "learning/ima_personality_system.py",
-        "docs/IMA_PRODUCT_IDENTITY_AND_UNIVERSAL_DEVICE_VISION.md"
+        "docs/IMA_PRODUCT_IDENTITY_AND_UNIVERSAL_DEVICE_VISION.md",
+        "docs/IMA_WHOLE_PERSON_HUMAN_DEVELOPMENT_CONTRACT.md",
+        "tests/test_whole_person_development_contract.py"
       ],
-      "boundary": "Defines consistent language, visual and behavioral identity without overriding truth/privacy/agency."
+      "boundary": "Defines consistent identity plus whole-person development behavior: strengths recognition, proportionate growth, life-stage continuity, personalized pacing, center-of-matter guidance, anti-erasure and long-term human independence. Runtime verification remains separate.",
+      "test_verified": false,
+      "deployment_verified": false
     },
     {
       "id": "universal_device_interoperability_contract",
@@ -563,4 +567,4 @@
     "memory provenance, correction and withdrawal",
     "agent security regression and prompt-injection resilience"
   ]
-}
+}\n
