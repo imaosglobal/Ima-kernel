@@ -1,0 +1,46 @@
+name: IMA Timeline Reconciliation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all_history:
+        description: "Reconcile all Git history"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  reconcile:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Reconcile Git changes into IMA timelines
+        env:
+          ALL_HISTORY: ${{ inputs.all_history }}
+        run: |
+          if [ "$ALL_HISTORY" = "true" ]; then
+            python scripts/reconcile-git-timeline.py --all-history
+          else
+            python scripts/reconcile-git-timeline.py --commit HEAD
+          fi
+
+      - name: Commit timeline reconciliation
+        run: |
+          if git diff --quiet; then
+            echo "No timeline changes required."
+            exit 0
+          fi
+          git config user.name "IMA Timeline"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .ima/timeline
+          git commit -m "timeline: reconcile Git history [skip ci]"
+          git push
