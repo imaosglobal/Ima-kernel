@@ -74,8 +74,16 @@
     {
       "id": "multilingual_ui",
       "label": "Localized UI",
-      "status": "NOT_VERIFIED",
-      "boundary": "Hebrew-first; language labels do not prove complete translations."
+      "status": "IMPLEMENTED_IN_CODE / TESTED_PENDING_CI",
+      "boundary": "Hebrew and English are the only advertised locales until complete translation packs are present; unsupported languages are no longer presented as if localized.",
+      "evidence": [
+        "ima-ui/src/App.jsx",
+        "ima-ui/scripts/verify-localization.mjs",
+        "ima-ui/package.json",
+        ".github/workflows/ima-ui-localization.yml"
+      ],
+      "test_verified": false,
+      "deployment_verified": false
     },
     {
       "id": "live_voice_vision",
