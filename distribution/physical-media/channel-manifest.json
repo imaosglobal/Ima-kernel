@@ -1,0 +1,15 @@
+{
+  "schema": "IMA-PHYSICAL-MEDIA-DISTRIBUTION-1.0",
+  "canonical_identity": "IMA — אמא",
+  "canonical_entry": "https://imaosglobal.github.io/Ima-kernel/",
+  "state_machine": ["IDEA","PREPARED","CONNECTED","SUBMITTED","APPROVED/PUBLISHED","DELIVERING","MEASURED","VERIFIED","IMPROVED"],
+  "channels": [
+    {"id":"personal_devices","surface":"phone/tablet/desktop/browser/headphones/wearables/vehicle","state":"PREPARED","evidence":["docs/IMA_UNIVERSAL_DISTRIBUTION_PROTOCOL.md","docs/IMA_PRODUCT_IDENTITY_AND_UNIVERSAL_DEVICE_VISION.md"]},
+    {"id":"physical_public_space","surface":"billboard/poster/transit/campus/event/public_display","state":"PREPARED","entry":"https://imaosglobal.github.io/Ima-kernel/","qr_required_when_feasible":true,"nfc_optional":true},
+    {"id":"press_media","surface":"press/podcast/radio/tv/newsletter","state":"PREPARED","evidence":["docs/IMA_GLOBAL_PARTNERSHIP_PACK.md","distribution/PRODUCT_HUNT_LAUNCH.md"]},
+    {"id":"institutional","surface":"education/research/accessibility/public-benefit","state":"PREPARED","evidence":["docs/IMA_GLOBAL_PARTNERSHIP_PACK.md"]},
+    {"id":"partner_ecosystems","surface":"AI/robotics/cloud/open-source/communications/commerce","state":"PREPARED","evidence":["docs/IMA_GLOBAL_PARTNERSHIP_PACK.md"]}
+  ],
+  "authorization_boundary":{"autonomous_preparation_allowed":true,"external_publication_requires_authorization":true,"paid_placement_requires_authorization":true,"binding_commitment_requires_authorization":true},
+  "anti_false_growth":["placement_plan_is_not_delivery","qr_asset_is_not_scan","press_kit_is_not_publication","campaign_id_is_not_active_campaign","directory_package_is_not_approval","revenue_plan_is_not_revenue"]
+}
