@@ -12,6 +12,11 @@ from urllib.parse import urlsplit, urlunsplit
 
 import requests
 
+try:
+    from learning.master_timeline import record_live_event as _record_master_timeline_event
+except Exception:
+    _record_master_timeline_event = None
+
 _TABLE = "ima_live_timeline"
 _SECRET_KEYS = {
     "password", "passwd", "token", "access_token", "refresh_token", "authorization",
@@ -116,7 +121,19 @@ def record_event(
             return {"recorded": False, "status": "archive_error", "http_status": response.status_code}
         data = response.json() if response.content else []
         item = data[0] if isinstance(data, list) and data else (data if isinstance(data, dict) else {})
-        return {"recorded": bool(item.get("id")), "status": "recorded" if item.get("id") else "unverified", "id": item.get("id"), "occurred_at": occurred_at}
+        recorded = bool(item.get("id"))
+        if recorded and _record_master_timeline_event:
+            try:
+                _record_master_timeline_event(
+                    f"LIVE-001 {event_type}: {action or status}",
+                    status="verified" if verified_at else status,
+                    evidence={"live_timeline_id": item.get("id"), "session_id": session_id, "phase": phase},
+                    user_id=user_id,
+                    happened_at=occurred_at,
+                )
+            except Exception:
+                pass
+        return {"recorded": recorded, "status": "recorded" if recorded else "unverified", "id": item.get("id"), "occurred_at": occurred_at}
     except Exception as exc:
         return {"recorded": False, "status": "archive_unavailable", "error": str(exc)[:240]}
 
