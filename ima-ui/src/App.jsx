@@ -292,7 +292,7 @@ export default function App(){
 
   if(liveWindowRoute&&user)return <div className="live-window-route"><LiveWindow lang={lang} user={user} onClose={()=>window.close()}/></div>;
 
-  if(chatOnly)return <div className="chat-only-page"><MamaFigure/><h1>אמא</h1>{user?<ChatPanel lang={lang} user={user} chatOnly/>:<div className="chat-login"><p>{t.needLogin}</p><GoogleButton user={user} onUser={setUser} t={t}/></div>}<a href={BASE}>{lang==='he'?'חזרה לאתר':'Back to IMA'}</a></div>;
+  if(chatOnly)return <div className="chat-only-page"><MamaFigure/><h1>אמא</h1><ChatPanel lang={lang} user={user} chatOnly/><a href={BASE}>{lang==='he'?'חזרה לאתר':'Back to IMA'}</a></div>;
 
   return <div className="ima-site">
     {notice&&<div className="site-notice" role="status">{notice}<button onClick={()=>setNotice('')} aria-label="close">×</button></div>}
@@ -317,7 +317,7 @@ export default function App(){
         </div>
       </section>
 
-      {user&&chatOpen&&<ChatPanel lang={lang} user={user} onClose={()=>setChatOpen(false)}/>}
+      {chatOpen&&<ChatPanel lang={lang} user={user} onClose={()=>setChatOpen(false)}/>}
       {user&&liveWindowOpen&&<LiveWindow lang={lang} user={user} onClose={()=>setLiveWindowOpen(false)}/>}
       {user&&timelineOpen&&<ImpactTimeline lang={lang} onClose={()=>setTimelineOpen(false)}/>}
       {user&&storeOpen&&<section className="store-panel" aria-label="IMA Store" id="store">
