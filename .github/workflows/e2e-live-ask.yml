@@ -8,13 +8,41 @@ jobs:
   live-ask:
     runs-on: ubuntu-latest
     steps:
-      - name: Call live IMA /ask
+      - name: Create public IMA session
         env:
-          IMA_URL: https://ima-915m.onrender.com/ask
+          IMA_BASE_URL: https://ima-915m.onrender.com
         run: |
           set -euo pipefail
-          body='{"question":"בדיקת חיים: מי אתה ומה אתה יודע לעשות?"}'
-          echo "POST $IMA_URL"
-          curl --fail-with-body --silent --show-error             --connect-timeout 20 --max-time 90             -H "Content-Type: application/json"             -X POST "$IMA_URL"             --data "$body"             -o response.json             -w "HTTP_STATUS=%{http_code}\n"
+          curl --fail-with-body --silent --show-error             --connect-timeout 20 --max-time 60             "$IMA_BASE_URL/ima-api/session"             -o session.json
+          echo "SESSION_RESPONSE:"
+          cat session.json
+          python - <<'PY'
+          import json
+          data=json.load(open("session.json"))
+          token=data.get("token")
+          if not token:
+              raise SystemExit("No IMA session token returned")
+          open("ima_token.txt","w").write(token)
+          PY
+
+      - name: Call live IMA canonical chat
+        env:
+          IMA_BASE_URL: https://ima-915m.onrender.com
+        run: |
+          set -euo pipefail
+          token="$(cat ima_token.txt)"
+          body='{"message":"בדיקת חיים: מי אתה ומה אתה יודע לעשות?"}'
+          echo "POST $IMA_BASE_URL/ima-api/chat"
+          curl --fail-with-body --silent --show-error             --connect-timeout 20 --max-time 90             -H "Authorization: Bearer $token"             -H "Content-Type: application/json"             -X POST "$IMA_BASE_URL/ima-api/chat"             --data "$body"             -o response.json             -w "HTTP_STATUS=%{http_code}\n"
           echo "RESPONSE_BODY:"
           cat response.json
+          python - <<'PY'
+          import json
+          data=json.load(open("response.json"))
+          response=str(data.get("response") or "").strip()
+          if not response:
+              raise SystemExit("IMA returned no response")
+          print("IMA_RESPONSE_NONEMPTY=true")
+          print("IMA_RUNTIME=", data.get("ima",{}).get("runtime"))
+          print("IMA_SOURCE=", data.get("ima",{}).get("source"))
+          PY
