@@ -151,7 +151,16 @@ class IMAMaster:
                 canonical_context = "\n\n" + build_canonical_context(message, requested_language)
         except Exception:
             canonical_context = ""
-        provider_message = message + ima_language_instruction + response_instruction + opportunity_context + continuous_future_context + continuous_improvement_context + compound_growth_context + adaptive_eligibility_context + wonder_help_context + canonical_context + ("\n\n" + world_pulse_context if world_pulse_context else "")
+        conversation = personalization.get("conversation") if isinstance(personalization.get("conversation"), list) else []
+        conversation = [x for x in conversation[-20:] if isinstance(x, dict) and str(x.get("text") or "").strip()]
+        conversation_context = ""
+        if conversation:
+            turns = []
+            for turn in conversation:
+                role = "אדם" if str(turn.get("role") or "").lower() == "user" else "אמא"
+                turns.append(f"{role}: {str(turn.get("text") or "").strip()[:4000]}")
+            conversation_context = "\n\n[IMA conversation context — use these recent turns to understand references, corrections and continuity; do not repeat them unless useful.]\n" + "\n".join(turns)
+        provider_message = message + conversation_context + ima_language_instruction + response_instruction + opportunity_context + continuous_future_context + continuous_improvement_context + compound_growth_context + adaptive_eligibility_context + wonder_help_context + canonical_context + ("\n\n" + world_pulse_context if world_pulse_context else "")
         world_learning = {}
         try:
             world_learning = world_learning_contract()

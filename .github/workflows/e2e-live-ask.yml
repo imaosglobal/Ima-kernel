@@ -1,52 +1,61 @@
-name: IMA Live Ask E2E
+name: IMA Daily Live Conversation Verification
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
   push:
     paths:
       - ".github/workflows/e2e-live-ask.yml"
       - "ima_master_runtime.py"
+      - "app.py"
+      - "ima-ui/src/PublicApp.jsx"
+      - "ima-ui/src/services/imaChat.js"
 jobs:
-  live-ask:
+  live-conversation:
     runs-on: ubuntu-latest
     steps:
       - name: Wait for Render rollout
         run: sleep 60
-
       - name: Create public IMA session
         env:
           IMA_BASE_URL: https://ima-915m.onrender.com
         run: |
           set -euo pipefail
-          curl --fail-with-body --silent --show-error             --connect-timeout 20 --max-time 60             "$IMA_BASE_URL/ima-api/session"             -o session.json
-          echo "SESSION_RESPONSE:"
-          cat session.json
+          curl --fail-with-body --silent --show-error --connect-timeout 20 --max-time 60 "$IMA_BASE_URL/ima-api/session" -o session.json
           python - <<'PY'
           import json
           data=json.load(open("session.json"))
           token=data.get("token")
-          if not token:
-              raise SystemExit("No IMA session token returned")
+          if not token: raise SystemExit("No IMA session token returned")
           open("ima_token.txt","w").write(token)
           PY
-
-      - name: Call live IMA canonical chat
+      - name: Verify IMA owns the conversation and understands continuity
         env:
           IMA_BASE_URL: https://ima-915m.onrender.com
         run: |
           set -euo pipefail
           token="$(cat ima_token.txt)"
-          body='{"message":"בדיקת חיים: מי אתה ומה אתה יודע לעשות?"}'
-          echo "POST $IMA_BASE_URL/ima-api/chat"
-          curl --fail-with-body --silent --show-error             --connect-timeout 20 --max-time 90             -H "Authorization: Bearer $token"             -H "Content-Type: application/json"             -X POST "$IMA_BASE_URL/ima-api/chat"             --data "$body"             -o response.json             -w "HTTP_STATUS=%{http_code}\n"
-          echo "RESPONSE_BODY:"
-          cat response.json
+          ask() {
+            local body="$1"
+            curl --fail-with-body --silent --show-error --connect-timeout 20 --max-time 90               -H "Authorization: Bearer $token" -H "Content-Type: application/json"               -X POST "$IMA_BASE_URL/ima-api/chat" --data "$body"
+          }
+          ask '{"message":"אני קורא לעצמי בדיקת-רצף. זכור את השם הזה לשיחה הנוכחית."}' > turn1.json
           python - <<'PY'
           import json
-          data=json.load(open("response.json"))
-          response=str(data.get("response") or "").strip()
-          if not response:
-              raise SystemExit("IMA returned no response")
-          print("IMA_RESPONSE_NONEMPTY=true")
-          print("IMA_RUNTIME=", data.get("ima",{}).get("runtime"))
-          print("IMA_SOURCE=", data.get("ima",{}).get("source"))
+          d=json.load(open("turn1.json")); r=str(d.get("response") or d.get("answer",{}).get("response") or "").strip()
+          if not r: raise SystemExit("Turn 1: no IMA response")
+          print("TURN1_OK=true")
+          PY
+          ask '{"message":"מה השם שאמרתי לך קודם?","personalization":{"conversation":[{"role":"user","text":"אני קורא לעצמי בדיקת-רצף. זכור את השם הזה לשיחה הנוכחית."}]}}' > turn2.json
+          python - <<'PY'
+          import json
+          d=json.load(open("turn2.json")); r=str(d.get("response") or d.get("answer",{}).get("response") or "").strip()
+          if not r: raise SystemExit("Turn 2: no IMA response")
+          print("TURN2_RESPONSE="+r.replace("\n"," ")[:500])
+          if "בדיקת-רצף" not in r: raise SystemExit("IMA did not demonstrate conversational continuity")
+          if d.get("ima",{}).get("runtime")!="IMA MASTER": raise SystemExit("Not IMA MASTER runtime")
+          if d.get("ima",{}).get("source")!="IMA Intelligence Core": raise SystemExit("Not IMA Intelligence Core")
+          print("CONVERSATION_OWNERSHIP=true")
+          print("IMA_RUNTIME=IMA MASTER")
+          print("IMA_SOURCE=IMA Intelligence Core")
           PY

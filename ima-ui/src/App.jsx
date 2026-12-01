@@ -124,7 +124,7 @@ function GoogleButton({user,onUser,t}) {
     })();
     return()=>{cancelled=true};
   },[onUser]);
-  if(user)return <div className="account"><span className="account-avatar">{String(user.name||'א').slice(0,1)}</span><span>{user.name||user.email||t.personal}</span><button onClick={()=>{signOutIma();onUser(null)}}>{t.logout}</button></div>;
+  if(user)return <div className="account">{user.picture?<img className="account-avatar" src={user.picture} alt=""/>:<span className="account-avatar">{String(user.name||'א').slice(0,1)}</span>}<span>{user.name||user.email||t.personal}</span><button onClick={()=>{signOutIma();onUser(null)}}>{t.logout}</button></div>;
   return <div className="google-wrap"><div id="ima-google-button" aria-label={t.login}/>{error&&<small>{error}</small>}</div>;
 }
 
