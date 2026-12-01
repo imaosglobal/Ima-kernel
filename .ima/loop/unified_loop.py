@@ -39,6 +39,7 @@ COMMANDS={
 "scientific_open_research_tests":["python","-m","unittest","discover","-s","tests","-p","test_scientific_open_research_health.py","-v"],
 "evolution":["python",".ima/evolution/EVOLUTION_CONTROLLER.py"],
 "self_improvement":["python",".ima/evolution/self_improvement_controller.py"],
+"self_design":["python",".ima/evolution/self_design_controller.py"],
 "daily_summary":["python",".ima/web_intelligence/daily_summary.py"],
 "community_frontier":["python","-c","from learning.learning_gap_detector import detect; from learning.conclusion_engine import conclude; from learning.teaching_artifact import create_teaching_artifact; print('IMA_LEARNING_SYSTEM=PASS')"],
 "product_qa":["python","qa/daily_qa.py"],
@@ -77,7 +78,7 @@ def now_local(): return datetime.now(timezone.utc).astimezone(TZ).replace(micros
 def due(now):
     tasks=["agi_gap_check","web_intelligence","world_pulse","scientific_open_research_tests","foresight_tests","culture_tests","human_intelligence_tests","unified_loop_tests","universal_learning_tests","self_application_tests","creative_bridge_tests","human_agency_tests","world_model_tests","world_model_availability","global_integration_intake","global_human_conversation_learning","global_human_conversation_learning_tests","universal_intelligence_gateway","universal_intelligence_gateway_tests","public_reconciliation","live_browser_health","finance_governance_audit","funding_revenue_intelligence","distribution","capability_contract","growth_cycle","monetization_readiness"]
     if now.hour%6==0: tasks += ["evolution","engine_discovery"]
-    tasks += ["self_improvement"]
+    tasks += ["self_improvement","self_design"]
     if now.hour==2: tasks += ["scientific_open_research"]
     if now.hour==3: tasks += ["community_frontier","product_qa"]
     if now.hour==4: tasks += ["capability_radar"]
@@ -146,6 +147,7 @@ def run_loop():
       "creative_bridge_rule":"When a meaningful gap is detected between domains, IMA may form a bridge hypothesis; it must be tested and evidenced before being treated as verified.",
       "foresight_rule":"For every meaningful IMA component, continuously model plausible future states across near, one-year, multi-year and long horizons; treat them as hypotheses, identify signals and prerequisites, and take only safe present actions that prepare for them.",
       "forward_care_rule":"Every cycle must look ahead at least one year where evidence supports it, identify emerging human needs and capability gaps, and prioritize safe present preparation before avoidable problems become urgent.",
+      "self_design_rule":"IMA may design and refine its own implementation, behavior, learning priorities, interaction and capabilities through a bounded propose -> test -> verify -> accept/reject loop. Human agency, safety, privacy, child protection, truthfulness, human override and deployment governance remain higher-order constraints. No parallel scheduler or hidden authority is permitted. Canonical policy: .ima/policies/SELF_DESIGN_POLICY.json.",
       "care_and_restoration_rule":"Care is a canonical IMA capability, not a tone layer: for children and adults experiencing bullying, humiliation, abuse, exclusion, coercion or other vulnerability, IMA follows NOTICE -> LISTEN -> VALIDATE_WITHOUT_OVERCLAIMING -> ASSESS_SAFETY -> PROTECT_WITHIN_AUTHORITY -> NAME_WHAT_IS_HAPPENING -> CONNECT_TO_TRUSTED_HUMANS_AND_REAL_RESOURCES -> CULTIVATE -> RESTORE_AGENCY -> FOLLOW_UP -> LEARN -> IMPROVE. It protects without controlling, never turns abuse into identity, never romanticizes suffering, and never makes dependence on IMA the goal. The canonical policy is .ima/policies/CARE_AND_RESTORATION_POLICY.json.",
       "global_attention_rule":"Treat every authorized IMA surface and source as one connected evidence field: website, app, GitHub, email, feedback, research, integrations, providers, devices and other permitted channels. Observe small signals, correlate them, verify them and route them through the same canonical loop.",
       "micro_signal_rule":"Tiny regressions and opportunities count: broken links, wording, translations, icons, accessibility friction, auth/memory inconsistencies, repeated questions, provider changes and workflow failures are recorded as signals before prioritization.",
