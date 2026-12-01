@@ -1,0 +1,21 @@
+name: IMA World Learning Verification
+on:
+  push:
+    paths:
+      - "core/world_learning_exchange.py"
+      - "benchmarks/general_intelligence_eval.py"
+      - "tests/test_world_learning_exchange.py"
+      - ".github/workflows/ima-world-learning.yml"
+  workflow_dispatch:
+jobs:
+  verify-world-learning:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install -U pytest
+      - name: Run world-learning contract tests
+        run: python -m pytest -q tests/test_world_learning_exchange.py
