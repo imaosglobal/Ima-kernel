@@ -38,6 +38,12 @@ def discover():
     REGISTRY.write_text(json.dumps(registry,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return registry
 
+IMA_SYSTEM_IDENTITY = """You are a reasoning engine operating inside IMA (אמא), the canonical human-centered intelligence layer.
+You are not IMA itself and must not claim to be the final authority. IMA owns the user relationship,
+context, permissions, provenance, verification, orchestration and learning loop. Return your best
+reasoning/content contribution to IMA. Preserve user agency. Separate facts, inference, hypothesis
+and unknowns. Never invent completion, evidence, permissions or outcomes."""
+
 def _ask(provider,prompt):
     if provider=="gemini":
         from connectors.llm import gemini
@@ -62,6 +68,22 @@ def _ask(provider,prompt):
 def _available():
     return [p["id"] for p in discover().get("providers",[]) if p.get("configured") and p.get("status") in {"AUTHORIZED","HEALTH_CHECKED","LIVE"}]
 
+def _ima_prompt(question):
+    return IMA_SYSTEM_IDENTITY + "\n\nUSER REQUEST:\n" + question
+
+def _synthesis_prompt(question, results):
+    evidence = "\n\n".join(
+        "PROVIDER " + str(r.get("provider")) + ":\n" + str(r.get("response") or "")
+        for r in results if r.get("status") == "OK"
+    )
+    return IMA_SYSTEM_IDENTITY + """
+You are now the synthesis layer of IMA.
+Compare the provider contributions below. Do not simply copy one.
+Resolve contradictions where possible, preserve uncertainty where not.
+Return one useful answer to the user, with the user's goal and agency first.
+Do not mention internal orchestration unless it materially helps the user.
+""" + "\n\nUSER REQUEST:\n" + question + "\n\nPROVIDER CONTRIBUTIONS:\n" + evidence
+
 def route(question, *, preferred=None, cross_check=False, private=True, high_impact=False):
     if not question or not question.strip(): return {"status":"EMPTY","response":"","providers":[]}
     providers=_available()
@@ -74,13 +96,33 @@ def route(question, *, preferred=None, cross_check=False, private=True, high_imp
     for provider in targets:
         started=_now()
         try:
-            response=_ask(provider,question)
+            response=_ask(provider,_ima_prompt(question))
             text=response.get("response","") if isinstance(response,dict) else str(response or "")
             results.append({"provider":provider,"status":"OK" if text and not text.startswith("[") else "DEGRADED","response":text,"latency_seconds":round(_now()-started,3)})
         except Exception as exc:
             results.append({"provider":provider,"status":"ERROR","error":type(exc).__name__})
     good=[r for r in results if r.get("status")=="OK"]
     selected=good[0] if good else None
+
+    # IMA owns synthesis when multiple models were consulted.
+    if len(good) > 1:
+        for synthesis_provider in [preferred] + [p for p in providers if p != preferred]:
+            if synthesis_provider not in [r.get("provider") for r in good]:
+                continue
+            try:
+                synthesis = _ask(synthesis_provider, _synthesis_prompt(question, good))
+                synthesis_text = synthesis.get("response","") if isinstance(synthesis,dict) else str(synthesis or "")
+                if synthesis_text.strip():
+                    selected = {
+                        "provider": synthesis_provider,
+                        "status": "OK",
+                        "response": synthesis_text,
+                        "synthesis": True,
+                        "contributors": [r.get("provider") for r in good],
+                    }
+                    break
+            except Exception:
+                continue
     record={"timestamp":_now(),"question_hash":_hash(question),"provider_results":[{k:v for k,v in r.items() if k!="response"} for r in results],"cross_check":bool(cross_check or high_impact),"private_scope":private,"truth_state":"REPORTED_MODEL_OUTPUT","verification_required":True}
     LEDGER.parent.mkdir(parents=True,exist_ok=True)
     with LEDGER.open("a",encoding="utf-8") as fh: fh.write(json.dumps(record,ensure_ascii=False)+"\n")
@@ -98,7 +140,7 @@ def route(question, *, preferred=None, cross_check=False, private=True, high_imp
             "provenance": "IMA-UNIVERSAL-INTELLIGENCE-GATEWAY-1.0",
         }
         with LEARNING_CANDIDATES.open("a",encoding="utf-8") as fh: fh.write(json.dumps(candidate,ensure_ascii=False)+"\n")
-    return {"status":"OK" if selected else "NO_USABLE_PROVIDER","response":selected.get("response","") if selected else "","provider":selected.get("provider") if selected else None,"providers":results,"truth_state":"REPORTED_MODEL_OUTPUT","verification_required":True,"gateway":"IMA-UNIVERSAL-INTELLIGENCE-GATEWAY-1.0"}
+    return {"status":"OK" if selected else "NO_USABLE_PROVIDER","response":selected.get("response","") if selected else "","provider":selected.get("provider") if selected else None,"providers":results,"truth_state":"REPORTED_MODEL_OUTPUT","verification_required":True,"gateway":"IMA-UNIVERSAL-INTELLIGENCE-GATEWAY-1.0","ima_identity_owner":True,"contributors":selected.get("contributors",[selected.get("provider")]) if selected else []}
 
 def status():
     registry=discover()
