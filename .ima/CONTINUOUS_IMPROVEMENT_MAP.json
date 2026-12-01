@@ -1,6 +1,6 @@
 {
   "id": "IMA-CONTINUOUS-IMPROVEMENT-001",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "active",
   "purpose": "One canonical improvement loop that continuously reconciles existing IMA capabilities, user needs, evidence, gaps, research, verification and safe upgrades without creating parallel systems.",
   "dimensions": [
@@ -82,7 +82,9 @@
     "Background operation must leave auditable evidence of what was inspected, what changed, what was tested, what remains unknown and what was deliberately not changed.",
     "Do not optimize IMA's own engagement, retention, revenue or survival at the expense of human agency, safety, privacy, fairness, sustainability or legitimate external authority.",
     "A crisis is not a business opportunity to create harm. Value may be derived from prevention, preparedness, recovery, verified learning and safer future systems.",
-    "When a new domain, product, technology, profession, risk or success pattern appears, first connect it to existing canonical domains before creating anything new."
+    "When a new domain, product, technology, profession, risk or success pattern appears, first connect it to existing canonical domains before creating anything new.",
+    "Do not run duplicate full loops for the same change. Compose specialized stages into the canonical loop and execute each material stage once, unless a regression or independent verification requires repetition.",
+    "The daily cycle is a scheduler/executor of the canonical loop, not a second architecture or second source of truth."
   ],
   "backgroundStewardship": {
     "status": "ACTIVE",
@@ -112,5 +114,44 @@
     ],
     "unknownPolicy": "UNKNOWN is preserved until evidence exists; missing telemetry is not treated as zero.",
     "externalAction": "Authorization remains mandatory for consequential external actions."
+  },
+  "canonical_loop": {
+    "purpose": "One execution loop for daily stewardship, feature work, world learning, verification and self-repair. Existing specialized loops are stages or branches of this loop, not parallel authorities.",
+    "steps": [
+      "DETECT — identify a signal, need, failure, opportunity or unresolved state",
+      "TRACE — recover prior work, decisions, evidence and existing canonical capability before changing anything",
+      "INSPECT — inspect the present implementation and, when relevant, live behavior",
+      "DECIDE — classify evidence, gap, risk, priority, authorization and acceptance condition",
+      "ACT — reuse or minimally extend the existing canonical path; consequential external actions remain authorization-gated",
+      "TEST — run the smallest relevant automated, integration or controlled experiment",
+      "VERIFY — distinguish documented, implemented, tested, deployed and live-verified states",
+      "MEASURE — compare outcome against baseline and record evidence, regressions and uncertainty",
+      "LEARN — retain successful and failed lessons with provenance; do not generalize beyond evidence",
+      "INTEGRATE — update the canonical capability/contracts/knowledge and remove or retire duplicate paths",
+      "REGRESSION — re-test affected prior behavior and re-verify after correction",
+      "MONITOR — leave a recheck condition for stale, drifting or externally changing behavior",
+      "REPEAT — begin again from the newest evidence"
+    ],
+    "failure_branch": [
+      "CONTAIN",
+      "DIAGNOSE",
+      "CORRECT_OR_ROLLBACK",
+      "REGRESSION",
+      "VERIFY",
+      "MONITOR"
+    ],
+    "world_learning_branch": [
+      "SOURCE",
+      "PROVENANCE",
+      "CHECK",
+      "EXPERIMENT",
+      "MEASURE",
+      "FEEDBACK",
+      "LEARN",
+      "INTEGRATE",
+      "REGRESSION"
+    ],
+    "deduplication_rule": "The learning loop, permanent verification loop, temporal stewardship loop, world-learning exchange and daily background cycle are not separate improvement authorities. They reuse the canonical loop: learning contributes LEARN; verification contributes TEST/VERIFY/REGRESSION; temporal stewardship contributes TRACE/INSPECT/MONITOR; world exchange contributes SOURCE/PROVENANCE/FEEDBACK; background stewardship schedules DETECT→...→REPEAT.",
+    "completion_rule": "A task is not marked complete merely because code or documentation exists. Completion requires the strongest applicable evidence state to be recorded explicitly; when runtime execution is relevant, live verification is required before claiming it is running."
   }
 }
