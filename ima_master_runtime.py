@@ -152,7 +152,11 @@ class IMAMaster:
         except Exception:
             canonical_context = ""
         provider_message = message + ima_language_instruction + response_instruction + opportunity_context + continuous_future_context + continuous_improvement_context + compound_growth_context + adaptive_eligibility_context + wonder_help_context + canonical_context + ("\n\n" + world_pulse_context if world_pulse_context else "")
-        # Canonical IMA human-intelligence identity is part of the live provider-neutral prompt,\n        # not documentation only. Every provider therefore receives the same identity,\n        # listening, truth/uncertainty, agency, correction and care contract.\n        provider_message = compose_prompt(provider_message)\n        world_learning = world_learning_contract()\n        provider_message += ("\\n\\n[IMA world-learning contract: learn from authorized people, companies, organizations, researchers, communities, models and other sources; preserve provenance; distinguish observation from verified knowledge; accept correction; verify before promotion; never export private memory without authorization; and return useful verified knowledge to the world.]\\n")
+        world_learning = {}
+        try:
+            world_learning = world_learning_contract()
+        except Exception:
+            world_learning = {"status": "unavailable"}
         context = identity_context.build_context(message, public=public)
         context["ima_runtime_identity"] = IMA_IDENTITY_CONTEXT
         context["ima_unified_loop"] = loop_context()
