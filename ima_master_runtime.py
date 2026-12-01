@@ -242,7 +242,7 @@ class IMAMaster:
             result["response"] = "\n".join(context.get("laws", []))
         elif "response" not in result and ("מטרה" in message or "חזון" in message):
             result["response"] = context.get("vision", {}).get("goal", "") + "\n\n" + context.get("vision", {}).get("belief", "")
-        else:
+        elif "response" not in result:
             try:
                 events = [] if public else ima_brain.load_events()
 
