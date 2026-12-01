@@ -9,6 +9,9 @@ jobs:
   live-ask:
     runs-on: ubuntu-latest
     steps:
+      - name: Wait for Render rollout
+        run: sleep 60
+
       - name: Create public IMA session
         env:
           IMA_BASE_URL: https://ima-915m.onrender.com
