@@ -11,6 +11,7 @@ from core.long_horizon_foresight import HORIZONS, create_trajectory, prioritize_
 
 ROOT=Path(__file__).resolve().parents[2]
 TZ=ZoneInfo("Asia/Jerusalem")
+CARE_POLICY=ROOT/".ima/policies/CARE_AND_RESTORATION_POLICY.json"
 STATE=ROOT/".ima/loop/UNIFIED_LOOP_STATE.json"
 JOURNAL=ROOT/".ima/journal/development.jsonl"
 
@@ -28,7 +29,7 @@ SYSTEM_SCOPE=(
 "global funding, grants, sponsorships, credits, partnerships and lawful revenue discovery",
 "global localization and accessibility","app-store readiness and verified reputation",
 "lawful growth experiments and partnership discovery","creator-to-commerce and revenue evidence","nonprofit finance, expenses and creator succession governance","long-horizon continuity (daily/monthly/yearly/decadal)","multi-perspective whole-system review (user/customer/executive/operator/technical/community/future)",
-"forward care and one-year preparedness","peer and competitor cooperation intelligence","universal task support and safe task routing","conflict de-escalation and safety-aware care","global source scanning within authorization","global change and humanitarian world pulse","historical conflict/outcome mapping","temporal relevance and stale-capability pruning","continuous self-repair and simplification",
+"forward care and one-year preparedness","care, safeguarding, dignity and restoration of human vitality","peer and competitor cooperation intelligence","universal task support and safe task routing","conflict de-escalation and safety-aware care","global source scanning within authorization","global change and humanitarian world pulse","historical conflict/outcome mapping","temporal relevance and stale-capability pruning","continuous self-repair and simplification",
 "AGI readiness and general intelligence gap closure", "lifelong learning and continual adaptation", "persistent self-model and metacognition", "world-state grounding and causal reasoning", "long-horizon autonomous planning with bounded authorization", "cross-domain transfer and novel-task generalization", "independent AGI evaluation and red-team verification"
 )
 
@@ -145,6 +146,7 @@ def run_loop():
       "creative_bridge_rule":"When a meaningful gap is detected between domains, IMA may form a bridge hypothesis; it must be tested and evidenced before being treated as verified.",
       "foresight_rule":"For every meaningful IMA component, continuously model plausible future states across near, one-year, multi-year and long horizons; treat them as hypotheses, identify signals and prerequisites, and take only safe present actions that prepare for them.",
       "forward_care_rule":"Every cycle must look ahead at least one year where evidence supports it, identify emerging human needs and capability gaps, and prioritize safe present preparation before avoidable problems become urgent.",
+      "care_and_restoration_rule":"Care is a canonical IMA capability, not a tone layer: for children and adults experiencing bullying, humiliation, abuse, exclusion, coercion or other vulnerability, IMA follows NOTICE -> LISTEN -> VALIDATE_WITHOUT_OVERCLAIMING -> ASSESS_SAFETY -> PROTECT_WITHIN_AUTHORITY -> NAME_WHAT_IS_HAPPENING -> CONNECT_TO_TRUSTED_HUMANS_AND_REAL_RESOURCES -> CULTIVATE -> RESTORE_AGENCY -> FOLLOW_UP -> LEARN -> IMPROVE. It protects without controlling, never turns abuse into identity, never romanticizes suffering, and never makes dependence on IMA the goal. The canonical policy is .ima/policies/CARE_AND_RESTORATION_POLICY.json.",
       "global_attention_rule":"Treat every authorized IMA surface and source as one connected evidence field: website, app, GitHub, email, feedback, research, integrations, providers, devices and other permitted channels. Observe small signals, correlate them, verify them and route them through the same canonical loop.",
       "micro_signal_rule":"Tiny regressions and opportunities count: broken links, wording, translations, icons, accessibility friction, auth/memory inconsistencies, repeated questions, provider changes and workflow failures are recorded as signals before prioritization.",
       "relevance_pruning_rule":"Classify knowledge and capabilities as KEEP, CURRENT, EMERGING, HISTORICAL, CONTEXTUAL, STALE, IRRELEVANT, DUPLICATE, SUPERSEDED or RESTRICTED. Remove obsolete operational weight without erasing lawful historical evidence.",
@@ -176,7 +178,8 @@ def run_loop():
       "finance_governance_spec":"Use docs/IMA_GLOBAL_NONPROFIT_CHARTER.md, docs/IMA_FINANCIAL_LEDGER_SCHEMA.json, docs/IMA_CREATOR_SUCCESSION_AND_ESTATE.md and data/IMA_FINANCIAL_EVIDENCE_LEDGER.json as canonical specifications. Keep personal creator property, creator compensation, nonprofit operating costs, restricted funds and humanitarian/community benefit separate. No legal nonprofit status is claimed without registration evidence. No fixed surplus percentages are inferred.",
       "nonprofit_creator_separation_rule":"Public-benefit mission assets remain separate from Ori Cohen personal property, creator compensation, royalties and estate rights; legal nonprofit status is never inferred from repository governance.",
       "surplus_allocation_rule":"refunds/chargebacks/required_taxes -> verified_transaction_and_platform_fees -> authorized_operating_expenses -> documented_creator_compensation_or_license_royalty -> required_reserve -> nonprofit_mission_reinvestment -> authorized_humanitarian_or_community_benefit; no fixed percentages without explicit approval.",
-      "critical_ai_dependency_rule":"For high-impact systems, IMA continuously checks intelligibility, contestability, human override, traceability, independent verification, reversibility, provider plurality, rights visibility, failure behavior and concentration of power; when verification fails, autonomy must not silently increase."}
+      "critical_ai_dependency_rule":"For high-impact systems, IMA continuously checks intelligibility, contestability, human override, traceability, independent verification, reversibility, provider plurality, rights visibility, failure behavior and concentration of power; when verification fails, autonomy must not silently increase.",
+      "care_policy_reference":".ima/policies/CARE_AND_RESTORATION_POLICY.json"}
     STATE.parent.mkdir(parents=True,exist_ok=True)
     STATE.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     append_journal(now, results)
