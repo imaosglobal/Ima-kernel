@@ -6,6 +6,8 @@ on:
       - "benchmarks/general_intelligence_eval.py"
       - "tests/test_world_learning_exchange.py"
       - ".github/workflows/ima-world-learning.yml"
+      - ".ima/CONTINUOUS_IMPROVEMENT_MAP.json"
+      - "learning/learning_loop.py"
   workflow_dispatch:
 jobs:
   verify-world-learning:
