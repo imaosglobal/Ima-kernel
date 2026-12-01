@@ -22,6 +22,9 @@ permissions:
 jobs:
   health:
     runs-on: ubuntu-latest
+    env:
+      # Test-only deterministic secret; production secrets remain deployment-managed.
+      IMA_SESSION_SECRET: ci-health-session-secret-v1
     steps:
       - uses: actions/checkout@v4
 
