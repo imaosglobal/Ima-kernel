@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/e2e-live-ask.yml"
+      - "ima_master_runtime.py"
 jobs:
   live-ask:
     runs-on: ubuntu-latest
