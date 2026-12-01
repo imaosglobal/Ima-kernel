@@ -62,7 +62,13 @@ export async function askIma(message, personalization = {}) {
   trackImaEvent('ima_chat_started');
   const data = await request('/ima-api/chat', {
     method: 'POST',
-    body: JSON.stringify({ message, personalization }),
+    body: JSON.stringify({
+      message,
+      personalization: {
+        ...personalization,
+        multi_ai: personalization.multi_ai !== false,
+      },
+    }),
   });
   const response = data.response || data.answer?.response;
   if (!response) throw new Error(data.error || 'IMA returned no response');
