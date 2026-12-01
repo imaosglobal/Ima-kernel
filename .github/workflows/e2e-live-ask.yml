@@ -1,0 +1,20 @@
+name: IMA Live Ask E2E
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/e2e-live-ask.yml"
+jobs:
+  live-ask:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call live IMA /ask
+        env:
+          IMA_URL: https://ima-915m.onrender.com/ask
+        run: |
+          set -euo pipefail
+          body='{"question":"בדיקת חיים: מי אתה ומה אתה יודע לעשות?"}'
+          echo "POST $IMA_URL"
+          curl --fail-with-body --silent --show-error             --connect-timeout 20 --max-time 90             -H "Content-Type: application/json"             -X POST "$IMA_URL"             --data "$body"             -o response.json             -w "HTTP_STATUS=%{http_code}\n"
+          echo "RESPONSE_BODY:"
+          cat response.json
