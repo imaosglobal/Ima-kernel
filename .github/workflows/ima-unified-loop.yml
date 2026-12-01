@@ -80,7 +80,7 @@ jobs:
           if [ "$(python - <<'PY'
           import json
           from pathlib import Path
-          p=Path('.ima/evolution/SELF_APPLICATION_STATE.json')
+          p=Path('.ima/evolution/SELF_DESIGN_STATE.json')
           try:
               s=json.loads(p.read_text())
               print('1' if s.get('status')=='APPLIED_AND_TESTED' else '0')
@@ -88,7 +88,7 @@ jobs:
               print('0')
           PY
           )" = "1" ]; then
-            git add -A ima-ui scripts tests learning connectors docs
+            git add -A IMA_IDENTITY.md .ima/identity ima-ui core scripts tests learning connectors docs
           fi
           git diff --cached --quiet && exit 0
           git commit -m "chore: record unified IMA loop cycle [skip ci]"
