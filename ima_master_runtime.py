@@ -222,7 +222,8 @@ class IMAMaster:
                         gateway_answer = gateway_module.route(
                             provider_message,
                             private=not public,
-                            high_impact=False,
+                            cross_check=bool(personalization.get("multi_ai", False)),
+                            high_impact=bool(personalization.get("high_impact", False)),
                         )
                         result["intelligence_gateway"] = gateway_answer
                 except Exception as exc:
