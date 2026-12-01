@@ -1,34 +1,3 @@
-name: IMA Daily Live Conversation Verification
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: "17 4 * * *"
-  push:
-    paths:
-      - ".github/workflows/e2e-live-ask.yml"
-      - "ima_master_runtime.py"
-      - "app.py"
-      - "ima-ui/src/PublicApp.jsx"
-      - "ima-ui/src/services/imaChat.js"
-jobs:
-  live-conversation:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Wait for Render rollout
-        run: sleep 60
-      - name: Create public IMA session
-        env:
-          IMA_BASE_URL: https://ima-915m.onrender.com
-        run: |
-          set -euo pipefail
-          curl --fail-with-body --silent --show-error --connect-timeout 20 --max-time 60 "$IMA_BASE_URL/ima-api/session" -o session.json
-          python - <<'PY'
-          import json
-          data=json.load(open("session.json"))
-          token=data.get("token")
-          if not token: raise SystemExit("No IMA session token returned")
-          open("ima_token.txt","w").write(token)
-          PY
       - name: Verify IMA owns the conversation and understands continuity
         env:
           IMA_BASE_URL: https://ima-915m.onrender.com
@@ -37,25 +6,55 @@ jobs:
           token="$(cat ima_token.txt)"
           ask() {
             local body="$1"
-            curl --fail-with-body --silent --show-error --connect-timeout 20 --max-time 90               -H "Authorization: Bearer $token" -H "Content-Type: application/json"               -X POST "$IMA_BASE_URL/ima-api/chat" --data "$body"
+            curl --fail-with-body --silent --show-error --connect-timeout 20 --max-time 90 \
+              -H "Authorization: Bearer $token" -H "Content-Type: application/json" \
+              -X POST "$IMA_BASE_URL/ima-api/chat" --data "$body"
           }
           ask '{"message":"אני קורא לעצמי בדיקת-רצף. זכור את השם הזה לשיחה הנוכחית."}' > turn1.json
+          ask '{"message":"תיקון: השם שאני רוצה שתשתמש בו הוא בדיקת-רצף-מתוקן.","personalization":{"conversation":[{"role":"user","text":"אני קורא לעצמי בדיקת-רצף. זכור את השם הזה לשיחה הנוכחית."}]}}' > turn2.json
+          ask '{"message":"מה השם שביקשתי שתשתמש בו?","personalization":{"conversation":[{"role":"user","text":"אני קורא לעצמי בדיקת-רצף. זכור את השם הזה לשיחה הנוכחית."},{"role":"assistant","text":"קיבלתי."},{"role":"user","text":"תיקון: השם שאני רוצה שתשתמש בו הוא בדיקת-רצף-מתוקן."}]}}' > turn3.json
           python - <<'PY'
           import json
-          d=json.load(open("turn1.json")); r=str(d.get("response") or d.get("answer",{}).get("response") or "").strip()
-          if not r: raise SystemExit("Turn 1: no IMA response")
-          print("TURN1_OK=true")
-          PY
-          ask '{"message":"מה השם שאמרתי לך קודם?","personalization":{"conversation":[{"role":"user","text":"אני קורא לעצמי בדיקת-רצף. זכור את השם הזה לשיחה הנוכחית."}]}}' > turn2.json
-          python - <<'PY'
-          import json
-          d=json.load(open("turn2.json")); r=str(d.get("response") or d.get("answer",{}).get("response") or "").strip()
-          if not r: raise SystemExit("Turn 2: no IMA response")
-          print("TURN2_RESPONSE="+r.replace("\n"," ")[:500])
-          if "בדיקת-רצף" not in r: raise SystemExit("IMA did not demonstrate conversational continuity")
-          if d.get("ima",{}).get("runtime")!="IMA MASTER": raise SystemExit("Not IMA MASTER runtime")
-          if d.get("ima",{}).get("source")!="IMA Intelligence Core": raise SystemExit("Not IMA Intelligence Core")
+          for n in (1,2,3):
+              d=json.load(open(f"turn{n}.json"))
+              r=str(d.get("response") or d.get("answer",{}).get("response") or "").strip()
+              if not r: raise SystemExit(f"Turn {n}: no IMA response")
+              print(f"TURN{n}_OK=true")
+          d=json.load(open("turn3.json"))
+          r=str(d.get("response") or d.get("answer",{}).get("response") or "").strip()
+          if "בדיקת-רצף-מתוקן" not in r: raise SystemExit("IMA did not retain the latest user correction")
+          meta=d.get("ima",{})
+          if meta.get("runtime")!="IMA MASTER": raise SystemExit("Not IMA MASTER runtime")
+          if meta.get("source")!="IMA Intelligence Core": raise SystemExit("Not IMA Intelligence Core")
           print("CONVERSATION_OWNERSHIP=true")
+          print("CORRECTION_HANDLING=true")
           print("IMA_RUNTIME=IMA MASTER")
           print("IMA_SOURCE=IMA Intelligence Core")
           PY
+
+      - name: Verify IMA public discovery surface
+        run: |
+          set -euo pipefail
+          base="https://imaosglobal.github.io/Ima-kernel/"
+          html="$(curl --fail-with-body --silent --show-error --connect-timeout 20 --max-time 60 "$base")"
+          sitemap="$(curl --fail-with-body --silent --show-error --connect-timeout 20 --max-time 60 "$base/sitemap.xml")"
+          for term in "אמא" "IMA" "בינה אנושית" "בינה מלאכותית בעברית" "AI assistant" "AI agent" "human-centered intelligence"; do
+            printf '%s' "$html" | grep -Fq "$term" || { echo "Missing public discovery term: $term"; exit 1; }
+          done
+          printf '%s' "$sitemap" | grep -Fq "$base" || { echo "Sitemap does not point to canonical public page"; exit 1; }
+          printf '%s' "$html" | grep -Fq "github.com/imaosglobal/Ima-kernel" || { echo "Missing public source identity"; exit 1; }
+          printf '%s' "$html" | grep -Fq "אמא — IMA: בינה אנושית" || { echo "Missing semantic title"; exit 1; }
+          echo "PUBLIC_DISCOVERY_SURFACE=true"
+          echo "SITEMAP=true"
+          echo "CANONICAL_IDENTITY=true"
+
+      - name: Verify IMA identity assets are wired into chat UI
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error --connect-timeout 20 --max-time 60 https://raw.githubusercontent.com/imaosglobal/Ima-kernel/main/ima-ui/src/PublicApp.jsx -o PublicApp.jsx
+          grep -Fq "IMA_LOGO" PublicApp.jsx
+          grep -Fq "user?.picture || IMA_LOGO" PublicApp.jsx
+          grep -Fq "conversation:messages.slice(-20)" PublicApp.jsx
+          echo "IMA_CHAT_LOGO=true"
+          echo "GOOGLE_USER_AVATAR=true"
+          echo "FRONTEND_CONVERSATION_CONTEXT=true"
