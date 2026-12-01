@@ -14,6 +14,7 @@ import requests
 import importlib.util
 import live_001_timeline
 from learning.timeline_guard import ingress as timeline_ingress
+from core.value_spine import envelope as value_spine_envelope, build_context as value_spine_context
 try:
     from learning.master_timeline import context as master_timeline_context, component_context as master_component_context, all_component_context as master_all_component_context
 except Exception:
@@ -695,6 +696,22 @@ def chat():
         consent = universal.get_consent(user_id)
         memory = public_memory.recall(user_id, message) if consent.get("status") == "GRANTED" else []
 
+        spine = value_spine_envelope(message, personalization)
+        personalization = {
+            **personalization,
+            "value_spine": {
+                "contract": spine["contract"],
+                "version": spine["version"],
+                "goal_class": spine["goal_class"],
+                "stages": spine["stages"],
+            },
+            "orchestration_context": (
+                value_spine_context(message)
+                + "\n\n"
+                + __import__("core.adaptive_eligibility", fromlist=["build_context"]).build_context(message)
+            ),
+        }
+
         result = ask(
             message,
             user_id=user_id,
@@ -747,6 +764,11 @@ def chat():
             "answer": {"response": response},
             "provider": result.get("provider") or result.get("llm_response", {}).get("provider"),
             "runtime": result.get("connections", {}),
+            "value_spine": {
+                "contract": "VS-001",
+                "goal_class": spine["goal_class"],
+                "path": "situation -> gap -> evidence -> options -> route -> action -> verification -> outcome -> learning",
+            },
             "memory": {"scope": "user", "hits": len(memory)},
             "verified": True,
             "ima": {
