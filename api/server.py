@@ -285,67 +285,33 @@ class Handler(BaseHTTPRequestHandler):
                     user_id=self.user_id(),
                 )
 
-                clean = None
-
+                # One canonical live path: the public interface enters IMA MASTER first.
+                # IMA MASTER owns identity, policy, context, memory boundaries, learning hooks,
+                # the provider-neutral intelligence gateway, reflection and fallbacks.
+                # The HTTP layer must not become a second intelligence/router.
                 try:
-                    clean = route(question)
-                except Exception:
-                    clean = None
-
-                if clean:
-                    answer = {
-                        "response": clean,
-                        "status": "OK"
-                    }
-                else:
-                    # Use the same provider-neutral IMA gateway on the public site.
-                    # It selects only already-authorized providers; it never invents
-                    # a connection and never broadens private data scope implicitly.
-                    gateway_answer = None
-                    if universal_intelligence_route is not None:
-                        try:
-                            gateway_answer = universal_intelligence_route(
-                                question,
-                                private=True,
-                                high_impact=False,
-                            )
-                        except Exception as gateway_error:
-                            print("UNIVERSAL INTELLIGENCE GATEWAY:", gateway_error, flush=True)
-
-                    if gateway_answer and gateway_answer.get("status") == "OK" and gateway_answer.get("response"):
-                        answer = {
-                            "response": gateway_answer["response"],
-                            "status": "OK",
-                            "intelligence_gateway": gateway_answer.get("gateway"),
-                            "provider": gateway_answer.get("provider"),
-                            "truth_state": gateway_answer.get("truth_state"),
-                            "verification_required": gateway_answer.get("verification_required", True),
-                        }
+                    answer = ima_master_runtime.ask(
+                        question,
+                        user_id=self.user_id(),
+                        public=True,
+                    )
+                    if not isinstance(answer, dict):
+                        answer = {"response": str(answer), "status": "OK"}
                     else:
-                        try:
-                            answer = ima_master_runtime.ask(question, user_id=self.user_id(), public=True)
-
-                            if isinstance(answer, dict):
-                                response = answer.get("response","")
-
-                                if (
-                                    not response
-                                    or "אין זיכרון" in response
-                                    or "עדיין אין" in response
-                                ):
-                                    from api.database.memory_store import load_memory
-                                    memories = load_memory()
-                                    if memories:
-                                        answer["response"] = "\n\n".join(
-                                            x.get("content","")
-                                            for x in memories[-20:]
-                                            if x.get("content")
-                                            and x.get("content","").strip() != question.strip()
-                                            and len(x.get("content","").strip()) > len(question.strip())
-                                        )
-
-                        except Exception:
-                            answer = product_gateway.ask(question)
+                        answer.setdefault("status", "OK")
+                except Exception as runtime_error:
+                    print("IMA MASTER RUNTIME:", runtime_error, flush=True)
+                    # Last-resort product fallback only; never expose a raw provider error
+                    # as if it were IMA's answer.
+                    try:
+                        answer = product_gateway.ask(question)
+                    except Exception as fallback_error:
+                        print("IMA PRODUCT FALLBACK:", fallback_error, flush=True)
+                        answer = {
+                            "response": "אמא לא הצליחה להשלים את הבקשה כרגע.",
+                            "status": "DEGRADED",
+                            "truth_state": "RUNTIME_FAILURE",
+                        }
 
                 # Co-Cognition happens after the response exists:
                 # human contribution + IMA contribution -> shared insight.
