@@ -95,6 +95,8 @@ const report = {
   generated_at: new Date().toISOString(),
   registry_version: registry.schema_version,
   unfinished_count: rows.length,
+  // Backward-compatible field used by the canonical capability regression test.
+  unresolved_count: rows.length,
   live_or_disabled_count: registry.capabilities.length - rows.length,
   priority_source: 'IMA_SYSTEM_UNIFIED_CONTRACT.json priority_order when available; otherwise registry order',
   rule: 'Every non-LIVE capability remains unfinished until implementation, reproducible test, deployment-surface verification and boundary evidence are satisfied.',
