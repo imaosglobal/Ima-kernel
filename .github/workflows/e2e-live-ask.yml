@@ -1,3 +1,38 @@
+name: IMA Daily Live Conversation Verification
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
+  push:
+    paths:
+      - ".github/workflows/e2e-live-ask.yml"
+      - "ima_master_runtime.py"
+      - "app.py"
+      - "ima-ui/src/PublicApp.jsx"
+      - "ima-ui/src/services/imaChat.js"
+      - "ima-ui/index.html"
+      - "sitemap.xml"
+jobs:
+  live-conversation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Render rollout
+        run: sleep 60
+
+      - name: Create public IMA session
+        env:
+          IMA_BASE_URL: https://ima-915m.onrender.com
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error --connect-timeout 20 --max-time 60 "$IMA_BASE_URL/ima-api/session" -o session.json
+          python - <<'PY'
+          import json
+          data=json.load(open("session.json"))
+          token=data.get("token")
+          if not token: raise SystemExit("No IMA session token returned")
+          open("ima_token.txt","w").write(token)
+          PY
+
       - name: Verify IMA owns the conversation and understands continuity
         env:
           IMA_BASE_URL: https://ima-915m.onrender.com
