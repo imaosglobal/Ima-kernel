@@ -429,8 +429,32 @@
         "אי ודאות",
         "תיקון"
       ]
+    },
+    {
+      "id": "world-learning-exchange",
+      "path": "core/world_learning_exchange.py",
+      "summary": "Bidirectional world↔IMA learning boundary for people, companies, organizations, researchers, models and other sources; provenance, verification, feedback and authorization.",
+      "keywords": [
+        "world",
+        "learning",
+        "exchange",
+        "partner",
+        "company",
+        "organization",
+        "researcher",
+        "person",
+        "feedback",
+        "provenance",
+        "למידה",
+        "עולם",
+        "חברה",
+        "ארגון",
+        "אדם",
+        "משוב",
+        "מקור"
+      ]
     }
   ],
-  "generation_rule": "When a need changes or a new generation/device/provider/domain appears, extend the canonical index and relevant contract rather than creating a parallel system.",
+  "generation_rule": "When a new source, partner, domain, generation, device or provider appears, extend the canonical contract and connect it to the world-learning exchange rather than creating a parallel authority.",
   "improvement_contract": ".ima/CONTINUOUS_IMPROVEMENT_MAP.json"
-}
+}\n
