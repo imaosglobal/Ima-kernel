@@ -15,6 +15,7 @@ import importlib.util
 import live_001_timeline
 from learning.timeline_guard import ingress as timeline_ingress
 from core.value_spine import envelope as value_spine_envelope, build_context as value_spine_context
+from core.competitive_intelligence import build_competitive_loop
 try:
     from learning.master_timeline import context as master_timeline_context, component_context as master_component_context, all_component_context as master_all_component_context
 except Exception:
@@ -1239,6 +1240,16 @@ def age_assurance_status():
         "fallback": "protective_unknown_age",
         "exact_birth_date_collected": False,
     })
+
+
+@app.get("/ima-api/intelligence/competitive")
+def competitive_intelligence_status():
+    """Canonical public-safe competitive learning surface."""
+    try:
+        return jsonify(build_competitive_loop())
+    except Exception:
+        app.logger.exception("IMA competitive intelligence failure")
+        return jsonify({"error": "competitive intelligence unavailable"}), 500
 
 
 @app.get("/ima-api/capabilities/gaps")
