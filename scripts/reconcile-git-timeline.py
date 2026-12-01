@@ -12,6 +12,9 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# Make repository-local Python packages importable in GitHub Actions and direct CLI use.
+if str(ROOT) not in __import__('sys').path:
+    __import__('sys').path.insert(0, str(ROOT))
 MASTER = ROOT / ".ima" / "timeline" / "MASTER_TIMELINE.jsonl"
 
 PATH_RULES = [
