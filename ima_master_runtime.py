@@ -25,7 +25,7 @@ from learning.knowledge_answer_builder import build_answer
 from learning.knowledge_graph_retrieval import search_concept
 from core.global_humanitarian_intelligence import compose_world_pulse_instruction, should_enter_world_pulse
 from core.continuous_future import enforce_component_contract, component_contract
-from core.human_intelligence import compose_prompt
+from core.human_intelligence import compose_prompt\nfrom core.world_learning_exchange import contract as world_learning_contract
 try:
     from core.ima_continuous_improvement import build_context as build_continuous_improvement_context
 except Exception:
@@ -150,7 +150,7 @@ class IMAMaster:
                 canonical_context = "\n\n" + build_canonical_context(message, requested_language)
         except Exception:
             canonical_context = ""
-        provider_message = message + ima_language_instruction + response_instruction + opportunity_context + continuous_future_context + continuous_improvement_context + compound_growth_context + adaptive_eligibility_context + wonder_help_context + canonical_context + ("\n\n" + world_pulse_context if world_pulse_context else "")\n        # Canonical IMA human-intelligence identity is part of the live provider-neutral prompt,\n        # not documentation only. Every provider therefore receives the same identity,\n        # listening, truth/uncertainty, agency, correction and care contract.\n        provider_message = compose_prompt(provider_message)
+        provider_message = message + ima_language_instruction + response_instruction + opportunity_context + continuous_future_context + continuous_improvement_context + compound_growth_context + adaptive_eligibility_context + wonder_help_context + canonical_context + ("\n\n" + world_pulse_context if world_pulse_context else "")\n        # Canonical IMA human-intelligence identity is part of the live provider-neutral prompt,\n        # not documentation only. Every provider therefore receives the same identity,\n        # listening, truth/uncertainty, agency, correction and care contract.\n        provider_message = compose_prompt(provider_message)\n        world_learning = world_learning_contract()\n        provider_message += ("\\n\\n[IMA world-learning contract: learn from authorized people, companies, organizations, researchers, communities, models and other sources; preserve provenance; distinguish observation from verified knowledge; accept correction; verify before promotion; never export private memory without authorization; and return useful verified knowledge to the world.]\\n")
         context = identity_context.build_context(message, public=public)
         context["ima_runtime_identity"] = IMA_IDENTITY_CONTEXT
         context["ima_unified_loop"] = loop_context()
@@ -188,7 +188,7 @@ class IMAMaster:
                 "global_change_humanitarian_intelligence": True,
                 "capability_registry": capability_runtime is not None,
                 "capability_runtime": capability_runtime,
-                "learning_governance": learning_governance,
+                "learning_governance": learning_governance,\n                "world_learning_exchange": world_learning,
                 "continuous_future_policy": continuous_future_policy,
                 "continuous_future_contract": continuous_future_contract,
                 "wonder_to_help_contract": wonder_help_contract,
