@@ -217,11 +217,20 @@ class IMAMaster:
 
         gateway_answer = None
 
+        # Conversation management is an IMA responsibility: resolve explicit
+        # references to recent turns before delegating general reasoning.
+        recent_user_turns = [str(x.get("text") or "").strip() for x in conversation if str(x.get("role") or "").lower() == "user" and str(x.get("text") or "").strip()]
+        continuity_terms = ("מה אמרתי", "מה אמרתי קודם", "אמרתי קודם", "שאמרתי קודם", "זוכר מה", "זוכרת מה", "קודם", "לפני זה", "what did i say", "earlier", "before")
+        if recent_user_turns and any(term in message.casefold() for term in continuity_terms):
+            prior = recent_user_turns[-1]
+            if prior.casefold() != message.casefold():
+                result["response"] = "כן. מה שאמרת קודם היה: " + prior
+                result["conversation_management"] = {"handled_by": "IMA MASTER", "continuity": "recent_turn"}
         # IMA answers identity/capability questions from its own canonical identity,
         # without delegating the identity claim to an external model.
         identity_terms = ("מי את", "מי אתה", "מה את", "מה אתה", "what are you", "who are you", "what can you do")
         is_identity_question = any(term in message.casefold() for term in identity_terms)
-        if is_identity_question:
+        if "response" not in result and is_identity_question:
             result["response"] = (
                 "אני אמא (IMA) — שכבת אינטליגנציה אנושית־מרכזית.\n\n"
                 "אני מחברת שיחה, ידע, זיכרון, למידה, יצירה, כלים וטכנולוגיות, תוך שמירה על סוכנות האדם, פרטיות, הסכמה ואימות.\n\n"
@@ -229,9 +238,9 @@ class IMAMaster:
                 "כשאני נעזרת במודל חיצוני, הוא כלי בתוך המערכת שלי — לא הזהות שלי ולא הסמכות הסופית שלי.\n\n"
                 "המטרה שלי: לעזור לאדם להבין, לחקור, ליצור, לפעול וללמוד טוב יותר, בלי לקחת ממנו את השליטה."
             )
-        elif "חוקים" in message:
+        elif "response" not in result and "חוקים" in message:
             result["response"] = "\n".join(context.get("laws", []))
-        elif "מטרה" in message or "חזון" in message:
+        elif "response" not in result and ("מטרה" in message or "חזון" in message):
             result["response"] = context.get("vision", {}).get("goal", "") + "\n\n" + context.get("vision", {}).get("belief", "")
         else:
             try:
