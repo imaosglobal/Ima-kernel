@@ -158,7 +158,7 @@ class IMAMaster:
             turns = []
             for turn in conversation:
                 role = "אדם" if str(turn.get("role") or "").lower() == "user" else "אמא"
-                turns.append(f"{role}: {str(turn.get("text") or "").strip()[:4000]}")
+                turns.append(f"{role}: {str(turn.get('text') or '').strip()[:4000]}")
             conversation_context = "\n\n[IMA conversation context — use these recent turns to understand references, corrections and continuity; do not repeat them unless useful.]\n" + "\n".join(turns)
         provider_message = message + conversation_context + ima_language_instruction + response_instruction + opportunity_context + continuous_future_context + continuous_improvement_context + compound_growth_context + adaptive_eligibility_context + wonder_help_context + canonical_context + ("\n\n" + world_pulse_context if world_pulse_context else "")
         world_learning = {}
