@@ -51,9 +51,9 @@ const COPY = {
     logout:'יציאה',
     install:'התקנה',
     installUnavailable:'התקנה אינה זמינה כרגע בדפדפן הזה.',
-    needLogin:'היכנס עם Google כדי לפתוח את הצ׳ט האישי של אמא.',
+    needLogin:'היכנס עם Google כדי לשמור מרחב אישי וזיכרון; אפשר להתחיל שיחה עם אמא גם בלי כניסה.',
     closing:'Use IMA. Question IMA. Teach IMA. Build IMA. Test IMA.',
-    experiences:[['discover','לגלות','גלה משהו מפתיע'],['create','ליצור','צור משהו יחד'],['play','לשחק','בוא נשחק'],['story','סיפור','בוא ניכנס לסיפור'],['music','מוזיקה','ניצור או נגלה מוזיקה'],['explore','לחקור','בוא נחקור עולם או רעיון']]
+    experiences:[['rights','זכויות ואפשרויות','מפה עבורי זכויות, סיוע, הכנסה, הכשרה והזדמנויות אפשריות. אל תניח זכאות: הפרד עובדות, תנאים, מידע חסר ומה צריך לאמת מול מקור רשמי. חפש גם מסלול חלופי אם מסלול אחד חסום.'],['discover','לגלות','גלה משהו מפתיע'],['create','ליצור','צור משהו יחד'],['play','לשחק','בוא נשחק'],['story','סיפור','בוא ניכנס לסיפור'],['music','מוזיקה','ניצור או נגלה מוזיקה'],['explore','לחקור','בוא נחקור עולם או רעיון']]
   },
   en: {
     label:'IMA — human-centered intelligence',
@@ -82,9 +82,9 @@ const COPY = {
     logout:'Log out',
     install:'Install',
     installUnavailable:'Installation is not available in this browser right now.',
-    needLogin:'Sign in with Google to open IMA personal chat.',
+    needLogin:'Sign in with Google for personal space and memory; you can start a conversation with IMA without signing in.',
     closing:'Use IMA. Question IMA. Teach IMA. Build IMA. Test IMA.',
-    experiences:[['discover','Discover','Discover something surprising'],['create','Create','Create something together'],['play','Play','Let’s play'],['story','Story','Step into a story'],['music','Music','Make or discover music'],['explore','Explore','Explore a world or idea']]
+    experiences:[['rights','Rights & options','Map rights, support, income, training and opportunities for me. Do not assume eligibility: separate facts, conditions, missing information and what must be verified with an authoritative source. Find an alternative route when one is blocked.'],['discover','Discover','Discover something surprising'],['create','Create','Create something together'],['play','Play','Let’s play'],['story','Story','Step into a story'],['music','Music','Make or discover music'],['explore','Explore','Explore a world or idea']]
   }
 };
 
@@ -265,7 +265,6 @@ export default function App(){
   },[]);
 
   const openChat=()=>{
-    if(!user){setNotice(t.needLogin);document.getElementById('login')?.scrollIntoView({behavior:'smooth',block:'center'});return}
     setChatOpen(true);
     setTimeout(()=>document.getElementById('chat')?.scrollIntoView({behavior:'smooth',block:'center'}),0);
   };
@@ -329,7 +328,7 @@ export default function App(){
           <article><span>03</span><h3>תמיכה באמא</h3><p>אפשר לתמוך בהתפתחות הפרויקט ובפתיחת יכולות חדשות.</p><a className="secondary store-link" href="https://opencollective.com/ima-human-centered-intelligenc" target="_blank" rel="noreferrer">תמיכה בפרויקט</a></article>
         </div>
       </section>}
-      {user&&!chatOpen&&<button className="chat-bar" onClick={openChat}><MamaFigure compact/><span><b>{t.publicChat}</b><small>{lang==='he'?'המשך שיחה':'Continue your conversation'}</small></span><strong>→</strong></button>}
+      {!chatOpen&&<button className="chat-bar" onClick={openChat}><MamaFigure compact/><span><b>{t.publicChat}</b><small>{lang==='he'?'המשך שיחה':'Continue your conversation'}</small></span><strong>→</strong></button>}
 
       <section className="jobs" aria-labelledby="jobs-title">
         <div className="section-head"><span className="eyebrow">{lang==='he'?'התחלה':'Start here'}</span><h2 id="jobs-title">{lang==='he'?'משימה אחת אמיתית.':'One real task.'}</h2></div>
