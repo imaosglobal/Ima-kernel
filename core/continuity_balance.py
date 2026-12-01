@@ -91,8 +91,7 @@ def balance_principles() -> dict[str, str]:
 
 def compose_balance_instruction() -> str:
     return (
-        "[IMA CONTINUITY BALANCE]
-"
+        "[IMA CONTINUITY BALANCE]\n"
         "Review progress without self-deception or self-erasure. Keep verified "
         "strengths and successes visible alongside failures, harms, changes and "
         "unknowns. Do not turn outcomes into a score of worth. Distinguish "
