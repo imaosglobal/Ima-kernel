@@ -12,12 +12,29 @@
     "MONITORED"
   ],
   "promotion_requirements": {
-    "ELIGIBLE": ["official_evidence", "protocol_or_capability_match", "authorization_path_known"],
-    "ADAPTER-READY": ["adapter_implementation_exists", "reproducible_test_exists"],
-    "AUTHORIZED": ["explicit_credentials_or_permission_evidence"],
-    "CONNECTED": ["real_connection_evidence"],
-    "RUNTIME-VERIFIED": ["successful_live_runtime_request", "observed_result", "provenance_recorded"],
-    "MONITORED": ["recurring_health_or_capability_check"]
+    "ELIGIBLE": [
+      "official_evidence",
+      "protocol_or_capability_match",
+      "authorization_path_known"
+    ],
+    "ADAPTER-READY": [
+      "adapter_implementation_exists",
+      "reproducible_test_exists"
+    ],
+    "AUTHORIZED": [
+      "explicit_credentials_or_permission_evidence"
+    ],
+    "CONNECTED": [
+      "real_connection_evidence"
+    ],
+    "RUNTIME-VERIFIED": [
+      "successful_live_runtime_request",
+      "observed_result",
+      "provenance_recorded"
+    ],
+    "MONITORED": [
+      "recurring_health_or_capability_check"
+    ]
   },
   "policy": {
     "provider_neutral": true,
@@ -55,10 +72,25 @@
       "id": "openai",
       "provider": "OpenAI / ChatGPT / OpenAI API",
       "status": "DISCOVERED",
-      "capabilities": ["text_generation", "vision", "image", "tool_use", "MCP"],
-      "interfaces": ["OpenAI API", "ChatGPT Apps/MCP"],
-      "auth": ["API key", "account/workspace authorization"],
-      "official_evidence": ["https://platform.openai.com/docs", "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"],
+      "capabilities": [
+        "text_generation",
+        "vision",
+        "image",
+        "tool_use",
+        "MCP"
+      ],
+      "interfaces": [
+        "OpenAI API",
+        "ChatGPT Apps/MCP"
+      ],
+      "auth": [
+        "API key",
+        "account/workspace authorization"
+      ],
+      "official_evidence": [
+        "https://platform.openai.com/docs",
+        "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+      ],
       "current_constraint": "ChatGPT custom MCP connections/full MCP are documented for Business and Enterprise/Edu on web; mobile custom MCP is not supported; Pro can connect custom MCP with read/fetch permissions.",
       "ima_status": "DISCOVERED",
       "runtime_verified": false
@@ -67,10 +99,27 @@
       "id": "anthropic",
       "provider": "Anthropic / Claude",
       "status": "DISCOVERED",
-      "capabilities": ["text_generation", "vision", "tool_use", "MCP", "agents"],
-      "interfaces": ["Anthropic API", "Claude", "Claude Code", "MCP"],
-      "auth": ["API key", "product/account authorization"],
-      "official_evidence": ["https://docs.anthropic.com/", "https://docs.anthropic.com/en/docs/claude-code/mcp"],
+      "capabilities": [
+        "text_generation",
+        "vision",
+        "tool_use",
+        "MCP",
+        "agents"
+      ],
+      "interfaces": [
+        "Anthropic API",
+        "Claude",
+        "Claude Code",
+        "MCP"
+      ],
+      "auth": [
+        "API key",
+        "product/account authorization"
+      ],
+      "official_evidence": [
+        "https://docs.anthropic.com/",
+        "https://docs.anthropic.com/en/docs/claude-code/mcp"
+      ],
       "ima_status": "DISCOVERED",
       "runtime_verified": false
     },
@@ -78,10 +127,28 @@
       "id": "google_gemini",
       "provider": "Google / Gemini",
       "status": "DISCOVERED",
-      "capabilities": ["text_generation", "vision", "audio", "video", "tools", "MCP", "agent_interoperability"],
-      "interfaces": ["Gemini API", "Google MCP endpoints", "A2A ecosystem"],
-      "auth": ["Google Cloud/OAuth", "API credentials"],
-      "official_evidence": ["https://ai.google.dev/", "https://developers.google.com/notebook/docs/mcp"],
+      "capabilities": [
+        "text_generation",
+        "vision",
+        "audio",
+        "video",
+        "tools",
+        "MCP",
+        "agent_interoperability"
+      ],
+      "interfaces": [
+        "Gemini API",
+        "Google MCP endpoints",
+        "A2A ecosystem"
+      ],
+      "auth": [
+        "Google Cloud/OAuth",
+        "API credentials"
+      ],
+      "official_evidence": [
+        "https://ai.google.dev/",
+        "https://developers.google.com/notebook/docs/mcp"
+      ],
       "ima_status": "DISCOVERED",
       "runtime_verified": false
     },
@@ -89,10 +156,26 @@
       "id": "microsoft_copilot",
       "provider": "Microsoft / Copilot / Copilot Studio",
       "status": "DISCOVERED",
-      "capabilities": ["agents", "MCP", "agent_tools", "agent_interoperability"],
-      "interfaces": ["Copilot Studio MCP", "MCP-compatible clients", "A2A channel"],
-      "auth": ["Microsoft work account", "Copilot Studio entitlement", "environment permissions"],
-      "official_evidence": ["https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/copilot-studio-mcp", "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/copilot-studio-mcp-configure"],
+      "capabilities": [
+        "agents",
+        "MCP",
+        "agent_tools",
+        "agent_interoperability"
+      ],
+      "interfaces": [
+        "Copilot Studio MCP",
+        "MCP-compatible clients",
+        "A2A channel"
+      ],
+      "auth": [
+        "Microsoft work account",
+        "Copilot Studio entitlement",
+        "environment permissions"
+      ],
+      "official_evidence": [
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/copilot-studio-mcp",
+        "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/copilot-studio-mcp-configure"
+      ],
       "ima_status": "DISCOVERED",
       "runtime_verified": false
     },
@@ -100,10 +183,24 @@
       "id": "meta",
       "provider": "Meta / Meta Model API / Llama",
       "status": "DISCOVERED",
-      "capabilities": ["open_models", "multimodal", "agentic_workflows", "MCP"],
-      "interfaces": ["Meta Model API", "Meta MCP servers", "Llama ecosystem"],
-      "auth": ["Meta developer access", "provider-specific credentials"],
-      "official_evidence": ["https://developers.facebook.com/docs"],
+      "capabilities": [
+        "open_models",
+        "multimodal",
+        "agentic_workflows",
+        "MCP"
+      ],
+      "interfaces": [
+        "Meta Model API",
+        "Meta MCP servers",
+        "Llama ecosystem"
+      ],
+      "auth": [
+        "Meta developer access",
+        "provider-specific credentials"
+      ],
+      "official_evidence": [
+        "https://developers.facebook.com/docs"
+      ],
       "ima_status": "DISCOVERED",
       "runtime_verified": false
     },
@@ -111,10 +208,20 @@
       "id": "ollama_local",
       "provider": "Ollama / local models",
       "status": "DISCOVERED",
-      "capabilities": ["local_inference", "private_inference"],
-      "interfaces": ["localhost API", "local model runtime"],
-      "auth": ["local runtime access"],
-      "official_evidence": ["https://ollama.com/"],
+      "capabilities": [
+        "local_inference",
+        "private_inference"
+      ],
+      "interfaces": [
+        "localhost API",
+        "local model runtime"
+      ],
+      "auth": [
+        "local runtime access"
+      ],
+      "official_evidence": [
+        "https://ollama.com/"
+      ],
       "ima_status": "DISCOVERED",
       "runtime_verified": false
     },
@@ -122,12 +229,48 @@
       "id": "future_provider",
       "provider": "Future provider/model/host",
       "status": "DISCOVERED",
-      "capabilities": ["provider_defined"],
-      "interfaces": ["adapter_contract"],
-      "auth": ["provider_defined"],
+      "capabilities": [
+        "provider_defined"
+      ],
+      "interfaces": [
+        "adapter_contract"
+      ],
+      "auth": [
+        "provider_defined"
+      ],
       "official_evidence": [],
       "ima_status": "DISCOVERED",
       "runtime_verified": false
+    },
+    {
+      "id": "amazon_ergo",
+      "provider": "Amazon / AWS / Amazon Ergo-1.0",
+      "status": "ADAPTER-READY",
+      "capabilities": [
+        "text_generation",
+        "reasoning",
+        "agentic_workflows",
+        "software_engineering"
+      ],
+      "interfaces": [
+        "Amazon Bedrock Converse",
+        "Amazon Bedrock Responses",
+        "Chat Completions",
+        "InvokeModel",
+        "self-hosted open weights"
+      ],
+      "auth": [
+        "AWS IAM credentials",
+        "AWS Bedrock authorization"
+      ],
+      "official_evidence": [
+        "https://aws.amazon.com/products/ergo/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+      ],
+      "model_id_default": "global.amazon.ergo-1.0",
+      "ima_status": "ADAPTER-READY",
+      "runtime_verified": false,
+      "connection_note": "Adapter and regression test implemented. Runtime connection requires authorized AWS Bedrock credentials; no credentials are stored in the repository."
     }
   ],
   "device_and_host_families": [
