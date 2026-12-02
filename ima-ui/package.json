@@ -11,7 +11,8 @@
     "verify:mother-glb": "node scripts/verify-mother-glb.mjs",
     "verify:growth": "node scripts/verify-growth-measurement.mjs",
     "verify:localization": "node scripts/verify-localization.mjs",
-    "verify:voice-vision": "node scripts/verify-live-voice-vision-surface.mjs"
+    "verify:voice-vision": "node scripts/verify-live-voice-vision-surface.mjs",
+    "verify:public-experience": "node scripts/verify-public-experience.mjs"
   },
   "dependencies": {
     "@react-three/drei": "10.7.7",
