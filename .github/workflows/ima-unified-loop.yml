@@ -60,6 +60,8 @@ jobs:
           p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print('IMA_MULTI_PERSPECTIVE=PASS')
           PY
+      - name: Autonomous LIVE-001 frontier and regression scan
+        run: python scripts/live001_frontier_scan.py
       - name: Run the single canonical IMA loop
         run: python .ima/loop/unified_loop.py
       - name: Persist canonical loop state and validated self-improvement
@@ -76,7 +78,7 @@ jobs:
             echo "::error::merge conflict markers detected in web-intelligence state"
             exit 1
           fi
-          git add -A .ima/loop/UNIFIED_LOOP_STATE.json .ima/public_reconciliation/state.json .ima/multi_perspective/review.json .ima/distribution/prepared_queue.json .ima/growth/GLOBAL_GROWTH_STATE.json .ima/web_intelligence/state.json .ima/world_pulse/state.json artifacts/web-intelligence artifacts/world-pulse .ima/evolution .ima/journal/daily docs/IMA_SELF_EVOLUTION_TIMELINE.md
+          git add -A artifacts/live001 .ima/live001 .ima/loop/UNIFIED_LOOP_STATE.json .ima/public_reconciliation/state.json .ima/multi_perspective/review.json .ima/distribution/prepared_queue.json .ima/growth/GLOBAL_GROWTH_STATE.json .ima/web_intelligence/state.json .ima/world_pulse/state.json artifacts/web-intelligence artifacts/world-pulse .ima/evolution .ima/journal/daily docs/IMA_SELF_EVOLUTION_TIMELINE.md
           if [ "$(python - <<'PY'
           import json
           from pathlib import Path
