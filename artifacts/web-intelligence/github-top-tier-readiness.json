@@ -1,0 +1,80 @@
+{
+  "schema": "IMA-GITHUB-TOP-TIER-READINESS-1.0",
+  "timestamp": "2026-12-02T13:55:31+00:00",
+  "score": 82.3,
+  "target": "continuously improve against current fast-growing and highly-engaged GitHub ecosystems; no fixed claim of rank",
+  "metrics": {
+    "stars": 1,
+    "forks": 1,
+    "open_issues": 55,
+    "watchers": 1,
+    "subscribers": 0,
+    "pushed_at": "2026-12-02T13:55:09Z",
+    "topics": [
+      "accessibility",
+      "agents",
+      "ai",
+      "ai-agents",
+      "artificial-intelligence",
+      "digital-preservation",
+      "hebrew",
+      "human-centered-ai",
+      "knowledge-preservation",
+      "multilingual",
+      "open-source",
+      "react",
+      "threejs"
+    ]
+  },
+  "checks": {
+    "public_repository": true,
+    "clear_description": true,
+    "homepage": true,
+    "license_declared": true,
+    "topics": true,
+    "issues_enabled": true,
+    "discussions_enabled": true,
+    "pages_enabled": true,
+    "readme_first_use": false,
+    "readme_contribution": true,
+    "readme_security": true,
+    "readme_architecture": true,
+    "contributing_file": true,
+    "code_of_conduct": true,
+    "security_policy": true,
+    "citation_metadata": true,
+    "release_exists": true,
+    "automated_ecosystem_learning": true,
+    "automated_tests": false
+  },
+  "weights": {
+    "public_repository": 4,
+    "clear_description": 6,
+    "homepage": 4,
+    "license_declared": 8,
+    "topics": 4,
+    "issues_enabled": 2,
+    "discussions_enabled": 2,
+    "pages_enabled": 2,
+    "readme_first_use": 10,
+    "readme_contribution": 5,
+    "readme_security": 5,
+    "readme_architecture": 4,
+    "contributing_file": 5,
+    "code_of_conduct": 4,
+    "security_policy": 6,
+    "citation_metadata": 3,
+    "release_exists": 8,
+    "automated_ecosystem_learning": 7,
+    "automated_tests": 7
+  },
+  "gaps": [
+    "readme_first_use",
+    "automated_tests"
+  ],
+  "unknowns": [
+    "traffic views/clones/referrers may require privileged repository access",
+    "rank cannot be inferred from repository configuration alone"
+  ],
+  "truth_rule": "This score measures readiness and controllable repository quality signals, not popularity, product quality, revenue or market rank."
+}
