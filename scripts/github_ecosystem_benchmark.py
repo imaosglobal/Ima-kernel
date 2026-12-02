@@ -210,7 +210,7 @@ def main():
     STATE.write_text(json.dumps({"schema":"IMA-GITHUB-ECOSYSTEM-STATE-1.0","timestamp":now,
                                  "last_seen_repositories":[x["repo"] for x in records],
                                  "last_discovered":[x["repo"] for x in discovered],
-                                 "lessons":recommendations}," + "\n",encoding="utf-8")
+                                 "lessons":recommendations},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("IMA_GITHUB_ECOSYSTEM_BENCHMARK=PASS")
     print("IMA_GITHUB_BENCHMARK_CORPUS=",len(records))
     print("IMA_GITHUB_LESSONS=",len(recommendations))
