@@ -34,7 +34,8 @@ def scan_cloud():
     checks=[
         ("openai","OPENAI_API_KEY"),
         ("anthropic","ANTHROPIC_API_KEY"),
-        ("gemini","GEMINI_API_KEY")
+        ("gemini","GEMINI_API_KEY"),
+        ("amazon_ergo","AWS_ACCESS_KEY_ID")
     ]
 
     for name,key in checks:
