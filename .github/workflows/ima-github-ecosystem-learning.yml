@@ -1,6 +1,12 @@
 name: IMA GitHub Ecosystem Learning
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/github_ecosystem_benchmark.py"
+      - ".github/workflows/ima-github-ecosystem-learning.yml"
+      - ".ima/loop/unified_loop.py"
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
