@@ -25,9 +25,9 @@ def api(path):
     except (HTTPError,URLError,TimeoutError,ValueError) as e:
         return {"_error":str(e)}
 
-def get_file(path):
+def path_exists(path):
     d=api("/repos/imaosglobal/Ima-kernel/contents/"+path)
-    return bool(isinstance(d,dict) and d.get("type")=="file")
+    return bool(isinstance(d,dict) and d.get("type") in {"file","dir"})
 
 def readme():
     d=api("/repos/imaosglobal/Ima-kernel/readme")
@@ -53,13 +53,13 @@ def main():
       "readme_contribution": "contribut" in rm,
       "readme_security": "security" in rm,
       "readme_architecture": "architecture" in rm,
-      "contributing_file": get_file("CONTRIBUTING.md"),
-      "code_of_conduct": get_file("CODE_OF_CONDUCT.md"),
-      "security_policy": get_file("SECURITY.md"),
-      "citation_metadata": get_file("CITATION.cff"),
+      "contributing_file": path_exists("CONTRIBUTING.md"),
+      "code_of_conduct": path_exists("CODE_OF_CONDUCT.md"),
+      "security_policy": path_exists("SECURITY.md"),
+      "citation_metadata": path_exists("CITATION.cff"),
       "release_exists": isinstance(releases,list) and len(releases)>0,
-      "automated_ecosystem_learning": get_file(".github/workflows/ima-github-ecosystem-learning.yml"),
-      "automated_tests": get_file(".github/workflows/ima-unified-loop.yml") and get_file("tests"),
+      "automated_ecosystem_learning": path_exists(".github/workflows/ima-github-ecosystem-learning.yml"),
+      "automated_tests": path_exists(".github/workflows/ima-unified-loop.yml") and path_exists("tests"),
     }
     weights={
       "public_repository":4,"clear_description":6,"homepage":4,"license_declared":8,
