@@ -1,0 +1,42 @@
+name: IMA GitHub Top-Tier Readiness
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/github_top_tier_readiness.py"
+      - ".github/workflows/ima-github-top-tier-readiness.yml"
+  schedule:
+    - cron: "37 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ima-github-top-tier-readiness
+  cancel-in-progress: false
+
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Measure current readiness and gaps
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/github_top_tier_readiness.py
+      - name: Validate artifact
+        run: python -m json.tool artifacts/web-intelligence/github-top-tier-readiness.json >/dev/null
+      - name: Persist evidence
+        run: |
+          git config user.name "IMA GitHub Readiness"
+          git config user.email "actions@users.noreply.github.com"
+          git add artifacts/web-intelligence/github-top-tier-readiness.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: record GitHub top-tier readiness [skip ci]"
+          git push
