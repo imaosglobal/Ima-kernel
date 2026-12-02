@@ -1,0 +1,39 @@
+name: IMA GitHub Ecosystem Learning
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ima-github-ecosystem-learning
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Benchmark successful GitHub ecosystems
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/github_ecosystem_benchmark.py
+      - name: Validate benchmark artifact
+        run: |
+          python -m json.tool artifacts/web-intelligence/github-ecosystem-benchmark.json >/dev/null
+          python -m json.tool .ima/github/GITHUB_ECOSYSTEM_STATE.json >/dev/null
+      - name: Persist evidence and learning state
+        run: |
+          git config user.name "IMA GitHub Ecosystem Learner"
+          git config user.email "actions@users.noreply.github.com"
+          git add artifacts/web-intelligence/github-ecosystem-benchmark.json .ima/github/GITHUB_ECOSYSTEM_STATE.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: record GitHub ecosystem learning [skip ci]"
+          git push
