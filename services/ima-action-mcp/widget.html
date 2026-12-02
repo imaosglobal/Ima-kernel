@@ -18,7 +18,7 @@ main{flex:1;min-height:0;padding:6px}
 </head>
 <body>
 <header>
-  <div><span class="title">IMA — מסך חי</span><span class="status" id="status">מתחבר…</span></div>
+  <div><span class="title">IMA LIVE-001 — מסך חי</span><span class="status" id="status">מתחבר…</span></div>
   <div class="actions"><button id="pip" type="button">צף</button></div>
 </header>
 <main>
@@ -28,7 +28,20 @@ main{flex:1;min-height:0;padding:6px}
 </main>
 <script>
 const f=document.getElementById('browser'),st=document.getElementById('status'),pip=document.getElementById('pip');
-f.addEventListener('load',()=>{st.textContent='מחובר';});
+const LIVE_URL='https://ima-browserglass.onrender.com/?embed=chatgpt&device=1';
+const HEALTH_URL='https://ima-browserglass.onrender.com/healthz';
+f.src=LIVE_URL;
+f.addEventListener('load',()=>{st.textContent='LIVE-001 פעיל';});
+async function verifyLive(){
+  try{
+    const r=await fetch(HEALTH_URL,{cache:'no-store'});
+    const d=await r.json();
+    if(d?.deviceFrame?.present) st.textContent='LIVE-001 — מכשיר חי';
+    else st.textContent='LIVE-001 — ממתין למסך המכשיר';
+  }catch{st.textContent='LIVE-001 — לא אומת';}
+}
+verifyLive();
+setInterval(verifyLive,5000);
 async function setPip(){
   try{
     if(window.openai?.requestDisplayMode){
