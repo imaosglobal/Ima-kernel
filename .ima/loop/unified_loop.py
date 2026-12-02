@@ -71,6 +71,7 @@ COMMANDS={
 "public_reconciliation":["python","scripts/ima_public_reconciliation.py"],
 "live_browser_health":["python","scripts/ima_live_browser_health.py"],
 "github_ecosystem_benchmark":["python","scripts/github_ecosystem_benchmark.py"],
+"github_top_tier_readiness":["python","scripts/github_top_tier_readiness.py"],
 "world_pulse":["python","scripts/ima_world_pulse.py"],
 "agi_gap_check":["python","scripts/ima_agi_gap_check.py"],
 }
@@ -81,7 +82,7 @@ def due(now):
     tasks=["agi_gap_check","web_intelligence","world_pulse","scientific_open_research_tests","foresight_tests","culture_tests","human_intelligence_tests","unified_loop_tests","universal_learning_tests","self_application_tests","creative_bridge_tests","human_agency_tests","world_model_tests","world_model_availability","global_integration_intake","global_human_conversation_learning","global_human_conversation_learning_tests","universal_intelligence_gateway","universal_intelligence_gateway_tests","identity_binding_tests","public_reconciliation","live_browser_health","finance_governance_audit","funding_revenue_intelligence","distribution","capability_contract","growth_cycle","monetization_readiness"]
     if now.hour%6==0: tasks += ["evolution","engine_discovery"]
     tasks += ["self_improvement","self_design"]
-    if now.hour%6==0: tasks += ["github_ecosystem_benchmark"]
+    if now.hour%6==0: tasks += ["github_ecosystem_benchmark","github_top_tier_readiness"]
     if now.hour==2: tasks += ["scientific_open_research"]
     if now.hour==3: tasks += ["community_frontier","product_qa"]
     if now.hour==4: tasks += ["capability_radar"]
