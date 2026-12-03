@@ -1,0 +1,39 @@
+{
+  "protocol": {
+    "id": "IUSP",
+    "version": "1.0",
+    "status": "PROPOSED",
+    "principle": "DISCOVER_IDENTIFY_MAP_ASSESS_TEST_AUTHORIZE_IMPLEMENT_VERIFY_MONITOR_LEARN_UPGRADE_REVERIFY_RETIRE"
+  },
+  "standards": [
+    {
+      "standard_id": "IUSP-PQC-1",
+      "title": "IMA Post-Quantum Cryptography Profile",
+      "version": "1.0",
+      "status": "ADOPTED",
+      "issuing_body": "IMA",
+      "source_url": "https://csrc.nist.gov/Projects/Post-Quantum-Cryptography",
+      "scope": ["IMA runtime", "IMA services", "new cryptographic integrations"],
+      "evidence_level": "MAPPED_TO_CURRENT_NIST_BASELINE",
+      "dependencies": ["NIST FIPS 203", "NIST FIPS 204", "NIST FIPS 205"],
+      "review_due": "2027-06-01",
+      "replacement_candidate": "HQC and future NIST-approved successors where applicable",
+      "rollback_plan": "retain prior verified configuration and switch through cryptographic-agility layer"
+    }
+  ],
+  "economic_policy": {
+    "open_core": true,
+    "revenue_channels": [
+      "conformance_testing",
+      "certification",
+      "migration_assessment",
+      "implementation_tooling",
+      "enterprise_support",
+      "monitoring",
+      "training",
+      "interoperability_testing",
+      "audit_evidence"
+    ],
+    "security_verdict_independent_of_revenue": true
+  }
+}
