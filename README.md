@@ -20,6 +20,17 @@ This redesign is part of the canonical IMA product; it does not create a second 
 
 IMA is a public, open-source human-centered intelligence project for conversation, learning, creation, accessibility and human connection. It combines an AI-powered public experience with evidence-led learning, privacy, human agency and a progressive web app (PWA). The public experience is available now; this repository is the canonical place to explore, question, contribute, test and build IMA.
 
+
+## IMA Universal Standards Protocol
+
+IMA now carries a canonical, evidence-based meta-standard for how standards are discovered, mapped, tested, adopted, monitored, upgraded and retired. The first security profile is **IUSP-PQC-1**, aligned to the current NIST post-quantum baseline. This is an open proposal, not a claim of global adoption.
+
+- [IUSP v1.0](docs/IMA_UNIVERSAL_STANDARDS_PROTOCOL_v1.0.md)
+- [Machine-readable standards registry](core/standards/IMA_UNIVERSAL_STANDARDS_REGISTRY.json)
+- [Public proposal and review](https://github.com/imaosglobal/Ima-kernel/issues/190)
+
+IMA separates security evidence from commercial incentives. The standard is open; revenue may come from implementation, conformance, certification, migration, monitoring, support, training and interoperability services.
+
 ## Global AGI Common Definition — open collaboration
 
 IMA maintains an open, evidence-based and revisable proposal for a common AGI definition.
