@@ -23,6 +23,7 @@ const innovationLoop = require("./IMA_INNOVATION_LOOP.js");
 const pathIntelligence = require("./IMA_PATH_INTELLIGENCE");
 const prPathRegistry = require("../../../core/PR_PATH_INTEGRATION_REGISTRY.json");
 const roleContext = require("./IMA_ROLE_CONTEXT");
+const standards = require("./IMA_STANDARDS");
 
 const runtime = {
     boot() {
@@ -34,7 +35,9 @@ const runtime = {
         state.set("last_boot", Date.now());
         state.set("health", health);
         state.set("relational_care", relationalCare.contract());
-        state.set("governance", { truth_gate: "CANONICAL", human_agency_gate: "CANONICAL", revenue_evidence: "CANONICAL", healthy_empowerment: "CANONICAL" });
+        state.set("governance", { truth_gate: "CANONICAL", human_agency_gate: "CANONICAL", revenue_evidence: "CANONICAL", healthy_empowerment: "CANONICAL", universal_standards: "CANONICAL" });
+        state.set("universal_standards", standards.status());
+        events.emit("UNIVERSAL_STANDARDS_READY", standards.status());
         const empowerment = healthyEmpowerment.selfAssessment({ safety: "UNKNOWN", capacity: "UNKNOWN", energy: "UNKNOWN", overload: "UNKNOWN", agency: "HIGH" });
         state.set("healthy_empowerment", empowerment);
         continuousLearning.seed();
@@ -103,7 +106,8 @@ const runtime = {
                 human_agency_gate: agencyGate.ACTION_CLASSES,
                 revenue_evidence: { received_only: true },
                 healthy_empowerment: empowerment,
-                continuous_betterment: betterment
+                continuous_betterment: betterment,
+                universal_standards: standards.status()
             },
             policy: {
                 safe_actions: policy.SAFE_ACTIONS,
@@ -145,7 +149,8 @@ const runtime = {
     arbitrage,
     relationalCare,
     innovationLoop,
-    pathIntelligence
+    pathIntelligence,
+    standards
 };
 
 if (require.main === module) {
