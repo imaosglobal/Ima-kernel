@@ -68,6 +68,16 @@ def _ask(provider,prompt):
 def _available():
     return [p["id"] for p in discover().get("providers",[]) if p.get("configured") and p.get("status") in {"AUTHORIZED","HEALTH_CHECKED","LIVE"}]
 
+def _always_sync_gemini():
+    """Explicit user-authorized policy: include Google Gemini in every IMA intelligence cycle when configured."""
+    return os.getenv("IMA_ALWAYS_SYNC_GEMINI") == "1"
+
+def _sync_targets(ordered, cross_check=False, high_impact=False):
+    targets = list(ordered if (cross_check or high_impact) else ordered[:1])
+    if _always_sync_gemini() and "gemini" in ordered and "gemini" not in targets:
+        targets.append("gemini")
+    return targets
+
 def _ima_prompt(question):
     return IMA_SYSTEM_IDENTITY + "\n\nUSER REQUEST:\n" + question
 
@@ -90,8 +100,9 @@ def route(question, *, preferred=None, cross_check=False, private=True, high_imp
     ordered=([preferred]+[p for p in providers if p!=preferred]) if preferred in providers else providers
     if not ordered:
         return {"status":"NO_AUTHORIZED_PROVIDER","response":"","providers":[],"reason":"No external intelligence provider is currently authorized."}
-    if private and os.getenv("IMA_ALLOW_PRIVATE_EXTERNAL_INTELLIGENCE")!="1": cross_check=False
-    targets=ordered if (cross_check or high_impact) else ordered[:1]
+    if private and os.getenv("IMA_ALLOW_PRIVATE_EXTERNAL_INTELLIGENCE")!="1":
+        cross_check=False
+    targets=_sync_targets(ordered, cross_check=cross_check, high_impact=high_impact)
     results=[]
     for provider in targets:
         started=_now()
@@ -144,6 +155,13 @@ def route(question, *, preferred=None, cross_check=False, private=True, high_imp
 
 def status():
     registry=discover()
-    return {"gateway":"IMA-UNIVERSAL-INTELLIGENCE-GATEWAY-1.0","authorized":[p.get("id") for p in registry.get("providers",[]) if p.get("configured")],"providers":registry.get("providers",[]),"private_external_fanout":os.getenv("IMA_ALLOW_PRIVATE_EXTERNAL_INTELLIGENCE")=="1"}
+    return {
+        "gateway":"IMA-UNIVERSAL-INTELLIGENCE-GATEWAY-1.0",
+        "authorized":[p.get("id") for p in registry.get("providers",[]) if p.get("configured")],
+        "providers":registry.get("providers",[]),
+        "private_external_fanout":os.getenv("IMA_ALLOW_PRIVATE_EXTERNAL_INTELLIGENCE")=="1",
+        "always_sync_gemini":_always_sync_gemini(),
+        "gemini_sync_active":_always_sync_gemini() and "gemini" in _available(),
+    }
 
 if __name__=="__main__": print(json.dumps(status(),ensure_ascii=False,indent=2))
