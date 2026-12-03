@@ -1,0 +1,21 @@
+name: IMA Universal Standards Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  standards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify universal standards protocol
+        run: npm run test:standards
+      - name: Verify canonical runtime imports
+        run: node -e "const r=require('./kernel/runtime/CANONICAL/IMA_RUNTIME'); const x=r.standards.status(); if(x.protocol.id!=='IUSP') process.exit(1); console.log(JSON.stringify(x,null,2))"
