@@ -52,7 +52,8 @@
     "ima_can_answer_directly": true,
     "ima_can_query_multiple_intelligences": true,
     "ima_can_compare_synthesize_and_disagree": true,
-    "ima_can_answer_other_intelligences": true
+    "ima_can_answer_other_intelligences": true,
+    "always_sync_google_gemini_when_authorized": true
   },
   "protocols": {
     "MCP": {
@@ -92,8 +93,18 @@
         "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
       ],
       "current_constraint": "ChatGPT custom MCP connections/full MCP are documented for Business and Enterprise/Edu on web; mobile custom MCP is not supported; Pro can connect custom MCP with read/fetch permissions.",
-      "ima_status": "DISCOVERED",
-      "runtime_verified": false
+      "ima_status": "ADAPTER-READY",
+      "runtime_verified": false,
+      "sync_policy": "When explicitly authorized and configured, IMA includes Gemini in every canonical intelligence cycle; Gemini Tasks can call IMA through the canonical MCP endpoint.",
+      "task_capabilities_observed": [
+        "background multi-step tasks",
+        "schedules",
+        "Gmail",
+        "Calendar",
+        "Drive",
+        "Maps",
+        "Search"
+      ]
     },
     {
       "id": "anthropic",
@@ -138,7 +149,9 @@
       ],
       "interfaces": [
         "Gemini API",
+        "Gemini Tasks",
         "Google MCP endpoints",
+        "Gemini custom apps",
         "A2A ecosystem"
       ],
       "auth": [
