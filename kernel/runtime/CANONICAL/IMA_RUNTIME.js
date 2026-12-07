@@ -20,6 +20,7 @@ const continuousBetterment = require("./IMA_CONTINUOUS_BETTERMENT");
 const dots = require("./IMA_DOTS_BRIDGE");
 const continuousLearning = require("./IMA_CONTINUOUS_LEARNING.cjs");
 const innovationLoop = require("./IMA_INNOVATION_LOOP.js");
+const universalInvention = require("./IMA_UNIVERSAL_INVENTION_LOOP.js");
 const pathIntelligence = require("./IMA_PATH_INTELLIGENCE");
 const prPathRegistry = require("../../../core/PR_PATH_INTEGRATION_REGISTRY.json");
 const roleContext = require("./IMA_ROLE_CONTEXT");
@@ -48,6 +49,9 @@ const runtime = {
         events.emit("PATH_INTELLIGENCE_READY", pathStatus);
         events.emit("PR_PATH_INTEGRATION_READY", prIntegration);
         state.set("continuous_learning", continuousLearning.status());
+        const inventionPlan = universalInvention.universalPlan();
+        state.set("universal_invention", inventionPlan);
+        events.emit("UNIVERSAL_INVENTION_READY", inventionPlan);
         dots.register();
         state.set("dots", dots.status());
         events.emit("DOTS_READY", dots.card());
@@ -107,7 +111,8 @@ const runtime = {
                 revenue_evidence: { received_only: true },
                 healthy_empowerment: empowerment,
                 continuous_betterment: betterment,
-                universal_standards: standards.status()
+                universal_standards: standards.status(),
+                universal_invention: universalInvention.universalPlan()
             },
             policy: {
                 safe_actions: policy.SAFE_ACTIONS,
@@ -149,6 +154,7 @@ const runtime = {
     arbitrage,
     relationalCare,
     innovationLoop,
+    universalInvention,
     pathIntelligence,
     standards
 };
