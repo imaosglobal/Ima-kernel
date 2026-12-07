@@ -1,0 +1,426 @@
+{
+  "schema_version": "1.0",
+  "id": "IMA-MECHANISM-REGISTRY-001",
+  "status": "CANONICAL",
+  "purpose": "One inspectable inventory of IMA mechanisms, their implementation surface, autonomy mode, evidence state and continuous-evolution path.",
+  "autonomy_rule": "Every mechanism participates in continuous observe→diagnose→propose→test→verify→record cycles. Consequential changes remain subject to truth, security, authorization, privacy and human-agency gates.",
+  "workspace_rule": "Every mechanism records its implementation surface/workspace. A workspace is not inferred from a design intention; it must be evidenced by repository files or a connected tool.",
+  "mechanisms": [
+    {
+      "id": "runtime",
+      "name": "Canonical Runtime",
+      "surface": "kernel/runtime/CANONICAL/IMA_RUNTIME.js",
+      "mode": "continuous_boot",
+      "evolution": "self_health+CI",
+      "state": "implemented"
+    },
+    {
+      "id": "truth",
+      "name": "Truth Gate",
+      "surface": "kernel/runtime/CANONICAL/IMA_TRUTH_GATE.js",
+      "mode": "continuous_gate",
+      "evolution": "self_test+CI",
+      "state": "implemented"
+    },
+    {
+      "id": "agency",
+      "name": "Human Agency Gate",
+      "surface": "kernel/runtime/CANONICAL/IMA_HUMAN_AGENCY_GATE.js",
+      "mode": "continuous_gate",
+      "evolution": "policy_regression+CI",
+      "state": "implemented"
+    },
+    {
+      "id": "betterment",
+      "name": "Continuous Betterment Matrix",
+      "surface": "kernel/runtime/CANONICAL/IMA_CONTINUOUS_BETTERMENT.js",
+      "mode": "event_driven_evaluation",
+      "evolution": "continuous_benchmarking+CI",
+      "state": "implemented"
+    },
+    {
+      "id": "learning",
+      "name": "Continuous Learning & World Pattern Engine",
+      "surface": "kernel/runtime/CANONICAL/IMA_CONTINUOUS_LEARNING.cjs",
+      "mode": "event_driven_ingest",
+      "evolution": "evidence_ingest+synthesis+CI",
+      "state": "implemented"
+    },
+    {
+      "id": "innovation",
+      "name": "Innovation + Resilience Learning Loop",
+      "surface": "kernel/runtime/CANONICAL/IMA_INNOVATION_LOOP.js",
+      "mode": "event_driven",
+      "evolution": "signals→candidates→bounded_experiment→measure",
+      "state": "implemented"
+    },
+    {
+      "id": "universal_invention",
+      "name": "Universal Invention Loop",
+      "surface": "kernel/runtime/CANONICAL/IMA_UNIVERSAL_INVENTION_LOOP.js",
+      "mode": "orchestrator",
+      "evolution": "continuous_when_relevant",
+      "state": "implemented_orchestration"
+    },
+    {
+      "id": "universal_learning_protocol",
+      "name": "Universal Learning & Preemption Protocol",
+      "surface": "core/UNIVERSAL_LEARNING_AND_PREEMPTION_PROTOCOL.json",
+      "mode": "canonical_policy",
+      "evolution": "policy_review+regression",
+      "state": "implemented"
+    },
+    {
+      "id": "evolution_controller",
+      "name": "Evolution Controller",
+      "surface": ".ima/evolution/EVOLUTION_CONTROLLER.py",
+      "mode": "scheduled_or_manual",
+      "evolution": "reconcile_state+benchmarking",
+      "state": "implemented_bounded"
+    },
+    {
+      "id": "self_design",
+      "name": "Bounded Self-Design Controller",
+      "surface": ".ima/evolution/self_design_controller.py",
+      "mode": "proposal_and_bounded_change",
+      "evolution": "continuous_scan+gated_change",
+      "state": "implemented_bounded"
+    },
+    {
+      "id": "self_design_policy",
+      "name": "Self-Design Policy",
+      "surface": ".ima/policies/SELF_DESIGN_POLICY.json",
+      "mode": "governance_gate",
+      "evolution": "policy_regression",
+      "state": "implemented"
+    },
+    {
+      "id": "canonical_vision",
+      "name": "Canonical Vision / Identity Contract",
+      "surface": "IMA_CANONICAL_VISION.md",
+      "mode": "human_governance_contract",
+      "evolution": "versioned_review",
+      "state": "implemented"
+    },
+    {
+      "id": "runtime_contract",
+      "name": "Global Runtime Contract",
+      "surface": "docs/IMA_GLOBAL_RUNTIME_CONTRACT.md",
+      "mode": "architecture_contract",
+      "evolution": "verification_review",
+      "state": "implemented"
+    },
+    {
+      "id": "continuous_health",
+      "name": "Continuous Health CI",
+      "surface": ".github/workflows/ima-continuous-health.yml",
+      "mode": "continuous_ci_on_push",
+      "evolution": "test+live_smoke+maintenance_scan",
+      "state": "implemented"
+    },
+    {
+      "id": "continuous_timeline",
+      "name": "Continuous Timeline / Preservation",
+      "surface": "docs/IMA_CONTINUOUS_TIMELINE_AND_SELF_PRESERVATION_PROTOCOL.md",
+      "mode": "event_driven",
+      "evolution": "record_before_after+regression",
+      "state": "implemented_by_contract"
+    },
+    {
+      "id": "memory",
+      "name": "Memory / Provenance Layer",
+      "surface": "kernel/runtime/CANONICAL/memory/IMA_MEMORY*",
+      "mode": "scoped_runtime",
+      "evolution": "authorized_learning_only",
+      "state": "implemented"
+    },
+    {
+      "id": "preservation",
+      "name": "Preservation Registry & Verification",
+      "surface": "kernel/runtime/CANONICAL/IMA_PRESERVATION_REGISTRY.js + IMA_PRESERVATION_VERIFY.js",
+      "mode": "boot_and_verify",
+      "evolution": "integrity_regression",
+      "state": "implemented"
+    },
+    {
+      "id": "vault_manifest",
+      "name": "Vault Manifest",
+      "surface": "kernel/runtime/CANONICAL/IMA_VAULT_MANIFEST.js",
+      "mode": "boot_and_verify",
+      "evolution": "integrity_regression",
+      "state": "implemented"
+    },
+    {
+      "id": "content_addressing",
+      "name": "Content Addressing",
+      "surface": "kernel/runtime/CANONICAL/IMA_CONTENT_ADDRESS.js",
+      "mode": "boot_and_verify",
+      "evolution": "integrity_regression",
+      "state": "implemented"
+    },
+    {
+      "id": "portable_identity",
+      "name": "Portable Identity",
+      "surface": "kernel/runtime/CANONICAL/IMA_PORTABLE_IDENTITY.js",
+      "mode": "boot_and_verify",
+      "evolution": "integrity_regression",
+      "state": "implemented"
+    },
+    {
+      "id": "derivation_registry",
+      "name": "Derivation Registry",
+      "surface": "kernel/runtime/CANONICAL/IMA_DERIVATION_REGISTRY.js",
+      "mode": "boot_and_verify",
+      "evolution": "integrity_regression",
+      "state": "implemented"
+    },
+    {
+      "id": "path_intelligence",
+      "name": "Path Intelligence",
+      "surface": "kernel/runtime/CANONICAL/IMA_PATH_INTELLIGENCE.js",
+      "mode": "runtime",
+      "evolution": "capability_map+snapshots",
+      "state": "implemented"
+    },
+    {
+      "id": "relational_care",
+      "name": "Relational Care",
+      "surface": "kernel/runtime/CANONICAL/IMA_RELATIONAL_CARE.js",
+      "mode": "runtime_contract",
+      "evolution": "regression",
+      "state": "implemented"
+    },
+    {
+      "id": "healthy_empowerment",
+      "name": "Healthy Empowerment",
+      "surface": "kernel/runtime/CANONICAL/IMA_HEALTHY_EMPOWERMENT.js",
+      "mode": "runtime_assessment",
+      "evolution": "regression+measurement",
+      "state": "implemented"
+    },
+    {
+      "id": "revenue_evidence",
+      "name": "Revenue Evidence",
+      "surface": "kernel/runtime/CANONICAL/IMA_REVENUE_EVIDENCE.js",
+      "mode": "evidence_gate",
+      "evolution": "measurement",
+      "state": "implemented"
+    },
+    {
+      "id": "standards",
+      "name": "Universal Standards",
+      "surface": "kernel/runtime/CANONICAL/IMA_STANDARDS.js",
+      "mode": "runtime",
+      "evolution": "regression",
+      "state": "implemented"
+    },
+    {
+      "id": "world_learning",
+      "name": "Universal World Learning / Domain Graph",
+      "surface": "core/universal_learning_engine.py + core/UNIVERSAL_LEARNING_AND_PREEMPTION_PROTOCOL.json",
+      "mode": "event_driven_research",
+      "evolution": "ingest→verify→connect→teach_back",
+      "state": "implemented"
+    },
+    {
+      "id": "public_chat",
+      "name": "Public IMA Chat",
+      "surface": "ima-ui/src/App.jsx + ima-ui/src/services/imaChat.js",
+      "mode": "user_driven_runtime",
+      "evolution": "feedback+analytics+CI",
+      "state": "implemented"
+    },
+    {
+      "id": "website_ui",
+      "name": "Public Website / Mother Experience",
+      "surface": "ima-ui/ (React + Vite + Tailwind + Three.js); GitHub Pages build",
+      "mode": "deployed_ui",
+      "evolution": "CI_build+UX_feedback+bounded_self_design",
+      "state": "implemented"
+    },
+    {
+      "id": "website_workspace",
+      "name": "Website Design Workspace",
+      "surface": "ima-ui source tree in GitHub repository; no evidence in current inspected state of a separate Canva/Figma design file",
+      "mode": "source_control_workspace",
+      "evolution": "versioned_changes+CI",
+      "state": "verified_source_workspace"
+    },
+    {
+      "id": "mother_embodiment",
+      "name": "3D Mother / Visual Presence",
+      "surface": "ima-ui React/Three components and public assets",
+      "mode": "runtime_presentation",
+      "evolution": "UX_regression+asset_verification",
+      "state": "implemented"
+    },
+    {
+      "id": "google_auth",
+      "name": "Google Authentication Surface",
+      "surface": "ima-ui/src/services/imaChat.js + public auth API",
+      "mode": "user_authorized",
+      "evolution": "security_regression",
+      "state": "implemented"
+    },
+    {
+      "id": "memory_controls",
+      "name": "User Memory Consent / Export / Delete",
+      "surface": "ima-ui/src/services/imaChat.js + runtime API",
+      "mode": "user_authorized",
+      "evolution": "privacy_regression",
+      "state": "implemented"
+    },
+    {
+      "id": "live_window",
+      "name": "LIVE-001 Interactive Window",
+      "surface": "ima-ui/src/App.jsx + CSS",
+      "mode": "user_invoked",
+      "evolution": "event_logging+verification",
+      "state": "implemented_in_code_live_status_requires_verification"
+    },
+    {
+      "id": "feedback_learning_bus",
+      "name": "Feedback / Learning Signal Bus",
+      "surface": "ima-ui/src/services/imaChat.js + imaLearningBus",
+      "mode": "event_driven",
+      "evolution": "dedupe+validate+teach_back",
+      "state": "implemented"
+    },
+    {
+      "id": "device_bridge",
+      "name": "Universal Device Bridge",
+      "surface": "runtime/device integration boundaries and documented adapters",
+      "mode": "authorized_adapter",
+      "evolution": "capability_discovery+verification",
+      "state": "implemented_boundary_not_unrestricted"
+    },
+    {
+      "id": "browser_bridge",
+      "name": "Universal Browser / Action Core",
+      "surface": "Universal Action Core + browser/live integrations",
+      "mode": "authorized_adapter",
+      "evolution": "observe→map→connect→execute→verify→document",
+      "state": "implemented_boundary_live_connectivity_varies"
+    },
+    {
+      "id": "child_safety",
+      "name": "Child Safety / Age Assurance",
+      "surface": "learning/child_safety_engine.py + child_safety/ + tests",
+      "mode": "continuous_gate",
+      "evolution": "regression+CI",
+      "state": "implemented"
+    },
+    {
+      "id": "localization",
+      "name": "Localization / RTL / Language Adaptation",
+      "surface": "ima-ui/src/App.jsx + UI localization scripts",
+      "mode": "runtime_adaptive",
+      "evolution": "localization_regression",
+      "state": "implemented_partial_languages"
+    },
+    {
+      "id": "analytics",
+      "name": "Product Analytics / Outcome Measurement",
+      "surface": "ima-ui/src/services/analytics.js and experience engine",
+      "mode": "event_driven",
+      "evolution": "measure→learn",
+      "state": "implemented"
+    },
+    {
+      "id": "self_repair",
+      "name": "Permanent Verification / Self-Repair Contract",
+      "surface": "docs/IMA_PERMANENT_VERIFICATION_AND_SELF_REPAIR_CONTRACT.md + CI",
+      "mode": "continuous_ci",
+      "evolution": "diagnose→patch_with_gates→verify",
+      "state": "contract_plus_automation"
+    },
+    {
+      "id": "time_space",
+      "name": "Time & Space Intelligence",
+      "surface": "canonical vision + docs/research + opportunity architecture",
+      "mode": "research_capability",
+      "evolution": "research→test→promote",
+      "state": "implemented_as_research_contract"
+    },
+    {
+      "id": "culture",
+      "name": "Human Culture / Cultural Intelligence",
+      "surface": "core/human_culture.py + charter/tests",
+      "mode": "runtime_policy",
+      "evolution": "regression+evidence",
+      "state": "implemented"
+    },
+    {
+      "id": "intergenerational_memory",
+      "name": "Intergenerational Memory & Preservation",
+      "surface": "docs charter + preservation runtime",
+      "mode": "preservation",
+      "evolution": "provenance+correction",
+      "state": "implemented_contract"
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection & Gap Closure",
+      "surface": "docs/IMA_REFLECTION_AND_GAP_CLOSURE.md + schema",
+      "mode": "analysis_protocol",
+      "evolution": "compare→explain_gap→verify_closure",
+      "state": "implemented_contract"
+    },
+    {
+      "id": "forward_care",
+      "name": "Forward Care / Cooperation / Universal Shoulder",
+      "surface": "docs/IMA_FORWARD_CARE_COOPERATION_AND_UNIVERSAL_SHOULDER_CHARTER.md",
+      "mode": "planning_protocol",
+      "evolution": "forecast→compare→prepare",
+      "state": "implemented_contract"
+    },
+    {
+      "id": "attention",
+      "name": "Global Attention / Relevance / Adaptation",
+      "surface": "docs/IMA_GLOBAL_ATTENTION_RELEVANCE_ADAPTATION_AND_BENEVOLENT_GROWTH_CHARTER.md",
+      "mode": "continuous_attention_policy",
+      "evolution": "observe→prioritize→adapt→verify",
+      "state": "implemented_contract"
+    },
+    {
+      "id": "creator_questions",
+      "name": "Creator Questions / Human Path",
+      "surface": "docs/IMA_CREATOR_QUESTIONS_AND_HUMAN_PATH_CHARTER.md",
+      "mode": "user_inquiry",
+      "evolution": "reflection+revision",
+      "state": "implemented_contract"
+    },
+    {
+      "id": "inner_song",
+      "name": "Inner Song / Human Voice",
+      "surface": "docs/IMA_INNER_SONG_AND_HUMAN_VOICE_CHARTER.md",
+      "mode": "user_reflection",
+      "evolution": "reflection+creation",
+      "state": "implemented_contract"
+    },
+    {
+      "id": "social_physics",
+      "name": "Social Physics Research Framework",
+      "surface": "docs/IMA_SOCIAL_PHYSICS_UNIFIED_LAW.md + research protocol",
+      "mode": "research_only",
+      "evolution": "falsification+replication",
+      "state": "research_hypothesis_not_law"
+    },
+    {
+      "id": "observer_relative",
+      "name": "Observer-Relative Multi-Level Methodology",
+      "surface": "docs/IMA_OBSERVER_RELATIVE_MULTI_LEVEL_METHODOLOGY.md + research protocol",
+      "mode": "research_method",
+      "evolution": "falsification+replication",
+      "state": "research_method"
+    },
+    {
+      "id": "economic_sustainability",
+      "name": "Economic Sustainability / Funding",
+      "surface": "IMA_REVENUE_EVIDENCE + funding/support UI/docs",
+      "mode": "human_authorized",
+      "evolution": "evidence+measurement",
+      "state": "implemented_boundary"
+    }
+  ]
+}
