@@ -25,6 +25,7 @@ const pathIntelligence = require("./IMA_PATH_INTELLIGENCE");
 const prPathRegistry = require("../../../core/PR_PATH_INTEGRATION_REGISTRY.json");
 const roleContext = require("./IMA_ROLE_CONTEXT");
 const standards = require("./IMA_STANDARDS");
+const mechanismRegistry = require("../../../core/IMA_MECHANISM_REGISTRY.json");
 
 const runtime = {
     boot() {
@@ -33,6 +34,8 @@ const runtime = {
         state.set("status", health.healthy ? "ONLINE" : "DEGRADED");
         state.set("role_context", roleContext.status());
         state.set("runtime", "CANONICAL");
+        state.set("mechanism_registry", { status: mechanismRegistry.status, count: mechanismRegistry.mechanisms.length, parallel_evolution: true });
+        events.emit("MECHANISM_REGISTRY_READY", { status: mechanismRegistry.status, count: mechanismRegistry.mechanisms.length });
         state.set("last_boot", Date.now());
         state.set("health", health);
         state.set("relational_care", relationalCare.contract());
@@ -112,7 +115,8 @@ const runtime = {
                 healthy_empowerment: empowerment,
                 continuous_betterment: betterment,
                 universal_standards: standards.status(),
-                universal_invention: universalInvention.universalPlan()
+                universal_invention: universalInvention.universalPlan(),
+                mechanism_registry: { status: mechanismRegistry.status, count: mechanismRegistry.mechanisms.length, parallel_evolution: true }
             },
             policy: {
                 safe_actions: policy.SAFE_ACTIONS,
