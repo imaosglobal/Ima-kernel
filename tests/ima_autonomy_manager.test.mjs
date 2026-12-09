@@ -1,0 +1,13 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const file = fs.readFileSync("scripts/ima-autonomy-manager.mjs", "utf8");
+assert.match(file, /AUTONOMY_CYCLE_OK/);
+assert.match(file, /IMA_AUTONOMY_SPEND_LIMIT/);
+assert.match(file, /No approved social automation endpoint/);
+assert.match(file, /No approved PR automation endpoint/);
+assert.match(file, /No approved finance automation endpoint/);
+assert.match(file, /live-site/);
+assert.match(file, /canonical-api/);
+assert.match(file, /action-core/);
+assert.match(file, /browserglass/);
+console.log("IMA_AUTONOMY_MANAGER_CONTRACT=PASS");
