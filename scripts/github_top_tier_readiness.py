@@ -27,18 +27,20 @@ def api(path):
 
 def path_exists(path):
     d=api("/repos/imaosglobal/Ima-kernel/contents/"+path)
+    if isinstance(d,dict) and "_error" in d: return None
     return bool(isinstance(d,dict) and d.get("type") in {"file","dir"})
 
 def readme():
     d=api("/repos/imaosglobal/Ima-kernel/readme")
-    if not isinstance(d,dict) or "content" not in d: return ""
+    if isinstance(d,dict) and "_error" in d: return None
+    if not isinstance(d,dict) or "content" not in d: return None
     import base64
     return base64.b64decode(d["content"]).decode("utf-8","replace")
 
 def main():
     r=api("/repos/imaosglobal/Ima-kernel")
     if "_error" in r: raise SystemExit("GitHub API unavailable: "+r["_error"])
-    rm=readme().lower()
+    rm=(readme() or "").lower()
     releases=api("/repos/imaosglobal/Ima-kernel/releases?per_page=5")
     checks={
       "public_repository": not r.get("private",True),
@@ -69,7 +71,8 @@ def main():
       "release_exists":8,"automated_ecosystem_learning":7,"automated_tests":7
     }
     score=round(100*sum(weights[k] for k,v in checks.items() if v)/sum(weights.values()),1)
-    gaps=[k for k,v in checks.items() if not v]
+    gaps=[k for k,v in checks.items() if v is False]
+    unknown_checks=[k for k,v in checks.items() if v is None]
     payload={
       "schema":"IMA-GITHUB-TOP-TIER-READINESS-1.0",
       "timestamp":datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
@@ -82,7 +85,7 @@ def main():
         "topics":r.get("topics") or []
       },
       "checks":checks,"weights":weights,"gaps":gaps,
-      "unknowns":["traffic views/clones/referrers may require privileged repository access","rank cannot be inferred from repository configuration alone"],
+      "unknowns":["traffic views/clones/referrers may require privileged repository access","rank cannot be inferred from repository configuration alone"] + [f"check could not be verified from GitHub API: {k}" for k in unknown_checks],
       "truth_rule":"This score measures readiness and controllable repository quality signals, not popularity, product quality, revenue or market rank."
     }
     OUT.parent.mkdir(parents=True,exist_ok=True)
@@ -91,6 +94,7 @@ def main():
     print("IMA_GITHUB_TOP_TIER_SCORE=",score)
     print("IMA_GITHUB_GAPS=",len(gaps))
     if gaps: print("IMA_GITHUB_GAP_KEYS="+",".join(gaps))
+    if unknown_checks: print("IMA_GITHUB_UNKNOWN_KEYS="+",".join(unknown_checks))
 
 if __name__=="__main__":
     main()
