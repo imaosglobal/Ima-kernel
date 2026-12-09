@@ -12,6 +12,7 @@ from pathlib import Path
 import json,time,requests
 from core.conversation_router import route
 from learning.timeline_guard import ingress as timeline_ingress
+from core import gemini_image_runtime
 print('BOOT: before ima_master_runtime', flush=True)
 import ima_master_runtime
 print('BOOT: after ima_master_runtime', flush=True)
@@ -225,6 +226,12 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path=="/revenue/status":
             self.send_json(revenue_status())
 
+        elif self.path=="/image/status":
+            try:
+                self.send_json(gemini_image_runtime.status())
+            except Exception as e:
+                self.send_json({"provider":"google-gemini","capability":"image-generation-and-editing","status":"UNAVAILABLE","error":str(e)})
+
         elif self.path=="/intelligence/status":
             if universal_intelligence_route is not None:
                 try:
@@ -268,6 +275,22 @@ class Handler(BaseHTTPRequestHandler):
 
             if self.path == "/browser/session":
                 result=create_live_browser_session(self.user_id())
+                self.send_json(result)
+                return
+
+            if self.path == "/image/generate":
+                size = int(self.headers.get("Content-Length",0))
+                raw = self.rfile.read(size)
+                data = json.loads(raw)
+                result = gemini_image_runtime.generate(
+                    prompt=data.get("prompt") or data.get("message") or "",
+                    images=data.get("images") or [],
+                    model=data.get("model"),
+                    previous_interaction_id=data.get("previous_interaction_id"),
+                    image_size=data.get("image_size"),
+                    aspect_ratio=data.get("aspect_ratio"),
+                    google_search=bool(data.get("google_search", False)),
+                )
                 self.send_json(result)
                 return
 
