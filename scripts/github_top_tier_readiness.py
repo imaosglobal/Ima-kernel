@@ -3,6 +3,8 @@
 
 Measures controllable repository/product signals. It never fabricates rank,
 traffic, users or popularity. Missing privileged metrics remain unknown.
+The canonical readiness workflow persists fresh evidence; generated artifacts
+must not be hand-edited to manufacture verification.
 """
 from __future__ import annotations
 import json, os, re
