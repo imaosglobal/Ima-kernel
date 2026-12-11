@@ -1,0 +1,15 @@
+{
+  "schema":"IMA-CANONICAL-SYSTEM-INTEGRATION-1.0",
+  "status":"CANONICAL",
+  "rule":"No parallel IMA brains. Existing, current and future modules remain discoverable through one canonical integration map; runtime intelligence uses the global operating system and the Universal Intelligence Gateway.",
+  "runtime_core":[".ima/intelligence/universal_intelligence_gateway.py",".ima/intelligence/global_operating_knowledge.py",".ima/intelligence/IMA_GLOBAL_OPERATING_SYSTEM.json"],
+  "growth_and_market":[".ima/growth/GLOBAL_GROWTH_STATE.json",".ima/growth/UNIVERSAL_INNOVATION_GROWTH_PLAYBOOK.json",".ima/IMA_MARKET_ENTRY.json","docs/IMA_SELF_MARKETING_AND_GROWTH_ENGINE.md","docs/IMA_PUBLIC_USER_GROWTH_PROTOCOL.md","docs/IMA_GLOBAL_USER_GROWTH.md"],
+  "competitive_learning":[".ima/intelligence/COMPETITIVE_CAPABILITY_OBSERVATORY.json","tools/ima-competitive-observatory.py","core/competitive_intelligence.py","learning/competitive_advantage_engine.py","founder/executive_ai/competitive_intelligence/strategy_engine.py"],
+  "product_and_action":["core/AGENT_CAPABILITY_REGISTRY.json","docs/IMA_CAPABILITY_REGISTRY.json","docs/IMA_UNIVERSAL_ACTION_CORE_PRODUCT.md","docs/IMA_UNIVERSAL_ACTION_BRIDGE.md","product/gateway/product_gateway.py"],
+  "interoperability_and_live":["docs/IMA_UNIVERSAL_INTEROPERABILITY_PROTOCOL.md","docs/IMA_UNIVERSAL_INTEROPERABILITY_AND_SAFETY_CHARTER.md","docs/LIVE_001_HOST_INDEPENDENT_BIDIRECTIONAL_ARCHITECTURE.md",".ima/timeline/components/interop.jsonl",".ima/timeline/components/live_001.jsonl"],
+  "identity_and_public_product":["product/identity/identity_registry.json","docs/IMA_PRODUCT_IDENTITY_AND_UNIVERSAL_DEVICE_VISION.md","kernel/PRODUCT_SOURCE_OF_TRUTH.txt","ima_product/PRODUCT_LAYER_MANIFEST.json"],
+  "support_and_accessibility":["SUPPORT.md","ima-ui/public/support.html"],
+  "deployment_and_observability":["product/deployment/deployment_registry.json","product/monitoring/monitoring_plan.md","ima_product/monitoring/MONITORING_PLAN.md",".github/workflows/ima-production.yml"],
+  "integration_contract":["new capability -> register -> connect to canonical gateway/core -> test -> verify runtime -> measure -> learn -> update registry"],
+  "future_module_rule":"A new module is not canonical merely because it exists. It must be registered, connected to the canonical gateway/core or explicitly marked as research/archive, and pass regression verification before becoming active."
+}
