@@ -1,0 +1,32 @@
+name: IMA Frontier Runtime Benchmark
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    paths:
+      - "benchmarks/ima_frontier_runtime.py"
+      - "docs/IMA_FRONTIER_CAPABILITY_BENCHMARK.md"
+      - ".github/workflows/ima-frontier-runtime.yml"
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      IMA_BENCHMARK_URL: ${{ secrets.IMA_BENCHMARK_URL }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      IMA_BENCHMARK_OPENAI_MODEL: ${{ vars.IMA_BENCHMARK_OPENAI_MODEL }}
+      IMA_BENCHMARK_ANTHROPIC_MODEL: ${{ vars.IMA_BENCHMARK_ANTHROPIC_MODEL }}
+      IMA_BENCHMARK_GEMINI_MODEL: ${{ vars.IMA_BENCHMARK_GEMINI_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run frontier runtime benchmark
+        run: python3 benchmarks/ima_frontier_runtime.py
+      - name: Upload evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ima-frontier-runtime
+          path: artifacts/frontier/
