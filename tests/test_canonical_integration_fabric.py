@@ -31,3 +31,9 @@ def test_provider_question_preserves_provider_independence():
 def test_unknown_availability_is_not_claimed():
     prompt = module.integration_knowledge_prompt("Can IMA use a future device?")
     assert "never imply an unavailable integration is active" in prompt
+
+
+def test_fabric_defines_core_modalities():
+    fabric = module.load_integration_fabric()
+    modalities = set(fabric["modalities"])
+    assert {"text","voice_input_output","image_input_generation_editing","camera","microphone","browser","files","future"} <= modalities
