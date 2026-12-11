@@ -4,6 +4,11 @@ import hashlib, json, os, time
 from pathlib import Path
 from typing import Any
 
+try:
+    from .global_operating_knowledge import global_knowledge_prompt
+except ImportError:
+    from global_operating_knowledge import global_knowledge_prompt
+
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / ".ima" / "intelligence" / "PROVIDER_REGISTRY.json"
 LEDGER = ROOT / ".ima" / "intelligence" / "INTELLIGENCE_EVIDENCE.jsonl"
@@ -79,14 +84,14 @@ def _sync_targets(ordered, cross_check=False, high_impact=False):
     return targets
 
 def _ima_prompt(question):
-    return IMA_SYSTEM_IDENTITY + "\n\nUSER REQUEST:\n" + question
+    return IMA_SYSTEM_IDENTITY + global_knowledge_prompt(question) + "\n\nUSER REQUEST:\n" + question
 
 def _synthesis_prompt(question, results):
     evidence = "\n\n".join(
         "PROVIDER " + str(r.get("provider")) + ":\n" + str(r.get("response") or "")
         for r in results if r.get("status") == "OK"
     )
-    return IMA_SYSTEM_IDENTITY + """
+    return IMA_SYSTEM_IDENTITY + global_knowledge_prompt(question) + """
 You are now the synthesis layer of IMA.
 Compare the provider contributions below. Do not simply copy one.
 Resolve contradictions where possible, preserve uncertainty where not.
