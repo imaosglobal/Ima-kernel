@@ -92,3 +92,5 @@ def main():
     print(json.dumps(summary,indent=2,ensure_ascii=False))
 
 if __name__=="__main__":main()
+
+# Runtime benchmark trigger: evidence-first, UNKNOWN is not zero.
