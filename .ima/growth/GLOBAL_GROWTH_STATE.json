@@ -52,5 +52,11 @@
     "ko",
     "zh"
   ],
-  "truth_rule": "Unknown metrics remain UNKNOWN; no synthetic users, ratings or reviews."
+  "truth_rule": "Unknown metrics remain UNKNOWN; no synthetic users, ratings or reviews.",
+  "canonical_operating_system": ".ima/intelligence/IMA_GLOBAL_OPERATING_SYSTEM.json",
+  "canonical_integration_registry": ".ima/intelligence/IMA_CANONICAL_SYSTEM_INTEGRATION.json",
+  "runtime_answer_integration": ".ima/intelligence/global_operating_knowledge.py",
+  "competitive_observatory": ".ima/intelligence/COMPETITIVE_CAPABILITY_OBSERVATORY.json",
+  "last_reconciled": "2026-12-11",
+  "reconciliation_note": "Existing growth state remains the source of measured growth status; the canonical global operating system now supplies answer-time operational principles and connects growth, brand, support, globalization, trust, accessibility and competitive learning."
 }
