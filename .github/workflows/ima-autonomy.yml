@@ -22,3 +22,18 @@ jobs:
           cache: npm
       - run: npm install
       - run: npm run ima:autonomy
+      - name: Run frontier runtime benchmark
+        env:
+          IMA_BENCHMARK_URL: ${{ secrets.IMA_BENCHMARK_URL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IMA_BENCHMARK_OPENAI_MODEL: ${{ vars.IMA_BENCHMARK_OPENAI_MODEL }}
+          IMA_BENCHMARK_ANTHROPIC_MODEL: ${{ vars.IMA_BENCHMARK_ANTHROPIC_MODEL }}
+          IMA_BENCHMARK_GEMINI_MODEL: ${{ vars.IMA_BENCHMARK_GEMINI_MODEL }}
+        run: python3 benchmarks/ima_frontier_runtime.py
+      - name: Upload frontier benchmark evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ima-frontier-runtime-${{ github.run_id }}
+          path: artifacts/frontier/
