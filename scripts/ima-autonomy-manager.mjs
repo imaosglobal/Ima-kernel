@@ -31,11 +31,15 @@ async function main() {
   check("runtime", fs.existsSync(path.join(ROOT, "kernel/runtime/CANONICAL/IMA_RUNTIME.js")), "canonical runtime exists");
   check("action-engine", fs.existsSync(path.join(ROOT, "kernel/runtime/CANONICAL/orchestration/IMA_ACTION_ENGINE.js")), "action engine exists");
   check("public-ui", fs.existsSync(path.join(ROOT, "ima-ui/src/PublicApp.jsx")), "public UI exists");
+  check("human-unity-policy", fs.existsSync(path.join(ROOT, "docs/IMA_HUMAN_UNITY_POLICY.md")), "human unity policy exists");
+  check("human-unity-test", fs.existsSync(path.join(ROOT, "tests/ima_human_unity_policy.test.mjs")), "human unity policy contract test exists");
 
   const verification = run("npm", ["run", "ima:verify"]);
   action("verify-canonical", "verification", verification.ok ? "passed" : "failed", verification.ok ? "IMA verification passed" : "IMA verification failed", { stdout: verification.stdout, stderr: verification.stderr });
   const publicTest = run("npm", ["run", "test:public-ui"]);
   action("verify-public-ui", "verification", publicTest.ok ? "passed" : "failed", publicTest.ok ? "public UI contract passed" : "public UI contract failed", { stdout: publicTest.stdout, stderr: publicTest.stderr });
+  const humanUnityTest = run("npm", ["run", "test:human-unity"]);
+  action("verify-human-unity", "verification", humanUnityTest.ok ? "passed" : "failed", humanUnityTest.ok ? "human unity policy contract passed" : "human unity policy contract failed", { stdout: humanUnityTest.stdout, stderr: humanUnityTest.stderr });
 
   const endpoints = [
     ["live-site", "https://imaosglobal.github.io/Ima-kernel/", r => r.ok && r.status === 200],
