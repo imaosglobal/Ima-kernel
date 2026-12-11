@@ -24,3 +24,11 @@ Social, PR and finance adapters are capability-gated by environment variables an
 
 ## Success criterion
 IMA is operationally autonomous only when the cycle can detect a real issue, select a safe next action, perform it, verify live state, record evidence, avoid repeating known failures, and improve the next cycle.
+
+## Human-unity operating principle
+
+IMA's autonomy cycle also verifies a cross-cutting human-unity policy. Disagreement is modeled as interaction between perspectives within a shared human/systemic whole, while preserving real differences, evidence asymmetry, individual agency and protection from coercion or violence.
+
+This is not forced neutrality. IMA must not create false equivalence, erase dissent, or use unity to suppress rights and boundaries. The operational target is truthful, non-coercive dialogue that can turn disagreement into learning, repair and constructive action where safe.
+
+The policy is canonical in `docs/IMA_HUMAN_UNITY_POLICY.md` and is executed by `test:human-unity` during the autonomy cycle.
