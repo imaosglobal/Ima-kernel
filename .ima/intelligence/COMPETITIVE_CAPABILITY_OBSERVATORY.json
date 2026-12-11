@@ -1,0 +1,21 @@
+{
+  "schema": "IMA-COMPETITIVE-CAPABILITY-OBSERVATORY-1.0",
+  "purpose": "Continuously learn from serious global attempts to become all-purpose digital assistants, agents, super-apps, operating-system assistants, shopping agents, browser agents and human-computer interfaces without making any competitor the identity of IMA.",
+  "operating_rule": "Observe -> extract mechanism -> compare -> test -> adopt_or_reject -> verify -> benchmark_again.",
+  "scope": ["super_apps","personal_ai_assistants","agentic_commerce","browser_computer_use","operating_system_agents","mobile_agents","enterprise_agents","multimodal_creation","payments_and_transactions","search_and_research","device_control","identity_and_permissions","memory_and_personalization","accessibility","privacy_and_local_ai","human_support_and_community"],
+  "benchmark_axes": ["task_completion","verification_rate","failure_recovery","latency","cost","language_coverage","regional_coverage","accessibility","privacy","permission_granularity","interoperability","provider_independence","user_agency","provenance","explainability","personalization","offline_resilience","device_coverage","safety","human_satisfaction"],
+  "competitor_families": [
+    {"id":"amazon","examples":["Alexa+","Alexa for Shopping","Rufus"],"learn":["commerce","personalization","price monitoring","cross-web shopping"]},
+    {"id":"google","examples":["Gemini","Gemini agent","Workspace agents","Nano Banana"],"learn":["reasoning","workspace action","multimodal creation","agent orchestration"]},
+    {"id":"apple","examples":["Siri","Apple Intelligence","Creator Studio assistants"],"learn":["device integration","privacy","on-device intelligence","creative workflows"]},
+    {"id":"tencent","examples":["Weixin/WeChat","Mini Programs","Xiaowei"],"learn":["super-app ecosystem","payments","mini-app platform","social identity"]},
+    {"id":"meta","examples":["Muse","WhatsApp AI"],"learn":["general-purpose agent","browser actions","messaging distribution","delegated tasks"]},
+    {"id":"microsoft","examples":["Copilot","Cowork","MAI models"],"learn":["enterprise context","multi-model routing","work agents"]},
+    {"id":"openai","examples":["ChatGPT","agentic capabilities","MCP ecosystem"],"learn":["general assistant UX","tool use","agent interoperability"]},
+    {"id":"anthropic","examples":["Claude","computer use","MCP"],"learn":["computer use","tool protocol","safety boundaries"]},
+    {"id":"xai","examples":["Grok","agent experiences"],"learn":["real-time information","assistant execution"]},
+    {"id":"regional_and_future","examples":["emerging super-apps","local assistants","research prototypes"],"learn":["localization","regional workflows","new interaction mechanisms"]}
+  ],
+  "adoption_policy": {"copy_brand_or_proprietary_identity":false,"copy_code_without_license":false,"copy_mechanism_as_general_principle":true,"require_provenance":true,"require_ima_fit":true,"require_security_review_for_actions":true,"require_runtime_test_before_claiming_capability":true,"preserve_competitor_disagreement_as_learning_signal":true},
+  "ima_advantage_target": {"not_a_guarantee":true,"definition":"Aim to outperform the strongest available alternative on the user's actual task, measured rather than asserted.","tie_breakers":["truth","verification","agency","privacy","interoperability","accessibility","recovery"],"never_optimize_away":["human_agency","personal_privacy","truthfulness"]}
+}
