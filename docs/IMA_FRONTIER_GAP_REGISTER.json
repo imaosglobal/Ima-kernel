@@ -3,19 +3,104 @@
   "status": "active",
   "last_updated": "2026-12-11",
   "rule": "unknown_is_not_zero",
-  "priority_order": ["user_impact","frontier_gap","strategic_leverage","feasibility","verification_cost"],
+  "priority_order": [
+    "user_impact",
+    "frontier_gap",
+    "strategic_leverage",
+    "feasibility",
+    "verification_cost"
+  ],
   "gaps": [
-    {"id":"FRONTIER-001","area":"general_reasoning","ima_status":"UNKNOWN","priority":"P0","action":"Create reproducible reasoning benchmark harness and establish baseline."},
-    {"id":"FRONTIER-002","area":"coding","ima_status":"UNKNOWN","priority":"P0","action":"Run independent coding benchmark suite and repository-level task evaluation."},
-    {"id":"FRONTIER-003","area":"agents_and_tools","ima_status":"UNKNOWN","priority":"P0","action":"Benchmark multi-step tool use, recovery, verification and long-horizon execution."},
-    {"id":"FRONTIER-004","area":"computer_use","ima_status":"UNKNOWN","priority":"P0","action":"Make LIVE-001 a measured capability with mobile/browser runtime tests."},
-    {"id":"FRONTIER-005","area":"multimodal","ima_status":"UNKNOWN","priority":"P0","action":"Benchmark image understanding/generation and cross-modal reasoning."},
-    {"id":"FRONTIER-006","area":"long_context","ima_status":"UNKNOWN","priority":"P1","action":"Benchmark retrieval, synthesis and reasoning across very long contexts."},
-    {"id":"FRONTIER-007","area":"research","ima_status":"UNKNOWN","priority":"P0","action":"Benchmark source-grounded research, citation accuracy and uncertainty handling."},
-    {"id":"FRONTIER-008","area":"memory_continuity","ima_status":"UNKNOWN","priority":"P0","action":"Benchmark consented continuity, provenance, correction and cross-interface persistence."},
-    {"id":"FRONTIER-009","area":"human_understanding","ima_status":"UNKNOWN","priority":"P0","action":"Build IMA-specific human-agency, empathy-with-truth and conflict-resolution evaluation."},
-    {"id":"FRONTIER-010","area":"cross_model_orchestration","ima_status":"UNKNOWN","priority":"P0","action":"Implement evidence-based model routing, ensemble and disagreement-resolution layer."},
-    {"id":"FRONTIER-011","area":"self_improvement","ima_status":"PARTIAL","priority":"P0","action":"Connect the autonomous cycle to measurable frontier gaps rather than documentation-only readiness."},
-    {"id":"FRONTIER-012","area":"efficiency","ima_status":"UNKNOWN","priority":"P1","action":"Measure quality/latency/cost per solved task across model-routing strategies."}
-  ]
+    {
+      "id": "FRONTIER-001",
+      "area": "general_reasoning",
+      "ima_status": "UNKNOWN",
+      "priority": "P0",
+      "action": "Create reproducible reasoning benchmark harness and establish baseline."
+    },
+    {
+      "id": "FRONTIER-002",
+      "area": "coding",
+      "ima_status": "UNKNOWN",
+      "priority": "P0",
+      "action": "Run independent coding benchmark suite and repository-level task evaluation."
+    },
+    {
+      "id": "FRONTIER-003",
+      "area": "agents_and_tools",
+      "ima_status": "UNKNOWN",
+      "priority": "P0",
+      "action": "Benchmark multi-step tool use, recovery, verification and long-horizon execution."
+    },
+    {
+      "id": "FRONTIER-004",
+      "area": "computer_use",
+      "ima_status": "UNKNOWN",
+      "priority": "P0",
+      "action": "Make LIVE-001 a measured capability with mobile/browser runtime tests."
+    },
+    {
+      "id": "FRONTIER-005",
+      "area": "multimodal",
+      "ima_status": "UNKNOWN",
+      "priority": "P0",
+      "action": "Benchmark image understanding/generation and cross-modal reasoning."
+    },
+    {
+      "id": "FRONTIER-006",
+      "area": "long_context",
+      "ima_status": "UNKNOWN",
+      "priority": "P1",
+      "action": "Benchmark retrieval, synthesis and reasoning across very long contexts."
+    },
+    {
+      "id": "FRONTIER-007",
+      "area": "research",
+      "ima_status": "UNKNOWN",
+      "priority": "P0",
+      "action": "Benchmark source-grounded research, citation accuracy and uncertainty handling."
+    },
+    {
+      "id": "FRONTIER-008",
+      "area": "memory_continuity",
+      "ima_status": "UNKNOWN",
+      "priority": "P0",
+      "action": "Benchmark consented continuity, provenance, correction and cross-interface persistence."
+    },
+    {
+      "id": "FRONTIER-009",
+      "area": "human_understanding",
+      "ima_status": "UNKNOWN",
+      "priority": "P0",
+      "action": "Build IMA-specific human-agency, empathy-with-truth and conflict-resolution evaluation."
+    },
+    {
+      "id": "FRONTIER-010",
+      "area": "cross_model_orchestration",
+      "ima_status": "UNKNOWN",
+      "priority": "P0",
+      "action": "Implement evidence-based model routing, ensemble and disagreement-resolution layer."
+    },
+    {
+      "id": "FRONTIER-011",
+      "area": "self_improvement",
+      "ima_status": "PARTIAL",
+      "priority": "P0",
+      "action": "Connect the autonomous cycle to measurable frontier gaps rather than documentation-only readiness."
+    },
+    {
+      "id": "FRONTIER-012",
+      "area": "efficiency",
+      "ima_status": "UNKNOWN",
+      "priority": "P1",
+      "action": "Measure quality/latency/cost per solved task across model-routing strategies."
+    }
+  ],
+  "last_runtime_harness": {
+    "status": "IMPLEMENTED_NOT_YET_EXECUTED_IN_REPO_RUNTIME",
+    "runner": "benchmarks/ima_frontier_runtime.py",
+    "workflow": ".github/workflows/ima-frontier-runtime.yml",
+    "integrated_into_autonomy": ".github/workflows/ima-autonomy.yml",
+    "truth_rule": "No IMA score is inferred until a live benchmark run produces evidence."
+  }
 }
