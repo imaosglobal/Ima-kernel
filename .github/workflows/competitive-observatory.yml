@@ -1,0 +1,19 @@
+name: IMA Competitive Observatory Tests
+on:
+  push:
+    paths:
+      - "tools/ima-competitive-observatory.py"
+      - "tests/test_competitive_observatory.py"
+      - ".ima/intelligence/COMPETITIVE_CAPABILITY_OBSERVATORY.json"
+      - "docs/IMA_COMPETITIVE_CAPABILITY_OBSERVATORY.md"
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pytest -q tests/test_competitive_observatory.py
+      - run: python tools/ima-competitive-observatory.py
