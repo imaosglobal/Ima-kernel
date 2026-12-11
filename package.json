@@ -48,7 +48,8 @@
     "test:profitability": "node tests/profitability_guard.test.mjs",
     "timeline:reconcile": "python3 scripts/reconcile-git-timeline.py --commit HEAD",
     "test:standards": "node tests/ima_standards_protocol.test.cjs",
-    "ima:autonomy": "node scripts/ima-autonomy-manager.mjs"
+    "ima:autonomy": "node scripts/ima-autonomy-manager.mjs",
+    "test:human-unity": "node tests/ima_human_unity_policy.test.mjs"
   },
   "repository": {
     "type": "git",
