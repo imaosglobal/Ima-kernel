@@ -55,7 +55,8 @@ def ask(prompt):
         return "[gemini connector: no API key]"
 
     model = _resolve_model(api_key)
-    response = urllib.request.urlopen(
+    try:
+        response = urllib.request.urlopen(
         urllib.request.Request(
             f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
             data=json.dumps({
@@ -69,8 +70,11 @@ def ask(prompt):
         ),
         timeout=60,
     )
-    data = json.loads(response.read().decode("utf-8"))
-    try:
-        return data["candidates"][0]["content"]["parts"][0]["text"]
-    except (KeyError, IndexError):
-        return f"[gemini error: {data}]"
+        data = json.loads(response.read().decode("utf-8"))
+        try:
+            return data["candidates"][0]["content"]["parts"][0]["text"]
+        except (KeyError, IndexError):
+            return f"[gemini error: {data}]"
+    except Exception as exc:
+        code = getattr(exc, "code", None)
+        return "[gemini error: " + type(exc).__name__ + (":" + str(code) if code else "") + "]"
