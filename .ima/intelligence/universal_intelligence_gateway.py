@@ -158,7 +158,7 @@ def route(question, *, preferred=None, cross_check=False, private=True, high_imp
             except Exception:
                 continue
     automatic_cross_check = _needs_quality_cross_check(question)
-record={"timestamp":_now(),"question_hash":_hash(question),"provider_results":[{k:v for k,v in r.items() if k!="response"} for r in results],"cross_check":bool(cross_check or high_impact or automatic_cross_check),"automatic_cross_check":automatic_cross_check,"targets":[r.get("provider") for r in results],"private_scope":private,"truth_state":"REPORTED_MODEL_OUTPUT","verification_required":True}
+    record={"timestamp":_now(),"question_hash":_hash(question),"provider_results":[{k:v for k,v in r.items() if k!="response"} for r in results],"cross_check":bool(cross_check or high_impact or automatic_cross_check),"automatic_cross_check":automatic_cross_check,"targets":[r.get("provider") for r in results],"private_scope":private,"truth_state":"REPORTED_MODEL_OUTPUT","verification_required":True}
     LEDGER.parent.mkdir(parents=True,exist_ok=True)
     with LEDGER.open("a",encoding="utf-8") as fh: fh.write(json.dumps(record,ensure_ascii=False)+"\n")
     if selected:
