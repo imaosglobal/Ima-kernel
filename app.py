@@ -781,6 +781,8 @@ def chat():
                 "connections": result.get("connections", {}),
                 "personalization": personalization,
                 "always_answer_policy": True,
+                "intelligence_gateway": result.get("intelligence_gateway"),
+                "quality_orchestration": (result.get("intelligence_gateway") or {}).get("quality_orchestration", {}),
             },
             "safety": {
                 "screened": True,
