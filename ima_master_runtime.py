@@ -220,7 +220,7 @@ class IMAMaster:
         # Conversation management is an IMA responsibility: resolve explicit
         # references to recent turns before delegating general reasoning.
         recent_user_turns = [str(x.get("text") or "").strip() for x in conversation if str(x.get("role") or "").lower() == "user" and str(x.get("text") or "").strip()]
-        continuity_terms = ("מה אמרתי", "מה אמרתי קודם", "אמרתי קודם", "שאמרתי קודם", "זוכר מה", "זוכרת מה", "קודם", "לפני זה", "what did i say", "earlier", "before")
+        continuity_terms = ("מה אמרתי", "מה אמרתי קודם", "אמרתי קודם", "שאמרתי קודם", "זוכר מה", "זוכרת מה", "מה שביקשתי", "שביקשתי", "קודם", "לפני זה", "what did i say", "earlier", "before")
         if recent_user_turns and any(term in message.casefold() for term in continuity_terms):
             prior = recent_user_turns[-1]
             if prior.casefold() != message.casefold():
