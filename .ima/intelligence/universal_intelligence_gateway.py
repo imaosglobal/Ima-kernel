@@ -49,7 +49,7 @@ context, permissions, provenance, verification, orchestration and learning loop.
 reasoning/content contribution to IMA. Preserve user agency. Separate facts, inference, hypothesis
 and unknowns. Never invent completion, evidence, permissions or outcomes."""
 
-def _ask(provider,prompt):
+def _ask(provider,prompt, *, persistent=False):
     if provider=="gemini":
         from connectors.llm import gemini
         return gemini.ask(prompt)
@@ -58,7 +58,7 @@ def _ask(provider,prompt):
         return anthropic.ask(prompt)
     if provider=="openai":
         from connectors.llm import openai
-        return openai.ask(prompt)
+        return openai.ask(prompt, persistent=persistent)
     if provider=="ollama":
         from connectors.llm import ollama
         return ollama.ask(prompt)
@@ -112,7 +112,7 @@ def route(question, *, preferred=None, cross_check=False, private=True, high_imp
     for provider in targets:
         started=_now()
         try:
-            response=_ask(provider,_ima_prompt(question))
+            response=_ask(provider,_ima_prompt(question), persistent=bool(high_impact))
             text=response.get("response","") if isinstance(response,dict) else str(response or "")
             results.append({"provider":provider,"status":"OK" if text and not text.startswith("[") else "DEGRADED","response":text,"latency_seconds":round(_now()-started,3)})
         except Exception as exc:
@@ -126,7 +126,7 @@ def route(question, *, preferred=None, cross_check=False, private=True, high_imp
             if synthesis_provider not in [r.get("provider") for r in good]:
                 continue
             try:
-                synthesis = _ask(synthesis_provider, _synthesis_prompt(question, good))
+                synthesis = _ask(synthesis_provider, _synthesis_prompt(question, good), persistent=bool(high_impact))
                 synthesis_text = synthesis.get("response","") if isinstance(synthesis,dict) else str(synthesis or "")
                 if synthesis_text.strip():
                     selected = {
