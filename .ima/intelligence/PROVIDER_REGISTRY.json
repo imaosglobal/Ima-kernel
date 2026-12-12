@@ -78,7 +78,10 @@
         "vision",
         "image",
         "tool_use",
-        "MCP"
+        "MCP",
+        "persistent_reasoning",
+        "native_audio",
+        "native_video"
       ],
       "interfaces": [
         "OpenAI API",
@@ -90,7 +93,9 @@
       ],
       "official_evidence": [
         "https://platform.openai.com/docs",
-        "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"
+        "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+        "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        "https://developers.openai.com/api/docs/guides/persistent-reasoning"
       ],
       "current_constraint": "ChatGPT custom MCP connections/full MCP are documented for Business and Enterprise/Edu on web; mobile custom MCP is not supported; Pro can connect custom MCP with read/fetch permissions.",
       "ima_status": "ADAPTER-READY",
@@ -104,7 +109,9 @@
         "Drive",
         "Maps",
         "Search"
-      ]
+      ],
+      "model_id_default": "gpt-6.3-astra",
+      "model_selection": "automatic_latest_stable_astra"
     },
     {
       "id": "anthropic",
