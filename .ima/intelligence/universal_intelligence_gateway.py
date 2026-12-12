@@ -77,8 +77,26 @@ def _always_sync_gemini():
     """Explicit user-authorized policy: include Google Gemini in every IMA intelligence cycle when configured."""
     return os.getenv("IMA_ALWAYS_SYNC_GEMINI") == "1"
 
-def _sync_targets(ordered, cross_check=False, high_impact=False):
-    targets = list(ordered if (cross_check or high_impact) else ordered[:1])
+def _needs_quality_cross_check(question):
+    """Escalate automatically when a second independent intelligence materially reduces risk."""
+    q = (question or "").casefold()
+    high_signal = (
+        "medical", "health", "diagnosis", "medication", "legal", "law", "contract",
+        "financial", "money", "investment", "security", "safety", "children",
+        "code", "production", "deploy", "architecture", "research", "scientific",
+        "evidence", "verify", "fact check", "בדוק", "אמת", "רפוא", "תרופה",
+        "משפט", "חוזה", "כסף", "השקעה", "אבטחה", "בטיחות", "ילד", "קוד",
+        "פרודקשן", "ארכיטקטורה", "מחקר", "ראיה", "אימות"
+    )
+    return any(term in q for term in high_signal) or len(q) > 900
+
+
+def _sync_targets(ordered, cross_check=False, high_impact=False, question=""):
+    # IMA uses one provider for ordinary low-risk turns, and automatically
+    # escalates to independent model comparison for higher-risk/complex work.
+    automatic_cross_check = _needs_quality_cross_check(question)
+    multi = cross_check or high_impact or automatic_cross_check
+    targets = list(ordered if multi else ordered[:1])
     if _always_sync_gemini() and "gemini" in ordered and "gemini" not in targets:
         targets.append("gemini")
     return targets
@@ -107,7 +125,7 @@ def route(question, *, preferred=None, cross_check=False, private=True, high_imp
         return {"status":"NO_AUTHORIZED_PROVIDER","response":"","providers":[],"reason":"No external intelligence provider is currently authorized."}
     if private and os.getenv("IMA_ALLOW_PRIVATE_EXTERNAL_INTELLIGENCE")!="1":
         cross_check=False
-    targets=_sync_targets(ordered, cross_check=cross_check, high_impact=high_impact)
+    targets=_sync_targets(ordered, cross_check=cross_check, high_impact=high_impact, question=question)
     results=[]
     for provider in targets:
         started=_now()
