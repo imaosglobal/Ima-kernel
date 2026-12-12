@@ -1,19 +1,75 @@
-
 import json
 import os
+import re
 import urllib.request
 
 API = "https://api.openai.com/v1/responses"
+MODELS_API = "https://api.openai.com/v1/models"
 
-def ask(prompt):
-    api_key = os.getenv("OPENAI_API_KEY")
+def _api_key():
+    return os.getenv("OPENAI_API_KEY")
+
+def _model_sort_key(model_id):
+    # Prefer the newest stable Astra generation without hard-coding tomorrow's ID.
+    nums = tuple(int(x) for x in re.findall(r"\d+", model_id))
+    return nums + (1 if "astra" in model_id.lower() else 0,)
+
+def _resolve_model(api_key):
+    configured = (os.getenv("OPENAI_MODEL") or "auto").strip()
+    if configured and configured.lower() not in {"auto", "latest", "latest-astra"}:
+        return configured
+
+    # IMA's automatic mode discovers the currently available Astra family.
+    try:
+        req = urllib.request.Request(
+            MODELS_API,
+            headers={"Authorization": "Bearer " + api_key, "Accept": "application/json"},
+            method="GET",
+        )
+        with urllib.request.urlopen(req, timeout=15) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        ids = [
+            str(item.get("id", ""))
+            for item in data.get("data", [])
+            if str(item.get("id", "")).lower().startswith("gpt-6")
+            and "astra" in str(item.get("id", "")).lower()
+        ]
+        if ids:
+            return sorted(set(ids), key=_model_sort_key, reverse=True)[0]
+    except Exception:
+        pass
+
+    # Current verified default as of the 2026-12-12 integration.
+    return "gpt-6.3-astra"
+
+def _persistent_requested():
+    mode = (os.getenv("IMA_OPENAI_PERSISTENT_MODE") or "auto").strip().lower()
+    return mode in {"1", "true", "yes", "on", "auto"}
+
+def ask(prompt, *, persistent=None):
+    api_key = _api_key()
     if not api_key:
         return "[openai connector: no API key]"
-    model = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+
+    model = _resolve_model(api_key)
     payload = {
         "model": model,
         "input": [{"role": "user", "content": prompt}],
     }
+
+    use_persistent = _persistent_requested() if persistent is None else bool(persistent)
+    if use_persistent:
+        # Persistent reasoning is beta and is intentionally opt-in at the connector
+        # boundary; IMA can request it for long-horizon/high-impact work.
+        payload["reasoning"] = {
+            "experimental": {
+                "persistent": {
+                    "deadline": "24h"
+                }
+            }
+        }
+        payload["tools"] = [{"type": "clock"}]
+
     req = urllib.request.Request(
         API,
         data=json.dumps(payload).encode("utf-8"),
@@ -25,7 +81,7 @@ def ask(prompt):
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=45) as response:
+        with urllib.request.urlopen(req, timeout=86400 if use_persistent else 45) as response:
             data = json.loads(response.read().decode("utf-8"))
         text = data.get("output_text")
         if text:
