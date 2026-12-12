@@ -94,4 +94,5 @@ def ask(prompt, *, persistent=None):
                     return content["text"]
         return "[openai error: empty response]"
     except Exception as exc:
-        return "[openai error: " + type(exc).__name__ + "]"
+        code = getattr(exc, "code", None)
+        return "[openai error: " + type(exc).__name__ + (":" + str(code) if code else "") + "]"
