@@ -27,22 +27,33 @@ def _resolve_model(api_key):
             data = json.loads(response.read().decode("utf-8"))
 
         candidates = []
+        preferred = {
+            "gemini-4-neon": 500,
+            "gemini-4-carbon": 490,
+            "gemini-4-hydrogen": 480,
+            "gemini-4-argon": 470,
+            "gemini-3.8-flash": 380,
+            "gemini-3.5-flash": 350,
+            "gemini-3.5-flash-lite": 340,
+        }
         for item in data.get("models", []):
             name = str(item.get("name", "")).split("/")[-1]
             methods = item.get("supportedGenerationMethods") or []
             if "generateContent" not in methods:
                 continue
-            if not re.match(r"^gemini-[0-9]+(?:\.[0-9]+)?-flash(?:-lite)?$", name):
+            low = name.lower()
+            if "preview" in low or any(x in low for x in ("-image", "-live", "-tts", "embedding", "veo")):
                 continue
-            if "preview" in name.lower():
+            if not re.match(r"^gemini-[0-9]+(?:\.[0-9]+)?-[a-z0-9-]+$", name):
                 continue
-            nums = tuple(int(x) for x in re.findall(r"\d+", name))
-            # Prefer full Flash over Flash-Lite when quality is the priority.
-            quality_bias = 1 if "-flash-lite" not in name else 0
-            candidates.append((nums, quality_bias, name))
+            score = preferred.get(low, 0)
+            if score <= 0:
+                nums = tuple(int(x) for x in re.findall(r"\d+", name))
+                score = 100 + (nums[0] if nums else 0) * 10 + (nums[1] if len(nums) > 1 else 0)
+            candidates.append((score, name))
 
         if candidates:
-            return sorted(candidates, reverse=True)[0][2]
+            return sorted(candidates, reverse=True)[0][1]
     except Exception:
         pass
 
