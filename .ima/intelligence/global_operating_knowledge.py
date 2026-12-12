@@ -2,7 +2,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any
-\ntry:\n    from .canonical_integration_fabric import integration_knowledge_prompt\nexcept ImportError:\n    from canonical_integration_fabric import integration_knowledge_prompt\n
+
+try:
+    from .canonical_integration_fabric import integration_knowledge_prompt
+except ImportError:
+    from canonical_integration_fabric import integration_knowledge_prompt
+
 ROOT=Path(__file__).resolve().parents[2]
 GLOBAL_OS=ROOT/".ima/intelligence/IMA_GLOBAL_OPERATING_SYSTEM.json"
 
