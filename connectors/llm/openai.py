@@ -82,8 +82,18 @@ def ask(prompt, *, persistent=None):
         },
         method="POST",
     )
-    try:
-        with urllib.request.urlopen(req, timeout=86400 if use_persistent else 45) as response:
+    def _call(body, timeout):
+        request = urllib.request.Request(
+            API,
+            data=json.dumps(body).encode("utf-8"),
+            headers={
+                "Authorization": "Bearer " + api_key,
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             data = json.loads(response.read().decode("utf-8"))
         text = data.get("output_text")
         if text:
@@ -93,6 +103,21 @@ def ask(prompt, *, persistent=None):
                 if content.get("type") in {"output_text", "text"} and content.get("text"):
                     return content["text"]
         return "[openai error: empty response]"
+
+    try:
+        return _call(payload, 86400 if use_persistent else 45)
     except Exception as exc:
+        # A 429 can be model-specific. Preserve persistent reasoning only for Astra;
+        # if Astra is throttled, retry a cheaper current reasoning model without it.
+        if getattr(exc, "code", None) == 429 and model != "gpt-6.2-sol":
+            fallback = dict(payload)
+            fallback["model"] = "gpt-6.2-sol"
+            fallback.pop("reasoning", None)
+            fallback.pop("tools", None)
+            try:
+                return _call(fallback, 45)
+            except Exception as fallback_exc:
+                code = getattr(fallback_exc, "code", None)
+                return "[openai error: " + type(fallback_exc).__name__ + (":" + str(code) if code else "") + "]"
         code = getattr(exc, "code", None)
         return "[openai error: " + type(exc).__name__ + (":" + str(code) if code else "") + "]"
