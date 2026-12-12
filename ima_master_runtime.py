@@ -276,14 +276,14 @@ class IMAMaster:
                         "verification_required": gateway_answer.get("verification_required", True),
                         "gateway": gateway_answer.get("gateway"),
                     }
-                elif ask_models is not None:
+                elif not public and ask_models is not None:
                     try:
                         result["llm"] = ask_models(provider_message)
                     except Exception as exc:
                         result["llm"] = {"status": "error", "error": str(exc)}
 
                 llm_answer = None
-                if not (gateway_answer and gateway_answer.get("status") == "OK" and gateway_answer.get("response")) and ima_llm_answer is not None:
+                if (not public) and not (gateway_answer and gateway_answer.get("status") == "OK" and gateway_answer.get("response")) and ima_llm_answer is not None:
                     try:
                         candidate = ima_llm_answer(provider_message)
                         if isinstance(candidate, dict):
