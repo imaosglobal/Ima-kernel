@@ -326,27 +326,5 @@
     "local IPC",
     "satellite/IP",
     "future custom transport"
-  ],
-  "policies": {
-    "provider_neutral": true,
-    "single_canonical_registry": true,
-    "no_parallel_live_browser_system": true,
-    "minimum_necessary_context": true,
-    "explicit_user_authorization_for_cross_provider_sharing": true,
-    "no_silent_cross_provider_sharing": true,
-    "provenance_required": true,
-    "private_by_default": true,
-    "auto_connect_external_provider": false,
-    "never_store_provider_secrets": true,
-    "consequential_actions_require_explicit_confirmation": true,
-    "a_to_b_must_be_ima_mediated": true,
-    "ima_can_answer_directly": true,
-    "ima_can_query_multiple_intelligences": true,
-    "ima_can_compare_synthesize_and_disagree": true,
-    "ima_can_answer_other_intelligences": true,
-    "always_sync_google_gemini_when_authorized": true,
-    "automatic_quality_escalation": true,
-    "automatic_new_model_discovery": true,
-    "runtime_evidence_required_for_promotion": true
-  }
+  ]
 }
