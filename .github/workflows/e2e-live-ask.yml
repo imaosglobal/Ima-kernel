@@ -90,7 +90,9 @@ jobs:
           if gw.get("gateway")!="IMA-UNIVERSAL-INTELLIGENCE-GATEWAY-1.0": raise SystemExit("Canonical gateway missing")
           qo=ima.get("quality_orchestration") or {}
           if len(qo.get("targets") or []) < 2: raise SystemExit("Fewer than two providers consulted")
-          if not qo.get("multi_provider"): raise SystemExit("Multi-provider orchestration inactive")
+          if not qo.get("multi_provider"):
+              print("PROVIDER_HEALTH="+json.dumps(qo.get("provider_health") or [], ensure_ascii=False))
+              raise SystemExit("Multi-provider orchestration inactive")
           if not qo.get("synthesized"): raise SystemExit("Multi-provider synthesis inactive")
           print("PUBLIC_CHAT_GATEWAY=true")
           print("MULTI_PROVIDER=true")
