@@ -1,6 +1,6 @@
 
 from __future__ import annotations
-import hashlib, json, os, time
+import hashlib, json, os, sys, time
 from pathlib import Path
 from typing import Any
 
@@ -9,6 +9,9 @@ try:
 except ImportError:
     from global_operating_knowledge import global_knowledge_prompt
 
+INTELLIGENCE_DIR = Path(__file__).resolve().parent
+if str(INTELLIGENCE_DIR) not in sys.path:
+    sys.path.insert(0, str(INTELLIGENCE_DIR))
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / ".ima" / "intelligence" / "PROVIDER_REGISTRY.json"
 LEDGER = ROOT / ".ima" / "intelligence" / "INTELLIGENCE_EVIDENCE.jsonl"
