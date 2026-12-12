@@ -14,6 +14,7 @@ on:
       - "sitemap.xml"
       - ".ima/intelligence/universal_intelligence_gateway.py"
       - ".ima/intelligence/PROVIDER_REGISTRY.json"
+      - ".ima/intelligence/global_operating_knowledge.py"
       - "connectors/llm/openai.py"
       - "connectors/llm/gemini.py"
 jobs:
