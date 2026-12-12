@@ -44,7 +44,9 @@ def _resolve_model(api_key):
 
 def _persistent_requested():
     mode = (os.getenv("IMA_OPENAI_PERSISTENT_MODE") or "auto").strip().lower()
-    return mode in {"1", "true", "yes", "on", "auto"}
+    # "auto" means available, not forced: IMA explicitly requests persistence
+    # for long-horizon/high-impact work so ordinary chat remains responsive.
+    return mode in {"1", "true", "yes", "on"}
 
 def ask(prompt, *, persistent=None):
     api_key = _api_key()
