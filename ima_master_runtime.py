@@ -265,7 +265,8 @@ class IMAMaster:
                         )
                         result["intelligence_gateway"] = gateway_answer
                 except Exception as exc:
-                    result["intelligence_gateway_error"] = repr(exc)
+                    print("IMA GATEWAY ERROR:", repr(exc), flush=True)
+                    result["intelligence_gateway_error"] = type(exc).__name__
 
                 if gateway_answer and gateway_answer.get("status") == "OK" and gateway_answer.get("response"):
                     result["response"] = gateway_answer["response"]
