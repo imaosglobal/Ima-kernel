@@ -157,7 +157,8 @@ def route(question, *, preferred=None, cross_check=False, private=True, high_imp
                     break
             except Exception:
                 continue
-    record={"timestamp":_now(),"question_hash":_hash(question),"provider_results":[{k:v for k,v in r.items() if k!="response"} for r in results],"cross_check":bool(cross_check or high_impact),"private_scope":private,"truth_state":"REPORTED_MODEL_OUTPUT","verification_required":True}
+    automatic_cross_check = _needs_quality_cross_check(question)
+record={"timestamp":_now(),"question_hash":_hash(question),"provider_results":[{k:v for k,v in r.items() if k!="response"} for r in results],"cross_check":bool(cross_check or high_impact or automatic_cross_check),"automatic_cross_check":automatic_cross_check,"targets":[r.get("provider") for r in results],"private_scope":private,"truth_state":"REPORTED_MODEL_OUTPUT","verification_required":True}
     LEDGER.parent.mkdir(parents=True,exist_ok=True)
     with LEDGER.open("a",encoding="utf-8") as fh: fh.write(json.dumps(record,ensure_ascii=False)+"\n")
     if selected:
@@ -174,7 +175,7 @@ def route(question, *, preferred=None, cross_check=False, private=True, high_imp
             "provenance": "IMA-UNIVERSAL-INTELLIGENCE-GATEWAY-1.0",
         }
         with LEARNING_CANDIDATES.open("a",encoding="utf-8") as fh: fh.write(json.dumps(candidate,ensure_ascii=False)+"\n")
-    return {"status":"OK" if selected else "NO_USABLE_PROVIDER","response":selected.get("response","") if selected else "","provider":selected.get("provider") if selected else None,"providers":results,"truth_state":"REPORTED_MODEL_OUTPUT","verification_required":True,"gateway":"IMA-UNIVERSAL-INTELLIGENCE-GATEWAY-1.0","ima_identity_owner":True,"contributors":selected.get("contributors",[selected.get("provider")]) if selected else []}
+    return {"status":"OK" if selected else "NO_USABLE_PROVIDER","response":selected.get("response","") if selected else "","provider":selected.get("provider") if selected else None,"providers":results,"truth_state":"REPORTED_MODEL_OUTPUT","verification_required":True,"gateway":"IMA-UNIVERSAL-INTELLIGENCE-GATEWAY-1.0","ima_identity_owner":True,"contributors":selected.get("contributors",[selected.get("provider")]) if selected else [],"quality_orchestration":{"automatic_cross_check":_needs_quality_cross_check(question),"multi_provider":len(good)>1,"targets":[r.get("provider") for r in results],"synthesized":bool(selected and selected.get("synthesis"))}}
 
 def status():
     registry=discover()
