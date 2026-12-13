@@ -445,6 +445,14 @@
       "mode": "authorized_observation_adapter",
       "evolution": "discover→authorize→observe→verify→model→learn→measure",
       "state": "implemented_boundary_live_sources_require_adapters"
+    },
+    {
+      "id": "self_learning_orchestrator",
+      "name": "Self-Learning / Self-Model / Simplicity Orchestrator",
+      "surface": "kernel/runtime/CANONICAL/IMA_SELF_LEARNING_ORCHESTRATOR.js + core/IMA_SELF_LEARNING_ORCHESTRATOR_CONTRACT.json",
+      "mode": "canonical_composition",
+      "evolution": "discover→separate→model→test→measure→simplify→integrate→teach_back",
+      "state": "implemented_contract_and_runtime"
     }
   ]
 }
