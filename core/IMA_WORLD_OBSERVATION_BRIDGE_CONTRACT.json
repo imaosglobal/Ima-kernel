@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "id": "IMA-WORLD-OBSERVATION-BRIDGE-001",
+  "status": "CANONICAL_RUNTIME_BOUNDARY",
+  "purpose": "Give IMA a single governed boundary for learning from real-world observations without inventing access it does not have.",
+  "sources": [
+    {
+      "id": "camera",
+      "kind": "CAMERA",
+      "access": "device_permission_required",
+      "mode": "live_or_uploaded",
+      "privacy": "high"
+    },
+    {
+      "id": "google_maps",
+      "kind": "MAPS",
+      "access": "authorized_api_or_connected_tool_required",
+      "mode": "map_places_routes_geospatial",
+      "privacy": "location_sensitive"
+    },
+    {
+      "id": "street_view",
+      "kind": "STREET_VIEW",
+      "access": "authorized_api_required",
+      "mode": "imagery",
+      "privacy": "location_sensitive"
+    },
+    {
+      "id": "satellite_earth",
+      "kind": "EARTH_OBSERVATION",
+      "access": "authorized_source_required",
+      "mode": "imagery_geospatial"
+    },
+    {
+      "id": "weather",
+      "kind": "ENVIRONMENT",
+      "access": "authorized_source_required",
+      "mode": "weather_environment"
+    },
+    {
+      "id": "public_webcams",
+      "kind": "CAMERA",
+      "access": "public_source_required",
+      "mode": "live_or_periodic",
+      "privacy": "context_dependent"
+    },
+    {
+      "id": "user_sensor",
+      "kind": "SENSOR",
+      "access": "explicit_user_connection_required",
+      "mode": "live_or_uploaded"
+    }
+  ],
+  "pipeline": [
+    "DISCOVER_SOURCE",
+    "AUTHORIZE",
+    "OBSERVE",
+    "RECORD_PROVENANCE",
+    "VERIFY",
+    "MODEL",
+    "LEARN",
+    "MEASURE",
+    "TEACH_BACK"
+  ],
+  "hard_rules": [
+    "No silent camera or microphone access.",
+    "No silent location tracking.",
+    "No access to private systems without authorization.",
+    "Observation is not automatically truth; provenance and evidence state are mandatory.",
+    "World learning must feed canonical learning mechanisms rather than create a parallel learner."
+  ],
+  "current_capability": "The bridge is implemented as a governed runtime boundary; actual live sources require their respective authorized adapters and credentials."
+}
