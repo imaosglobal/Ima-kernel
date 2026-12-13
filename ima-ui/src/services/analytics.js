@@ -1,6 +1,6 @@
 const STORAGE_KEY = 'ima-analytics-anonymous-id';
 const API_URL = (import.meta.env.VITE_IMA_ANALYTICS_URL || 'https://ima-915m.onrender.com/ima-api/analytics').replace(/\/$/, '');
-const GA4_ID = import.meta.env.VITE_GA4_MEASUREMENT_ID || '';
+const GA4_ID = import.meta.env.VITE_GA4_MEASUREMENT_ID || 'G-55XNR41BP1';
 
 function anonymousId() {
   try {
@@ -16,7 +16,7 @@ function anonymousId() {
 }
 
 function loadGA4() {
-  if (!GA4_ID || document.querySelector('script[data-ima-ga4]')) return;
+  if (!GA4_ID || document.querySelector('script[data-ima-ga4],script[src*="googletagmanager.com/gtag/js"]')) return;
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA4_ID)}`;
