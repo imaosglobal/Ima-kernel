@@ -437,6 +437,14 @@
       "mode": "canonical_embodiment_policy",
       "evolution": "encounter→model→connect→act→observe→verify→learn→invent→integrate",
       "state": "implemented_contract"
+    },
+    {
+      "id": "world_observation_bridge",
+      "name": "World Observation Bridge",
+      "surface": "kernel/runtime/CANONICAL/IMA_WORLD_OBSERVATION_BRIDGE.js + core/IMA_WORLD_OBSERVATION_BRIDGE_CONTRACT.json",
+      "mode": "authorized_observation_adapter",
+      "evolution": "discover→authorize→observe→verify→model→learn→measure",
+      "state": "implemented_boundary_live_sources_require_adapters"
     }
   ]
 }
