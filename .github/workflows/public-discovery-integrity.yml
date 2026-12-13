@@ -1,0 +1,29 @@
+name: Public discovery integrity
+on:
+  push:
+    branches: [main]
+    paths: ['ima-ui/public/**','ima-ui/index.html','.github/workflows/public-discovery-integrity.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate discovery surfaces
+        run: |
+          set -euo pipefail
+          test -s ima-ui/public/robots.txt
+          test -s ima-ui/public/sitemap.xml
+          test -s ima-ui/public/llms.txt
+          test -s ima-ui/public/discover.html
+          test -s ima-ui/public/launch.html
+          test -s ima-ui/public/feed.xml
+          grep -q 'Sitemap: https://imaosglobal.github.io/Ima-kernel/sitemap.xml' ima-ui/public/robots.txt
+          grep -q 'https://imaosglobal.github.io/Ima-kernel/discover.html' ima-ui/public/sitemap.xml
+          grep -q 'https://imaosglobal.github.io/Ima-kernel/launch.html' ima-ui/public/sitemap.xml
+          grep -q 'application/rss+xml' ima-ui/index.html
+          grep -q 'application/rss+xml' ima-ui/public/discover.html
+          grep -q 'navigator.share' ima-ui/public/discover.html
+      - name: Validate sitemap XML
+        run: python -c "import xml.etree.ElementTree as ET; ET.parse('ima-ui/public/sitemap.xml'); print('sitemap XML valid')"
