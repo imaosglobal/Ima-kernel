@@ -1,0 +1,34 @@
+name: IMA Open-Safe Access Verification
+
+on:
+  push:
+    paths:
+      - 'kernel/runtime/CANONICAL/IMA_CONTENT_ACCESS_POLICY.js'
+      - 'kernel/runtime/CANONICAL/IMA_CONTENT_ACCESS_POLICY.test.js'
+      - 'kernel/api.js'
+      - 'ima-ui/src/services/imaChat.js'
+  pull_request:
+    paths:
+      - 'kernel/runtime/CANONICAL/IMA_CONTENT_ACCESS_POLICY.js'
+      - 'kernel/runtime/CANONICAL/IMA_CONTENT_ACCESS_POLICY.test.js'
+      - 'kernel/api.js'
+      - 'ima-ui/src/services/imaChat.js'
+
+jobs:
+  policy-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run canonical policy tests
+        run: node kernel/runtime/CANONICAL/IMA_CONTENT_ACCESS_POLICY.test.js
+      - name: Verify public chat declares the policy
+        run: |
+          grep -q "ima-open-safe-v1" ima-ui/src/services/imaChat.js
+          grep -q "allow-useful-nonharmful-transform-uncertain-block-severe-harm" ima-ui/src/services/imaChat.js
+      - name: Verify kernel API exposes the policy
+        run: |
+          grep -q "/access-policy" kernel/api.js
+          grep -q "IMA_CONTENT_ACCESS_POLICY" kernel/api.js
