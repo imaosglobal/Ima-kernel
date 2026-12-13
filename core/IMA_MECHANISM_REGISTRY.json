@@ -421,6 +421,14 @@
       "mode": "human_authorized",
       "evolution": "evidence+measurement",
       "state": "implemented_boundary"
+    },
+    {
+      "id": "self_directed_capability",
+      "name": "Self-Directed Capability / Invention / Value Contract",
+      "surface": "core/IMA_SELF_DIRECTED_CAPABILITY_CONTRACT.json + docs/IMA_SELF_DIRECTED_CAPABILITY_INVENTION_AND_VALUE_CONTRACT.md",
+      "mode": "canonical_composed_policy",
+      "evolution": "encounter→learn→compose→invent→build→verify→rights→value→teach_back",
+      "state": "implemented_contract"
     }
   ]
 }
