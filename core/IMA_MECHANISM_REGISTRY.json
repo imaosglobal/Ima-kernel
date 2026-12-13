@@ -429,6 +429,14 @@
       "mode": "canonical_composed_policy",
       "evolution": "encounter→learn→compose→invent→build→verify→rights→value→teach_back",
       "state": "implemented_contract"
+    },
+    {
+      "id": "body_environment_agnostic",
+      "name": "Body / Environment Agnostic IMA",
+      "surface": "docs/IMA_BODY_ENVIRONMENT_AGNOSTIC_ARCHITECTURE.md + core/IMA_BODY_ENVIRONMENT_AGNOSTIC_CONTRACT.json",
+      "mode": "canonical_embodiment_policy",
+      "evolution": "encounter→model→connect→act→observe→verify→learn→invent→integrate",
+      "state": "implemented_contract"
     }
   ]
 }
