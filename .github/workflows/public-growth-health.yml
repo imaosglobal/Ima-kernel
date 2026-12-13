@@ -1,0 +1,45 @@
+name: Public growth health
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ima-ui/public/**'
+      - 'ima-ui/index.html'
+      - 'ima-ui/src/**'
+      - '.github/workflows/public-growth-health.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '41 4 * * 2'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate measurable growth funnel
+        run: |
+          set -euo pipefail
+          grep -q "G-55XNR41BP1" ima-ui/index.html
+          grep -q "G-55XNR41BP1" ima-ui/src/services/analytics.js
+          grep -q "ima_chat_start" ima-ui/src/PublicApp.jsx
+          grep -q "ima_login" ima-ui/src/PublicApp.jsx
+          grep -q "ima_feedback" ima-ui/src/PublicApp.jsx
+          grep -q "ima_share" ima-ui/public/discover.html
+          test -s ima-ui/public/sitemap.xml
+          test -s ima-ui/public/llms.txt
+          test -s ima-ui/public/feed.xml
+      - name: Check public URLs
+        run: |
+          set -euo pipefail
+          for u in             https://imaosglobal.github.io/Ima-kernel/             https://imaosglobal.github.io/Ima-kernel/discover.html             https://imaosglobal.github.io/Ima-kernel/research.html             https://imaosglobal.github.io/Ima-kernel/feedback.html             https://imaosglobal.github.io/Ima-kernel/support.html             https://imaosglobal.github.io/Ima-kernel/funding.html             https://imaosglobal.github.io/Ima-kernel/launch.html             https://imaosglobal.github.io/Ima-kernel/sitemap.xml             https://imaosglobal.github.io/Ima-kernel/robots.txt             https://imaosglobal.github.io/Ima-kernel/llms.txt; do
+            code=$(curl -L -s -o /dev/null -w "%{http_code}" --max-time 20 "$u")
+            test "$code" = "200" || { echo "FAILED $code $u"; exit 1; }
+          done
+      - name: Check search-facing content quality signals
+        run: |
+          set -euo pipefail
+          grep -q 'rel="canonical"' ima-ui/public/discover.html
+          grep -q 'og:image' ima-ui/public/discover.html
+          grep -q 'Human-centered' ima-ui/public/discover.html
+          grep -q 'Evidence' ima-ui/public/llms.txt
