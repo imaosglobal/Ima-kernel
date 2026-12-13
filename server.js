@@ -4,8 +4,10 @@ const app = express();
 const { load, save, addMemory } = require("./kernel/memory_engine");
 const stability = require("./kernel/stability");
 const roleContext = require("./kernel/runtime/CANONICAL/IMA_ROLE_CONTEXT");
+const kernelApi = require("./kernel/api");
 
 app.use(express.json());
+kernelApi.register(app);
 
 app.get("/ima/context", (req, res) => {
   res.json(roleContext.buildContext());
