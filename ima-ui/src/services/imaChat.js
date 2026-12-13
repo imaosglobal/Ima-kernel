@@ -3,6 +3,7 @@ import { observeIma } from './imaLearningBus';
 const CANONICAL_API_BASE = 'https://ima-915m.onrender.com';
 const API_BASE = CANONICAL_API_BASE;
 const CHAT_TRANSPORT = 'canonical-live-v3';
+const CONTENT_ACCESS_POLICY = 'ima-open-safe-v1';
 const LIVE_SESSION_KEY = 'ima-live-001-session-v1';
 function _getLiveSessionId(){
   try{
@@ -67,12 +68,14 @@ export async function askIma(message, personalization = {}) {
       personalization: {
         ...personalization,
         multi_ai: personalization.multi_ai !== false,
+        content_access: CONTENT_ACCESS_POLICY,
+        access_rule: 'allow-useful-nonharmful-transform-uncertain-block-severe-harm',
       },
     }),
   });
   const response = data.response || data.answer?.response;
   if (!response) throw new Error(data.error || 'IMA returned no response');
-  trackImaEvent('ima_chat_completed');
+  trackImaEvent('ima_chat_completed',{content_access_policy:CONTENT_ACCESS_POLICY});
   observeIma({ type: 'chat_completed', source: 'chat', outcome: 'response_received', data: { response_present: true } });
   return response;
 }
