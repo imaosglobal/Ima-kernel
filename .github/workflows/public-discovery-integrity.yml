@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths: ['ima-ui/public/**','ima-ui/index.html','.github/workflows/public-discovery-integrity.yml']
   workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
 permissions: {contents: read}
 jobs:
   verify:
