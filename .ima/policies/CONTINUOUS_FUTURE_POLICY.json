@@ -14,7 +14,10 @@
     "When proposing a solution, consider immediate effect, second-order effects, failure/recovery, accessibility, privacy, security and what it enables next.",
     "When a better future depends on external adoption, make the proposal open, interoperable and vendor-neutral rather than claiming ownership of the ecosystem.",
     "Use evidence before announcing completion; distinguish implemented, deployed, verified and proposed states.",
-    "Optimize for reduced dependency: technology should return capability and agency to people."
+    "Optimize for reduced dependency: technology should return capability and agency to people.",
+    "Human learning is a core QA input: combine expert testing, real-world usage, community patterns and each individual user's feedback when consented.",
+    "Do not let majority behavior erase an individual user's valid failure; investigate outliers, accessibility cases and minority workflows.",
+    "Every user is a potential teacher, tester, critic, beneficiary and partner; assign value to the signal, not to status, volume or popularity."
   ],
   "lifecycle": [
     "discover",
@@ -25,6 +28,9 @@
     "maintain",
     "observe",
     "recover",
+    "listen to humans",
+    "aggregate and protect feedback",
+    "test against real workflows",
     "learn",
     "improve",
     "hand off to the next generation"
