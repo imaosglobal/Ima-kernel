@@ -16,3 +16,7 @@ main{overflow:hidden}.hero{max-width:1280px;margin:auto;min-height:650px;padding
 /* Canonical public UI contract aliases: keep semantic selectors available without changing layout. */
 .public-hero{min-height:650px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:35px}
 .public-chat{max-width:1050px;margin:0 auto 80px;border:1px solid var(--line);background:rgba(255,255,255,.74);border-radius:30px;box-shadow:0 30px 90px rgba(55,37,70,.11)}
+
+/* Human Layer state contract */
+.holo-state{display:block;font-size:11px;color:var(--muted);margin-top:2px}.holo-stage.state-thinking .holo-head{filter:brightness(1.08)}.holo-stage.state-listening .holo-head{transform:translateY(-2px)}.holo-stage.state-uncertain .holo-glow{opacity:.55}.holo-stage.state-speaking .holo-glow{animation:pulse 1.2s ease-in-out infinite}.holo-speak:focus-visible,.secondary:focus-visible,.composer button:focus-visible,.quick-grid button:focus-visible,nav a:focus-visible,.header-right select:focus-visible,.feedback-strip input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.holo-stage.state-speaking .holo-glow{animation:none}}
