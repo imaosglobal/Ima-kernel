@@ -83,8 +83,8 @@ jobs:
           grep -Fq "getAuthConfig" src/PublicApp.jsx
           grep -Fq "signInWithGoogleCredential" src/PublicApp.jsx
           grep -Fq "renderButton" src/PublicApp.jsx
-          grep -Fq 'id="google-login"' src/PublicApp.jsx
-          test "$(grep -o 'id="google-login"' src/PublicApp.jsx | wc -l)" -eq 1
+          grep -Fq 'hostId="hero-google-login"' src/PublicApp.jsx
+          grep -Fq 'hostId="header-google-login"' src/PublicApp.jsx
           grep -Fq "askIma" src/PublicApp.jsx
           grep -Fq "submitFeedback" src/PublicApp.jsx
           grep -Fq "canonical-public" src/PublicApp.jsx
@@ -96,6 +96,8 @@ jobs:
           test -f public/support.html
           test -f public/privacy.html
           test -f public/feedback.html
+          test -f public/campaign.html
+          grep -Fq "IMA — בינה אנושית לכולם" public/campaign.html
           test -f dist/version.json
           test -f dist/ota/manifest.json
           python3 - <<'PY'
