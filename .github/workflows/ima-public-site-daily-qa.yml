@@ -25,11 +25,12 @@ jobs:
       - name: Verify public source contracts
         run: |
           set -euo pipefail
-          grep -Fq 'MamaFigure' ima-ui/src/App.jsx
-          grep -Fq 'ChatPanel' ima-ui/src/App.jsx
-          grep -Fq 'feedback-panel' ima-ui/src/App.jsx
-          grep -Fq 'beforeinstallprompt' ima-ui/src/App.jsx
-          grep -Fq 'campaignId=24409551537' ima-ui/src/App.jsx
+          grep -Fq "function PublicApp" ima-ui/src/PublicApp.jsx
+          grep -Fq "function Chat" ima-ui/src/PublicApp.jsx
+          grep -Fq "function ShareIma" ima-ui/src/PublicApp.jsx
+          grep -Fq "ima_chat_start" ima-ui/src/PublicApp.jsx
+          grep -Fq "campaignId=24409551537" ima-ui/src/PublicApp.jsx
+          grep -Fq "G-55XNR41BP1" ima-ui/src/services/analytics.js
           echo "IMA_DAILY_SOURCE_CONTRACTS=PASS"
       - name: Real-browser public smoke
         env:
