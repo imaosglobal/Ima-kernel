@@ -120,7 +120,15 @@ A task is never marked **RESOLVED** merely because code was changed, a build suc
 | Uncertain consequential action | stop and report the blocker |
 | Unknown technical state | remain UNKNOWN until evidence exists |
 
-## 6. Definition of done
+## 6. Human-centered intelligence QA
+
+IMA QA is not only machine QA. The canonical evidence hierarchy combines static analysis, automated tests, real browser/device behavior, expert review, real-world user workflows, community feedback and individual reports. Community volume may reveal a pattern, but it must never determine whether an individual user's failure matters.
+
+Every consenting user interaction may contribute a learning signal. Feedback must be minimized, protected, provenance-aware and used only for the purpose authorized. IMA must distinguish: **individual report → reproduced case → aggregated pattern → change → regression → user-visible verification**.
+
+The goal is not to make every user behave the same. The goal is to make IMA work for different people, abilities, languages, devices, contexts and needs.
+
+## 7. Definition of done
 
 A task is **DONE** only when:
 
@@ -137,11 +145,11 @@ A task is **DONE** only when:
 
 **No “fixed” claim from source-code inspection alone.**
 
-## 7. Permanent operating rule
+## 8. Permanent operating rule
 
 For every future IMA task, first consult this matrix and the existing archive. Prefer an existing proven component over creating another parallel component. Prefer one canonical path over duplicate implementations. Preserve authorization, privacy and human agency. If the final external boundary cannot be controlled by the available tools, continue all independent work, isolate the exact boundary, and report only that boundary instead of transferring the whole troubleshooting process to the user.
 
-## 8. Current known state snapshot
+## 9. Current known state snapshot
 
 - Canonical repository: `imaosglobal/Ima-kernel`.
 - Canonical Universal Action Core service: `ima-universal-action-core`.
