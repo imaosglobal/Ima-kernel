@@ -9,7 +9,9 @@
     "run static, build, regression and live checks when available",
     "record evidence and distinguish implemented from deployed and verified",
     "maintain a future candidate queue and component dependency map",
-    "improve landing, authenticated chat, live-browser integration, store and community surfaces continuously"
+    "improve landing, authenticated chat, live-browser integration, store and community surfaces continuously",
+    "observe real human workflows and user feedback as first-class QA evidence",
+    "treat every consenting user as a valuable learning signal without exposing or ranking private people"
   ],
   "required_loop": [
     "observe",
@@ -18,6 +20,8 @@
     "implement",
     "test",
     "verify",
+    "collect human evidence and feedback",
+    "aggregate community signals without erasing individual reports",
     "record",
     "deploy_when_authorized",
     "observe_again",
@@ -29,7 +33,9 @@
     "No autonomous access to another person's private data or account.",
     "No device action without the user's or device owner's authorization and platform controls.",
     "No release is called live or verified until evidence exists.",
-    "Security, privacy, consent, law, platform authority and human agency override optimization."
+    "Security, privacy, consent, law, platform authority and human agency override optimization.",
+    "User feedback is evidence, not permission; never expose, sell or repurpose private feedback beyond its consented purpose.",
+    "Aggregate community learning while preserving the importance of individual users and minority or edge-case failures."
   ],
   "user_experience_priority": [
     "minimal landing",
