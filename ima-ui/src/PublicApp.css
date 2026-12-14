@@ -31,3 +31,78 @@
 @media(prefers-reduced-motion:reduce){
   .principle-grid article:hover,.proof-grid article:hover{transform:none}
 }
+
+
+/* IMA product-first homepage — 2026-12-14 */
+.ima-public{background:
+ radial-gradient(circle at 8% -5%,rgba(238,214,219,.72),transparent 28rem),
+ radial-gradient(circle at 95% 15%,rgba(232,219,204,.55),transparent 26rem),
+ linear-gradient(180deg,#fffdfb 0%,#f8f3ef 100%);
+}
+.site-header{max-width:1240px;padding:10px 20px;box-shadow:0 1px 0 rgba(75,51,40,.04),0 12px 35px rgba(75,51,40,.045)!important}
+.brand img{width:46px;height:46px}
+.hero-product{max-width:1240px;grid-template-columns:minmax(0,.82fr) minmax(420px,1.18fr);gap:46px;align-items:center;padding:64px 22px 36px}
+.hero-copy{padding-inline:4px}
+.hero-copy h1{font-size:clamp(3.4rem,7vw,6.8rem);line-height:.9;letter-spacing:-.075em;margin:13px 0 22px;font-weight:900;text-wrap:balance}
+.hero-copy>p{font-size:clamp(18px,2vw,22px);line-height:1.6;max-width:620px;color:#6d6260}
+.hero-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.primary{transition:transform .18s ease,box-shadow .18s ease}
+.primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px #9b53633a}
+.share-button{border:1px solid var(--line);background:rgba(255,255,255,.78);color:var(--ink);border-radius:15px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer;backdrop-filter:blur(12px)}
+.share-button:hover{border-color:#d7c2c5;background:#fff}
+.trust-line{display:flex;align-items:center;gap:7px;margin-top:15px;color:#7b7070;font-size:12px}
+.trust-line span{color:#6ca276}
+.hero-chat{min-width:0}
+.hero-chat .feature-panel{margin:0;max-width:none}
+.chat-panel{border-radius:30px!important;box-shadow:0 30px 90px rgba(75,51,40,.13)!important}
+.chat-panel .panel-heading{padding:21px 23px}
+.chat-panel .messages{height:390px}
+.chat-panel .composer{background:rgba(245,238,235,.92);padding:12px}
+.chat-panel .composer textarea{min-height:52px}
+.quick-grid button{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.quick-grid button:hover{transform:translateY(-2px);border-color:#d8c1c6;box-shadow:0 10px 25px rgba(75,51,40,.07)}
+.return-loop{max-width:1120px;margin:26px auto 64px;padding:0 22px}
+.section-intro{margin-bottom:18px}
+.section-intro h2{font-size:34px;letter-spacing:-.04em;margin:6px 0 0}
+.return-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.return-grid article{border:1px solid var(--line);background:rgba(255,253,251,.82);border-radius:22px;padding:20px;min-height:130px;box-shadow:0 12px 34px rgba(75,51,40,.05);transition:transform .16s ease,box-shadow .16s ease}
+.return-grid article:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(75,51,40,.09)}
+.return-grid b{font-size:18px}
+.return-grid p{margin:8px 0 0;color:var(--muted);line-height:1.55;font-size:13px}
+.campaign-strip{max-width:900px;margin:0 auto 52px;padding:14px 17px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.7);display:flex;align-items:center;gap:13px;box-shadow:0 12px 35px rgba(75,51,40,.04)}
+.campaign-strip img{width:48px;height:48px;border-radius:14px;object-fit:cover}
+.campaign-strip div{flex:1;min-width:0}
+.campaign-strip div>*{display:block}
+.campaign-strip span{font-size:12px;color:var(--muted);margin-top:3px}
+.campaign-strip a{color:var(--accent);font-weight:850;text-decoration:none;font-size:13px;white-space:nowrap}
+.page-intro{max-width:980px;margin:56px auto 24px;padding:0 22px}
+.page-intro h1{font-size:clamp(3rem,7vw,5rem);letter-spacing:-.065em;margin:8px 0 10px;line-height:.95}
+.page-intro p{color:var(--muted);font-size:18px}
+@media(max-width:900px){
+ .hero-product{grid-template-columns:1fr;padding-top:44px;gap:26px}
+ .hero-copy{text-align:center}
+ .hero-copy>p{margin-inline:auto}
+ .hero-actions{justify-content:center}
+ .trust-line{justify-content:center}
+ .return-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .site-header{padding-inline:10px}
+ .hero-product{padding-inline:12px}
+ .hero-copy h1{font-size:clamp(3.2rem,17vw,5.4rem)}
+ .hero-copy>p{font-size:17px}
+ .hero-actions{flex-direction:column;align-items:stretch}
+ .hero-actions .primary,.hero-actions .share-button{width:100%}
+ .chat-panel{border-radius:24px!important}
+ .chat-panel .messages{height:50vh;min-height:300px}
+ .return-loop{padding-inline:12px;margin-bottom:44px}
+ .return-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .return-grid article{padding:16px;min-height:118px}
+ .campaign-strip{margin-inline:12px;align-items:flex-start;flex-wrap:wrap}
+ .campaign-strip div{min-width:calc(100% - 65px)}
+ .campaign-strip a{margin-inline-start:61px}
+ .page-intro{padding-inline:16px;margin-top:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ .primary:hover,.quick-grid button:hover,.return-grid article:hover{transform:none}
+}
