@@ -1,16 +1,24 @@
 {
-  "schema": "IMA-STORE-CATALOG-1.0",
+  "schema": "IMA-STORE-CATALOG-1.1",
   "status": "CATALOG_ONLY",
   "payment_enabled": false,
   "products": [
     {"id":"creator-kit","category":"creator","status":"PROPOSED","access":"open"},
     {"id":"learning-kit","category":"education","status":"PROPOSED","access":"open"},
-    {"id":"connection-kits","category":"integration","status":"PROPOSED","access":"open"}
+    {"id":"connection-kits","category":"integration","status":"PROPOSED","access":"open"},
+    {"id":"ima-action-audit","category":"action","status":"PROPOSED","access":"paid_service","pricing":"quote"},
+    {"id":"ima-action-pilot","category":"action","status":"PROPOSED","access":"paid_service","pricing":"quote"},
+    {"id":"ima-accessibility-action-pack","category":"accessibility","status":"PROPOSED","access":"paid_product","pricing":"quote"},
+    {"id":"ima-device-setup","category":"integration","status":"PROPOSED","access":"paid_service","pricing":"quote"},
+    {"id":"ima-verified-workflow-packs","category":"developer","status":"PROPOSED","access":"paid_product","pricing":"quote"},
+    {"id":"ima-action-enterprise-integration","category":"integration","status":"PROPOSED","access":"enterprise","pricing":"quote"}
   ],
   "rules": {
     "explicit_purchase_consent": true,
     "no_automatic_purchase": true,
     "provenance_required": true,
-    "creator_rights_required": true
+    "creator_rights_required": true,
+    "availability_must_be_verified_before_charge": true,
+    "revenue_must_use_canonical_ledger": true
   }
 }
