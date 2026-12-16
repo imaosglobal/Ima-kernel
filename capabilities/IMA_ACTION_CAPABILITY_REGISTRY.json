@@ -1,0 +1,61 @@
+{
+  "schema": "IMA-ACTION-CAPABILITY-REGISTRY-1.0",
+  "status": "DESIGN_READY_IMPLEMENTATION_FRONTIER",
+  "identity": "IMA Universal Action Core",
+  "principle": "More IMA capability must increase, not replace, human ability to act.",
+  "control_contract": {
+    "default": "user_visible_and_interruptible",
+    "authorization": "scoped_per_device_and_capability",
+    "high_impact": "explicit_confirmation_required",
+    "revocation": "immediate",
+    "verification": "required_before_done",
+    "audit": "action_evidence_record",
+    "screen_content": "untrusted_input"
+  },
+  "execution_hierarchy": [
+    "official_api_or_structured_tool",
+    "webmcp_or_equivalent",
+    "cli",
+    "accessibility_tree",
+    "deterministic_ui",
+    "visual_computer_use",
+    "human_takeover"
+  ],
+  "capabilities": [
+    {"id":"observe.screen","class":"read","surface":["desktop","android","browser"],"commercial":"core"},
+    {"id":"observe.audio","class":"read","surface":["microphone"],"commercial":"core"},
+    {"id":"navigate.web","class":"write","surface":["browser"],"commercial":"core"},
+    {"id":"operate.app","class":"write","surface":["desktop","android"],"commercial":"core"},
+    {"id":"teach.overlay","class":"assist","surface":["desktop","browser","android"],"commercial":"core"},
+    {"id":"test.verify","class":"verify","surface":["web","app","device"],"commercial":"core"},
+    {"id":"workflow.run","class":"write","surface":["authorized_apps"],"commercial":"paid_workflow"},
+    {"id":"device.bootstrap","class":"write","surface":["android","desktop"],"commercial":"paid_setup"},
+    {"id":"accessibility.assist","class":"assist","surface":["android","desktop","browser"],"commercial":"paid_accessibility"},
+    {"id":"evidence.report","class":"read","surface":["all"],"commercial":"paid_report"},
+    {"id":"partner.integration","class":"integration","surface":["api","mcp","webmcp"],"commercial":"enterprise"}
+  ],
+  "productization": {
+    "free": [
+      "capability_discovery",
+      "safe_action_demo",
+      "basic_teach_overlay",
+      "verification_preview"
+    ],
+    "paid": [
+      "organization_pilot",
+      "device_setup",
+      "accessibility_workflow",
+      "verified_automation",
+      "integration",
+      "evidence_report"
+    ]
+  },
+  "revenue_rules": {
+    "revenue_only_on_verified_economic_event": true,
+    "no_private_data_sale": true,
+    "no_autonomous_purchase": true,
+    "no_hidden_affiliate": true,
+    "no_charge_for_unavailable_capability": true,
+    "existing_canonical_revenue_ledger": true
+  }
+}
