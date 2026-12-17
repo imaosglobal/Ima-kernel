@@ -18,6 +18,7 @@ open-weights substrate plan (DictaLM) that scales this brain.
 """
 import ast
 import hashlib
+import json
 import math
 import os
 import re
@@ -33,6 +34,40 @@ _LOCK = threading.RLock()
 _SESSIONS = {}
 _MAX_TURNS = 40
 
+# Consent-shared facts must survive across gunicorn workers: production
+# runs --workers 2, so in-process memory alone loses facts between
+# requests (stored on worker A, recalled on worker B). Facts are kept in
+# a small shared JSON file on the instance filesystem, keyed by the same
+# hashed user key; conversation history seeding below covers restarts.
+_FACTS_PATH = Path(os.environ.get("IMA_BRAIN_FACTS_PATH", "/tmp/ima_brain_facts.json"))
+
+
+def _load_shared_facts(key):
+    try:
+        data = json.loads(_FACTS_PATH.read_text(encoding="utf-8"))
+        facts = data.get(key) if isinstance(data, dict) else None
+        return dict(facts) if isinstance(facts, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_shared_facts(key, facts):
+    try:
+        with _LOCK:
+            try:
+                data = json.loads(_FACTS_PATH.read_text(encoding="utf-8"))
+                if not isinstance(data, dict):
+                    data = {}
+            except Exception:
+                data = {}
+            data[key] = dict(facts)
+            tmp = _FACTS_PATH.with_suffix(".tmp")
+            tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            tmp.replace(_FACTS_PATH)
+    except Exception:
+        pass  # memory still works in-process; never break the reply
+
+
 # ---------------------------------------------------------------- sessions
 
 def _session(user_id):
@@ -41,8 +76,9 @@ def _session(user_id):
         s = _SESSIONS.get(key)
         if s is None:
             s = {
+                "key": key,
                 "turns": deque(maxlen=_MAX_TURNS),   # (role, text)
-                "facts": {},                          # consent-shared facts
+                "facts": _load_shared_facts(key),     # consent-shared facts
                 "last_replies": deque(maxlen=6),
                 "last_suggestion": None,
                 "topic": None,
@@ -96,6 +132,8 @@ def _extract_facts(session, text):
                 if session["facts"].get(key) != value:
                     session["facts"][key] = value
                     learned.append(key)
+    if learned and session.get("key"):
+        _save_shared_facts(session["key"], session["facts"])
     return learned
 
 
@@ -221,12 +259,22 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
     """
     text = str(message or "").strip()
     session = _session(user_id)
+    # another worker may have learned facts after this session was created
+    for k, v in _load_shared_facts(session["key"]).items():
+        session["facts"].setdefault(k, v)
     lang = _lang(text)
     low = text.lower()
     name = session["facts"].get("name")
     address = f", {name}" if name and lang == "he" else (f", {name}" if name else "")
     learned = _extract_facts(session, text)
     handled, reply = True, None
+
+    # seed facts from conversation history the client sends, so recall
+    # works even on a fresh worker/process (live bug 2026-12-17)
+    history = (personalization or {}).get("conversation") or []
+    for turn in history[-20:]:
+        if isinstance(turn, dict) and str(turn.get("role") or "").lower() == "user":
+            _extract_facts(session, str(turn.get("text") or turn.get("content") or ""))
 
     # seed facts from consented public memory (cross-session recall)
     if public_memory and not session["facts"]:
