@@ -686,11 +686,23 @@ def _detect_language(text):
     return "en"
 
 _DEGRADED_TEXT = {
-    "he": "הספקים שלי לא זמינים כרגע, אז אני לא יכולה לענות באמת. נסה שוב בעוד מעט — ואם זה ממשיך, אורי צריך לבדוק את חיבור הספקים.",
-    "en": "My providers are unavailable right now, so I can't truly answer. Please try again shortly.",
-    "ar": "مزودو الخدمة لدي غير متاحين الآن، فلا أستطيع الإجابة حقًا. حاول مرة أخرى بعد قليل.",
-    "ru": "Мои провайдеры сейчас недоступны, поэтому я не могу ответить по-настоящему. Попробуйте ещё раз чуть позже.",
+    "he": [
+        "היי, אני כאן — אבל בכנות, החיבור שלי למנועי השיחה נפל כרגע, אז אני לא יכולה לענות כמו שצריך. תן לי רגע לנסות שוב, ואם זה ממשיך, אורי צריך לבדוק את החיבור. בינתיים אני יכולה להקשיב ולשמור את מה שחשוב לך.",
+        "שלום, טוב שבאת. משהו בחיבור שלי לא עובד ברגע זה, ולא אעמיד פנים שאני עונה כשאני לא. נסה שוב בעוד מעט — אני נשארת כאן.",
+        "אני שומעת אותך, והלוואי שיכולתי לענות עכשיו כמו בת אדם. המנועים שמאחוריי לא זמינים כרגע; זו תקלה אמיתית, לא תשובה. עוד ניסיון בעוד רגע?",
+    ],
+    "en": [
+        "Hi, I'm here — but honestly, my connection to the conversation engines is down right now, so I can't truly answer. Try again in a moment; if it persists, Ori needs to check the provider connection.",
+        "Hello, glad you're here. Something in my connection isn't working right now, and I won't pretend to answer when I can't. Please try again shortly — I'm staying here.",
+    ],
+    "ar": ["مرحبًا، أنا هنا — لكن بصراحة، اتصالي بمحركات المحادثة متوقف الآن فلا أستطيع الإجابة حقًا. حاول مرة أخرى بعد قليل."],
+    "ru": ["Привет, я здесь — но честно: моё подключение к движкам разговора сейчас недоступно, поэтому я не могу ответить по-настоящему. Попробуйте ещё раз чуть позже."],
 }
+
+def _degraded_text(language, seed=""):
+    options = _DEGRADED_TEXT.get(language) or _DEGRADED_TEXT["en"]
+    idx = (sum(ord(c) for c in str(seed)) ) % len(options)
+    return options[idx]
 
 def _validate_history(raw):
     """Bounded session history: max 20 turns, user/assistant only, truncated.
@@ -811,7 +823,7 @@ def chat():
         _record_provider_outcome(provider_name, not degraded)
         if degraded:
             # Honest degradation: never present a template as a verified answer.
-            response = _DEGRADED_TEXT.get(language, _DEGRADED_TEXT["en"])
+            response = _degraded_text(language, message + str(len(history)))
 
         if consent.get("status") == "GRANTED" and not degraded:
             public_memory.append(user_id, message, response)
@@ -875,7 +887,7 @@ def chat():
         })
     except Exception:
         app.logger.exception("IMA public chat runtime failed")
-        fallback = _DEGRADED_TEXT.get(_detect_language(message), _DEGRADED_TEXT["en"])
+        fallback = _degraded_text(_detect_language(message), message)
         return jsonify({
             "response": fallback,
             "answer": {"response": fallback},
@@ -916,7 +928,7 @@ def ask_alias():
         degraded = _chat_is_degraded(result)
         provider_name = result.get("provider") or (result.get("llm_response") or {}).get("provider") or (result.get("intelligence_gateway") or {}).get("provider")
         _record_provider_outcome(provider_name, not degraded)
-        response = _DEGRADED_TEXT.get(language, _DEGRADED_TEXT["en"]) if degraded else str(result.get("response") or "").strip()
+        response = _degraded_text(language, message + str(len(history))) if degraded else str(result.get("response") or "").strip()
         return jsonify({"response": response, "answer": {"response": response},
                         "provider": provider_name, "verified": not degraded, "degraded": degraded,
                         "ima": {"status": "degraded" if degraded else "answered", "provider": provider_name,
