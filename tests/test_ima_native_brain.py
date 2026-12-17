@@ -38,6 +38,25 @@ class TestImaNativeBrain(unittest.TestCase):
         r = self.ask("מה הצבע האהוב עליי?")
         self.assertIn("כחול", r["response"])
 
+    def test_favorite_color_recall_across_workers(self):
+        # Live bug 2026-12-17: gunicorn --workers 2, facts stored in one
+        # process were invisible to the other. Simulate the other worker
+        # by dropping in-process sessions between store and recall.
+        self.ask("הצבע האהוב עליי כחול")
+        brain._SESSIONS.clear()
+        r = self.ask("מה הצבע האהוב עליי?")
+        self.assertIn("כחול", r["response"])
+
+    def test_favorite_color_recall_from_history(self):
+        # Fresh user/process, fact only present in client-sent history.
+        r = brain.answer(
+            "מה הצבע האהוב עליי?", user_id=self.user + "-hist",
+            personalization={"conversation": [
+                {"role": "user", "text": "הצבע האהוב עליי כחול"},
+                {"role": "assistant", "text": "רשמתי לעצמי"},
+            ]})
+        self.assertIn("כחול", r["response"])
+
     def test_tired_evening_and_why_followup(self):
         r1 = self.ask("אני קצת עייף היום. מה היית מציעה לי לעשות הערב?")
         self.assertIn("ערב", r1["response"])
