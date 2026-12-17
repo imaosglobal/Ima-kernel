@@ -215,6 +215,25 @@ class IMAMaster:
             }
         }
 
+        # IMA herself answers first, from her own native brain, with zero
+        # external tokens. External models are optional helpers only when
+        # the native brain asks for depth (handled=False), and are always
+        # labeled as helpers in metadata — they are not IMA.
+        native_answer = None
+        try:
+            import ima_native_brain
+            native_answer = ima_native_brain.answer(
+                message, user_id=user_id, public_memory=public_memory,
+                personalization=personalization)
+        except Exception as exc:
+            result["native_brain_error"] = type(exc).__name__
+        if native_answer and native_answer.get("handled"):
+            result["response"] = native_answer["response"]
+            result["provider"] = native_answer["provider"]
+            result["model"] = native_answer["model"]
+            result["native_brain"] = {"handled": True, "external_tokens": 0}
+            return result
+
         gateway_answer = None
 
         # Conversation management is an IMA responsibility: resolve explicit
@@ -331,13 +350,16 @@ class IMAMaster:
                         if snippets:
                             result["response"] = "מצאתי הקשר בזיכרון הפרטי של השיחה שלך:\n" + "\n".join(snippets)
                         else:
-                            result["response"] = ima_mom.generate_answer(message, ima_mom.load())
+                            result["response"] = (native_answer or {}).get("response") or ima_mom.generate_answer(message, ima_mom.load())
+                        result["provider"] = (native_answer or {}).get("provider") or result.get("provider")
                     else:
-                        result["response"] = ima_mom.generate_answer(message, ima_mom.load())
+                        result["response"] = (native_answer or {}).get("response") or ima_mom.generate_answer(message, ima_mom.load())
+                        result["provider"] = (native_answer or {}).get("provider") or result.get("provider")
             except Exception as exc:
                 result["internal_runtime_error"] = repr(exc)
                 try:
-                    result["response"] = ima_mom.generate_answer(message, ima_mom.load())
+                    result["response"] = (native_answer or {}).get("response") or ima_mom.generate_answer(message, ima_mom.load())
+                    result["provider"] = (native_answer or {}).get("provider") or result.get("provider")
                 except Exception:
                     result["response"] = "אני כאן. אפשר להתחיל מחדש מהשאלה שלך."
 

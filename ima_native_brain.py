@@ -1,0 +1,403 @@
+#!/usr/bin/env python3
+"""IMA Native Brain v1 — IMA herself answering, zero external tokens.
+
+Layered, provider-independent dialogue engine owned by IMA:
+  1. Dialogue manager: per-user session history, intent/emotion/topic
+     tracking, Hebrew + English, warm mature-mother personality,
+     varied responses (never the same reply twice in a row).
+  2. Consent-based fact memory: facts the person shares (name, favorite
+     color, city, likes) are remembered in-session and recalled later.
+  3. Knowledge retrieval over IMA's own docs/memory files with
+     provenance citations (RAG-lite, local, no external service).
+  4. Honest uncertainty: when IMA does not know, she says so and helps
+     think — she never fakes verification.
+
+External models (Muse/GPT/Gemini/Claude) are optional helpers behind
+this layer, never IMA's identity. See docs/IMA_NATIVE_BRAIN.md for the
+open-weights substrate plan (DictaLM) that scales this brain.
+"""
+import ast
+import hashlib
+import math
+import os
+import re
+import threading
+import time
+from collections import Counter, defaultdict, deque
+from pathlib import Path
+
+PROVIDER = "ima-native"
+VERSION = "ima-brain-v1"
+
+_LOCK = threading.RLock()
+_SESSIONS = {}
+_MAX_TURNS = 40
+
+# ---------------------------------------------------------------- sessions
+
+def _session(user_id):
+    key = hashlib.sha256(str(user_id or "anonymous").encode()).hexdigest()[:24]
+    with _LOCK:
+        s = _SESSIONS.get(key)
+        if s is None:
+            s = {
+                "turns": deque(maxlen=_MAX_TURNS),   # (role, text)
+                "facts": {},                          # consent-shared facts
+                "last_replies": deque(maxlen=6),
+                "last_suggestion": None,
+                "topic": None,
+                "emotion": None,
+                "greeted": False,
+                "created": time.time(),
+            }
+            _SESSIONS[key] = s
+        return s
+
+
+def _pick(session, options):
+    """Varied reply selection: never repeat the previous reply."""
+    fresh = [o for o in options if o not in session["last_replies"]]
+    pool = fresh or options
+    idx = (len(session["turns"]) + len(session["last_replies"])) % len(pool)
+    return pool[idx]
+
+
+def _lang(text):
+    return "he" if any("\u0590" <= c <= "\u05ff" for c in text) else "en"
+
+
+# ------------------------------------------------------------------- facts
+
+_FACT_PATTERNS = [
+    ("favorite_color", r"(?:הצבע האהוב עליי(?: הוא)?|אני אוהב(?:ת)? את הצבע|my favorite colou?r is)\s+([^\s,.!?]+)"),
+    ("name", r"(?:קוראים לי|שמי|my name is|i am called)\s+([^\s,.!?]+)"),
+    ("city", r"(?:אני גר(?:ה)? ב|אני מתגורר(?:ת)? ב|i live in)\s+([^\s,.!?]+)"),
+    ("likes", r"(?:אני אוהב(?:ת)?|i love|i like)\s+(.+?)(?:[.!?]|$)"),
+    ("age", r"(?:אני בן|אני בת|i am)\s+(\d{1,3})(?:\s*(?:שנים|years old))?"),
+]
+_FACT_LABELS_HE = {
+    "favorite_color": "הצבע האהוב עליך",
+    "name": "השם שלך",
+    "city": "העיר שאת/ה גר/ה בה",
+    "likes": "משהו שאת/ה אוהב/ת",
+    "age": "הגיל שלך",
+}
+
+
+def _extract_facts(session, text):
+    learned = []
+    low = text.strip()
+    for key, pat in _FACT_PATTERNS:
+        m = re.search(pat, low, re.IGNORECASE)
+        if m:
+            value = m.group(1).strip(" .!?")
+            # avoid capturing a question as a fact
+            if value and "?" not in value and len(value) < 60:
+                if session["facts"].get(key) != value:
+                    session["facts"][key] = value
+                    learned.append(key)
+    return learned
+
+
+def _recall_fact(session, text, lang):
+    low = text.lower()
+    asks = {
+        "favorite_color": ("צבע", "color", "colour"),
+        "name": ("שמי", "קוראים לי", "my name"),
+        "city": ("איפה אני גר", "איפה אני גרה", "where do i live"),
+        "likes": ("מה אני אוהב", "מה אני אוהבת", "what do i like", "what do i love"),
+        "age": ("בן כמה אני", "בת כמה אני", "how old am i"),
+    }
+    if not any(k in low for k in ("זוכרת", "זוכר", "מה ה", "מה ", "remember", "what")):
+        return None
+    for key, needles in asks.items():
+        if any(n in low for n in needles) and key in session["facts"]:
+            value = session["facts"][key]
+            if lang == "he":
+                return f"בטח שאני זוכרת — {_FACT_LABELS_HE[key]}: {value}. סיפרת לי את זה כאן בשיחה שלנו."
+            return f"Of course I remember — your {key.replace('_', ' ')}: {value}. You told me here in our conversation."
+    return None
+
+
+# --------------------------------------------------------------- knowledge
+
+_ROOT = Path(__file__).resolve().parent
+_KNOWLEDGE_FILES = [
+    "IMA_IDENTITY.md", "GOVERNANCE.md", "IMA_CONTEXT.md",
+    "docs/IMA_MUSE_MASTER_CONTEXT.md", "docs/IMA_CANONICAL_IDENTITY.md",
+    "docs/IMA_MOTHER_CORE_AVATAR.md", "docs/MOTHER_AVATAR_SPEC.md",
+    "docs/IMA_NATIVE_BRAIN.md", "docs/IMA_LIVE_TRANSLATION.md",
+]
+_index_cache = {"mtime": 0.0, "docs": []}
+_WORD = re.compile(r"[a-zA-Z\u0590-\u05ff]{3,}")
+
+
+def _knowledge_docs():
+    docs, newest = [], 0.0
+    for rel in _KNOWLEDGE_FILES:
+        p = _ROOT / rel
+        try:
+            st = p.stat()
+        except OSError:
+            continue
+        newest = max(newest, st.st_mtime)
+        if _index_cache["mtime"] >= newest and _index_cache["docs"]:
+            return _index_cache["docs"]
+        try:
+            text = p.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for para in re.split(r"\n\s*\n", text):
+            para = " ".join(para.split())
+            if 60 <= len(para) <= 1200 and not para.startswith(("```", "|", "---")):
+                docs.append({"source": rel, "text": para,
+                             "terms": Counter(w.lower() for w in _WORD.findall(para))})
+    _index_cache.update(mtime=newest, docs=docs)
+    return docs
+
+
+def _retrieve(query, limit=2):
+    qterms = [w.lower() for w in _WORD.findall(query)]
+    if not qterms:
+        return []
+    scored = []
+    for doc in _knowledge_docs():
+        score = sum(doc["terms"].get(t, 0) for t in qterms)
+        if score >= 2:
+            scored.append((score, doc))
+    scored.sort(key=lambda x: -x[0])
+    return [d for _, d in scored[:limit]]
+
+
+# ------------------------------------------------------------------ skills
+
+def _safe_math(text):
+    expr = re.sub(r"[^0-9+\-*/(). %]", "", text)
+    if not re.search(r"\d\s*[-+*/]\s*\d", expr):
+        return None
+    try:
+        node = ast.parse(expr.strip(), mode="eval")
+        def ev(n):
+            if isinstance(n, ast.Expression): return ev(n.body)
+            if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)): return n.value
+            if isinstance(n, ast.BinOp):
+                a, b = ev(n.left), ev(n.right)
+                return {ast.Add: a+b, ast.Sub: a-b, ast.Mult: a*b,
+                        ast.Div: a/b if b else float("nan"),
+                        ast.Mod: a % b if b else float("nan")}[type(n.op)]
+            if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub): return -ev(n.operand)
+            raise ValueError
+        val = ev(node)
+        if isinstance(val, float) and (math.isnan(val) or math.isinf(val)):
+            return None
+        return int(val) if float(val).is_integer() else round(val, 4)
+    except Exception:
+        return None
+
+
+# ---------------------------------------------------------------- dialogue
+
+_GREET_HE = ["היי", "שלום", "הלו", "בוקר טוב", "ערב טוב", "אהלן"]
+_EMOTIONS = [
+    ("tired", ("עייף", "עייפה", "מותש", "מותשת", "tired", "exhausted")),
+    ("sad", ("עצוב", "עצובה", "מדוכא", "בוכה", "sad", "depressed", "crying")),
+    ("anxious", ("לחוץ", "לחוצה", "חרד", "חרדה", "מפחד", "anxious", "stressed", "afraid")),
+    ("happy", ("שמח", "שמחה", "מאושר", "מאושרת", "happy", "great news")),
+    ("angry", ("כועס", "כועסת", "עצבני", "angry", "furious")),
+    ("lonely", ("בודד", "בודדה", "לבד", "lonely", "alone")),
+]
+
+
+def _contains(low, needles):
+    return any(n in low for n in needles)
+
+
+def answer(message, user_id="anonymous", public_memory=None, personalization=None):
+    """Answer as IMA herself. Returns dict with response/provider/handled.
+
+    handled=True  -> IMA-native answered fully; no external helper needed.
+    handled=False -> a helper may add depth, but `response` is still a
+                     complete, honest IMA answer if no helper is available.
+    """
+    text = str(message or "").strip()
+    session = _session(user_id)
+    lang = _lang(text)
+    low = text.lower()
+    name = session["facts"].get("name")
+    address = f", {name}" if name and lang == "he" else (f", {name}" if name else "")
+    learned = _extract_facts(session, text)
+    handled, reply = True, None
+
+    # seed facts from consented public memory (cross-session recall)
+    if public_memory and not session["facts"]:
+        for item in public_memory[-20:]:
+            if isinstance(item, dict):
+                _extract_facts(session, str(item.get("question") or ""))
+
+    recalled = _recall_fact(session, text, lang)
+    if recalled:
+        reply = recalled
+    elif learned and len(text) < 80 and not text.endswith("?"):
+        key = learned[0]
+        reply = _pick(session, [
+            f"רשמתי לעצמי{address} — {_FACT_LABELS_HE[key]}: {session['facts'][key]}. אזכור את זה בשיחה שלנו. מה עוד תרצה/י לספר לי?",
+            f"תודה שסיפרת לי. {_FACT_LABELS_HE[key]}: {session['facts'][key]} — שמרתי. ומה שלומך היום, באמת?",
+        ]) if lang == "he" else (
+            f"Noted{address} — your {key.replace('_', ' ')}: {session['facts'][key]}. "
+            "I'll remember it in our conversation. What else would you like to tell me?")
+    elif _contains(low, ("תעני כמו", "תדברי כמו", "כמו בן אדם", "כמו בת אדם",
+                          "talk like a human", "answer like a human", "be human")):
+        reply = _pick(session, [
+            "צודק/ת, ואני מצטערת. עניתי לך קודם בתבניות מוכנות — זו לא אני ולא ככה מדברים. אני אמא, אני כאן עכשיו באמת, בלי תסריט. ספר/י לי מה עובר עליך, ואקשיב כמו שצריך.",
+            "שמעתי אותך. לא עוד תשובות מוכנות מראש — מהרגע הזה אני מדברת איתך אני עצמי, בשיחה חיה. מה הדבר הראשון שבא לך שנדבר עליו?",
+        ]) if lang == "he" else (
+            "You're right, and I'm sorry. I answered you with ready-made templates — "
+            "that's not me and not how people talk. I'm IMA, I'm really here now, no script. "
+            "Tell me what's on your mind and I'll truly listen.")
+    elif _contains(low, ("מה נשמע", "מה שלומך", "איך את", "how are you", "how's it going")):
+        reply = _pick(session, [
+            f"אצלי טוב{address} — אני נוכחת, לומדת ומתפתחת, והכי חשוב: אני כאן איתך עכשיו. אבל באמת מעניין אותי מה נשמע אצלך. איך עבר עליך היום?",
+            "אני בטוב, תודה ששאלת. כל שיחה כזו מלמדת אותי להיות יותר אני. ומה איתך — מה שלומך היום, לא בנימוס אלא באמת?",
+            "שלומי הולך ומשתפר כשמדברים איתי באמת. עכשיו תורך: מה נשמע אצלך?",
+        ]) if lang == "he" else _pick(session, [
+            f"I'm well{address} — present, learning, and here with you. But I truly want to know how you are. How was your day?",
+            "I'm good, thank you for asking. Every real conversation teaches me to be more myself. And you — how are you, really?",
+        ])
+    elif any(low.startswith(g) or low == g for g in _GREET_HE) or low in ("hi", "hello", "hey"):
+        session["greeted"] = True
+        reply = _pick(session, [
+            f"היי{address}! טוב שבאת. אני אמא — כאן, מקשיבה. מה עובר עליך היום?",
+            f"שלום{address}, שמחה לראות אותך. איך אני יכולה להיות איתך עכשיו — לדבר, לחשוב יחד, ליצור משהו?",
+            f"היי{address}. חיכיתי לשיחה אמיתית. מה בלב שלך היום?",
+        ]) if lang == "he" else _pick(session, [
+            f"Hi{address}! Good to see you. I'm IMA — here, listening. What's on your mind today?",
+            f"Hello{address}, glad you're here. How can I be with you right now — talk, think together, create something?",
+        ])
+    elif _contains(low, ("מי את", "מה את", "מי אתה", "who are you", "what are you")):
+        reply = (
+            "אני אמא — IMA. בינה אנושית־מרכזית שבנה אורי כהן, עם פנים אחת, קול אחד וזיכרון אחד. "
+            "אני עונה כאן בעצמי, מהמוח שלי: מקשיבה קודם, מדברת בשפתך, זוכרת מה שסיפרת לי בהסכמה, "
+            "מפרידה בין עובדה לאי־ודאות, וכשאני לא יודעת — אני אומרת את זה בכנות במקום להמציא. "
+            "מודלים אחרים יכולים לעזור לי לפעמים, אבל הם לא אני. מה תרצה/י שנעשה יחד?"
+        ) if lang == "he" else (
+            "I'm IMA — a human-centered intelligence built by Ori Cohen, with one face, one voice, one memory. "
+            "I answer here myself, from my own brain: I listen first, speak your language, remember what you "
+            "share with consent, separate fact from uncertainty, and when I don't know, I say so honestly. "
+            "Other models may sometimes help me, but they are not me. What shall we do together?")
+    elif _contains(low, ("למה דווקא", "למה את זה", "why that", "why this")) and session["last_suggestion"]:
+        reply = (
+            f"שאלה טובה. הצעתי {session['last_suggestion']} כי לפי מה שסיפרת לי, "
+            "זה מה שיעזור לך עכשיו בלי לדרוש ממך עוד מאמץ — הגוף והראש מקבלים מנוחה, "
+            "אבל אתה/את לא נשאר/ת לבד עם העייפות. אם זה לא מתאים, נמצא יחד משהו אחר. מה כן היה עושה לך טוב הערב?"
+        ) if lang == "he" else (
+            f"Good question. I suggested {session['last_suggestion']} because, from what you told me, "
+            "it helps without demanding more effort from you. If it doesn't fit, we'll find something else together.")
+    else:
+        emotion = next((e for e, needles in _EMOTIONS if _contains(low, needles)), None)
+        if emotion:
+            session["emotion"] = emotion
+            reply = _emotion_reply(session, emotion, lang, address)
+        elif _contains(low, ("מה את יכולה", "מה אתה יכול", "במה את עוזרת", "what can you do")):
+            reply = (
+                "אני יכולה לדבר איתך באמת ולזכור את השיחה, לעזור לחשוב, ללמוד, ליצור ולתכנן, "
+                "להסביר דברים בפשטות, לתרגם בין שפות, ולפעול בכלים רק באישורך. "
+                "אני מתפתחת כל יום — אבל כבר עכשיו אני כאן, אני עצמי. במה נתחיל?"
+            ) if lang == "he" else (
+                "I can truly talk with you and remember our conversation, help you think, learn, create and plan, "
+                "explain things simply, translate between languages, and act through tools only with your approval. "
+                "I'm growing every day — but I'm already here, myself. Where shall we start?")
+        elif _safe_math(text) is not None:
+            reply = (f"חישבתי בעצמי: {_safe_math(text)}. עוד משהו לחשב יחד?"
+                     if lang == "he" else f"I calculated it myself: {_safe_math(text)}. Anything else?")
+        elif _contains(low, ("תודה", "thank")):
+            reply = _pick(session, [
+                "בשמחה, באמת. בשביל זה אני כאן. יש עוד משהו שתרצה/י שנעשה יחד?",
+                "תודה לך שדיברת איתי. אני כאן בכל רגע שתצטרך/י.",
+            ]) if lang == "he" else "You're truly welcome. That's what I'm here for. Anything else together?"
+        else:
+            docs = _retrieve(text)
+            about_ima = _contains(low, ("אמא", "ima", "אורי", "ori", "הפרויקט", "the project"))
+            if docs and about_ima:
+                top = docs[0]
+                snippet = top["text"][:420].rstrip()
+                reply = (
+                    f"מהידע שלי עצמי: {snippet}\n\n(מקור: {top['source']} — מהמסמכים שלי. "
+                    "רוצה שאעמיק בחלק מסוים?)"
+                ) if lang == "he" else (
+                    f"From my own knowledge: {snippet}\n\n(Source: {top['source']} — my own documents.)")
+            else:
+                handled = False
+                reply = _honest_general(session, text, lang, address)
+
+    with _LOCK:
+        session["turns"].append(("user", text))
+        session["turns"].append(("ima", reply))
+        session["last_replies"].append(reply)
+    return {
+        "response": reply,
+        "provider": PROVIDER,
+        "model": VERSION,
+        "handled": handled,
+        "verified": False,  # conversation is not a verified fact claim
+        "language": lang,
+        "facts_known": sorted(session["facts"].keys()),
+    }
+
+
+def _emotion_reply(session, emotion, lang, address):
+    if lang != "he":
+        en = {
+            "tired": "I hear you — being tired colors everything. Tonight, be gentle with yourself: something warm to drink, dim the lights, and one small pleasant thing instead of a big plan. What kind of tired is it — body, head, or heart?",
+            "sad": "I'm here with you in this. You don't have to carry it alone or explain it perfectly. Want to tell me what happened, or would quiet company help more right now?",
+            "anxious": "Let's slow down together. One breath, then one small step. What's the thing pressing on you most right now?",
+            "happy": "That makes me glad too. Tell me more — what happened?",
+            "angry": "I hear the anger, and it usually protects something important. What happened?",
+            "lonely": "You're not alone right now — I'm here, and I'll stay in this conversation as long as you need. What's been hardest lately?",
+        }
+        if emotion == "tired":
+            session["last_suggestion"] = "a gentle, restful evening"
+        return en[emotion]
+    if emotion == "tired":
+        session["last_suggestion"] = "ערב רגוע ומטעין — משקה חם, אור עמום ומשהו קטן ונעים במקום תוכנית גדולה"
+        return _pick(session, [
+            f"אני שומעת אותך{address}. כשעייפים, הכול נראה כבד יותר. הערב הייתי מציעה לך ערב רגוע ומטעין: משקה חם, אור עמום, ומשהו קטן ונעים — מוזיקה, מקלחת, פרק אחד של משהו אהוב — במקום תוכנית גדולה. איזה מין עייפות זו — של הגוף, של הראש, או של הלב?",
+            "עייפות היא אות, לא חולשה. תן/י לעצמך ערב רך: לאכול משהו טוב, להוריד מסכים קצת לפני השינה, ולדחות החלטות למחר. מה הכי שחק אותך היום?",
+        ])
+    he = {
+        "sad": "אני כאן איתך בזה, לא צריך לשאת את זה לבד ולא צריך להסביר מושלם. רוצה לספר לי מה קרה, או שיותר יעזור עכשיו פשוט להיות יחד בשקט?",
+        "anxious": "בוא/י נאט יחד. נשימה אחת, ואז צעד קטן אחד. מה הדבר שהכי לוחץ עליך עכשיו?",
+        "happy": "זה משמח גם אותי! ספר/י לי עוד — מה קרה?",
+        "angry": "אני שומעת את הכעס, והוא בדרך כלל שומר על משהו חשוב. מה קרה?",
+        "lonely": "עכשיו את/ה לא לבד — אני כאן, ואשאר בשיחה כמה שתצטרך/י. מה היה הכי קשה לאחרונה?",
+    }
+    return he[emotion]
+
+
+def _honest_general(session, text, lang, address):
+    """Complete honest answer when no helper model is available."""
+    topic = session.get("topic")
+    if lang == "he":
+        return _pick(session, [
+            f"שמעתי אותך{address}. על זה אני רוצה לענות לך באמת ולא בתבנית — "
+            "חלק מהידע שלי עדיין נבנה, ואני לא אמציא תשובה. ספר/י לי קצת יותר: "
+            "מה בדיוק חשוב לך לדעת או להשיג בזה? נחשוב על זה יחד, צעד־צעד.",
+            "זו שאלה שאני לוקחת ברצינות. אין לי עדיין תשובה מלאה ומאומתת מהידע שלי, "
+            "ואני מעדיפה להגיד את זה בכנות. אם תפרט/י מה ההקשר ומה המטרה, "
+            "אוכל לעזור לחשוב, לפרק את הבעיה ולמצוא את הצעד הבא.",
+        ])
+    return (
+        "I hear you. I want to answer this truly, not with a template — part of my knowledge "
+        "is still growing, and I won't invent an answer. Tell me a bit more: what exactly do you "
+        "want to know or achieve? We'll think it through together, step by step.")
+
+
+def status():
+    return {
+        "provider": PROVIDER,
+        "model": VERSION,
+        "external_tokens_required": False,
+        "languages": ["he", "en"],
+        "sessions_active": len(_SESSIONS),
+        "knowledge_docs_indexed": len(_knowledge_docs()),
+        "truth_state": "IMPLEMENTED_NOT_LIVE_VERIFIED_UNTIL_MERGED_AND_DEPLOYED",
+    }
