@@ -43,6 +43,39 @@ function makeServer(){
   s.registerTool('ima_live_browser',{title:'IMA — מסך המכשיר החי',description:'מציג את מסך Android החי בתוך שיחת ChatGPT. המשטח נשאר זמין בשיחה ויכול לעבור ל-PiP/מסך מלא; הפעולות מתבצעות מתוך הממשק ללא רינדור מחדש של החלון.',inputSchema:{device:z.string().optional().describe('מזהה המכשיר המאושר; ברירת המחדל היא המכשיר המחובר')},annotations:readOnly,_meta:{ui:{resourceUri:TEMPLATE,visibility:['model','app']},'openai/outputTemplate':TEMPLATE,authorizedSessionRequired:true}},async a=>{const health=await fetch('https://ima-browserglass.onrender.com/healthz',{cache:'no-store'}).catch(()=>null);const out={url:'https://ima-browserglass.onrender.com/?embed=chatgpt&device=1',service:'ima-browserglass',healthStatus:health?.status||0,ok:!!health?.ok,device:a.device||'default',displayModes:['inline','fullscreen','pip']};return {structuredContent:out,content:[{type:'text',text:JSON.stringify(out)}]};});
   return s;
 }
-const sessions=new Map();
-const server=http.createServer(async(req,res)=>{if(req.method==='OPTIONS'&&req.url==='/mcp'){res.writeHead(204,{'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,DELETE,OPTIONS','access-control-allow-headers':'Content-Type,Accept,Mcp-Session-Id,Last-Event-ID'});return res.end();}if(req.url==='/\.well-known/openai-apps-challenge' || req.url==='/\.well-known/openai-apps-challenge/'){const token=String(process.env.OPENAI_APPS_CHALLENGE||'').trim();if(!token){res.writeHead(404,{'content-type':'text/plain'});return res.end('Not configured');}res.writeHead(200,{'content-type':'text/plain; charset=utf-8','cache-control':'no-store'});return res.end(token);}if(req.url==='/health'){res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});return res.end(JSON.stringify({ok:true,service:'ima-universal-action-core',mcp:'/mcp'}));}if(req.url==='/'&&req.method==='GET'){res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store'});return res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMA Universal Action Core</title><body style="font:16px system-ui;max-width:720px;margin:48px auto;padding:0 20px"><h1>IMA Universal Action Core</h1><p>Service is online.</p><p>MCP endpoint: <code>/mcp</code></p><p>Health: <a href="/health">/health</a></p><p>The MCP endpoint is intended for MCP clients and may not display as a normal web page.</p></body></html>');}if(req.url==='/mcp'&&['GET','POST','DELETE'].includes(req.method)){let t=req.headers['mcp-session-id']?sessions.get(req.headers['mcp-session-id']):null;if(!t){const s=makeServer();t=new StreamableHTTPServerTransport({sessionIdGenerator:()=>crypto.randomUUID(),onsessioninitialized:id=>sessions.set(id,t),enableDnsRebindingProtection:false});t.onclose=()=>{if(t.sessionId)sessions.delete(t.sessionId)};await s.connect(t);}return t.handleRequest(req,res);}res.writeHead(404);res.end('Not found');});
-server.listen(PORT,'0.0.0.0',()=>console.log('IMA Action MCP listening on '+PORT));
+// Stateless mode: every request gets a fresh server+transport and a plain
+// JSON response (no SSE stream, no in-memory session map). The previous
+// stateful design kept sessions in process memory, so a Render restart,
+// redeploy, or second instance silently orphaned Mcp-Session-Id values and
+// clients saw truncated event streams / closed connections mid-response
+// (observed live 2026-12-17: list-tools failed 5/6, IncompleteRead at
+// ~3717/5952 bytes, RemoteDisconnected). Tools here are request/response;
+// none need server-initiated streams, so stateless is the correct mode.
+const server=http.createServer(async(req,res)=>{
+  try{
+    if(req.method==='OPTIONS'&&req.url==='/mcp'){res.writeHead(204,{'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,DELETE,OPTIONS','access-control-allow-headers':'Content-Type,Accept,Mcp-Session-Id,Last-Event-ID,MCP-Protocol-Version'});return res.end();}
+    if(req.url==='/\.well-known/openai-apps-challenge' || req.url==='/\.well-known/openai-apps-challenge/'){const token=String(process.env.OPENAI_APPS_CHALLENGE||'').trim();if(!token){res.writeHead(404,{'content-type':'text/plain'});return res.end('Not configured');}res.writeHead(200,{'content-type':'text/plain; charset=utf-8','cache-control':'no-store'});return res.end(token);}
+    if(req.url==='/health'){res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});return res.end(JSON.stringify({ok:true,service:'ima-universal-action-core',mcp:'/mcp',mode:'stateless'}));}
+    if(req.url==='/'&&req.method==='GET'){res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store'});return res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMA Universal Action Core</title><body style="font:16px system-ui;max-width:720px;margin:48px auto;padding:0 20px"><h1>IMA Universal Action Core</h1><p>Service is online.</p><p>MCP endpoint: <code>/mcp</code></p><p>Health: <a href="/health">/health</a></p><p>The MCP endpoint is intended for MCP clients and may not display as a normal web page.</p></body></html>');}
+    if(req.url==='/mcp'&&req.method==='POST'){
+      const s=makeServer();
+      const t=new StreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true,enableDnsRebindingProtection:false});
+      res.on('close',()=>{t.close().catch(()=>{});s.close().catch(()=>{});});
+      await s.connect(t);
+      return await t.handleRequest(req,res);
+    }
+    if(req.url==='/mcp'&&['GET','DELETE'].includes(req.method)){
+      res.writeHead(405,{'content-type':'application/json','allow':'POST, OPTIONS'});
+      return res.end(JSON.stringify({jsonrpc:'2.0',error:{code:-32000,message:'Method not allowed: stateless server, use POST'},id:null}));
+    }
+    res.writeHead(404);return res.end('Not found');
+  }catch(err){
+    console.error('ima-action-mcp request failed',err);
+    if(!res.headersSent){res.writeHead(500,{'content-type':'application/json'});}
+    return res.end(JSON.stringify({jsonrpc:'2.0',error:{code:-32603,message:'Internal server error'},id:null}));
+  }
+});
+server.keepAliveTimeout=65000;
+server.headersTimeout=66000;
+server.requestTimeout=120000;
+server.listen(PORT,'0.0.0.0',()=>console.log('IMA Action MCP listening on '+PORT+' (stateless)'));
