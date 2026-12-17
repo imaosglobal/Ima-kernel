@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom/client';
 import App from './PublicApp';
 import './index.css';
 import './App.css';
+import './accessibility.css';
+import { enhanceAccessibility } from './accessibility';
 import { registerContinuity } from './services/deviceContinuity';
 import { scheduleDeviceHealth } from './services/deviceHealth';
 import { startImaUpdatePlane } from './services/updateCoordinator';
@@ -50,3 +52,6 @@ window.addEventListener('appinstalled', () => {
 });
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+// Skip link, chat live region and field labels until PublicApp.jsx
+// carries them natively (see accessibility.js).
+enhanceAccessibility();
