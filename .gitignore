@@ -133,3 +133,28 @@ founder/data/public_demand_signals.json
 .ima/public_memory.sqlite3
 .ima/remote/
 founder/executive_ai/global_intelligence/deal_hunter.py.backup_before_title_sanitize
+
+# --- Security hardening 2026-12-17 (see docs/SECURITY_SCAN_2026-12-17.md) ---
+# Key material and credential files: never commit
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+id_rsa*
+id_ed25519*
+id_ecdsa*
+.npmrc
+.pypirc
+.netrc
+.aws/
+.ssh/
+**/service-account*.json
+**/*-credentials.json
+# Android / local machine config
+**/local.properties
+# Env files stay ignored (see .env / .env.* above);
+# only verified empty templates may be tracked:
+!.env.example
+!.env.production.template
