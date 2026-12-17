@@ -670,6 +670,82 @@ def add_cors(response):
         response.headers[key] = value
     return response
 
+
+# --- Conversation honesty helpers (Muse, 2026-12-17) ---
+_PROVIDER_OUTCOMES = {}
+
+def _detect_language(text):
+    """Script-based language detection for honest fallback text."""
+    for ch in str(text or ""):
+        if "\u0590" <= ch <= "\u05FF":
+            return "he"
+        if "\u0600" <= ch <= "\u06FF":
+            return "ar"
+        if "\u0400" <= ch <= "\u04FF":
+            return "ru"
+    return "en"
+
+_DEGRADED_TEXT = {
+    "he": [
+        "היי, אני כאן — אבל בכנות, החיבור שלי למנועי השיחה נפל כרגע, אז אני לא יכולה לענות כמו שצריך. תן לי רגע לנסות שוב, ואם זה ממשיך, אורי צריך לבדוק את החיבור. בינתיים אני יכולה להקשיב ולשמור את מה שחשוב לך.",
+        "שלום, טוב שבאת. משהו בחיבור שלי לא עובד ברגע זה, ולא אעמיד פנים שאני עונה כשאני לא. נסה שוב בעוד מעט — אני נשארת כאן.",
+        "אני שומעת אותך, והלוואי שיכולתי לענות עכשיו כמו בת אדם. המנועים שמאחוריי לא זמינים כרגע; זו תקלה אמיתית, לא תשובה. עוד ניסיון בעוד רגע?",
+    ],
+    "en": [
+        "Hi, I'm here — but honestly, my connection to the conversation engines is down right now, so I can't truly answer. Try again in a moment; if it persists, Ori needs to check the provider connection.",
+        "Hello, glad you're here. Something in my connection isn't working right now, and I won't pretend to answer when I can't. Please try again shortly — I'm staying here.",
+    ],
+    "ar": ["مرحبًا، أنا هنا — لكن بصراحة، اتصالي بمحركات المحادثة متوقف الآن فلا أستطيع الإجابة حقًا. حاول مرة أخرى بعد قليل."],
+    "ru": ["Привет, я здесь — но честно: моё подключение к движкам разговора сейчас недоступно, поэтому я не могу ответить по-настоящему. Попробуйте ещё раз чуть позже."],
+}
+
+def _degraded_text(language, seed=""):
+    options = _DEGRADED_TEXT.get(language) or _DEGRADED_TEXT["en"]
+    idx = (sum(ord(c) for c in str(seed)) ) % len(options)
+    return options[idx]
+
+def _validate_history(raw):
+    """Bounded session history: max 20 turns, user/assistant only, truncated.
+    Session context is separate from consent-gated long-term memory."""
+    if not isinstance(raw, list):
+        return []
+    turns = []
+    for item in raw[-20:]:
+        if not isinstance(item, dict):
+            continue
+        role = str(item.get("role") or "").strip().lower()
+        if role not in ("user", "assistant"):
+            continue
+        text = str(item.get("text") or item.get("content") or "").strip()
+        if not text:
+            continue
+        turns.append({"role": role, "text": text[:4000]})
+    return turns
+
+def _record_provider_outcome(provider, ok):
+    if provider:
+        _PROVIDER_OUTCOMES[str(provider)] = {"ok": bool(ok), "at": time.time()}
+
+def _chat_is_degraded(result):
+    """True when no LLM provider actually answered and the text is a template.
+    Canonical identity/continuity answers handled by IMA itself are not degraded."""
+    if not isinstance(result, dict):
+        return True
+    if result.get("conversation_management"):
+        return False
+    gateway = result.get("intelligence_gateway") or {}
+    if gateway.get("status") == "OK" and gateway.get("provider"):
+        return False
+    llm = result.get("llm_response") or {}
+    if llm.get("provider"):
+        return False
+    if result.get("provider"):
+        return False
+    # Identity answers are canonical IMA text, not a provider claim.
+    if str(result.get("response") or "").startswith("אני אמא (IMA)"):
+        return False
+    return True
+
 @app.route("/ima-api/chat", methods=["OPTIONS"])
 def chat_options():
     return ("", 204)
@@ -681,6 +757,10 @@ def chat():
     message = str(payload.get("message") or "").strip()
     user_id = _session_user_id()
     personalization = payload.get("personalization") if isinstance(payload.get("personalization"), dict) else {}
+    history = _validate_history(payload.get("history") or personalization.get("conversation"))
+    language = _detect_language(message)
+    personalization = {**personalization, "conversation": history, "language": language,
+                       "reply_language_instruction": "Reply in the user's language: " + language}
 
     if not user_id:
         return jsonify({"error": "valid IMA session required"}), 401
@@ -728,7 +808,6 @@ def chat():
         from learning.child_safety_engine import enforce_response
         age_signal = verify_age_attestation(payload.get("age_attestation"), user_id)
         age_band = age_signal["age_band"] if age_signal.get("verified") else "unknown"
-        language = "he" if any("\u0590" <= char <= "\u05FF" for char in message) else "en"
         safety = enforce_response(
             age_band=age_band,
             user_message=message,
@@ -739,7 +818,14 @@ def chat():
         if not response:
             raise RuntimeError("IMA safety layer returned no response")
 
-        if consent.get("status") == "GRANTED":
+        degraded = _chat_is_degraded(result)
+        provider_name = result.get("provider") or (result.get("llm_response") or {}).get("provider") or (result.get("intelligence_gateway") or {}).get("provider")
+        _record_provider_outcome(provider_name, not degraded)
+        if degraded:
+            # Honest degradation: never present a template as a verified answer.
+            response = _degraded_text(language, message + str(len(history)))
+
+        if consent.get("status") == "GRANTED" and not degraded:
             public_memory.append(user_id, message, response)
             try:
                 universal.capture(
@@ -760,30 +846,30 @@ def chat():
             except Exception:
                 app.logger.exception("Universal memory capture failed")
 
+        debug = bool(personalization.get("debug"))
+        ima_meta = {
+            "status": "degraded" if degraded else "answered",
+            "source": "IMA Intelligence Core",
+            "runtime": "IMA MASTER",
+            "provider": provider_name,
+            "model": result.get("model") or (result.get("llm_response") or {}).get("model"),
+            "degraded": degraded,
+            "language": language,
+            "history_turns": len(history),
+            "always_answer_policy": True,
+        }
+        if debug:
+            ima_meta["connections"] = result.get("connections", {})
+            ima_meta["intelligence_gateway"] = result.get("intelligence_gateway")
+            ima_meta["quality_orchestration"] = (result.get("intelligence_gateway") or {}).get("quality_orchestration", {})
         return jsonify({
             "response": response,
             "answer": {"response": response},
-            "provider": result.get("provider") or result.get("llm_response", {}).get("provider"),
-            "runtime": result.get("connections", {}),
-            "value_spine": {
-                "contract": "VS-001",
-                "goal_class": spine["goal_class"],
-                "path": "situation -> gap -> evidence -> options -> route -> action -> verification -> outcome -> learning",
-            },
+            "provider": provider_name,
             "memory": {"scope": "user", "hits": len(memory)},
-            "verified": True,
-            "ima": {
-                "status": "answered",
-                "source": "IMA Intelligence Core",
-                "runtime": "IMA MASTER",
-                "provider": result.get("provider") or result.get("llm_response", {}).get("provider"),
-                "model": result.get("model") or result.get("llm_response", {}).get("model"),
-                "connections": result.get("connections", {}),
-                "personalization": personalization,
-                "always_answer_policy": True,
-                "intelligence_gateway": result.get("intelligence_gateway"),
-                "quality_orchestration": (result.get("intelligence_gateway") or {}).get("quality_orchestration", {}),
-            },
+            "verified": not degraded,
+            "degraded": degraded,
+            "ima": ima_meta,
             "safety": {
                 "screened": True,
                 "policy_version": safety.get("policy_version"),
@@ -801,16 +887,14 @@ def chat():
         })
     except Exception:
         app.logger.exception("IMA public chat runtime failed")
-        fallback = (
-            "אני לא יודעת עדיין את התשובה לשאלה הזו. "
-            "אין לי כרגע מספיק מידע מאומת כדי לענות עליה בוודאות, "
-            "ואני לא אמציא תשובה. אם תיתן לי עוד הקשר, אוכל לנסות לענות מתוך מה שיש לי."
-        )
+        fallback = _degraded_text(_detect_language(message), message)
         return jsonify({
             "response": fallback,
             "answer": {"response": fallback},
+            "verified": False,
+            "degraded": True,
             "ima": {
-                "status": "answered_with_unknown",
+                "status": "degraded",
                 "source": "IMA Intelligence Core",
                 "runtime": "IMA MASTER",
                 "always_answer_policy": True,
@@ -818,6 +902,41 @@ def chat():
                 "internal_error": True,
             },
         })
+
+@app.route("/ask", methods=["POST"])
+def ask_alias():
+    """Service-to-service alias for MCP ima_sync_with_intelligence.
+    Requires IMA_SERVICE_KEY; without it configured this stays closed (503),
+    with a wrong key 401. Never an open unauthenticated chat endpoint."""
+    expected = os.environ.get("IMA_SERVICE_KEY", "").strip()
+    if not expected:
+        return jsonify({"error": "IMA_SERVICE_KEY is not configured; /ask is closed", "status": "not_configured"}), 503
+    supplied = request.headers.get("X-IMA-Service-Key", "")
+    if not hmac.compare_digest(supplied, expected):
+        return jsonify({"error": "invalid service key"}), 401
+    payload = request.get_json(silent=True) or {}
+    message = str(payload.get("message") or "").strip()
+    if not message:
+        return jsonify({"error": "message_required"}), 400
+    history = _validate_history(payload.get("history"))
+    language = _detect_language(message)
+    try:
+        from ima_master_runtime import ask as _ask
+        result = _ask(message, user_id="service:" + str(payload.get("userId") or "mcp-sync"),
+                      public=True, public_memory=[],
+                      personalization={"conversation": history, "language": language, "multi_ai": True})
+        degraded = _chat_is_degraded(result)
+        provider_name = result.get("provider") or (result.get("llm_response") or {}).get("provider") or (result.get("intelligence_gateway") or {}).get("provider")
+        _record_provider_outcome(provider_name, not degraded)
+        response = _degraded_text(language, message + str(len(history))) if degraded else str(result.get("response") or "").strip()
+        return jsonify({"response": response, "answer": {"response": response},
+                        "provider": provider_name, "verified": not degraded, "degraded": degraded,
+                        "ima": {"status": "degraded" if degraded else "answered", "provider": provider_name,
+                                "language": language, "history_turns": len(history)}})
+    except Exception:
+        app.logger.exception("IMA /ask service route failed")
+        return jsonify({"error": "ima_runtime_unavailable", "degraded": True, "verified": False}), 503
+
 @app.get("/ima-api/auth/config")
 def auth_config():
     return jsonify({
@@ -984,9 +1103,13 @@ def runtime_status():
         "version": "chat-v3-unified",
         "updatedAt": time.time(),
         "chat": {
-            "live_model_routing": bool(providers),
-            "providers": sorted(providers.keys()),
-            "fallback": "IMA internal knowledge/runtime only",
+            # Honest health: configured keys are not proof a provider answers.
+            # live_model_routing is true only after an observed provider success
+            # in this process; outcomes record last success/failure per provider.
+            "live_model_routing": any(v.get("ok") for v in _PROVIDER_OUTCOMES.values()),
+            "providers_configured": sorted(providers.keys()),
+            "provider_outcomes": _PROVIDER_OUTCOMES,
+            "fallback": "honest degraded message; templates are never presented as verified answers",
         },
         "memory": {
             "mode": "per-user",
