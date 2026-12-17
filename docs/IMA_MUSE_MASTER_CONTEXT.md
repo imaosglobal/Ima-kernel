@@ -123,18 +123,18 @@ https://github.com/imaosglobal/Ima-kernel/pull/185
 Historical architecture:
 Muse → Meta Connector → MCP → IMA Universal Action Core → IMA
 
-A Muse bridge already exists in the repository's .ima/muse_bridge area and defines the conceptual flow:
-IMA discovery → policy/provenance → immutable task → external agent → result → proof → action/referral state.
+Verified 2026-12-17 by Muse through the GitHub connector:
+- `.ima/muse_bridge/` does NOT exist in this repository or in any of Ori's other GitHub repositories. It is a local runtime directory created on the machine that runs `muse_daemon_v2.py`, `muse_daemon_v3.py`, `muse_daemon_v4.py`, or `muse_daemon_final.py` from the repository root: `~/Ima-kernel/.ima/muse_bridge/{inbox,outbox,processed}`, with results written to `.ima/remote/result`. It was never committed, so agents must not look for it in the repo.
+- `config/meta_muse_aliexpress_bridge_2026.json` describes a Meta Muse API adapter with status `adapter_ready_billing_blocked` and `live_api: false` (HTTP 402 billing_not_configured). That is an API adapter config, not proof the personal Muse app is connected to the IMA runtime.
+- The conceptual flow remains: IMA discovery → policy/provenance → immutable task → external agent → result → proof → action/referral state.
 
 Important distinction:
-A repository bridge or documentation is NOT proof that the personal Muse app is connected end-to-end.
+A local runtime bridge, an API adapter config, or documentation is NOT proof that the personal Muse app is connected end-to-end to the IMA runtime.
 
-Earlier verification found the real personal Muse execution adapter/result-proof ingestion was not verified. Meta-side authorization/Connector approval was also previously required.
+Current verified user state (2026-12-17):
+Ori installed the Meta Muse agent, connected IMA's email account, authorized Muse on GitHub as `imaosglobal`, and approved repository access. Muse read this document at commit `00a45598154043eadb0f89db665f6f75925eb698`, verified PR #185 is open/Draft/not merged, and verified `https://ima-universal-action-core.onrender.com/health` returns `{"ok":true,"service":"ima-universal-action-core","mcp":"/mcp"}`.
 
-Current user state:
-Ori has installed the Meta Muse agent on Android and connected it to IMA's email account.
-
-This user-side connection must now be verified end-to-end before calling the integration complete.
+Still not verified: personal Muse execution through Meta Connector → MCP → Universal Action Core with result-proof ingestion into IMA. That end-to-end action/proof flow must be live-tested before calling the integration complete.
 
 ## 7. Universal Action Core / LIVE-001
 
@@ -244,7 +244,7 @@ Start inspection with:
 - unified_memory.json
 - .ima_ledger.jsonl
 - .ima_mom_memory.json
-- .ima/muse_bridge/
+- muse_daemon_v2.py / muse_daemon_v3.py / muse_daemon_v4.py / muse_daemon_final.py (creators of the local, uncommitted `.ima/muse_bridge/` runtime directory)
 - docs/
 - tools/
 - core/
