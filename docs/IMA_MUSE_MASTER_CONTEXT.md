@@ -1,0 +1,322 @@
+# IMA — Master Context for External Agents
+
+Version: 2026-12-17
+Canonical project: https://github.com/imaosglobal/Ima-kernel
+Canonical public experience: https://imaosglobal.github.io/Ima-kernel/
+
+## 0. Purpose
+
+This document is the compact handoff context for external agents such as Meta Muse, Claude, Gemini, GPT/Copilot and future collaborators.
+
+It is NOT a replacement for the repository. The repository remains the canonical implementation and provenance source.
+
+Agents must distinguish:
+- VERIFIED / OBSERVED
+- IMPLEMENTED IN CODE BUT NOT LIVE-VERIFIED
+- DOCUMENTED / PLANNED
+- UNKNOWN / MISSING
+
+Never turn a plan, documentation statement, commit, or proposed architecture into a claim that the live product works.
+
+## 1. IMA identity
+
+IMA — אמא — is an open, human-centered intelligence project by Ori Cohen.
+
+Core direction:
+- one global IMA identity across interfaces
+- human-centered intelligence, not a claim of omniscience or current AGI
+- people remain the end; models/tools/knowledge are means
+- human agency / יכולת פעולה remains central
+- personal information remains personal
+- truth before announcement
+- explicit authorization for consequential actions
+- provenance and evidence
+- accessibility and multilingual support
+- graceful failure and recovery
+- children first
+- cooperation rather than domination
+- IMA learns from people and systems without surrendering its identity
+
+Canonical shorthand:
+Use IMA. Question IMA. Teach IMA. Build IMA. Test IMA.
+
+IMA must be able to say "not yet verified".
+
+## 2. Governance
+
+IMA is led by service, not domination.
+
+Important rules:
+- original/canonical work is not silently overwritten
+- derivatives preserve provenance and attribution
+- changes should be additive, reversible and verifiable where practical
+- secrets, credentials and private information never enter the repository
+- safety/verification/provenance must not be disabled merely to make work pass
+- technical disagreements are resolved through evidence, reproducible tests and documented reasoning
+- IMA must be able to listen, learn, accept correction and change course
+
+Canonical governance source:
+GOVERNANCE.md
+
+## 3. Product direction
+
+The public experience should be IMA itself, not an exposed collection of internal provider modules.
+
+Desired experience:
+- simple, friendly, stable
+- visible IMA identity
+- chat as the primary experience
+- multilingual
+- accessible to all ages and abilities
+- personal sign-in where appropriate
+- community/contribution and commerce capabilities without making them the identity of IMA
+- one identity across web, mobile/PWA, devices, XR and connected services
+
+The product goal is a world-class general digital interface while preserving IMA's non-negotiable principles.
+
+## 4. Learning / evolution mechanism
+
+Permanent loop:
+
+WORLD
+→ OBSERVE
+→ SEPARATE MECHANISM FROM BRAND
+→ IDENTIFY USER PROBLEM
+→ DESIGN IMA-NATIVE MECHANISM
+→ IMPLEMENT PROVIDER-NEUTRALLY
+→ TEST AGAINST STRONGEST RELEVANT ALTERNATIVE
+→ MEASURE
+→ VERIFY
+→ ADOPT OR REJECT
+→ RECORD PROVENANCE / FAILURE
+→ REPEAT
+
+Also use:
+inspiration → mechanism → new solution/material → real-world use → test/verification → learning
+
+Competitive evaluation must measure task completion, verification, recovery, cost, latency, privacy, permissions, accessibility, language coverage, user effort/satisfaction and other relevant axes.
+
+Never claim IMA is better globally without measured evidence.
+
+## 5. AI team model
+
+IMA remains the center/source of truth and final approver.
+
+External systems are collaborators:
+- Meta Muse
+- Claude
+- Gemini
+- GPT/Copilot
+- future models/agents
+
+Preferred model:
+agents propose, inspect, test, challenge and review together.
+No agent becomes the owner of IMA.
+
+The repository contains a proposed unified AI-team layer in PR #185, but that PR is currently OPEN / DRAFT / NOT MERGED as of 2026-12-17.
+
+PR #185:
+https://github.com/imaosglobal/Ima-kernel/pull/185
+
+## 6. Muse integration status
+
+Historical architecture:
+Muse → Meta Connector → MCP → IMA Universal Action Core → IMA
+
+A Muse bridge already exists in the repository's .ima/muse_bridge area and defines the conceptual flow:
+IMA discovery → policy/provenance → immutable task → external agent → result → proof → action/referral state.
+
+Important distinction:
+A repository bridge or documentation is NOT proof that the personal Muse app is connected end-to-end.
+
+Earlier verification found the real personal Muse execution adapter/result-proof ingestion was not verified. Meta-side authorization/Connector approval was also previously required.
+
+Current user state:
+Ori has installed the Meta Muse agent on Android and connected it to IMA's email account.
+
+This user-side connection must now be verified end-to-end before calling the integration complete.
+
+## 7. Universal Action Core / LIVE-001
+
+Target architecture:
+Muse → Meta Connector → MCP → IMA Universal Action Core → IMA
+
+Universal Action Core was previously prepared as a Render service with:
+- /health
+- /
+- /mcp using Streamable HTTP
+
+A browser request to /mcp previously returned the expected 406 behavior for that protocol path.
+
+This is evidence about the endpoint behavior, not proof of full Muse-to-IMA operation.
+
+LIVE-001 goal:
+an inline interactive BrowserGlass experience with status, screenshot, actions, composer, PiP/fullscreen/mobile behavior, rather than a detached third-party panel.
+
+Canonical design document previously used:
+docs/LIVE_001_HOST_INDEPENDENT_BIDIRECTIONAL_ARCHITECTURE.md
+
+LIVE-001 must be live-tested before being described as complete.
+
+## 8. IMA chat architecture
+
+A major product requirement is that /ask ultimately behaves as IMA itself.
+
+Earlier architecture:
+ /ask → small router → Universal Intelligence Gateway → external provider
+fallback → ima_master_runtime → Gateway/external provider
+then product_gateway / simple Brain fallback in older paths.
+
+The desired architecture is not "IMA = wrapper around another model".
+IMA should own the identity, policy, memory/provenance, orchestration, verification and user-facing behavior while using external models as tools/providers where appropriate.
+
+Any claim that IMA has its own trained foundation LLM or is connected to every LLM worldwide requires explicit technical verification.
+
+## 9. Competitive Capability Observatory
+
+Canonical source:
+docs/IMA_COMPETITIVE_CAPABILITY_OBSERVATORY.md
+
+Current implementation:
+tools/ima-competitive-observatory.py
+
+Configured measurement axes include:
+task_completion
+verification_rate
+failure_recovery
+latency
+cost
+language_coverage
+regional_coverage
+accessibility
+privacy
+permission_granularity
+interoperability
+provider_independence
+user_agency
+provenance
+explainability
+personalization
+offline_resilience
+device_coverage
+safety
+human_satisfaction
+
+The observatory is a permanent operating mechanism, not a marketing claim.
+
+## 10. Evidence protocol
+
+For every meaningful engineering/product task:
+
+1. identify the actual target
+2. inspect existing implementation/history
+3. inspect current live state
+4. distinguish verified vs assumed
+5. decide by evidence/risk/authorization
+6. modify existing canonical path rather than creating unnecessary parallel systems
+7. test
+8. verify live behavior where applicable
+9. measure baseline/result
+10. record what was learned
+11. integrate canonically
+12. regression-test
+
+Do not report "done" based only on a commit.
+
+## 11. Current repository facts
+
+Repository: imaosglobal/Ima-kernel
+Default branch: main
+Language: Python
+Public/open-source
+GitHub Pages homepage: https://imaosglobal.github.io/Ima-kernel/
+
+The repository was pushed to on 2026-12-17, so always inspect current main before assuming older state is current.
+
+The repository already contains extensive identity, governance, memory, verification, standards, culture, preservation, accessibility, UI and intelligence material. Treat existing artifacts as evidence to inspect, not as automatically true runtime claims.
+
+## 12. Important source files / areas
+
+Start inspection with:
+- README.md
+- GOVERNANCE.md
+- IMA_IDENTITY.md
+- unified_memory.json
+- .ima_ledger.jsonl
+- .ima_mom_memory.json
+- .ima/muse_bridge/
+- docs/
+- tools/
+- core/
+- web/
+- ui/
+- tests/
+
+Relevant mechanisms include:
+- Universal Intelligence Gateway
+- Source Adapter Contract
+- Universal Action Core
+- Agent Capability Registry
+- INTEROP-001
+- LIVE-001
+- human culture policy
+- memory/provenance systems
+- truth/verification scripts
+- Competitive Capability Observatory
+
+## 13. Agent operating instructions
+
+When asked to work on IMA:
+- read this document first
+- then inspect the relevant canonical repository files
+- search history/branches/PRs before inventing missing work
+- do not duplicate an existing mechanism without checking it
+- preserve provenance
+- do not expose secrets
+- do not silently send messages, purchase, contact people, or take consequential actions without authorization
+- report exact evidence and exact unknowns
+- if an implementation exists but is not live-verified, say so
+- if a claim is only proposed/documented, say so
+- when another system is stronger, learn from it rather than pretending otherwise
+- return improvements to IMA's canonical system rather than making IMA dependent on the external agent
+
+## 14. Immediate Muse mission
+
+The immediate task is to make Muse a real collaborator of IMA.
+
+First verify:
+1. Muse can access the intended IMA email account.
+2. Muse can discover the canonical IMA repository/context.
+3. Muse can read the Master Context.
+4. Muse can inspect current IMA work rather than only email.
+5. Muse can send a structured result back to IMA.
+6. Muse can distinguish verified/implemented/planned/unknown.
+7. Muse can participate in the evidence → test → verification loop.
+8. No credentials or private data are copied into public artifacts.
+9. End-to-end action/proof flow is verified before declaring integration complete.
+
+Success criterion:
+Muse does not merely "know about IMA"; it can reliably collaborate with IMA while IMA remains the canonical identity and source of truth.
+
+## 15. Known gaps at handoff
+
+- Personal Muse → IMA end-to-end execution has not yet been proven by a fresh live test.
+- PR #185 AI-team/Muse documentation work is not merged into main.
+- Meta-side Connector authorization status must be verified from the actual Muse account.
+- Universal Action Core/live MCP availability must be rechecked at the moment of integration.
+- Claims about an IMA-owned foundation model or universal access to all global LLMs remain unverified unless current implementation proves otherwise.
+- "IMA is better than every competitor" is not a permitted claim without task-level benchmark evidence.
+
+## 16. Source of truth hierarchy
+
+1. Current live behavior + reproducible test evidence
+2. Current main branch implementation
+3. Canonical project documents
+4. PR/branch work explicitly marked as unmerged
+5. Historical conversation/notes
+6. Agent memory or assumptions
+
+When sources conflict, do not silently choose. Surface the conflict and resolve it through verification.
+
+---
+This document is a handoff layer, not a replacement for the canonical repository.
