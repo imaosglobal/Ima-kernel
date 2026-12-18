@@ -83,7 +83,7 @@ jobs:
           grep -Fq "getAuthConfig" src/PublicApp.jsx
           grep -Fq "signInWithGoogleCredential" src/PublicApp.jsx
           grep -Fq "renderButton" src/PublicApp.jsx
-          grep -Fq 'hostId="hero-google-login"' src/PublicApp.jsx
+          grep -Fq 'hostId="entry-google-login"' src/PublicApp.jsx
           grep -Fq 'hostId="header-google-login"' src/PublicApp.jsx
           grep -Fq "askIma" src/PublicApp.jsx
           grep -Fq "submitFeedback" src/PublicApp.jsx
