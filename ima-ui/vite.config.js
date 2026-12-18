@@ -6,15 +6,27 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 
 
+function resolveBuildVersion() {
+  // The deploy gate compares the stamped version with the checked-out HEAD.
+  // GITHUB_SHA is the push that triggered the run, which can lag HEAD when
+  // pushes race (and a later [skip ci] commit triggers no new deploy), so
+  // prefer the actual HEAD being built; fall back to env outside a checkout.
+  try {
+    const result = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: process.cwd(), encoding: 'utf8', timeout: 10000 })
+    const sha = (result.stdout || '').trim()
+    if (result.status === 0 && /^[0-9a-f]{40}$/.test(sha)) return sha
+  } catch { /* fall through to env */ }
+  return process.env.IMA_BUILD_VERSION || process.env.GITHUB_SHA || 'dev'
+}
+
 function imaOtaManifestPlugin() {
   return {
     name: 'ima-ota-manifest',
     transformIndexHtml(html) {
-      const version = process.env.GITHUB_SHA || process.env.IMA_BUILD_VERSION || 'dev'
-      return html.replaceAll('__IMA_BUILD_VERSION__', version)
+      return html.replaceAll('__IMA_BUILD_VERSION__', resolveBuildVersion())
     },
     generateBundle() {
-      const version = process.env.GITHUB_SHA || process.env.IMA_BUILD_VERSION || 'dev'
+      const version = resolveBuildVersion()
       const gradle = fs.readFileSync(path.resolve(process.cwd(), '../android/app/build.gradle'), 'utf8')
       const versionName = gradle.match(/versionName\s+['"]([^'"]+)['"]/)?.[1] || 'unknown'
       const versionCode = Number(gradle.match(/versionCode\s+(\d+)/)?.[1] || 0)
