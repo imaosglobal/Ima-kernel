@@ -4,6 +4,7 @@ import App from './PublicApp';
 import './index.css';
 import './App.css';
 import './accessibility.css';
+import './world.css';
 import { enhanceAccessibility } from './accessibility';
 import { registerContinuity } from './services/deviceContinuity';
 import { scheduleDeviceHealth } from './services/deviceHealth';

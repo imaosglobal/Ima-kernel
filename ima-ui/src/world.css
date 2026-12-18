@@ -1,0 +1,172 @@
+/* IMA World (Ori, 2026-12-18): not a website — a place.
+   Entry is a portal gate; chat is her home, store is the market,
+   community is the plaza. Navigation = moving between places (dock HUD).
+   CSS-only scene: no extra assets, no JS cost. Reduced motion respected. */
+
+:root{
+  --world-sky-1:#1b1440;--world-sky-2:#3b2a6e;--world-sky-3:#7a5aa8;
+  --world-horizon:#f2c99a;--world-ground:#241a4d;--world-mist:rgba(214,196,255,.35);
+  --world-glass:rgba(255,251,246,.9);--world-glass-line:rgba(255,255,255,.55);
+  --world-accent:#ffd9a0;--world-ink:#221839;
+}
+
+/* --- The world itself: twilight sky, stars, moon, hills, ground --- */
+.ima-public{
+  position:relative;isolation:isolate;color:var(--world-ink);
+  background:
+    radial-gradient(220px 220px at 82% 9%,rgba(255,240,205,.95),rgba(255,240,205,.25) 45%,transparent 70%),
+    radial-gradient(900px 520px at 50% 108%,rgba(242,201,154,.55),transparent 65%),
+    linear-gradient(180deg,var(--world-sky-1) 0%,var(--world-sky-2) 34%,var(--world-sky-3) 58%,#c99bb8 78%,var(--world-horizon) 100%);
+  background-attachment:fixed;
+}
+.ima-public::before{ /* stars + fireflies */
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.9;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent 60%),
+    radial-gradient(1.2px 1.2px at 28% 8%,#ffe9c4,transparent 60%),
+    radial-gradient(1.8px 1.8px at 44% 22%,#fff,transparent 60%),
+    radial-gradient(1.2px 1.2px at 61% 12%,#cfeaff,transparent 60%),
+    radial-gradient(1.6px 1.6px at 73% 30%,#fff,transparent 60%),
+    radial-gradient(1.2px 1.2px at 88% 42%,#ffe9c4,transparent 60%),
+    radial-gradient(2.4px 2.4px at 18% 62%,rgba(255,217,160,.9),transparent 65%),
+    radial-gradient(2px 2px at 68% 70%,rgba(168,245,255,.85),transparent 65%),
+    radial-gradient(2.4px 2.4px at 84% 58%,rgba(255,217,160,.8),transparent 65%),
+    radial-gradient(1.8px 1.8px at 36% 78%,rgba(168,245,255,.8),transparent 65%);
+  animation:world-twinkle 5s ease-in-out infinite alternate;
+}
+.ima-public::after{ /* layered hills + ground + mist */
+  content:"";position:fixed;inset:auto 0 0 0;height:44dvh;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 18% 115%,#3a2a72 55%,transparent 56%),
+    radial-gradient(120% 95% at 84% 118%,#2e2160 55%,transparent 56%),
+    radial-gradient(150% 80% at 50% 128%,var(--world-ground) 58%,transparent 59%),
+    linear-gradient(180deg,transparent 55%,var(--world-mist) 82%,rgba(36,26,77,.0));
+}
+@keyframes world-twinkle{from{opacity:.55}to{opacity:1}}
+.ima-public main{position:relative;padding-bottom:118px} /* room for dock */
+
+/* --- HUD header: floating game bar, not a website header --- */
+.ima-public .site-header{
+  position:sticky;top:10px;z-index:40;margin:10px auto 0;width:min(1240px,calc(100% - 20px));
+  border-radius:999px;border:1px solid var(--world-glass-line);
+  background:rgba(27,20,64,.55)!important;backdrop-filter:blur(18px) saturate(140%);
+  color:#fff7ea!important;box-shadow:0 18px 45px rgba(10,6,35,.35)!important;min-height:60px;
+}
+.ima-public .site-header nav a{color:#f3eaff!important}
+.site-header .brand{color:#fff7ea}.site-header .brand small{color:#e8dcff}
+.site-header nav a{color:#f3eaff;border-radius:999px}
+.site-header nav a:hover{background:rgba(255,255,255,.16)}
+.site-header .header-right select{background:rgba(255,255,255,.14);color:#fff7ea;border-color:rgba(255,255,255,.35)}
+.site-header .header-right select option{color:#221839}
+.site-header .ghost-button{color:#e8dcff}
+.campaign-entry a{color:var(--world-accent);text-shadow:0 2px 14px rgba(0,0,0,.45)}
+
+/* --- Portal gate (entry): she waits inside a ring of light --- */
+.entry{position:relative;text-align:center;color:#fff7ea}
+.entry::before{
+  content:"";position:absolute;top:4%;left:50%;translate:-50% 0;
+  width:min(520px,94vw);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  border:2px solid rgba(255,217,160,.65);
+  box-shadow:0 0 0 10px rgba(255,217,160,.08),0 0 70px rgba(255,201,140,.45),inset 0 0 80px rgba(185,148,255,.35);
+  animation:world-portal 7s ease-in-out infinite;
+}
+@keyframes world-portal{50%{transform:scale(1.025);box-shadow:0 0 0 14px rgba(255,217,160,.05),0 0 95px rgba(255,201,140,.6),inset 0 0 95px rgba(185,148,255,.45)}}
+.entry .presence-greeting{color:#fff7ea;text-shadow:0 4px 30px rgba(20,10,50,.65)}
+.entry .presence-sub,.entry .guest-note{color:#f0e6ff;text-shadow:0 2px 16px rgba(20,10,50,.6)}
+.entry .holo-label{color:#fff7ea}.entry .holo-label span,.entry .holo-state{color:#e8dcff}
+.entry .login-wrap{background:var(--world-glass);border-radius:999px;padding:8px 14px;box-shadow:0 20px 50px rgba(10,6,35,.4)}
+.entry .auth-error{color:#ffd9d9}
+
+/* --- Character: living center on a floating island pedestal --- */
+.holo-figure{border:3px solid rgba(255,240,205,.75)}
+.presence .holo-stage::after,.entry .holo-stage::after{
+  content:"";width:min(340px,74vw);height:52px;margin-top:-26px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 35%,#6d54b8 0%,#3a2a72 55%,rgba(36,26,77,0) 72%);
+  box-shadow:0 26px 40px rgba(8,4,30,.5);z-index:0;
+}
+.presence{color:#fff7ea}
+.presence .presence-greeting{text-shadow:0 4px 30px rgba(20,10,50,.65)}
+.presence .presence-sub{color:#f0e6ff;text-shadow:0 2px 16px rgba(20,10,50,.6)}
+.presence .holo-label{color:#fff7ea}.presence .holo-label span,.presence .holo-state{color:#e8dcff}
+.presence .guest-note{color:#e8dcff}
+
+/* --- Dialogue box (chat) --- */
+.chat-card{
+  background:var(--world-glass);border:1px solid var(--world-glass-line);
+  border-radius:26px;box-shadow:0 34px 80px rgba(8,4,30,.45);color:var(--world-ink);
+}
+.chat-head{background:linear-gradient(90deg,rgba(112,80,199,.14),rgba(85,220,232,.12))}
+.composer{background:rgba(255,251,246,.85)}
+.message.ima{background:linear-gradient(135deg,#efe6ff,#e2f7f8);border:1px solid rgba(112,80,199,.16)}
+.message.user{background:#fff3df;border:1px solid rgba(214,164,90,.25)}
+.quick-grid button{background:rgba(255,255,255,.85)}
+.holo-speak{background:rgba(27,20,64,.72);color:#fff7ea;border:1px solid rgba(255,217,160,.55);backdrop-filter:blur(12px)}
+
+/* --- Places dock: moving between home / market / plaza --- */
+.ima-tabs{
+  position:fixed;left:50%;translate:-50% 0;bottom:calc(14px + env(safe-area-inset-bottom));
+  top:auto;z-index:50;display:flex;gap:6px;padding:8px;border-radius:999px;
+  background:rgba(27,20,64,.68);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(20px) saturate(150%);box-shadow:0 24px 60px rgba(8,4,30,.55);
+}
+.ima-tabs .tab{
+  min-height:52px;padding:8px 22px;border-radius:999px;border:0;background:transparent;
+  color:#e8dcff;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.15;
+}
+.ima-tabs .tab::before{font-size:17px;line-height:1;color:var(--world-accent)}
+.ima-tabs .tab:nth-child(1)::before{content:"⌂"}   /* her home */
+.ima-tabs .tab:nth-child(2)::before{content:"▲"}   /* market stall */
+.ima-tabs .tab:nth-child(3)::before{content:"◎"}   /* plaza */
+.ima-tabs .tab.active{background:linear-gradient(135deg,#ffd9a0,#ffb37a);color:#3a2410;box-shadow:0 10px 28px rgba(255,179,122,.4)}
+.ima-tabs .tab.active::before{color:#3a2410}
+.ima-tabs .tab:focus-visible{outline:3px solid #8ff3ff;outline-offset:3px}
+
+/* --- Market (store): stalls with awnings --- */
+.tab-panel{background:var(--world-glass);border:1px solid var(--world-glass-line);box-shadow:0 34px 80px rgba(8,4,30,.4);color:var(--world-ink)}
+.product-card{position:relative;overflow:hidden;background:rgba(255,255,255,.92)}
+.product-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:16px;
+  background:repeating-linear-gradient(90deg,#7a5aa8 0 26px,#ffd9a0 26px 52px);
+}
+.product-card{padding-top:30px}
+.product-visual{background:radial-gradient(circle at 50% 38%,#efe6ff,#cfeef2 70%)}
+
+/* --- Plaza (community): gathering circle --- */
+.community-panel{border-radius:50px}
+.community-links .link-button{box-shadow:0 14px 34px rgba(8,4,30,.28)}
+
+/* --- Districts below the fold: part of the world, not brochure blocks --- */
+.hero,.experience,.why,.return-loop{color:#fff7ea}
+.hero-title{background:linear-gradient(110deg,#fff7ea,#ffd9a0 45%,#8ff3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy>p,.experience .section-title p{color:#f0e6ff}
+.experience-inner,.why-grid article,.return-grid article,.campaign-strip,.feedback-strip{
+  background:rgba(27,20,64,.5);border:1px solid rgba(255,255,255,.28);color:#fff7ea;backdrop-filter:blur(16px);
+}
+.why-grid p,.return-grid p,.campaign-strip span{color:#e8dcff}
+.hero-signature span{background:rgba(27,20,64,.5);color:#fff7ea;border-color:rgba(255,255,255,.3)}
+.feedback-strip input{color:#fff7ea}.feedback-strip input::placeholder{color:#cdbcf2}
+footer{color:#e8dcff}footer a{color:#ffd9a0}
+
+/* Place accents: the sky shifts as you move */
+.ima-public[data-place="store"]{background-image:
+  radial-gradient(220px 220px at 82% 9%,rgba(255,240,205,.95),rgba(255,240,205,.25) 45%,transparent 70%),
+  radial-gradient(900px 520px at 50% 108%,rgba(255,179,122,.6),transparent 65%),
+  linear-gradient(180deg,#241445 0%,#54307a 36%,#a86a9e 62%,#e8a37c 84%,#f7cf9a 100%)}
+.ima-public[data-place="community"]{background-image:
+  radial-gradient(220px 220px at 82% 9%,rgba(255,240,205,.95),rgba(255,240,205,.25) 45%,transparent 70%),
+  radial-gradient(900px 520px at 50% 108%,rgba(140,240,220,.45),transparent 65%),
+  linear-gradient(180deg,#101d4d 0%,#27407e 36%,#4a7fa5 62%,#9fd8c9 84%,#f2e3b8 100%)}
+
+/* --- Mobile: dock stays thumb-reachable, nothing overflows --- */
+@media(max-width:900px){
+  .site-header{top:8px;width:calc(100% - 16px);min-height:56px;padding:6px 12px}
+  .ima-tabs{width:calc(100% - 20px);max-width:460px}
+  .ima-tabs .tab{flex:1;padding:7px 6px;font-size:15px;min-height:54px}
+  .entry::before{top:1%;width:min(400px,96vw)}
+  .entry .holo-figure{width:min(185px,52vw);height:min(185px,52vw)}
+  .entry{gap:8px;padding-top:14px}
+  .presence{padding-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ima-public::before,.entry::before{animation:none}
+}
