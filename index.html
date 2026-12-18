@@ -2,6 +2,28 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
+  <script>
+  // Pre-paint locale: device language (or stored choice / ?lang=) sets
+  // lang/dir before first paint so non-Hebrew devices never flash RTL.
+  (function(){try{
+    var supported=['he','en','ar','ru','es','fr','de','pt','it','zh','ja','ko','hi'];
+    var rtl={he:1,ar:1};
+    var q=new URLSearchParams(location.search).get('lang');
+    var stored=localStorage.getItem('ima-site-language');
+    var langs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];
+    var pick=null;
+    [q,stored].concat(langs).forEach(function(tag){
+      if(pick||!tag)return;
+      var base=String(tag).toLowerCase().split('-')[0]; if(base==='iw')base='he';
+      if(supported.indexOf(base)>=0)pick=base;
+    });
+    pick=pick||'en';
+    document.documentElement.lang=pick;
+    document.documentElement.dir=rtl[pick]?'rtl':'ltr';
+    window.__imaInitialLanguage=pick;
+  }catch(e){}})();
+  </script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>אמא — IMA | בינה אנושית</title>
   <meta name="description" content="אמא — IMA: בינה אנושית ממוקדת אדם. תנו לה משימה אמיתית: לחשוב, ללמוד, ליצור או לפתור, עם אמת לפני הכרזה, פרטיות ויכולת פעולה אנושית." />
@@ -11,7 +33,7 @@
   <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#171717" />
   <meta name="application-name" content="IMA — אמא" />
-  <meta name="ima-build-version" content="c8db42fb5c25ecdf05e64c7462e04cb4cd022ceb" />
+  <meta name="ima-build-version" content="488c58e7754308044e52ff8f31f2db2e72d9f5dc" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="IMA — אמא" />
   <meta property="og:type" content="website" />
@@ -27,7 +49,7 @@
   <link rel="canonical" href="https://imaosglobal.github.io/Ima-kernel/" />
   <link rel="alternate" hreflang="x-default" href="https://imaosglobal.github.io/Ima-kernel/" />
   <link rel="alternate" hreflang="he" href="https://imaosglobal.github.io/Ima-kernel/" />
-  <link rel="alternate" hreflang="en" href="https://imaosglobal.github.io/Ima-kernel/" />
+  <link rel="alternate" hreflang="en" href="https://imaosglobal.github.io/Ima-kernel/en/" />
   <link rel="manifest" href="/Ima-kernel/manifest.json" />
   <link rel="icon" href="/Ima-kernel/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title="IMA public updates" href="/Ima-kernel/feed.xml" />
@@ -47,8 +69,8 @@
 <style>
 #seo-fallback{max-width:850px;margin:0 auto;padding:24px 20px 60px;font-family:system-ui,sans-serif;line-height:1.7;color:#2c2522}#seo-fallback h1{font-size:2.2rem}#seo-fallback h2{margin-top:2rem}#seo-fallback nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}#seo-fallback a{color:#7b3f49}#root:not(:empty)+#seo-fallback{display:none}
 </style>
-  <script type="module" crossorigin src="/Ima-kernel/assets/index-B87E0Gz7.js"></script>
-  <link rel="stylesheet" crossorigin href="/Ima-kernel/assets/index-BqritnGp.css">
+  <script type="module" crossorigin src="/Ima-kernel/assets/index-Cg78qHT8.js"></script>
+  <link rel="stylesheet" crossorigin href="/Ima-kernel/assets/index-CRtIvTaa.css">
 </head>
 <body>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-55XNR41BP1"></script>
@@ -83,15 +105,29 @@
   </section>
 
 <footer style="max-width:1000px;margin:40px auto 20px;padding:24px 20px;border-top:1px solid #ddd;line-height:1.8">
-  <nav aria-label="IMA public pages">
+  <nav id="ima-public-footer" aria-label="IMA public pages">
     <strong>IMA — אמא</strong> ·
-    <a href="/Ima-kernel/discover.html">מהי IMA?</a> ·
-    <a href="/Ima-kernel/research.html">מחקר</a> ·
-    <a href="/Ima-kernel/feedback.html">משוב</a> ·
-    <a href="/Ima-kernel/support.html">תמיכה</a> ·
-    <a href="/Ima-kernel/funding.html">מימון ופיילוטים</a> ·
-    <a href="/Ima-kernel/launch.html">השקה</a>
+    <a data-f="0" href="/Ima-kernel/discover.html">מהי IMA?</a> ·
+    <a data-f="1" href="/Ima-kernel/research.html">מחקר</a> ·
+    <a data-f="2" href="/Ima-kernel/feedback.html">משוב</a> ·
+    <a data-f="3" href="/Ima-kernel/support.html">תמיכה</a> ·
+    <a data-f="4" href="/Ima-kernel/funding.html">מימון ופיילוטים</a> ·
+    <a data-f="5" href="/Ima-kernel/launch.html">השקה</a>
   </nav>
 </footer>
+<script>
+  (function(){
+    var L={"he": ["מהי IMA?", "מחקר", "משוב", "תמיכה", "מימון ופיילוטים", "השקה", "דפי אמא הציבוריים"], "en": ["What is IMA?", "Research", "Feedback", "Support", "Funding & pilots", "Launch", "IMA public pages"], "ar": ["ما هي أمي؟", "البحث", "الملاحظات", "الدعم", "التمويل والتجارب", "الإطلاق", "صفحات أمي العامة"], "ru": ["Что такое IMA?", "Исследования", "Обратная связь", "Поддержка", "Финансирование и пилоты", "Запуск", "Публичные страницы IMA"], "es": ["¿Qué es IMA?", "Investigación", "Comentarios", "Soporte", "Financiación y pilotos", "Lanzamiento", "Páginas públicas de IMA"], "fr": ["Qu'est-ce qu'IMA ?", "Recherche", "Commentaires", "Assistance", "Financement et pilotes", "Lancement", "Pages publiques d'IMA"], "de": ["Was ist IMA?", "Forschung", "Feedback", "Support", "Finanzierung & Piloten", "Start", "Öffentliche IMA-Seiten"], "pt": ["O que é a IMA?", "Pesquisa", "Comentários", "Suporte", "Financiamento e pilotos", "Lançamento", "Páginas públicas da IMA"], "it": ["Cos'è IMA?", "Ricerca", "Feedback", "Supporto", "Finanziamenti e piloti", "Lancio", "Pagine pubbliche di IMA"], "zh": ["什么是 IMA？", "研究", "反馈", "支持", "资金与试点", "发布", "IMA 公共页面"], "ja": ["IMAとは？", "研究", "フィードバック", "サポート", "資金とパイロット", "ローンチ", "IMAの公開ページ"], "ko": ["IMA란?", "연구", "피드백", "지원", "자금 및 파일럿", "출시", "IMA 공개 페이지"], "hi": ["IMA क्या है?", "शोध", "प्रतिक्रिया", "सहायता", "वित्तपोषण और पायलट", "लॉन्च", "IMA सार्वजनिक पृष्ठ"]};
+    function render(){
+      var lang=document.documentElement.lang||'en';
+      var t=L[lang]||L.en;
+      document.querySelectorAll('#ima-public-footer a[data-f]').forEach(function(a){a.textContent=t[Number(a.dataset.f)]});
+      var nav=document.getElementById('ima-public-footer');
+      if(nav)nav.setAttribute('aria-label',t[6]);
+    }
+    render();
+    new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  })();
+</script>
 </body>
 </html>
