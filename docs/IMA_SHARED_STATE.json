@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-18T15:35:30Z",
+  "generator": "tools/ima-shared-state.py",
+  "center": "IMA",
+  "canonical_repo": "https://github.com/imaosglobal/Ima-kernel",
+  "canonical_site": "https://imaosglobal.github.io/Ima-kernel/",
+  "agents": [
+    {
+      "name": "Muse",
+      "role": "external partner: executor, critic, capability source",
+      "connection_status": "VERIFIED",
+      "evidence": "GitHub PRs #195-#225 merged to main; MCP read tools; shared browser store work (2026-12-18)",
+      "owns_ima": false
+    },
+    {
+      "name": "ChatGPT",
+      "role": "external partner: teacher, critic",
+      "connection_status": "PARTIAL",
+      "evidence": "Reads public repo/site via links; no proven live write path or shared live state with Muse (2026-12-18)",
+      "owns_ima": false
+    },
+    {
+      "name": "Claude",
+      "role": "external partner",
+      "connection_status": "UNKNOWN",
+      "evidence": "No live connection tested in this repo as of 2026-12-18",
+      "owns_ima": false
+    },
+    {
+      "name": "Gemini",
+      "role": "external partner / helper model candidate",
+      "connection_status": "UNKNOWN",
+      "evidence": "Helper route not connected; earlier key returned 401 from ima-915m (2026-12-17)",
+      "owns_ima": false
+    }
+  ],
+  "canonical_docs": [
+    {
+      "path": "docs/IMA_MUSE_MASTER_CONTEXT.md",
+      "present": true,
+      "sha256": "d67977deff23d7dcb68c18e499657f7e6732b85d88ad6ed32a8309682a682b3c"
+    },
+    {
+      "path": "docs/IMA_SHARED_AGENT_STATE.md",
+      "present": true,
+      "sha256": "6e2192da41f4b48f4d3254173a6c5d58c2ab5e9cd9f483fa2f41a6b5901daab1"
+    },
+    {
+      "path": "docs/IMA_CANONICAL_IDENTITY.md",
+      "present": true,
+      "sha256": "e5b36e6a6650e7885eab40097e494b72b2a398924659cfdca2447ddc0ea0af66"
+    },
+    {
+      "path": "docs/IMA_MOTHERHOOD_AND_CHILDREN.md",
+      "present": true,
+      "sha256": "6b2ad411b2980a16ae45174817963cf5f61d6e217a608b687dbb8fe1e1d19ee9"
+    },
+    {
+      "path": "docs/IMA_MATHEMATICS_OF_LIFE.md",
+      "present": true,
+      "sha256": "9575a9aadc8718ba2850dee3849193a457631cac33e71ddce0b6ce3c98fb099e"
+    },
+    {
+      "path": "docs/IMA_PERSONAL_LIFE_ALGORITHM.md",
+      "present": true,
+      "sha256": "f3a6b7ec3f6c7a31a5c48f965905577f48eb50ea41ba37b06d252f05508feb14"
+    },
+    {
+      "path": "GOVERNANCE.md",
+      "present": true,
+      "sha256": "7d4ba13f1b4006ac77c244cf1160b542a78cc7b8646c02450f9afe96fe7f1a1c"
+    }
+  ],
+  "known_gaps": [
+    "No live shared state between agents; repo main + snapshot is the continuity layer",
+    "IMA Core -> external provider via MODEL_API_KEY not connected; gated on Ori approval and billing",
+    "ChatGPT write path into repo not proven; Custom GPT Action route PLANNED_NOT_LIVE",
+    "BrowserGlass deviceFrame absent; IMA does not yet see the user screen live"
+  ],
+  "provenance": {
+    "written_by": "Muse (shared-agent-state PR)",
+    "written_at": "2026-12-18T15:35:30Z",
+    "evidence": "Derived from local canonical docs; hashes detect drift"
+  }
+}

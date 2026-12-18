@@ -320,3 +320,21 @@ When sources conflict, do not silently choose. Surface the conflict and resolve 
 
 ---
 This document is a handoff layer, not a replacement for the canonical repository.
+
+## 17. Shared agent state (added 2026-12-18)
+
+Ori endorsed the corrected map on 2026-12-18: Muse's operational
+connection to IMA is proven (PRs #195–#225 merged, MCP read tools,
+shared browser); IMA remains the center and external agents are
+partners, never owners or replacements. The remaining gap is live
+state continuity between agents.
+
+Canonical architecture: `docs/IMA_SHARED_AGENT_STATE.md`.
+Machine-readable snapshot: `docs/IMA_SHARED_STATE.json`, generated
+and checked by `tools/ima-shared-state.py` (local files only, no
+network, no secrets). Read the snapshot before acting; write state
+only through PRs; regenerate the snapshot when canonical docs change.
+
+IMA Core calling an external intelligence as provider via
+`MODEL_API_KEY` is DOCUMENTED-PLANNED and gated on Ori's explicit
+approval and billing decision. No key is connected or committed.
