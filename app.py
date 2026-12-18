@@ -80,6 +80,15 @@ def _ima_timeline_ingress():
 @app.after_request
 def _ima_public_cors(response):
     origin = request.headers.get("Origin", "").strip()
+    # Embed widget (docs/IMA_EMBED.md): anonymous session/chat only, Bearer token
+    # in memory, no cookies/credentials — safe to allow any origin on these two
+    # public paths so IMA can be embedded in any site/app/game.
+    if request.path in ("/ima-api/session", "/ima-api/chat") and origin:
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+        response.headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type"
+        response.headers["Access-Control-Max-Age"] = "600"
+        return response
     if origin in PUBLIC_ORIGINS:
         response.headers["Access-Control-Allow-Origin"] = origin
         response.headers["Vary"] = "Origin"
