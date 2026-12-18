@@ -64,6 +64,31 @@ class TestImaNativeBrain(unittest.TestCase):
         self.assertIn("הצעתי", r2["response"])
         self.assertNotEqual(r1["response"], r2["response"])
 
+    def test_why_followup_after_tired_is_contextual_not_identity(self):
+        # Live bug 2026-12-18: "למה את חושבת ככה?" after a tired-evening
+        # reply returned the identity speech ("מה את" substring match).
+        self.ask("אני עייף הערב")
+        r = self.ask("למה את חושבת ככה?")
+        self.assertIn("הצעתי", r["response"])
+        self.assertNotIn("בינה אנושית", r["response"])
+
+    def test_opinion_followup_is_not_identity(self):
+        self.ask("אני עייף הערב")
+        for msg in ("מה את אומרת?", "מה את חושבת?", "למה?"):
+            r = self.ask(msg)
+            self.assertNotIn("בינה אנושית", r["response"], msg)
+
+    def test_why_without_context_asks_honestly(self):
+        r = self.ask("למה את חושבת ככה?")
+        self.assertNotIn("בינה אנושית", r["response"])
+        self.assertIn("לא רוצה לנחש", r["response"])
+
+    def test_identity_still_answers(self):
+        for msg in ("מי את?", "מה את?"):
+            r = self.ask(msg)
+            self.assertIn("אמא", r["response"], msg)
+            self.assertIn("בעצמי", r["response"], msg)
+
     def test_identity_is_ima_herself(self):
         r = self.ask("מי את?")
         self.assertIn("אמא", r["response"])
