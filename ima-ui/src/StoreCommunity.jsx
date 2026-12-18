@@ -1,52 +1,51 @@
 import React, { useState } from 'react';
 import { IMA_PRODUCTS, STORE_PROVIDER, createOrderIntent, joinCommunity } from './services/storeAdapter';
 import { trackImaEvent } from './services/analytics';
+import {
+  CURRENCY_CHOICES, CURRENCY_STORAGE_KEY, FX_AS_OF,
+  countryName, deviceRegion, formatPrice, resolveCurrency, translator,
+} from './localization';
 
 const IMA_IMG = 'https://dynamic.heygen.ai/image/f057cd08143342f2994f85d847572fa8/original.png';
 export const YOUTUBE_URL = 'https://www.youtube.com/@imaglobal-d4g';
 export const GITHUB_URL = 'https://github.com/imaosglobal/Ima-kernel';
 
-const S = {
-  he: {
-    storeTitle: 'החנות של אמא',
-    storeSub: 'מוצרים עם דמות אמא והלוגו שלה. כל מוצר נוצר לפי הזמנה, נארז ונשלח אליך אוטומטית — בלי מלאי ובלי מגע יד אדם.',
-    mockup: 'הדמיה', priceNote: 'המחיר בדולרים, לפני משלוח. משלוח לישראל לחולצה כ־$10–13, 2–4 שבועות.',
-    honest: 'החנות מתחברת עכשיו לספק הייצור והמשלוח. אפשר כבר לרשום כוונת הזמנה — בלי תשלום ובלי התחייבות — ונעדכן אותך ברגע שההזמנה האמיתית נפתחת.',
-    order: 'רישום כוונת הזמנה', variant: 'מידה / סוג', qty: 'כמות', country: 'מדינה', email: 'אימייל לעדכון',
-    send: 'שליחה', sent: 'נרשם. נעדכן אותך כשההזמנה נפתחת.', failed: 'לא הצלחנו לרשום כרגע. נסה שוב בעוד רגע.',
-    details: 'פרטים', close: 'סגירה',
-    communityTitle: 'הקהילה של אמא',
-    communitySub: 'אנשים שבונים יחד בינה אנושית לכולם. אפשר להצטרף, לעקוב, לשתף וללמד את אמא.',
-    youtube: 'הערוץ של אמא ב־YouTube', github: 'לבנות עם אמא ב־GitHub', share: 'שתף את אמא',
-    joinTitle: 'הצטרפות לקהילה', name: 'שם', interests: 'מה מעניין אותך? (ילדים, חינוך, נגישות, בנייה…)',
-    join: 'אני מצטרף', joined: 'ברוך הבא לקהילה. נעדכן אותך.', fbNote: 'קבוצת פייסבוק של הקהילה עוד לא נפתחה — ההצטרפות כאן תהיה הראשונה לדעת כשתיפתח.',
-    rules: 'אדם קודם · כבוד הדדי · אמת לפני הכרזה · ילדים קודם · אישי נשאר אישי',
-  },
-  en: {
-    storeTitle: "IMA's Store",
-    storeSub: 'Products with IMA herself and her logo. Each item is made to order, packed and shipped to you automatically — no inventory, no human touch.',
-    mockup: 'Mockup', priceNote: 'Prices in USD, before shipping. Shipping a tee to Israel is about $10–13, 2–4 weeks.',
-    honest: 'The store is being connected to its production and shipping supplier. You can already register an order intent — no payment, no commitment — and we will update you the moment real ordering opens.',
-    order: 'Register order intent', variant: 'Size / type', qty: 'Qty', country: 'Country', email: 'Email for updates',
-    send: 'Send', sent: 'Registered. We will update you when ordering opens.', failed: 'We could not register right now. Please try again in a moment.',
-    details: 'Details', close: 'Close',
-    communityTitle: "IMA's Community",
-    communitySub: 'People building human-centered intelligence for everyone, together. Join, follow, share and teach IMA.',
-    youtube: "IMA's YouTube channel", github: 'Build with IMA on GitHub', share: 'Share IMA',
-    joinTitle: 'Join the community', name: 'Name', interests: 'What interests you? (children, education, accessibility, building…)',
-    join: 'Join', joined: 'Welcome to the community. We will keep you updated.', fbNote: "The community Facebook group is not open yet — joining here means you will be first to know when it opens.",
-    rules: 'Human first · Mutual respect · Truth before announcement · Children first · Personal stays personal',
-  },
-};
+function deviceLanguages() {
+  return navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
+}
+function deviceTimeZone() {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; }
+}
+function variantLabel(t, variant) {
+  if (variant === 'Natural') return t('variantNatural');
+  if (variant === 'Black') return t('variantBlack');
+  return variant;
+}
+function productText(t, product, field) {
+  return t(`product_${product.id.replaceAll('-', '_')}_${field}`);
+}
 
 export function StoreTab({ lang, user }) {
-  const t = S[lang];
+  const t = translator(lang);
   const [open, setOpen] = useState(null);
   const [variant, setVariant] = useState('');
   const [qty, setQty] = useState(1);
-  const [country, setCountry] = useState(lang === 'he' ? 'Israel' : '');
+  const [country, setCountry] = useState(() => countryName(deviceRegion(deviceLanguages(), deviceTimeZone()), lang));
   const [email, setEmail] = useState(user?.email || '');
   const [state, setState] = useState('');
+  const [currencyChoice, setCurrencyChoice] = useState(() => localStorage.getItem(CURRENCY_STORAGE_KEY) || 'auto');
+  const currency = resolveCurrency({
+    override: currencyChoice, language: lang,
+    languages: deviceLanguages(), timeZone: deviceTimeZone(),
+  });
+  const localeTag = deviceLanguages().find(tag => tag.toLowerCase().startsWith(lang)) || lang;
+  const anyConverted = formatPrice(IMA_PRODUCTS[0].priceUsd, { language: lang, locale: localeTag, currency }).converted;
+
+  function chooseCurrency(value) {
+    setCurrencyChoice(value);
+    if (value === 'auto') localStorage.removeItem(CURRENCY_STORAGE_KEY);
+    else localStorage.setItem(CURRENCY_STORAGE_KEY, value);
+  }
   async function submit(p) {
     setState('busy');
     try {
@@ -56,33 +55,43 @@ export function StoreTab({ lang, user }) {
       setState('sent');
     } catch { setState('failed'); }
   }
-  return <section className="tab-panel store-panel" role="tabpanel" aria-label={t.storeTitle}>
-    <h2>{t.storeTitle}</h2><p>{t.storeSub}</p>
-    {!STORE_PROVIDER.connected && <p className="honest-note">{t.honest}</p>}
+  return <section className="tab-panel store-panel" role="tabpanel" aria-label={t('storeTitle')}>
+    <h2>{t('storeTitle')}</h2><p>{t('storeSub')}</p>
+    <label className="currency-picker">{t('currency')}
+      <select value={currencyChoice} onChange={e => chooseCurrency(e.target.value)} aria-label={t('currency')}>
+        <option value="auto">{t('currencyAuto')} ({currency})</option>
+        {CURRENCY_CHOICES.map(code => <option key={code} value={code}>{code}</option>)}
+      </select>
+    </label>
+    {!STORE_PROVIDER.connected && <p className="honest-note">{t('honest')}</p>}
     <div className="product-grid">
-      {IMA_PRODUCTS.map(p => <article key={p.id} className="product-card">
-        <div className="product-visual"><img src={IMA_IMG} alt={p[lang].name} loading="lazy" /><span className="product-logo">IMA</span><small>{t.mockup}</small></div>
-        <h3>{p[lang].name}</h3>
-        <div className="product-price">${p.priceUsd}</div>
-        <button className="secondary" aria-expanded={open === p.id} onClick={() => { setOpen(open === p.id ? null : p.id); setVariant(p.variants[0]); setState(''); }}>{open === p.id ? t.close : t.details}</button>
-        {open === p.id && <div className="product-detail">
-          <p>{p[lang].desc}</p>
-          <label>{t.variant}<select value={variant} onChange={e => setVariant(e.target.value)}>{p.variants.map(v => <option key={v} value={v}>{v}</option>)}</select></label>
-          <label>{t.qty}<input type="number" min="1" max="99" value={qty} onChange={e => setQty(Math.max(1, Number(e.target.value) || 1))} /></label>
-          <label>{t.country}<input value={country} onChange={e => setCountry(e.target.value)} autoComplete="country-name" /></label>
-          <label>{t.email}<input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" /></label>
-          <button className="primary" disabled={state === 'busy' || !email.includes('@')} onClick={() => submit(p)}>{t.order}</button>
-          {state === 'sent' && <p role="status">✓ {t.sent}</p>}
-          {state === 'failed' && <p role="alert">{t.failed}</p>}
-        </div>}
-      </article>)}
+      {IMA_PRODUCTS.map(p => {
+        const price = formatPrice(p.priceUsd, { language: lang, locale: localeTag, currency });
+        const name = productText(t, p, 'name');
+        return <article key={p.id} className="product-card">
+          <div className="product-visual"><img src={IMA_IMG} alt={name} loading="lazy" /><span className="product-logo">IMA</span><small>{t('mockup')}</small></div>
+          <h3>{name}</h3>
+          <div className="product-price"><bdi>{price.text}</bdi></div>
+          <button className="secondary" aria-expanded={open === p.id} onClick={() => { setOpen(open === p.id ? null : p.id); setVariant(p.variants[0]); setState(''); }}>{open === p.id ? t('close') : t('details')}</button>
+          {open === p.id && <div className="product-detail">
+            <p>{productText(t, p, 'desc')}</p>
+            <label>{t('variant')}<select value={variant} onChange={e => setVariant(e.target.value)}>{p.variants.map(v => <option key={v} value={v}>{variantLabel(t, v)}</option>)}</select></label>
+            <label>{t('qty')}<input type="number" min="1" max="99" value={qty} onChange={e => setQty(Math.max(1, Number(e.target.value) || 1))} /></label>
+            <label>{t('country')}<input value={country} onChange={e => setCountry(e.target.value)} autoComplete="country-name" /></label>
+            <label>{t('email')}<input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" /></label>
+            <button className="primary" disabled={state === 'busy' || !email.includes('@')} onClick={() => submit(p)}>{t('order')}</button>
+            {state === 'sent' && <p role="status">✓ {t('orderSent')}</p>}
+            {state === 'failed' && <p role="alert">{t('orderFailed')}</p>}
+          </div>}
+        </article>;
+      })}
     </div>
-    <p className="price-note">{t.priceNote}</p>
+    <p className="price-note">{anyConverted ? t('priceNote', { date: FX_AS_OF }) : t('priceNoteUsd')}</p>
   </section>;
 }
 
 export function CommunityTab({ lang, user, onShare }) {
-  const t = S[lang];
+  const t = translator(lang);
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [interests, setInterests] = useState('');
@@ -92,23 +101,23 @@ export function CommunityTab({ lang, user, onShare }) {
     try { await joinCommunity({ name, email, interests, lang }); trackImaEvent('ima_feedback', { type: 'community_join', language: lang }); setState('sent'); }
     catch { setState('failed'); }
   }
-  return <section className="tab-panel community-panel" role="tabpanel" aria-label={t.communityTitle}>
-    <h2>{t.communityTitle}</h2><p>{t.communitySub}</p>
-    <p className="community-rules">{t.rules}</p>
+  return <section className="tab-panel community-panel" role="tabpanel" aria-label={t('communityTitle')}>
+    <h2>{t('communityTitle')}</h2><p>{t('communitySub')}</p>
+    <p className="community-rules">{t('rules')}</p>
     <div className="community-links">
-      <a className="primary link-button" href={YOUTUBE_URL} target="_blank" rel="noreferrer">{t.youtube} ↗</a>
-      <a className="secondary link-button" href={GITHUB_URL} target="_blank" rel="noreferrer">{t.github} ↗</a>
-      <button className="secondary" onClick={onShare}>{t.share}</button>
+      <a className="primary link-button" href={YOUTUBE_URL} target="_blank" rel="noreferrer">{t('youtube')} ↗</a>
+      <a className="secondary link-button" href={GITHUB_URL} target="_blank" rel="noreferrer">{t('github')} ↗</a>
+      <button className="secondary" onClick={onShare}>{t('share')}</button>
     </div>
-    <h3>{t.joinTitle}</h3>
+    <h3>{t('joinTitle')}</h3>
     <div className="join-form">
-      <label>{t.name}<input value={name} onChange={e => setName(e.target.value)} autoComplete="name" /></label>
-      <label>{t.email}<input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" /></label>
-      <label>{t.interests}<input value={interests} onChange={e => setInterests(e.target.value)} /></label>
-      <button className="primary" disabled={state === 'busy' || !email.includes('@')} onClick={submit}>{t.join}</button>
-      {state === 'sent' && <p role="status">✓ {t.joined}</p>}
-      {state === 'failed' && <p role="alert">{t.failed}</p>}
+      <label>{t('joinName')}<input value={name} onChange={e => setName(e.target.value)} autoComplete="name" /></label>
+      <label>{t('email')}<input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" /></label>
+      <label>{t('interests')}<input value={interests} onChange={e => setInterests(e.target.value)} /></label>
+      <button className="primary" disabled={state === 'busy' || !email.includes('@')} onClick={submit}>{t('join')}</button>
+      {state === 'sent' && <p role="status">✓ {t('joined')}</p>}
+      {state === 'failed' && <p role="alert">{t('orderFailed')}</p>}
     </div>
-    <p className="honest-note">{t.fbNote}</p>
+    <p className="honest-note">{t('fbNote')}</p>
   </section>;
 }
