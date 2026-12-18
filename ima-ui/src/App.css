@@ -184,3 +184,50 @@ footer{color:#82756d}
   .bubble{max-width:92%;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* IMA mobile first-screen fix — 2026-12-17 live observation (360-430px):
+   content shifted right, headline/Google hint/logo clipped at the right
+   edge, hero image and chat entry below the fold. Root causes addressed:
+   hero-login was a nowrap flex row (250px Google button + hint text),
+   holo rings had fixed 430/510px widths, the stage relied on transform
+   scale (layout box unchanged), and grid/flex children kept min-content
+   widths. Keep everything inside the viewport and centered in RTL. */
+html,body{overflow-x:clip}
+img,iframe,video{max-width:100%}
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-copy,.holo-stage{min-width:0;max-width:100%}
+  .hero-login{flex-direction:column;align-items:center;gap:8px;width:100%}
+  .login-wrap{max-width:100%}
+  .login-hint{text-align:center;max-width:38ch;margin-inline:auto}
+  .holo-ring.ring-a{width:min(430px,84vw)}
+  .holo-ring.ring-b{width:min(510px,92vw)}
+}
+@media(max-width:600px){
+  .site-header{width:100%;padding-inline:14px;gap:10px}
+  .brand{flex:0 0 auto;min-width:0}
+  .brand img{flex:0 0 auto}
+  .header-right{min-width:0}
+  .header-right select{max-width:104px}
+  main,.ima-public{max-width:100%}
+  .hero{padding:22px 18px 18px;gap:6px;text-align:center}
+  .hero:before{inset:2% 0 auto 0}
+  .hero-kicker{justify-content:center;flex-wrap:wrap}
+  .hero h1{font-size:clamp(2.55rem,13.5vw,3.6rem);line-height:1.04;letter-spacing:-.02em;margin:12px auto 14px;max-width:100%;overflow-wrap:break-word}
+  .hero-copy>p{font-size:17px;line-height:1.55;margin-inline:auto}
+  .hero-signature{justify-content:center;margin-top:16px}
+  .hero-login{margin-top:18px}
+  .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+  .hero-actions .primary,.hero-actions .secondary{min-width:0;width:auto;flex:1 1 150px}
+  .holo-stage{height:auto;transform:none;margin:4px auto 0;padding:10px 0 88px;width:100%}
+  .holo-label{bottom:44px}
+  .chat-section{padding-inline:12px}
+  .chat-card{margin-bottom:44px}
+  .messages{height:min(440px,55vh)}
+  .experience{padding-inline:12px}
+  .experience-inner{padding:26px 18px}
+  .why,.return-loop{padding-inline:12px}
+  .campaign-strip,.feedback-strip{margin-inline:12px;flex-wrap:wrap}
+  footer{max-width:100%}
+  footer nav{flex-wrap:wrap;justify-content:center;row-gap:4px}
+}

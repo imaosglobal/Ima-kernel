@@ -51,3 +51,71 @@ nav a{transition:transform .2s ease,background .2s ease,box-shadow .2s ease}nav 
 @media(max-width:900px){.hero{padding-inline:24px;min-height:auto;gap:10px}.experience{padding-inline:18px}.experience-inner{padding:32px 24px}.experience-grid{grid-template-columns:1fr}.holo-stage{height:540px}.holo-ring.ring-a{width:430px}.holo-ring.ring-b{width:510px}}
 @media(max-width:600px){.hero{padding-inline:16px}.hero-kicker{justify-content:center;flex-wrap:wrap}.hero-signature{justify-content:center}.hero-actions{justify-content:center;flex-wrap:wrap}.experience-inner{border-radius:28px;padding:28px 20px}.experience .section-title h2{font-size:39px}.holo-stage{height:460px;transform:scale(.82);margin:-10px auto -20px}}
 @media(prefers-reduced-motion:reduce){.status-pulse,.holo-stage:after,.experience-grid article,.why-grid article,.return-grid article,.primary,.secondary{animation:none;transition:none}}
+
+/* Presence-first home (Ori, 2026-12-17): the site is IMA herself, not a brochure.
+   First screen = her face, truthful state, live guest chat, voice. Marketing below. */
+html,body{overflow-x:clip;max-width:100%}
+.ima-public{overflow-x:clip}
+.presence{max-width:1280px;margin:auto;min-height:calc(100dvh - 74px);padding:28px 34px;display:grid;grid-template-columns:minmax(300px,430px) 1fr;gap:36px;align-items:center}
+.presence .holo-stage{height:auto;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;transform:none;margin:0}
+.presence .holo-figure{width:min(340px,72vw);height:min(340px,72vw);object-fit:cover;border-radius:50%;position:relative;z-index:1;box-shadow:0 30px 70px rgba(87,59,119,.28);animation:presence-breathe 5s ease-in-out infinite}
+.presence .holo-ring{top:6%;left:50%;translate:-50% 0}
+.presence .ring-a{width:min(400px,88vw);height:150px}.presence .ring-b{width:min(460px,96vw);height:180px}
+.presence .holo-label{position:static;margin-top:4px}
+.presence .holo-speak{position:static;min-height:48px;padding:12px 22px;font-size:16px}
+.presence .holo-stage.state-listening .holo-figure{box-shadow:0 0 0 6px rgba(85,220,232,.35),0 30px 70px rgba(87,59,119,.28)}
+.presence .holo-stage.state-thinking .holo-figure{box-shadow:0 0 0 6px rgba(185,148,255,.4),0 30px 70px rgba(87,59,119,.28);animation-duration:2.4s}
+.presence .holo-stage.state-speaking .holo-figure{box-shadow:0 0 0 8px rgba(229,140,174,.35),0 30px 70px rgba(87,59,119,.28);animation:presence-speak 1.1s ease-in-out infinite}
+.presence .holo-stage.state-uncertain .holo-figure{filter:saturate(.75)}
+@keyframes presence-breathe{50%{transform:translateY(-6px) scale(1.012)}}
+@keyframes presence-speak{50%{transform:translateY(-3px) scale(1.02)}}
+.presence-chat{display:flex;flex-direction:column;min-height:0;max-width:720px;width:100%;margin-inline:auto}
+.presence-greeting{font-size:clamp(34px,4.5vw,56px);line-height:1.05;letter-spacing:-.03em;margin:0 0 6px}
+.presence-sub{color:var(--muted);font-size:17px;margin:0 0 16px}
+.presence .chat-card{margin:0;display:flex;flex-direction:column;flex:1;min-height:0;width:100%}
+.presence .chat-head{padding:14px 20px}.presence .chat-head h2{font-size:20px;margin:2px 0}
+.presence .messages{flex:1;min-height:120px;height:auto;max-height:46dvh;padding:16px}
+.presence .composer textarea{min-height:48px;font-size:16px}
+.presence .composer button{min-height:48px}
+.presence .guest-note{font-size:12px;color:var(--muted);margin:10px 4px 0;text-align:center}
+.hero{min-height:auto;padding-top:56px;grid-template-columns:1fr;max-width:900px}
+.hero-title{font-size:clamp(2.4rem,5vw,4rem);line-height:1;background:linear-gradient(110deg,#17121f,#5f3db4 42%,#168f9d);-webkit-background-clip:text;background-clip:text;color:transparent;margin:16px 0 20px}
+@media(max-width:900px){
+ .site-header{min-height:60px;padding:6px 14px}
+ .presence{grid-template-columns:1fr;gap:8px;padding:12px 14px 14px;min-height:calc(100dvh - 60px);align-content:start}
+ .presence .holo-figure{width:138px;height:138px}
+ .presence .ring-a{width:190px;height:74px}.presence .ring-b{width:225px;height:88px}
+ .presence .holo-particles{display:none}
+ .presence .holo-label b{font-size:19px}.presence .holo-label{margin-top:0}
+ .presence .holo-speak{min-height:44px;padding:9px 18px;font-size:15px}
+ .presence-greeting{font-size:27px;text-align:center}
+ .presence-sub{font-size:14px;text-align:center;margin-bottom:10px}
+ .presence-chat{flex:1;min-height:0;width:100%}
+ .presence .messages{min-height:64px;max-height:none}
+ .presence .quick-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+ .presence .quick-grid button{padding:9px 4px}.presence .quick-grid span{display:none}
+ .presence .empty strong{font-size:16px}
+ .hero{padding-inline:18px;text-align:center}.hero-kicker,.hero-signature,.hero-actions{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.presence .holo-figure{animation:none}}
+
+/* Entry-first structure (Ori, 2026-12-17 21:11): first screen = entry into IMA
+   with Google; inside she appears with tabs: chat / store / community. */
+.entry{min-height:calc(100dvh - 74px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 18px;text-align:center}
+.entry .holo-stage{height:auto;width:min(100%,430px);display:flex;flex-direction:column;align-items:center;gap:10px;transform:none;margin:0}
+.entry .holo-figure{width:min(300px,68vw);height:min(300px,68vw);object-fit:cover;border-radius:50%;position:relative;z-index:1;box-shadow:0 30px 70px rgba(87,59,119,.28);animation:presence-breathe 5s ease-in-out infinite}
+.entry .holo-ring{top:6%;left:50%;translate:-50% 0}
+.entry .ring-a{width:min(360px,86vw);height:135px}.entry .ring-b{width:min(420px,94vw);height:160px}
+.entry .holo-label{position:static}.entry .holo-speak{position:static;min-height:48px;padding:12px 22px;font-size:16px}
+.entry .guest-note{font-size:12px;color:var(--muted);max-width:420px;margin:4px 0 0}
+.entry .login-wrap{display:flex;flex-direction:column;align-items:center;min-height:48px}
+.ima-tabs{position:sticky;top:74px;z-index:20;display:flex;gap:8px;justify-content:center;padding:14px 16px 4px}
+.ima-tabs .tab{min-height:48px;padding:10px 26px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.72);font:inherit;font-weight:900;font-size:16px;cursor:pointer;color:var(--ink)}
+.ima-tabs .tab.active{background:linear-gradient(135deg,#6d4cc4,#9b6ee0 55%,#55cbd8);color:#fff;border-color:transparent;box-shadow:0 12px 30px rgba(93,66,151,.25)}
+.ima-tabs .tab:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.tab-panel{max-width:720px;margin:28px auto 60px;padding:34px 28px;border:1px solid var(--line);border-radius:28px;background:rgba(255,255,255,.74);text-align:center}
+.tab-panel h2{font-size:34px;margin:0 0 12px}.tab-panel p{color:var(--muted);line-height:1.7;font-size:16px}
+@media(max-width:900px){.entry{min-height:calc(100dvh - 60px);padding-top:16px}.entry .holo-figure{width:min(230px,62vw);height:min(230px,62vw)}.ima-tabs{top:60px}.ima-tabs .tab{padding:10px 18px;flex:1;max-width:150px}.tab-panel{margin-inline:14px}}
+@media(prefers-reduced-motion:reduce){.entry .holo-figure{animation:none}}
+
+@media(max-width:900px){.ima-tabs{position:static;padding-top:10px}.presence{padding-top:4px;min-height:auto}}
