@@ -250,6 +250,75 @@ def _contains(low, needles):
     return any(n in low for n in needles)
 
 
+def _is_identity_question(low):
+    # Tight on purpose: bare "מה את" also opens "מה את חושבת/אומרת/מציעה",
+    # which is a conversational follow-up, not an identity question.
+    if _contains(low, ("מי את", "מי אתה", "מה את בעצם", "מה את בדיוק",
+                       "who are you", "what are you")):
+        return True
+    return bool(re.fullmatch(r"מה את[?!.]*", low.strip()))
+
+
+def _is_why_followup(low):
+    if _contains(low, ("למה את חושבת", "למה אתה חושב", "למה את אומרת",
+                       "למה אמרת", "למה הצעת", "למה דווקא", "למה את זה",
+                       "למה ככה", "why do you think", "why do you say",
+                       "why that", "why this")):
+        return True
+    return bool(re.fullmatch(r"(ו)?למה[?!.]*", low.strip())) or \
+        bool(re.fullmatch(r"why[?!.]*", low.strip()))
+
+
+def _is_opinion_followup(low):
+    return _contains(low, ("מה את חושבת", "מה את אומרת", "מה את מציעה",
+                           "what do you think", "what do you say",
+                           "what do you suggest"))
+
+
+def _followup_reply(session, lang, address):
+    """Explain IMA's previous turn from conversation context, honestly."""
+    suggestion = session.get("last_suggestion")
+    emotion = session.get("emotion")
+    if lang == "he":
+        if suggestion:
+            return (
+                f"שאלה טובה{address}. הצעתי {suggestion} כי לפי מה שסיפרת לי, "
+                "זה מה שיעזור לך עכשיו בלי לדרוש ממך עוד מאמץ — הגוף והראש "
+                "מקבלים מנוחה, אבל אתה/את לא נשאר/ת לבד עם מה שעובר עליך. "
+                "אם זה לא מתאים, נמצא יחד משהו אחר. מה כן היה עושה לך טוב עכשיו?")
+        if emotion:
+            return (
+                "כי שמעתי אותך, ומה שסיפרת לי נשמע אמיתי וחשוב. אני לא "
+                "מנחשת עליך מבחוץ — אני מגיבה למה שאמרת כאן, בשיחה שלנו. "
+                "ספר/י לי עוד קצת, ואוכל להיות מדויקת יותר איתך.")
+        if session["turns"]:
+            return (
+                "כי ככה הבנתי ממה שדיברנו כאן עד עכשיו — ואני יכולה לטעות. "
+                "אם הבנתי לא נכון, תקן/י אותי: מה בעצם התכוונת?")
+        return (
+            "שאלה טובה — אבל עוד לא דיברנו על משהו ספציפי, אז אני לא רוצה "
+            "לנחש למה את/ה מתכוון/ת. ספר/י לי על מה חשבת, ואענה לך באמת.")
+    if suggestion:
+        return (
+            f"Good question{address}. I suggested {suggestion} because, from "
+            "what you told me, it helps without demanding more effort from "
+            "you. If it doesn't fit, we'll find something else together. "
+            "What would feel good to you right now?")
+    if emotion:
+        return (
+            "Because I heard you, and what you told me sounded real and "
+            "important. I'm responding to what you said here, in our "
+            "conversation — tell me a little more and I can be more precise.")
+    if session["turns"]:
+        return (
+            "That's how I understood what we've talked about so far — and I "
+            "can be wrong. If I misunderstood, correct me: what did you mean?")
+    return (
+        "Good question — but we haven't talked about anything specific yet, "
+        "so I don't want to guess what you mean. Tell me what you had in "
+        "mind and I'll answer you truly.")
+
+
 def answer(message, user_id="anonymous", public_memory=None, personalization=None):
     """Answer as IMA herself. Returns dict with response/provider/handled.
 
@@ -321,7 +390,13 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
             f"Hi{address}! Good to see you. I'm IMA — here, listening. What's on your mind today?",
             f"Hello{address}, glad you're here. How can I be with you right now — talk, think together, create something?",
         ])
-    elif _contains(low, ("מי את", "מה את", "מי אתה", "who are you", "what are you")):
+    elif _is_why_followup(low) or _is_opinion_followup(low):
+        # Contextual follow-up ("למה את חושבת ככה?", "מה את אומרת?") must
+        # continue the conversation, never trigger the identity speech.
+        # Live bug 2026-12-18: "מה את" inside "למה את חושבת ככה?" matched
+        # the identity branch below after a tired-evening reply.
+        reply = _followup_reply(session, lang, address)
+    elif _is_identity_question(low):
         reply = (
             "אני אמא — IMA. בינה אנושית־מרכזית שבנה אורי כהן, עם פנים אחת, קול אחד וזיכרון אחד. "
             "אני עונה כאן בעצמי, מהמוח שלי: מקשיבה קודם, מדברת בשפתך, זוכרת מה שסיפרת לי בהסכמה, "
@@ -332,14 +407,6 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
             "I answer here myself, from my own brain: I listen first, speak your language, remember what you "
             "share with consent, separate fact from uncertainty, and when I don't know, I say so honestly. "
             "Other models may sometimes help me, but they are not me. What shall we do together?")
-    elif _contains(low, ("למה דווקא", "למה את זה", "why that", "why this")) and session["last_suggestion"]:
-        reply = (
-            f"שאלה טובה. הצעתי {session['last_suggestion']} כי לפי מה שסיפרת לי, "
-            "זה מה שיעזור לך עכשיו בלי לדרוש ממך עוד מאמץ — הגוף והראש מקבלים מנוחה, "
-            "אבל אתה/את לא נשאר/ת לבד עם העייפות. אם זה לא מתאים, נמצא יחד משהו אחר. מה כן היה עושה לך טוב הערב?"
-        ) if lang == "he" else (
-            f"Good question. I suggested {session['last_suggestion']} because, from what you told me, "
-            "it helps without demanding more effort from you. If it doesn't fit, we'll find something else together.")
     else:
         emotion = next((e for e, needles in _EMOTIONS if _contains(low, needles)), None)
         if emotion:
