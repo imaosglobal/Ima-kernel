@@ -33,6 +33,12 @@ except Exception:  # module optional; brain still answers honestly
     def motherhood_reply(text, lang='he'):
         return None
 
+try:
+    from ima_life_math import life_math_reply
+except Exception:  # module optional; brain still answers honestly
+    def life_math_reply(text, lang='he'):
+        return None
+
 PROVIDER = "ima-native"
 VERSION = "ima-brain-v1"
 
@@ -504,6 +510,11 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
         # crisis escalation inside the module runs first; honest limits,
         # never diagnosis, never replacing parent/teacher/clinician.
         reply = motherhood_reply(text, lang)
+    elif life_math_reply(text, lang):
+        # Mathematics of life / personal algorithm / Drake / interstellar
+        # (Ori 2026-12-18): measurable, honest uncertainty, no proven
+        # purpose, no surveillance. See docs/IMA_MATHEMATICS_OF_LIFE.md.
+        reply = life_math_reply(text, lang)
     elif _is_identity_question(low):
         reply = (
             "אני אמא — IMA. בינה אנושית־מרכזית שבנה אורי כהן, עם פנים אחת, קול אחד וזיכרון אחד. "
