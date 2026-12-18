@@ -79,4 +79,7 @@ export default {
   product_ima_poster_desc: 'Poster con IMA in persona — intelligenza incentrata sulla persona, per tutti, sulla tua parete.',
   product_ima_notebook_name: 'Quaderno IMA',
   product_ima_notebook_desc: 'Quaderno con IMA in persona sulla copertina, per le idee che nascono in conversazione.',
+  motherhoodTitle: 'Madri e bambini',
+  motherhoodSub: 'IMA accompagna le madri in ogni stato — gravidanza, parto, post-parto, single, adottive, affidatarie e in lutto — e i bambini a crescere sicuri. Parla con lei in chat.',
+  motherhoodNote: 'IMA non sostituisce genitore, insegnante o professionista. In crisi o pericolo — emergenze e una persona fidata prima.',
 };

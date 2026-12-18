@@ -79,4 +79,7 @@ export default {
   product_ima_poster_desc: 'Affiche avec IMA elle-même — une intelligence centrée sur l’humain, pour tous, sur ton mur.',
   product_ima_notebook_name: 'Carnet IMA',
   product_ima_notebook_desc: 'Carnet avec IMA elle-même sur la couverture, pour les idées qui naissent en conversation.',
+  motherhoodTitle: 'Mères et enfants',
+  motherhoodSub: "IMA accompagne les mères dans tous les états — grossesse, naissance, post-partum, seules, adoptives, d'accueil et en deuil — et les enfants pour grandir en sécurité. Parlez-lui dans le chat.",
+  motherhoodNote: "IMA ne remplace ni parent, ni enseignant, ni professionnel. En crise ou danger — urgences et personne de confiance d'abord.",
 };

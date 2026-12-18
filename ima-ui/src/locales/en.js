@@ -79,4 +79,7 @@ export default {
   product_ima_poster_desc: 'Poster with IMA herself — human-centered intelligence for everyone, on your wall.',
   product_ima_notebook_name: 'IMA Notebook',
   product_ima_notebook_desc: 'Notebook with IMA herself on the cover, for ideas that start in conversation.',
+  motherhoodTitle: 'Mothers and children',
+  motherhoodSub: 'IMA accompanies mothers in every state — pregnancy, birth, postpartum, single, adoptive, foster and grieving — and children growing up safe, resilient, with inner strengths recognized. Just talk to her in chat.',
+  motherhoodNote: 'IMA does not replace a parent, teacher or professional. In crisis or danger — emergency services and a trusted person first.',
 };

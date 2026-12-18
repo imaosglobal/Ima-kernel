@@ -109,6 +109,9 @@ export function CommunityTab({ lang, user, onShare }) {
       <a className="secondary link-button" href={GITHUB_URL} target="_blank" rel="noreferrer">{t('github')} ↗</a>
       <button className="secondary" onClick={onShare}>{t('share')}</button>
     </div>
+    <h3>{t('motherhoodTitle')}</h3>
+    <p>{t('motherhoodSub')}</p>
+    <p className="honest-note">{t('motherhoodNote')}</p>
     <h3>{t('joinTitle')}</h3>
     <div className="join-form">
       <label>{t('joinName')}<input value={name} onChange={e => setName(e.target.value)} autoComplete="name" /></label>
