@@ -40,6 +40,15 @@ _MAX_TURNS = 40
 # a small shared JSON file on the instance filesystem, keyed by the same
 # hashed user key; conversation history seeding below covers restarts.
 _FACTS_PATH = Path(os.environ.get("IMA_BRAIN_FACTS_PATH", "/tmp/ima_brain_facts.json"))
+# Same cross-worker problem applies to conversation continuity itself:
+# turns/emotion/last_suggestion kept only in process memory vanish when
+# the next request lands on the other gunicorn worker (live bug
+# 2026-12-18: history_turns=0, "למה את חושבת ככה?" lost its context).
+# Session state is shared through a small JSON file on the instance,
+# keyed by the same hashed user key, bounded and pruned.
+_SESSIONS_PATH = Path(os.environ.get("IMA_BRAIN_SESSIONS_PATH", "/tmp/ima_brain_sessions.json"))
+_SESSION_TTL = 7 * 24 * 3600
+_MAX_SHARED_SESSIONS = 500
 
 
 def _load_shared_facts(key):
@@ -68,6 +77,65 @@ def _save_shared_facts(key, facts):
         pass  # memory still works in-process; never break the reply
 
 
+def _load_shared_session(key):
+    try:
+        data = json.loads(_SESSIONS_PATH.read_text(encoding="utf-8"))
+        state = data.get(key) if isinstance(data, dict) else None
+        return state if isinstance(state, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_shared_session(session):
+    try:
+        with _LOCK:
+            try:
+                data = json.loads(_SESSIONS_PATH.read_text(encoding="utf-8"))
+                if not isinstance(data, dict):
+                    data = {}
+            except Exception:
+                data = {}
+            data[session["key"]] = {
+                "turns": [[r, t] for r, t in list(session["turns"])[-_MAX_TURNS:]],
+                "last_replies": list(session["last_replies"]),
+                "last_suggestion": session.get("last_suggestion"),
+                "topic": session.get("topic"),
+                "emotion": session.get("emotion"),
+                "greeted": bool(session.get("greeted")),
+                "updated": time.time(),
+            }
+            cutoff = time.time() - _SESSION_TTL
+            data = {k: v for k, v in data.items()
+                    if isinstance(v, dict) and v.get("updated", 0) >= cutoff}
+            if len(data) > _MAX_SHARED_SESSIONS:
+                newest = sorted(data.items(), key=lambda kv: kv[1].get("updated", 0),
+                                reverse=True)[:_MAX_SHARED_SESSIONS]
+                data = dict(newest)
+            tmp = _SESSIONS_PATH.with_suffix(".tmp")
+            tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            tmp.replace(_SESSIONS_PATH)
+    except Exception:
+        pass  # continuity still works in-process; never break the reply
+
+
+def _restore_shared_session(session):
+    """Merge shared state written by another worker into this session."""
+    state = _load_shared_session(session["key"])
+    if not state:
+        return
+    shared_turns = [(str(r), str(t)) for r, t in state.get("turns", [])
+                    if r in ("user", "ima") and str(t).strip()]
+    if len(shared_turns) > len(session["turns"]):
+        session["turns"] = deque(shared_turns[-_MAX_TURNS:], maxlen=_MAX_TURNS)
+    for field in ("last_suggestion", "topic", "emotion"):
+        if state.get(field) and not session.get(field):
+            session[field] = state[field]
+    if state.get("greeted"):
+        session["greeted"] = True
+    if state.get("last_replies") and not session["last_replies"]:
+        session["last_replies"] = deque(state["last_replies"][-6:], maxlen=6)
+
+
 # ---------------------------------------------------------------- sessions
 
 def _session(user_id):
@@ -87,6 +155,7 @@ def _session(user_id):
                 "created": time.time(),
             }
             _SESSIONS[key] = s
+            _restore_shared_session(s)
         return s
 
 
@@ -328,6 +397,9 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
     """
     text = str(message or "").strip()
     session = _session(user_id)
+    # another worker may have continued this conversation after this
+    # session object was created — pick up its turns/emotion/suggestion
+    _restore_shared_session(session)
     # another worker may have learned facts after this session was created
     for k, v in _load_shared_facts(session["key"]).items():
         session["facts"].setdefault(k, v)
@@ -341,9 +413,32 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
     # seed facts from conversation history the client sends, so recall
     # works even on a fresh worker/process (live bug 2026-12-17)
     history = (personalization or {}).get("conversation") or []
+    client_turns = []
     for turn in history[-20:]:
-        if isinstance(turn, dict) and str(turn.get("role") or "").lower() == "user":
-            _extract_facts(session, str(turn.get("text") or turn.get("content") or ""))
+        if not isinstance(turn, dict):
+            continue
+        role = str(turn.get("role") or "").lower()
+        text_turn = str(turn.get("text") or turn.get("content") or "").strip()
+        if not text_turn or text_turn == text:
+            continue
+        if role == "user":
+            _extract_facts(session, text_turn)
+            client_turns.append(("user", text_turn))
+            # seed emotional context so a why-follow-up stays contextual
+            # even when only the client carried the history
+            if not session.get("emotion"):
+                low_turn = text_turn.lower()
+                session["emotion"] = next(
+                    (e for e, needles in _EMOTIONS if _contains(low_turn, needles)), None)
+                if session["emotion"] == "tired" and not session.get("last_suggestion"):
+                    session["last_suggestion"] = (
+                        "ערב רגוע ומטעין — משקה חם, אור עמום ומשהו קטן ונעים "
+                        "במקום תוכנית גדולה")
+        elif role in ("assistant", "ima"):
+            client_turns.append(("ima", text_turn))
+    if len(client_turns) > len(session["turns"]):
+        session["turns"] = deque(client_turns[-_MAX_TURNS:], maxlen=_MAX_TURNS)
+    history_turns = len(session["turns"])
 
     # seed facts from consented public memory (cross-session recall)
     if public_memory and not session["facts"]:
@@ -448,6 +543,7 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
         session["turns"].append(("user", text))
         session["turns"].append(("ima", reply))
         session["last_replies"].append(reply)
+    _save_shared_session(session)
     return {
         "response": reply,
         "provider": PROVIDER,
@@ -456,6 +552,7 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
         "verified": False,  # conversation is not a verified fact claim
         "language": lang,
         "facts_known": sorted(session["facts"].keys()),
+        "history_turns": history_turns,
     }
 
 
