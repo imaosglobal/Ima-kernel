@@ -9,7 +9,7 @@ const manifest=fs.readFileSync(new URL('../ima-ui/public/manifest.json',import.m
 
 assert.match(main,/PublicApp/,'canonical public entry must use PublicApp');
 assert.match(app,/askIma\(/,'public UI must call the real IMA chat runtime');
-assert.match(app,/authenticated:true/,'public chat must run with an authenticated account context');
+assert.match(app,/authenticated:Boolean\(user\)/,'public chat must pass explicit authenticated account context (true for signed-in users, false for guests)');
 assert.match(app,/signInWithGoogleCredential/,'public entry must retain Google account sign-in');
 assert.match(app,/getStoredGoogleUser/,'public entry must restore the signed-in Google account');
 assert.match(app,/submitFeedback/,'public feedback must enter the canonical learning path');
