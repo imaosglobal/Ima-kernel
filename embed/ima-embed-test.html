@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בדיקת הטמעת אמא — IMA Embed test</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;line-height:1.6;max-width:44rem}
+code{background:#f1ecfd;padding:.1em .4em;border-radius:6px}button{padding:.5em 1em;margin:.2em;cursor:pointer}</style>
+</head>
+<body>
+<h1>בדיקת הטמעת אמא</h1>
+<p>הווידג'ט למטה נטען מתגית script אחת, עם Shadow DOM. נסו: פתיחה, שליחת הודעה,
+<kbd>Esc</kbd> לסגירה, <kbd>Tab</kbd> לניווט. החלפת שפה/ערכת־נושא יוצרת מופע חדש.</p>
+<p>
+  <button onclick="swap({lang:'he',theme:'auto',position:'bottom-end'})">עברית · RTL</button>
+  <button onclick="swap({lang:'en',theme:'light',position:'bottom-end'})">English · LTR</button>
+  <button onclick="swap({lang:'ar',theme:'dark',position:'bottom-start'})">العربية · داكن</button>
+  <button onclick="swap({lang:'he',apiBase:'https://invalid.example'})">בדיקת נפילה כנה (API חסום)</button>
+</p>
+<p>במצב האחרון אמא לא תמציא תשובה — יופיע הסבר וקישור לאתר שלה.</p>
+
+<!-- The real one-line embed, exactly as any site would use it: -->
+<script src="./ima-embed.js" data-lang="he" data-theme="auto" data-position="bottom-end" defer></script>
+<script>
+  let current = null;
+  function swap(opts) {
+    document.querySelectorAll('[data-ima-embed]').forEach(el => el.remove());
+    current = window.IMAEmbed.init({ ...opts, open: true });
+  }
+</script>
+</body>
+</html>
