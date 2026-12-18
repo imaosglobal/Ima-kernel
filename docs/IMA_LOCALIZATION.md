@@ -76,3 +76,6 @@ instead of a stale estimate.
 - Profile language persistence depends on backend storing/returning
   `user.language`; the client sends it and applies it when present.
 - FX refresh is manual until the daily job lands.
+
+- Shipped in PR #220 (merge 488c58e). Pages deploy gate aligned to
+  entry-google-login in 391734c; verify live bundle after deploy.
