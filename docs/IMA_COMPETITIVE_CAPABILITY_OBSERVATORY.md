@@ -69,3 +69,25 @@ runnable slice in `tools/ima-competitive-observatory.py`:
 
 First absorption under this loop: live translation
 (`docs/IMA_LIVE_TRANSLATION.md`).
+
+## Scan 2026-12-18 — agents_and_tools (MCP Registry + A2A)
+
+- MCP spec current revision 2026-07-28 (stateless core, sessions removed,
+  `server/discover`, MRTR, Tasks as extension, Roots/Sampling/Logging
+  deprecated). IMA's stateless UAC transport (live-verified `/health`
+  mode:stateless) already matches the stateless direction; full conformance
+  NOT yet verified.
+- Official MCP Registry (preview, free, metadata-only `server.json`):
+  IMA `io.github.imaosglobal/ima` v1.0.10 exists in-repo and passes schema
+  rules (validator + tests added), but is NOT yet listed (registry search
+  count 0, checked live). Publishing needs Ori's `mcp-publisher login github`
+  device-code approval; versions are immutable once published.
+- A2A 1.0.0/1.0.1 (Apache-2.0, Linux Foundation/AAIF): Agent Card at
+  `/.well-known/agent-card.json`; no standard curated registry exists.
+  IMA has no A2A endpoint yet, so the card is drafted
+  (`distribution/a2a/agent-card.draft.json`, PLANNED_NOT_LIVE) and deliberately
+  not published. IMA-native creation: `x-ima-consent-and-provenance`
+  extension — authorization rules and truth states visible before delegation,
+  which neither standard provides.
+- Full scan, evidence, deferred items and next slice:
+  `docs/IMA_AGENT_DISCOVERY.md`.
