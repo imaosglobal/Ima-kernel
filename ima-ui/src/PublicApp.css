@@ -145,3 +145,7 @@ html,body{overflow-x:clip;max-width:100%}
 .campaign-entry{display:flex;justify-content:center;padding:10px 16px 0}
 .campaign-entry a{font-weight:900}
 @media(max-width:900px){.product-grid{grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));gap:12px}}
+
+.currency-picker{display:flex;gap:10px;align-items:center;justify-content:center;margin:14px auto 4px;font-weight:700}
+.currency-picker select{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit}
+.product-price{overflow-wrap:anywhere}

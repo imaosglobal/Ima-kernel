@@ -1,28 +1,20 @@
 #!/usr/bin/env node
-import fs from 'node:fs';
+// Verifies the LIVE localization layer (src/localization.js + locales/),
+// not dead code. Fails on missing keys or missing required languages.
+import { LOCALES, MESSAGES } from '../src/localization.js';
 
-const app = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
-
-const localesMatch = app.match(/const SUPPORTED_LOCALES = \[(.*?)\];/s);
-if (!localesMatch) throw new Error('SUPPORTED_LOCALES not found');
-
-const locales = [...localesMatch[1].matchAll(/\['([^']+)'/g)].map(m => m[1]);
-const copyMatch = app.match(/const COPY = \{(.*?)\n\};/s);
-if (!copyMatch) throw new Error('COPY not found');
-
-const copy = copyMatch[1];
-const copyLocales = [...copy.matchAll(/^\s{2}([a-z]{2}): \{/gm)].map(m => m[1]);
-
-const missing = locales.filter(code => !copyLocales.includes(code));
-if (missing.length) throw new Error(`Advertised locales without complete COPY packs: ${missing.join(', ')}`);
-
-if (!copyLocales.includes('he') || !copyLocales.includes('en')) {
-  throw new Error('Required Hebrew and English COPY packs are missing');
+const REQUIRED = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'de', 'pt', 'zh', 'hi'];
+const enKeys = Object.keys(MESSAGES.en).sort();
+const problems = [];
+for (const code of REQUIRED) if (!MESSAGES[code]) problems.push(`missing required locale ${code}`);
+for (const { code } of LOCALES) {
+  const keys = Object.keys(MESSAGES[code] || {}).sort();
+  if (JSON.stringify(keys) !== JSON.stringify(enKeys)) problems.push(`${code} key set differs from en`);
 }
-
+if (problems.length) throw new Error(`Localization incomplete: ${problems.join('; ')}`);
 console.log(JSON.stringify({
   check: 'ima-ui-localization-coverage',
-  advertised_locales: locales,
-  copy_locales: copyLocales,
-  complete: missing.length === 0
+  advertised_locales: LOCALES.map(l => l.code),
+  keys_per_locale: enKeys.length,
+  complete: true,
 }, null, 2));
