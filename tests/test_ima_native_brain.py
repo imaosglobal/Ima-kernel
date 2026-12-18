@@ -72,6 +72,31 @@ class TestImaNativeBrain(unittest.TestCase):
         self.assertIn("הצעתי", r["response"])
         self.assertNotIn("בינה אנושית", r["response"])
 
+    def test_why_followup_continuity_across_workers(self):
+        # Live bug 2026-12-18: history_turns=0 between requests; the
+        # tired turn lived on one gunicorn worker, the why-follow-up
+        # landed on the other and lost all context. Simulate the other
+        # worker by dropping in-process sessions; no client history.
+        r1 = self.ask("אני עייף הערב")
+        self.assertEqual(r1["history_turns"], 0)
+        brain._SESSIONS.clear()
+        r2 = self.ask("למה את חושבת ככה?")
+        self.assertGreater(r2["history_turns"], 0)
+        self.assertIn("הצעתי", r2["response"])
+        self.assertNotIn("לא רוצה לנחש", r2["response"])
+
+    def test_why_followup_from_client_history_ima_role(self):
+        # Site client labels IMA turns role="ima"; continuity must seed
+        # from client history alone on a fresh worker.
+        r = brain.answer(
+            "למה את חושבת ככה?", user_id=self.user + "-client",
+            personalization={"conversation": [
+                {"role": "user", "text": "אני עייף הערב"},
+                {"role": "ima", "text": "הייתי מציעה לך ערב רגוע ומטעין"},
+            ]})
+        self.assertGreater(r["history_turns"], 0)
+        self.assertIn("הצעתי", r["response"])
+
     def test_opinion_followup_is_not_identity(self):
         self.ask("אני עייף הערב")
         for msg in ("מה את אומרת?", "מה את חושבת?", "למה?"):

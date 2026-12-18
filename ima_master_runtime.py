@@ -232,6 +232,7 @@ class IMAMaster:
             result["provider"] = native_answer["provider"]
             result["model"] = native_answer["model"]
             result["native_brain"] = {"handled": True, "external_tokens": 0}
+            result["history_turns"] = int(native_answer.get("history_turns") or 0)
             return result
 
         gateway_answer = None

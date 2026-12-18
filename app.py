@@ -714,6 +714,8 @@ def _validate_history(raw):
         if not isinstance(item, dict):
             continue
         role = str(item.get("role") or "").strip().lower()
+        if role == "ima":  # site client labels IMA turns "ima"
+            role = "assistant"
         if role not in ("user", "assistant"):
             continue
         text = str(item.get("text") or item.get("content") or "").strip()
@@ -855,7 +857,7 @@ def chat():
             "model": result.get("model") or (result.get("llm_response") or {}).get("model"),
             "degraded": degraded,
             "language": language,
-            "history_turns": len(history),
+            "history_turns": max(len(history), int(result.get("history_turns") or 0)),
             "always_answer_policy": True,
         }
         if debug:
