@@ -1,0 +1,87 @@
+/* IMA device & future tiers — one world, adapted to the surface in front
+   of the person. Tier is set on <html data-ima-tier> by
+   services/deviceExperience.js; media queries below also work before JS.
+   See docs/IMA_DEVICE_FUTURE.md. */
+
+/* Every tier: no sideways overflow, targets sized for the input at hand. */
+html[data-ima-tier] body { overflow-x: clip; }
+html[data-ima-tier] button,
+html[data-ima-tier] a,
+html[data-ima-tier] input,
+html[data-ima-tier] textarea { min-height: var(--ima-target-px, 44px); }
+html[data-ima-tier] img { max-width: 100%; height: auto; }
+
+/* Watch / very small screens (<=320px): IMA as a glance + voice.
+   One column, her face and one action; nothing cut, nothing tiny. */
+@media (max-width: 320px) {
+  body { min-width: 0; }
+  .hero-new { padding: 18px 10px 28px; }
+  .hero-new h1 { font-size: clamp(2rem, 16vw, 2.6rem); }
+  .mama-hero-link { min-height: 190px; }
+  .mama-figure { width: min(200px, 80vw); }
+  .site-header { padding: 8px 10px; gap: 8px; }
+  .site-header nav button { padding: 8px; font-size: 12px; }
+  .ima-google { min-width: 0; width: 100%; }
+  .chat-panel, .chat-collapsed { margin-inline: 8px; }
+  .chat-bubble { max-width: 96%; }
+  .principle-grid, .proof-grid, .mode-row { grid-template-columns: 1fr; }
+}
+
+/* Phone (360/390/430): presence first, chat reachable without scrolling. */
+html[data-ima-tier="phone"] .chat-composer input { font-size: 16px; } /* no iOS zoom */
+
+/* Tablet: two-column world, wider chat. */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .chat-panel { max-width: 860px; }
+  .hero-new { gap: 32px; }
+}
+
+/* TV / large display: readable from the sofa, remote-focus visible. */
+html[data-ima-tier="tv"] { font-size: 20px; }
+html[data-ima-tier="tv"] .hero-new,
+html[data-ima-tier="tv"] .section-new,
+html[data-ima-tier="tv"] .community-section { max-width: 1560px; }
+html[data-ima-tier="tv"] :focus-visible {
+  outline: 4px solid currentColor; outline-offset: 4px; border-radius: 12px;
+}
+
+/* XR / glasses fallback (until a spatial scene ships): calm, centered,
+   high-contrast panel; no ambient motion competing with the real world. */
+html[data-ima-tier="xr"] body { background: #101418; }
+html[data-ima-tier="xr"] .ima-site { max-width: 1100px; margin-inline: auto; }
+html[data-ima-tier="xr"] * { animation: none !important; transition: none !important; }
+
+/* Voice-first (car, hands busy, eyes busy): huge targets, minimal text
+   density, conversation is the whole surface. */
+html[data-ima-tier="voice"] { font-size: 22px; }
+html[data-ima-tier="voice"] .section-new,
+html[data-ima-tier="voice"] .proof-section,
+html[data-ima-tier="voice"] .community-section,
+html[data-ima-tier="voice"] .closing { display: none; }
+html[data-ima-tier="voice"] .chat-panel { max-width: 760px; }
+
+/* Foldables: keep IMA and the conversation off the hinge. */
+@media (horizontal-viewport-segments: 2) {
+  .hero-new { column-gap: env(viewport-segment-width 0 0, 48px); }
+  .chat-panel { max-width: calc(env(viewport-segment-width 0 0, 50vw) - 32px); }
+}
+
+/* Low bandwidth / data saver / low battery: still herself, just still.
+   No backdrop blur, no ambient animation, images stay but do not shimmer. */
+html[data-ima-data="saver"] *,
+html[data-ima-battery="low"] * { animation: none !important; transition: none !important; }
+html[data-ima-data="saver"] .site-header { backdrop-filter: none; }
+html[data-ima-motion="reduced"] *,
+html[data-ima-motion="none"] * { animation: none !important; transition: none !important; }
+
+/* Offline: the shell and her last words remain; say so honestly in UI copy
+   via [data-ima-online="offline"] hooks. */
+html[data-ima-online="offline"] .site-notice { border-color: #b98a2f; }
+
+/* Forced colors (Windows High Contrast) + switch/voice-control users:
+   keep focus unmistakable and controls distinguishable. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
+  button, a, input, textarea { forced-color-adjust: auto; }
+}
+html[data-ima-pointer="coarse"] :focus-visible { outline-offset: 3px; }

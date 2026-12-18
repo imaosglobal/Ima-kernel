@@ -1,3 +1,6 @@
+import '../device.css';
+import { registerDeviceExperience, getDeviceExperience } from './deviceExperience';
+
 const KEY = 'ima-device-continuity-v1';
 
 function classifyDevice() {
@@ -22,6 +25,7 @@ export function getDeviceContinuity() {
     protocol: 'IMA-DEVICE-CONTINUITY-1.0',
     installationId,
     device: classifyDevice(),
+    experienceTier: getDeviceExperience()?.tier || null,
     capabilities: {
       web: true,
       voiceInput: Boolean(window.SpeechRecognition || window.webkitSpeechRecognition),
@@ -34,6 +38,9 @@ export function getDeviceContinuity() {
 }
 
 export function registerContinuity() {
+  // Adapt the world to this device/future surface before anything renders
+  // around it; same IMA, same memory/language/currency, tiered presentation.
+  registerDeviceExperience();
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/Ima-kernel/sw.js', { scope: '/Ima-kernel/' }).then(reg => reg.update()).catch(() => {});
   }
