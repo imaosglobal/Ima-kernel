@@ -39,7 +39,7 @@ function speak(){if(!('speechSynthesis'in window))return;window.speechSynthesis.
 async function share(){const url=location.href;try{if(navigator.share)await navigator.share({title:t('name'),text:t('footer'),url});else{await navigator.clipboard.writeText(url);alert(t('shareDone'))}}catch{/* intentional: share failure is non-fatal */}}
 const whyItems=[[t('why1t'),t('why1')],[t('why2t'),t('why2')],[t('why3t'),t('why3')]];
 const returnItems=[[t('ret1t'),t('ret1')],[t('ret2t'),t('ret2')],[t('ret3t'),t('ret3')],[t('ret4t'),t('ret4')]];
-return <div className="ima-public">
+return <div className="ima-public ima-world" data-place={user?tab:'gate'}>
 <header className="site-header"><a className="brand" href="./"><img src={IMA_LOGO} alt="IMA"/><span><b>{t('name')}</b><small>{t('label')}</small></span></a><nav><a href="#why">{t('why')}</a><a href="#experience">{t('experience')}</a><a href={campaignHref}>{t('openCampaign')}</a></nav><div className="header-right">{user&&<GoogleLogin lang={lang} user={user} setUser={setUser} hostId="header-google-login"/>}<select value={lang} onChange={e=>chooseLanguage(e.target.value)} aria-label={t('language')}>{LOCALES.map(l=><option key={l.code} value={l.code}>{l.name}</option>)}</select></div></header>
 <main>
 {!user&&<div className="campaign-entry"><a href={campaignHref}>{t('openCampaign')} ↗</a></div>}
