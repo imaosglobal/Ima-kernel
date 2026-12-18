@@ -1,4 +1,4 @@
-const CACHE = 'ima-shell-v10';
+const CACHE = 'ima-shell-v11';
 const SHELL = [
   '/Ima-kernel/',
   '/Ima-kernel/index.html',
@@ -34,7 +34,8 @@ self.addEventListener('fetch', event => {
   // Never let the service worker pin release metadata or the HTML shell.
   const isReleaseControl = url.pathname === '/Ima-kernel/' ||
     url.pathname === '/Ima-kernel/index.html' ||
-    url.pathname === '/Ima-kernel/ota/manifest.json';
+    url.pathname === '/Ima-kernel/ota/manifest.json' ||
+    url.pathname === '/Ima-kernel/campaign.html';
 
   event.respondWith(
     fetch(event.request, { cache: 'no-store' })
@@ -45,6 +46,6 @@ self.addEventListener('fetch', event => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request).then(cached => cached || caches.match('/Ima-kernel/')))
+      .catch(() => caches.match(event.request).then(cached => cached || (url.pathname.endsWith('/campaign.html') ? Response.error() : caches.match('/Ima-kernel/'))))
   );
 });

@@ -119,3 +119,29 @@ html,body{overflow-x:clip;max-width:100%}
 @media(prefers-reduced-motion:reduce){.entry .holo-figure{animation:none}}
 
 @media(max-width:900px){.ima-tabs{position:static;padding-top:10px}.presence{padding-top:4px;min-height:auto}}
+
+/* Store + community (Ori 2026-12-18): real storefront and join paths. */
+.tab-panel.store-panel,.tab-panel.community-panel{max-width:1100px;text-align:start}
+.tab-panel.store-panel h2,.tab-panel.community-panel h2{text-align:center}
+.tab-panel.store-panel>p,.tab-panel.community-panel>p{text-align:center}
+.honest-note{background:rgba(255,244,214,.8);border:1px solid #ecd9a0;border-radius:16px;padding:12px 16px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:18px;margin-top:22px}
+.product-card{border:1px solid var(--line);border-radius:22px;padding:16px;background:rgba(255,255,255,.85);display:flex;flex-direction:column;gap:10px;min-width:0}
+.product-visual{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#f3e8ff,#dff6f8);aspect-ratio:1;display:grid;place-items:center}
+.product-visual img{width:72%;height:72%;object-fit:cover;border-radius:50%}
+.product-visual small{position:absolute;inset-inline-start:10px;bottom:8px;background:rgba(255,255,255,.85);padding:2px 8px;border-radius:999px;font-size:12px}
+.product-logo{position:absolute;inset-inline-end:12px;top:10px;font-weight:900;letter-spacing:.12em;color:#5b3ea8}
+.product-card h3{margin:0;font-size:19px}
+.product-price{font-size:24px;font-weight:900}
+.product-detail{display:flex;flex-direction:column;gap:10px}
+.product-detail label,.join-form label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.product-detail input,.product-detail select,.join-form input{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;min-width:0;width:100%;box-sizing:border-box}
+.price-note{font-size:14px}
+.community-rules{font-weight:800}
+.community-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px 0}
+.link-button{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:999px;text-decoration:none;font-weight:900}
+.join-form{display:flex;flex-direction:column;gap:12px;max-width:520px;margin:0 auto;text-align:start}
+.community-panel h3{text-align:center}
+.campaign-entry{display:flex;justify-content:center;padding:10px 16px 0}
+.campaign-entry a{font-weight:900}
+@media(max-width:900px){.product-grid{grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr));gap:12px}}
