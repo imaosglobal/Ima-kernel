@@ -1,3 +1,4 @@
+import { baseLanguage, translator } from './localization';
 // IMA accessibility bridge.
 //
 // PublicApp.jsx (the live entry) currently ships without a skip link, a
@@ -11,28 +12,12 @@
 // It only sets attributes/text that are missing or wrong; it never moves
 // focus, never intercepts keys, and is a no-op outside the browser.
 
-const LABELS = {
-  he: {
-    skip: 'דילוג לתוכן העיקרי',
-    nav: 'ניווט עיקרי',
-    chatLog: 'השיחה עם אמא',
-    composer: 'הודעה לאמא',
-    feedback: 'משוב לשיפור אמא',
-    language: 'שפה',
-  },
-  en: {
-    skip: 'Skip to main content',
-    nav: 'Main navigation',
-    chatLog: 'Conversation with IMA',
-    composer: 'Message IMA',
-    feedback: 'Feedback to improve IMA',
-    language: 'Language',
-  },
-};
-
 function labels() {
-  const lang = (document.documentElement.lang || 'he').toLowerCase();
-  return lang.startsWith('he') ? LABELS.he : LABELS.en;
+  const t = translator(baseLanguage(document.documentElement.lang || 'en'));
+  return {
+    skip: t('skip'), nav: t('nav'), chatLog: t('chatLog'),
+    composer: t('placeholder'), feedback: t('feedback'), language: t('language'),
+  };
 }
 
 function setAttr(el, name, value) {
@@ -75,13 +60,9 @@ function apply() {
 
   // Placeholder is not a label (WCAG 3.3.2 / 4.1.2): name both fields.
   const composer = document.querySelector('.composer textarea, .chat-composer input');
-  if (composer && !composer.getAttribute('aria-label')) {
-    setAttr(composer, 'aria-label', composer.getAttribute('placeholder') || t.composer);
-  }
+  if (composer) setAttr(composer, 'aria-label', t.composer);
   const feedback = document.querySelector('.feedback-strip input, .feedback-box textarea');
-  if (feedback && !feedback.getAttribute('aria-label')) {
-    setAttr(feedback, 'aria-label', feedback.getAttribute('placeholder') || t.feedback);
-  }
+  if (feedback) setAttr(feedback, 'aria-label', t.feedback);
 
   // Sign-in errors and character state are status changes: announce them
   // from a small live region, not from the whole hologram stage (which

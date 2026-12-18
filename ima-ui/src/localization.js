@@ -1,0 +1,206 @@
+// IMA localization layer — one source of truth for language, direction
+// and display currency across every surface (entry, tabs, store,
+// community, campaign links, accessibility labels).
+//
+// Mandate (Ori, 2026-12-18): IMA fully supports every language. The site
+// itself detects the device language and translates all components, before
+// and after Google sign-in; prices show in the correct currency for the
+// user's locale (he-IL -> ILS ₪), with an honest note that final checkout
+// is charged in USD by the store.
+//
+// Adding a language: add src/locales/<code>.js with every key from en.js,
+// register it in LOCALES + MESSAGES below. The completeness test
+// (scripts/test-localization.mjs) fails on any missing key.
+import en from './locales/en.js';
+import he from './locales/he.js';
+import ar from './locales/ar.js';
+import es from './locales/es.js';
+import fr from './locales/fr.js';
+import de from './locales/de.js';
+import it from './locales/it.js';
+import pt from './locales/pt.js';
+import ru from './locales/ru.js';
+import zh from './locales/zh.js';
+import ja from './locales/ja.js';
+import ko from './locales/ko.js';
+import hi from './locales/hi.js';
+
+export const LOCALES = [
+  { code: 'he', name: 'עברית', dir: 'rtl', speech: 'he-IL' },
+  { code: 'en', name: 'English', dir: 'ltr', speech: 'en-US' },
+  { code: 'ar', name: 'العربية', dir: 'rtl', speech: 'ar-EG' },
+  { code: 'ru', name: 'Русский', dir: 'ltr', speech: 'ru-RU' },
+  { code: 'es', name: 'Español', dir: 'ltr', speech: 'es-ES' },
+  { code: 'fr', name: 'Français', dir: 'ltr', speech: 'fr-FR' },
+  { code: 'de', name: 'Deutsch', dir: 'ltr', speech: 'de-DE' },
+  { code: 'pt', name: 'Português', dir: 'ltr', speech: 'pt-BR' },
+  { code: 'it', name: 'Italiano', dir: 'ltr', speech: 'it-IT' },
+  { code: 'zh', name: '中文', dir: 'ltr', speech: 'zh-CN' },
+  { code: 'ja', name: '日本語', dir: 'ltr', speech: 'ja-JP' },
+  { code: 'ko', name: '한국어', dir: 'ltr', speech: 'ko-KR' },
+  { code: 'hi', name: 'हिन्दी', dir: 'ltr', speech: 'hi-IN' },
+];
+export const SUPPORTED_CODES = LOCALES.map(l => l.code);
+export const MESSAGES = { he, en, ar, es, fr, de, it, pt, ru, zh, ja, ko, hi };
+export const LANGUAGE_STORAGE_KEY = 'ima-site-language';
+export const CURRENCY_STORAGE_KEY = 'ima-currency';
+
+export function localeMeta(code) {
+  return LOCALES.find(l => l.code === code) || LOCALES[1];
+}
+export function baseLanguage(tag) {
+  const base = String(tag || '').toLowerCase().split('-')[0];
+  return base === 'iw' ? 'he' : base; // legacy Hebrew code
+}
+export function isSupported(tag) {
+  return SUPPORTED_CODES.includes(baseLanguage(tag));
+}
+
+// Precedence: ?lang= (explicit link choice) > stored user choice >
+// signed-in profile language (when backend returns one) > device
+// navigator.languages in order > English. Auto-detected values are NOT
+// persisted as if chosen; only explicit choices are stored.
+export function detectLocale({ search = '', stored = null, profileLanguage = null, languages = [] } = {}) {
+  const fromQuery = new URLSearchParams(search).get('lang');
+  if (fromQuery && isSupported(fromQuery)) {
+    return { language: baseLanguage(fromQuery), source: 'query', explicit: true };
+  }
+  if (stored && stored !== 'auto' && isSupported(stored)) {
+    return { language: baseLanguage(stored), source: 'stored', explicit: true };
+  }
+  if (profileLanguage && isSupported(profileLanguage)) {
+    return { language: baseLanguage(profileLanguage), source: 'profile', explicit: false };
+  }
+  for (const tag of languages) {
+    if (isSupported(tag)) return { language: baseLanguage(tag), source: 'device', explicit: false };
+  }
+  return { language: 'en', source: 'fallback', explicit: false };
+}
+
+export function translate(language, key, vars = {}) {
+  const pack = MESSAGES[language] || MESSAGES.en;
+  let text = pack[key] ?? MESSAGES.en[key] ?? key;
+  for (const [name, value] of Object.entries(vars)) text = text.replaceAll(`{${name}}`, String(value));
+  return text;
+}
+export function translator(language) {
+  return (key, vars) => translate(language, key, vars);
+}
+
+// ---- Currency -----------------------------------------------------------
+// Display conversion only. Base prices stay USD (storeAdapter priceUsd);
+// final checkout is charged in USD by the store (Fourthwall base currency
+// is fixed USD; ILS/EGP/AED/SAR/RUB/CNY are not Fourthwall checkout
+// currencies). Converted amounts are labeled estimates with the rate date.
+//
+// FX table: ECB euro reference rates 2026-12-17, USD cross rates
+// (EUR/X divided by EUR/USD 1.0711); USD/ILS 3.3641 cross-checked against
+// Bank of Israel representative rate ₪3.3630 (2026-12-17). EGP/AED/SAR/RUB
+// from 2026-12-18 references (AED/SAR are USD pegs). Refresh weekly at
+// minimum (daily via Frankfurter when automation lands); if the table is
+// older than FX_MAX_AGE_DAYS, converted display is dropped and USD shows.
+export const FX_AS_OF = '2026-12-17';
+export const FX_SOURCE = 'ECB reference rates (USD cross via EUR); EGP/AED/SAR/RUB 2026-12-18';
+export const FX_MAX_AGE_DAYS = 14;
+export const FX_RATES_USD = {
+  USD: 1, ILS: 3.3641, EUR: 0.9336, GBP: 0.7828, EGP: 54.157, AED: 3.6725,
+  SAR: 3.75, RUB: 83.2852, BRL: 5.7207, CNY: 6.7051, INR: 92.3014,
+  JPY: 161.19, MXN: 19.8566, CAD: 1.4438, AUD: 1.5527, CHF: 0.8685,
+  PLN: 4.1607, SEK: 10.5830, TRY: 51.3073, ZAR: 17.6791, SGD: 1.3017, KRW: 1344.58,
+};
+export const CURRENCY_CHOICES = ['USD', 'ILS', 'EUR', 'GBP', 'EGP', 'AED', 'SAR', 'RUB', 'BRL', 'CNY', 'INR', 'JPY'];
+
+const REGION_CURRENCY = {
+  IL: 'ILS', EG: 'EGP', AE: 'AED', SA: 'SAR', RU: 'RUB', BR: 'BRL', CN: 'CNY',
+  IN: 'INR', GB: 'GBP', JP: 'JPY', MX: 'MXN', CA: 'CAD', AU: 'AUD', CH: 'CHF',
+  PL: 'PLN', SE: 'SEK', TR: 'TRY', ZA: 'ZAR', SG: 'SGD', KR: 'KRW', US: 'USD',
+  AT: 'EUR', BE: 'EUR', HR: 'EUR', CY: 'EUR', EE: 'EUR', FI: 'EUR', FR: 'EUR',
+  DE: 'EUR', GR: 'EUR', IE: 'EUR', IT: 'EUR', LV: 'EUR', LT: 'EUR', LU: 'EUR',
+  MT: 'EUR', NL: 'EUR', PT: 'EUR', SK: 'EUR', SI: 'EUR', ES: 'EUR', AD: 'EUR',
+  MC: 'EUR', SM: 'EUR', VA: 'EUR',
+};
+// Bare languages with one dominant home currency. Ambiguous bare languages
+// (ar/es/pt/en) without a region show USD rather than guessing a country.
+const LANGUAGE_CURRENCY = { he: 'ILS', hi: 'INR', zh: 'CNY', ru: 'RUB', ja: 'JPY', de: 'EUR', fr: 'EUR', it: 'EUR', ko: 'KRW' };
+const TIMEZONE_REGION = { 'Asia/Jerusalem': 'IL', 'Asia/Tel_Aviv': 'IL' };
+
+export function regionFromTag(tag) {
+  try {
+    const region = new Intl.Locale(String(tag)).region;
+    return region ? region.toUpperCase() : null;
+  } catch { return null; }
+}
+
+// Priority: explicit selector > region in device languages (matching the
+// UI language first, then any) > timezone region > dominant-language
+// currency > USD.
+export function resolveCurrency({ override = null, language = 'en', languages = [], timeZone = '' } = {}) {
+  if (override && override !== 'auto' && FX_RATES_USD[override]) return override;
+  // Hebrew UI means shekels even on a device whose region says otherwise
+  // (Ori, 2026-12-18: store prices must show ₪, not $). Explicit currency
+  // selector above still wins.
+  if (language === 'he') return 'ILS';
+  const tags = [...languages].sort((a, b) =>
+    (baseLanguage(b) === language) - (baseLanguage(a) === language));
+  for (const tag of tags) {
+    const region = regionFromTag(tag);
+    if (region && REGION_CURRENCY[region]) return REGION_CURRENCY[region];
+  }
+  const tzRegion = TIMEZONE_REGION[timeZone];
+  if (tzRegion && REGION_CURRENCY[tzRegion]) return REGION_CURRENCY[tzRegion];
+  return LANGUAGE_CURRENCY[language] || 'USD';
+}
+
+const ZERO_DECIMAL = new Set(['ILS', 'EGP', 'INR', 'RUB', 'JPY', 'TRY', 'MXN', 'ZAR', 'KRW']);
+export function roundForCurrency(value, currency) {
+  if (currency === 'KRW') return Math.round(value / 100) * 100;
+  if (ZERO_DECIMAL.has(currency)) {
+    return value >= 1000 ? Math.round(value / 10) * 10 : Math.round(value);
+  }
+  return Math.round(value * 100) / 100;
+}
+export function fxIsFresh(now = new Date()) {
+  const ageDays = (now - new Date(`${FX_AS_OF}T00:00:00Z`)) / 86400000;
+  return ageDays <= FX_MAX_AGE_DAYS;
+}
+
+const formatterCache = new Map();
+function currencyFormatter(locale, currency) {
+  const digits = ZERO_DECIMAL.has(currency) ? 0 : 2;
+  const key = `${locale}|${currency}|${digits}`;
+  if (!formatterCache.has(key)) {
+    formatterCache.set(key, new Intl.NumberFormat(locale, {
+      style: 'currency', currency, currencyDisplay: 'narrowSymbol',
+      minimumFractionDigits: currency === 'USD' ? 0 : digits, maximumFractionDigits: currency === 'USD' ? 2 : digits,
+    }));
+  }
+  return formatterCache.get(key);
+}
+
+// Returns { text, converted, currency } — text like "≈ ₪94 ($28)" for
+// converted display, "$28" when USD or FX table is stale. The USD base is
+// always shown alongside a conversion so the charge currency is unambiguous.
+export function formatPrice(priceUsd, { language = 'en', locale = null, currency = 'USD', now = new Date() } = {}) {
+  const fmtLocale = locale || language;
+  const usd = currencyFormatter('en-US', 'USD').format(priceUsd);
+  const rate = FX_RATES_USD[currency];
+  if (!rate || currency === 'USD' || !fxIsFresh(now)) {
+    return { text: usd, converted: false, currency: 'USD' };
+  }
+  const value = roundForCurrency(priceUsd * rate, currency);
+  const local = currencyFormatter(fmtLocale, currency).format(value);
+  return { text: `≈ ${local} (${usd})`, converted: true, currency };
+}
+
+export function countryName(region, language) {
+  if (!region) return '';
+  try { return new Intl.DisplayNames([language], { type: 'region' }).of(region) || ''; }
+  catch { return ''; }
+}
+export function deviceRegion(languages = [], timeZone = '') {
+  for (const tag of languages) {
+    const region = regionFromTag(tag);
+    if (region) return region;
+  }
+  return TIMEZONE_REGION[timeZone] || null;
+}
