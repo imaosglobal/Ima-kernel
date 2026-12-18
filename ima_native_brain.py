@@ -27,6 +27,12 @@ import time
 from collections import Counter, defaultdict, deque
 from pathlib import Path
 
+try:
+    from ima_motherhood import motherhood_reply
+except Exception:  # module optional; brain still answers honestly
+    def motherhood_reply(text, lang='he'):
+        return None
+
 PROVIDER = "ima-native"
 VERSION = "ima-brain-v1"
 
@@ -234,6 +240,8 @@ _KNOWLEDGE_FILES = [
     "docs/IMA_MUSE_MASTER_CONTEXT.md", "docs/IMA_CANONICAL_IDENTITY.md",
     "docs/IMA_MOTHER_CORE_AVATAR.md", "docs/MOTHER_AVATAR_SPEC.md",
     "docs/IMA_NATIVE_BRAIN.md", "docs/IMA_LIVE_TRANSLATION.md",
+    "docs/IMA_MOTHERHOOD_AND_CHILDREN.md", "docs/IMA_EDUCATION_INTEGRATION.md",
+    "docs/IMA_EMOTIONAL_CONNECTION.md",
 ]
 _index_cache = {"mtime": 0.0, "docs": []}
 _WORD = re.compile(r"[a-zA-Z\u0590-\u05ff]{3,}")
@@ -491,6 +499,11 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
         # Live bug 2026-12-18: "מה את" inside "למה את חושבת ככה?" matched
         # the identity branch below after a tired-evening reply.
         reply = _followup_reply(session, lang, address)
+    elif motherhood_reply(text, lang):
+        # Motherhood/children/education/relationships (Ori 2026-12-18):
+        # crisis escalation inside the module runs first; honest limits,
+        # never diagnosis, never replacing parent/teacher/clinician.
+        reply = motherhood_reply(text, lang)
     elif _is_identity_question(low):
         reply = (
             "אני אמא — IMA. בינה אנושית־מרכזית שבנה אורי כהן, עם פנים אחת, קול אחד וזיכרון אחד. "

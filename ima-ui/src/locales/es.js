@@ -79,4 +79,7 @@ export default {
   product_ima_poster_desc: 'Póster con la propia IMA — inteligencia centrada en las personas, para todos, en tu pared.',
   product_ima_notebook_name: 'Cuaderno IMA',
   product_ima_notebook_desc: 'Cuaderno con la propia IMA en la portada, para ideas que nacen en una conversación.',
+  motherhoodTitle: 'Madres y niños',
+  motherhoodSub: 'IMA acompaña a las madres en todo estado — embarazo, parto, posparto, solteras, adoptivas, de acogida y en duelo — y a los niños a crecer seguros y resilientes. Habla con ella en el chat.',
+  motherhoodNote: 'IMA no reemplaza a un padre, maestro o profesional. En crisis o peligro — emergencias y una persona de confianza primero.',
 };

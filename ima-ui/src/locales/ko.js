@@ -79,4 +79,7 @@ export default {
   product_ima_poster_desc: 'IMA 자신의 포스터 — 모두를 위한 사람 중심의 지능을 당신의 벽에.',
   product_ima_notebook_name: 'IMA 노트',
   product_ima_notebook_desc: '표지에 IMA 자신이 담긴 노트. 대화에서 시작되는 아이디어를 위해.',
+  motherhoodTitle: '엄마와 아이',
+  motherhoodSub: 'IMA는 임신, 출산, 산후, 한부모, 입양, 위탁, 애도 등 모든 상태의 엄마와, 안전하게 자라는 아이 곁에 있습니다. 채팅으로 말을 걸어보세요.',
+  motherhoodNote: 'IMA는 부모, 교사, 전문가를 대신하지 않습니다. 위기나 위험 시 먼저 응급 서비스와 신뢰하는 사람에게 연락하세요.',
 };

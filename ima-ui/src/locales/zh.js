@@ -79,4 +79,7 @@ export default {
   product_ima_poster_desc: '印有 IMA 本人的海报——面向每个人的以人为本的智能，就在您的墙上。',
   product_ima_notebook_name: 'IMA 笔记本',
   product_ima_notebook_desc: '封面上有 IMA 本人的笔记本，记录那些始于对话的想法。',
+  motherhoodTitle: '母亲与孩子',
+  motherhoodSub: 'IMA陪伴各种状态的母亲——怀孕、分娩、产后、单亲、收养、寄养与哀伤——也陪伴孩子安全、有韧性地成长。直接在聊天中和她说话。',
+  motherhoodNote: 'IMA不能替代父母、老师或专业人士。危机或危险时——先联系紧急服务和可信赖的人。',
 };

@@ -79,4 +79,7 @@ export default {
   product_ima_poster_desc: 'Poster mit IMA selbst — Intelligenz mit dem Menschen im Mittelpunkt für alle, an deiner Wand.',
   product_ima_notebook_name: 'IMA-Notizbuch',
   product_ima_notebook_desc: 'Notizbuch mit IMA selbst auf dem Einband, für Ideen, die im Gespräch beginnen.',
+  motherhoodTitle: 'Mütter und Kinder',
+  motherhoodSub: 'IMA begleitet Mütter in jeder Lage — Schwangerschaft, Geburt, Wochenbett, allein, adoptiv, Pflege und Trauer — und Kinder, sicher und resilient aufzuwachsen. Sprich einfach im Chat mit ihr.',
+  motherhoodNote: 'IMA ersetzt keine Eltern, Lehrer oder Fachleute. In Krise oder Gefahr — zuerst Notruf und eine Vertrauensperson.',
 };

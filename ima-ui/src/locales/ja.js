@@ -79,4 +79,7 @@ export default {
   product_ima_poster_desc: 'IMA自身のポスター — すべての人のための、人を中心とした知性を、あなたの壁に。',
   product_ima_notebook_name: 'IMA ノート',
   product_ima_notebook_desc: '表紙にIMA自身をあしらったノート。会話から生まれるアイデアのために。',
+  motherhoodTitle: '母と子ども',
+  motherhoodSub: 'IMAはあらゆる状態の母——妊娠、出産、産後、シングル、養子、里親、悲しみ——と、安全に育つ子どもに寄り添います。チャットで話しかけてください。',
+  motherhoodNote: 'IMAは親・教師・専門家に代わりません。危機や危険のときは、まず緊急サービスと信頼できる人へ。',
 };
