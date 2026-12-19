@@ -83,4 +83,5 @@ export default {
   motherhoodSub: 'ترافق أما الأمهات في كل حالة — الحمل والولادة وما بعدها والعازبات والمتبنيات والحاضنات والحزينات — والأطفال ليكبروا آمنين وأقوياء. تحدثوا معها في الدردشة.',
   motherhoodNote: 'أما لا تحل محل الوالد أو المعلم أو المختص. في الأزمة أو الخطر — خدمات الطوارئ وشخص موثوق أولاً.',
   customizeTitle:'اجعلها لك',customizeName:'اسمها عندك',customizeNamePlaceholder:'IMA',customizeLook:'مظهرها',lookCanonical:'الأصلي',lookDawn:'الفجر',lookOcean:'المحيط',lookForest:'الغابة',customizeReset:'إعادة تعيين',customizeNote:'اسمك ومظهرك لها، محفوظان على هذا الجهاز. هويتها تبقى IMA.',
+  installIma:"ثبّت أمي",installHint:"أمي على شاشتك الرئيسية، بدون متجر تطبيقات — مجانًا.",inviteFamily:"ادعُ عائلتك",inviteText:"تعرّف على أمي — ذكاء إنساني يستمع ويتذكر بموافقتك ويساعد العائلة كلها بلغتك.",inviteDone:"تم نسخ رابط الدعوة.",
 };

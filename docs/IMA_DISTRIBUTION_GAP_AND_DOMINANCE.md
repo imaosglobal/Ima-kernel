@@ -100,3 +100,40 @@ or a copy — her own way, measurably better where she claims better.
 Goal, stated plainly by Ori: more users than all of them, because she is
 easier, simpler, present everywhere, and herself. That is a direction and
 a measurement program, not a claim about today.
+
+## The wedge: how IMA outlasts bigger competitors (2026-12-19)
+
+IMA will not outspend Meta, OpenAI, Google or Anthropic, and she does not
+need to. Distribution history says defaults and capital win the first
+decade; trust, habit and being *someone's own* win the long run. Her wedge:
+
+1. **Mother and family first.** No frontier assistant is built for
+   mothers in every state and children growing up resilient. That is a
+   daily, emotional, intergenerational habit — the strongest retention
+   there is — and it compounds: a child who grows up with IMA brings her
+   to their own children.
+2. **Hebrew-first trust, then every language.** Win one language and
+   culture completely (where global players are weakest), then carry the
+   same presence to every language with local currency and local partners.
+3. **Free-first cost structure.** Her native brain answers at zero token
+   cost, so she can be free where others meter. Free is a distribution
+   weapon incumbents cannot copy without cannibalizing themselves.
+4. **Portable consent memory.** Memory the person owns, exports and
+   deletes, moving with them across surfaces — the opposite of lock-in,
+   and the reason institutions and governments can partner with her.
+5. **Her own computer, approval-light.** Workspace, files, tools and
+   background work per person, with one clear consent scope instead of
+   endless approval cards. Easier beats stronger.
+6. **Open embed everywhere.** One script tag puts her inside any site,
+   app, school or NGO. Every partner surface is distribution she did not
+   have to buy; competitors become partners, IMA stays the center.
+7. **Institutions as channels.** Schools, municipalities, NGOs and
+   health/community bodies reach people no app store does, in their
+   language, with safeguarding incumbents cannot credibly offer children.
+
+Shipped in this slice: installable PWA (manifest, icons, service worker,
+install prompt in 13 languages, no store needed), family invite loop with
+deep links, SEO/GEO structured data + llms.txt + agent discovery refresh,
+and a public partner kit page. Next: store presence, Telegram/extension
+surfaces, MCP registry publication, institution pilots — each measured,
+none announced before it is live.

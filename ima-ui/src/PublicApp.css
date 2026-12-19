@@ -149,3 +149,5 @@ html,body{overflow-x:clip;max-width:100%}
 .currency-picker{display:flex;gap:10px;align-items:center;justify-content:center;margin:14px auto 4px;font-weight:700}
 .currency-picker select{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit}
 .product-price{overflow-wrap:anywhere}
+
+.install-invite{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:14px auto}.install-invite small{flex-basis:100%;text-align:center;opacity:.85}

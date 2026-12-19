@@ -31,8 +31,8 @@
   ],
   "shortcuts": [
     {
-      "name": "לדבר עם אמא",
-      "url": "/Ima-kernel/?chat=1",
+      "name": "לדבר עם אמא / Talk to IMA",
+      "url": "/Ima-kernel/?tab=chat",
       "icons": [
         {
           "src": "/Ima-kernel/icons/ima-192.svg",
@@ -42,8 +42,8 @@
       ]
     },
     {
-      "name": "דפדפן חי",
-      "url": "/Ima-kernel/browser-bridge.html",
+      "name": "קהילה / Community",
+      "url": "/Ima-kernel/?tab=community",
       "icons": [
         {
           "src": "/Ima-kernel/icons/ima-192.svg",
@@ -53,8 +53,8 @@
       ]
     },
     {
-      "name": "קהילת אמא",
-      "url": "/Ima-kernel/#community",
+      "name": "לשותפים / For partners",
+      "url": "/Ima-kernel/partners.html",
       "icons": [
         {
           "src": "/Ima-kernel/icons/ima-192.svg",
