@@ -84,4 +84,5 @@ export default {
   motherhoodNote: 'אמא לא מחליפה הורה, מורה או איש מקצוע. במשבר או סכנה — קודם שירותי חירום ואדם קרוב.',
   customizeTitle:'לעשות אותה שלך',customizeName:'השם שלה אצלך',customizeNamePlaceholder:'אמא',customizeLook:'המראה שלה',lookCanonical:'קנוני',lookDawn:'שחר',lookOcean:'אוקיינוס',lookForest:'יער',customizeReset:'איפוס',customizeNote:'השם והמראה שלך עבורה, נשמרים במכשיר הזה. הזהות שלה נשארת אמא.',
   installIma:"התקינו את אמא",installHint:"אמא על מסך הבית, בלי חנות אפליקציות — חינם.",inviteFamily:"הזמינו את המשפחה",inviteText:"בואו להכיר את אמא — בינה אנושית שמקשיבה, זוכרת בהסכמה ועוזרת לכל המשפחה, בעברית ובכל שפה.",inviteDone:"קישור ההזמנה הועתק.",
+  affiliateTitle:"קישורי שותפים", affiliateDisclosure:"גילוי נאות: אם תקנו דרך קישור שותף כאן, אמא עשויה לקבל עמלה בלי עלות נוספת לכם. ההמלצות נשארות כנות ואינן נמכרות.", affiliateInactive:"אין עדיין קישור שותף פעיל — קישורים ייפתחו רק אחרי אימות ההסכם ומסלול התשלום.",
 };

@@ -84,4 +84,5 @@ export default {
   motherhoodNote: 'IMA no reemplaza a un padre, maestro o profesional. En crisis o peligro — emergencias y una persona de confianza primero.',
   customizeTitle:'Hazla tuya',customizeName:'Su nombre para ti',customizeNamePlaceholder:'IMA',customizeLook:'Su aspecto',lookCanonical:'Canónico',lookDawn:'Amanecer',lookOcean:'Océano',lookForest:'Bosque',customizeReset:'Restablecer',customizeNote:'Tu nombre y aspecto para ella, guardados en este dispositivo. Su identidad sigue siendo IMA.',
   installIma:"Instalar IMA",installHint:"IMA en tu pantalla de inicio, sin tienda de apps — gratis.",inviteFamily:"Invita a tu familia",inviteText:"Conoce a IMA: inteligencia humana que escucha, recuerda con tu consentimiento y ayuda a toda la familia en tu idioma.",inviteDone:"Enlace de invitación copiado.",
+  affiliateTitle:"Enlaces de socios", affiliateDisclosure:"Divulgación: si compras mediante un enlace de socio aquí, IMA puede ganar una comisión sin costo extra para ti. Las recomendaciones son honestas y nunca se venden.", affiliateInactive:"Aún no hay enlaces de socios activos: se abren solo tras verificar el acuerdo y la vía de pago.",
 };
