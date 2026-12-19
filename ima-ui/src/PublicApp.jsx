@@ -6,12 +6,14 @@ import {askIma,submitFeedback,getAuthConfig,signInWithGoogleCredential,getStored
 import {trackImaEvent} from './services/analytics';
 import {IMA_CHARACTER_DNA} from './imaCharacterDNA';
 import {StoreTab,CommunityTab} from './StoreCommunity';
+import {ComputerHome} from './ComputerHome';
+import {computerStrings} from './computerHome';
 import {LOCALES,LANGUAGE_STORAGE_KEY,detectLocale,localeMeta,translate,translator} from './localization';
 import {listenOnce,speakText,recognitionSupported,unsupportedNote} from './voiceTranslate';
 
 const IMA_LOGO='https://dynamic.heygen.ai/image/f057cd08143342f2994f85d847572fa8/original.png';
 const CAMPAIGN_URL=(location.pathname.includes('/Ima-kernel/')?'/Ima-kernel/campaign.html':'./campaign.html');
-const TAB_IDS=['chat','store','community'];
+const TAB_IDS=['chat','computer','store','community'];
 function initialTab(){const q=new URLSearchParams(location.search).get('tab');if(TAB_IDS.includes(q))return q;const saved=localStorage.getItem('ima-intended-tab');return TAB_IDS.includes(saved)?saved:'chat'}
 function initialLocale(){
   const user=getStoredGoogleUser();
@@ -57,8 +59,9 @@ return <div className="ima-public ima-world" data-place={user?tab:'gate'} data-i
 <main>
 {!user&&<div className="campaign-entry"><a href={campaignHref}>{t('openCampaign')} ↗</a></div>}
 {!user?<section className="entry" aria-label={t('entryAria')}><Hologram lang={lang} state={speaking?'speaking':imaState} onSpeak={speak} customName={imaName}/><h1 className="presence-greeting">{t('entryGreeting')}</h1><p className="presence-sub">{t('entrySub')}</p><GoogleLogin lang={lang} user={user} setUser={setUser} hostId="entry-google-login"/><p className="guest-note">{t('guestNote')}</p><InstallInvite lang={lang}/><CustomizePanel lang={lang} value={customization} onChange={updateCustomization}/></section>:<>
-<nav className="ima-tabs" role="tablist" aria-label={t('tabsAria')}>{[['chat',t('tabChat')],['store',t('tabStore')],['community',t('tabCommunity')]].map(([id,label])=><button key={id} role="tab" aria-selected={tab===id} className={tab===id?'tab active':'tab'} onClick={()=>setTab(id)}>{label}</button>)}</nav>
-<CustomizePanel lang={lang} value={customization} onChange={updateCustomization}/>{tab==='store'&&<StoreTab lang={lang} user={user}/>}
+<nav className="ima-tabs" role="tablist" aria-label={t('tabsAria')}>{[['chat',t('tabChat')],['computer',computerStrings(lang).tab],['store',t('tabStore')],['community',t('tabCommunity')]].map(([id,label])=><button key={id} role="tab" aria-selected={tab===id} className={tab===id?'tab active':'tab'} onClick={()=>setTab(id)}>{label}</button>)}</nav>
+<CustomizePanel lang={lang} value={customization} onChange={updateCustomization}/>{tab==='computer'&&<ComputerHome lang={lang}/>}
+{tab==='store'&&<StoreTab lang={lang} user={user}/>}
 {tab==='community'&&<CommunityTab lang={lang} user={user} onShare={share}/>}
 {tab==='chat'&&<section className="presence" aria-label={t('presenceAria')}><Hologram lang={lang} state={speaking?'speaking':imaState} onSpeak={speak} customName={imaName}/><div className="presence-chat"><h1 className="presence-greeting">{t('presenceGreeting')}</h1><p className="presence-sub">{t('presenceSub')}</p><Chat lang={lang} user={user} onState={setImaState}/></div></section>}
 <section className="hero"><div className="hero-copy"><div className="hero-kicker"><span className="status-pulse"/> <span>{t('label')}</span><i>·</i><span>{t('presentReady')}</span></div><h2 className="hero-title">{t('title')}</h2><p>{t('sub')}</p><div className="hero-signature"><span>{t('humanFirst')}</span><span>{t('multilingual')}</span><span>{t('voiceChat')}</span></div><div className="hero-login"><div className="signed-note">✓ {t('afterLogin')}</div></div><div className="hero-actions"><button className="primary" onClick={()=>{setTab('chat');setTimeout(()=>document.querySelector('.presence .composer textarea')?.focus({preventScroll:false}),50)}}>{t('talkNow')}</button><button className="secondary" onClick={share}>{t('share')}</button></div><InstallInvite lang={lang}/></div></section>

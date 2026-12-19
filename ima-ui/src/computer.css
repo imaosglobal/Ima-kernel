@@ -1,0 +1,11 @@
+.computer-home{max-width:880px;margin:1rem auto;padding:1rem;border-radius:20px;background:rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+.computer-sub{opacity:.85}.computer-proactive{display:flex;gap:.6rem;flex-wrap:wrap;padding:.7rem 1rem;border-radius:14px;background:rgba(255,213,128,.18);margin:.8rem 0}
+.computer-quick{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+.computer-quick button,.computer-form button,.computer-foot button,.computer-items button{min-height:44px;padding:.5rem 1rem;border-radius:999px;cursor:pointer}
+.computer-form{display:flex;gap:.5rem;flex-wrap:wrap}.computer-form input,.computer-form select{min-height:44px;border-radius:12px;padding:.5rem .8rem}
+.computer-input{flex:1;min-width:180px}.computer-items{list-style:none;padding:0;display:grid;gap:.5rem}
+.computer-items li{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.6rem .8rem;border-radius:14px;background:rgba(255,255,255,.07)}
+.computer-items li.done .computer-text{text-decoration:line-through;opacity:.6}
+.computer-kind{font-size:.8em;opacity:.75}.computer-text{flex:1;overflow-wrap:anywhere}
+.computer-foot{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+@media (prefers-reduced-motion:reduce){.computer-home *{transition:none!important}}
