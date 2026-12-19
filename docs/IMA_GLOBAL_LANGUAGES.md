@@ -42,3 +42,13 @@ without Ori's decision; free-first native answers come first.
 3. Brain: detection + core pack in `ima_languages.py`.
 4. Currency only with a sourced FX rate.
 5. Completeness + detection tests must pass; verify live bundle.
+
+## Toward all ~7,170 (2026-12-19)
+
+25 full is 0.35% of 7,170 living languages (Ethnologue 2026) — a
+beginning, not "all done". `ima_language_registry.py` tiers every
+language full/partial/planned, accepts any device locale, resolves
+exact -> bridge -> English (Hebrew only if chosen), and prioritizes
+the next packs by speakers. Self-learning across 44 domains:
+`ima_domain_learning.py`. Full account:
+`docs/IMA_ALL_LANGUAGES_AND_SELF_LEARNING.md`.
