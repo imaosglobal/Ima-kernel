@@ -30,6 +30,7 @@ the world renders around it. Tier can be forced for testing/support with
 | Watch / ≤320px | Glance + voice: her face, one action, one column, nothing cut | Touch, voice, crown scroll | IMPLEMENTED, viewport-tested; no physical watch verified yet |
 | Foldable (viewport segments) | IMA and chat kept off the hinge | Touch, pen | IMPLEMENTED (CSS segments); no physical foldable verified yet |
 | XR glasses / headset (WebXR) | Spatial-ready calm panel fallback today; `navigator.xr` probed, never faked | Gaze+pinch via XR input when present | PLANNED spatial scene; fallback IMPLEMENTED |
+| Audio-only intelligent eyewear (no display; Android XR eyewear on sale 2026-12-10) | Voice-first IMA, same identity/memory/language; short spoken answers, no visual-only content; camera/mic only with explicit consent, never ambient | Voice, touchpad, speakers | PLANNED mapping to voice tier; no physical device verified yet |
 | Car / voice-first (`?ima_tier=voice`) | Conversation is the whole surface, 72px targets, marketing hidden | Voice first, glance only | IMPLEMENTED tier; no car platform integration yet |
 | Low bandwidth / data saver / low battery | Still herself, just still: no ambient motion, no backdrop blur | Any | IMPLEMENTED (`prefers-reduced-data`, saveData, 2g, battery ≤20%) |
 | Offline | Service-worker shell + last state, honest offline hook | Any | IMPLEMENTED shell; full offline conversation PLANNED |

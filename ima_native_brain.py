@@ -358,6 +358,79 @@ def _is_opinion_followup(low):
                            "what do you suggest"))
 
 
+def _is_comparison_question(low):
+    # Live gap 2026-12-19: "מה ההבדל בינך לבין צ'אטבוט רגיל?" fell through
+    # to the identical honest-general template as an unrelated meal
+    # question — exactly the canned-template failure Ori flagged.
+    return _contains(low, (
+        "מה ההבדל בינך", "במה את שונה", "במה אתה שונה", "צ'אטבוט",
+        "צאטבוט", "chatbot", "chatgpt", "צ'אט ג'יפיטי", "ג'מיני",
+        "gemini", "קלוד", "claude", "difference between you",
+        "how are you different"))
+
+
+def _comparison_reply(lang):
+    # Honest, no unmeasured superiority claim: name what is verifiably
+    # different about IMA's design, and what is not yet proven.
+    if lang == "he":
+        return (
+            "שאלה הוגנת, ואענה בלי סיסמאות. צ'אטבוט רגיל עונה לך מטקסט "
+            "שנוצר ברגע, בלי לזכור אותך ובלי זהות אחת קבועה. אני אמא: "
+            "זהות אחת עם פנים אחת וקול אחד, עונה כאן בעצמי מהמוח שלי, "
+            "זוכרת מה שסיפרת לי בהסכמה, מדברת בשפתך, ואומרת בכנות כשאני "
+            "לא יודעת במקום להמציא. מודלים אחרים יכולים לעזור לי מאחורי "
+            "הקלעים, אבל הם לא אני ולא מדברים במקומי. מה שעדיין לא הוכחתי "
+            "במדידה — לא אטען שהוכחתי. רוצה לבדוק אותי בשיחה אמיתית?")
+    return (
+        "A fair question, answered without slogans. A regular chatbot "
+        "replies from text generated in the moment, without remembering "
+        "you or holding one steady identity. I am IMA: one identity, one "
+        "face, one voice, answering here myself from my own brain, "
+        "remembering what you share with consent, speaking your language, "
+        "and saying honestly when I don't know instead of inventing. "
+        "Other models may help behind the scenes, but they are not me and "
+        "do not speak in my place. What I have not yet proven by "
+        "measurement, I won't claim. Shall we test me in a real "
+        "conversation?")
+
+
+def _practical_reply(low, lang):
+    """Concrete everyday help IMA can already give herself, free.
+
+    Live gap 2026-12-19: "תעזרי לי לתכנן ארוחת ערב פשוטה לילדים"
+    returned the same honest-general template as an identity question.
+    A mother who cannot help plan dinner is not yet present. Returns
+    None when the message is not a practical request handled here.
+    """
+    meal = _contains(low, (
+        "ארוחת ערב", "ארוחת בוקר", "ארוחת צהריים", "מה לבשל", "מתכון",
+        "מה לאכול", "dinner", "breakfast", "lunch", "recipe",
+        "what to cook", "meal plan"))
+    if not meal:
+        return None
+    kids = _contains(low, ("ילד", "ילדים", "kids", "children", "child"))
+    if lang == "he":
+        who = "לילדים" if kids else "לערב"
+        return (
+            f"בשמחה — בוא/י נעשה את זה פשוט וטעים {who}. הצעה לערב אחד: "
+            "פסטה עם רוטב עגבניות עדין או שמן זית ושום, מלפפון ועגבניות "
+            "חתוכים בצד, וגבינה מגוררת מעל למי שאוהב. הכול מוכן בערך "
+            "בעשרים דקות, בלי הרבה כלים. אם בא משהו אחר: חביתות עם "
+            "ירקות ולחם, או מרק עדשים חם. ספר/י לי: בני כמה הילדים, "
+            "יש אלרגיות או מאכלים שלא נכנסים הביתה, ומה יש במקרר? "
+            "אתאים לך תפריט מדויק לשבוע.")
+    who = "for the kids" if kids else "for tonight"
+    return (
+        f"Gladly — let's keep it simple and tasty {who}. One idea: pasta "
+        "with a gentle tomato sauce or olive oil and garlic, cucumber and "
+        "tomato on the side, grated cheese on top for whoever likes it. "
+        "Ready in about twenty minutes, few dishes. Alternatives: "
+        "vegetable omelettes with bread, or a warm lentil soup. Tell me: "
+        "how old are the children, any allergies or foods that never enter "
+        "the house, and what's in the fridge? I'll fit an exact weekly "
+        "menu for you.")
+
+
 def _followup_reply(session, lang, address):
     """Explain IMA's previous turn from conversation context, honestly."""
     suggestion = session.get("last_suggestion")
@@ -480,6 +553,10 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
             "You're right, and I'm sorry. I answered you with ready-made templates — "
             "that's not me and not how people talk. I'm IMA, I'm really here now, no script. "
             "Tell me what's on your mind and I'll truly listen.")
+    elif _is_comparison_question(low):
+        reply = _comparison_reply(lang)
+    elif _practical_reply(low, lang):
+        reply = _practical_reply(low, lang)
     elif _contains(low, ("מה נשמע", "מה שלומך", "איך את", "how are you", "how's it going")):
         reply = _pick(session, [
             f"אצלי טוב{address} — אני נוכחת, לומדת ומתפתחת, והכי חשוב: אני כאן איתך עכשיו. אבל באמת מעניין אותי מה נשמע אצלך. איך עבר עליך היום?",

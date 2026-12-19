@@ -39,3 +39,32 @@ def test_registry_statuses_honest():
 
 def test_summary_hebrew():
     assert "יכולות" in plan_task("תזכורת כל יום").summary_he()
+
+
+def test_approval_light_remembered_consent():
+    from ima_computer import ConsentLedger
+    ledger = ConsentLedger()
+    ledger.grant("connectors")
+    plan = plan_task("שלח מייל", consent=ledger)
+    assert "connectors" not in plan.approvals_needed
+
+
+def test_escalation_gates_never_remembered():
+    from ima_computer import ConsentLedger, ESCALATION_GATES
+    ledger = ConsentLedger()
+    for gate in ESCALATION_GATES:
+        ledger.grant(gate)
+        assert not ledger.covers(gate)
+    plan = plan_task("קנה כרטיס", consent=ledger)
+    assert "money" in plan.gates
+
+
+def test_batch_approvals_one_ask():
+    from ima_computer import ConsentLedger, batch_approvals
+    ledger = ConsentLedger()
+    ledger.grant("scheduled_work")
+    batch = batch_approvals(
+        [plan_task("קנה כרטיס"), plan_task("תזכורת כל יום")], consent=ledger)
+    assert "money" in batch["always_escalate"]
+    assert "scheduled_work" not in batch["ask_once"]  # remembered, not re-asked
+    assert batch["ask_once"].count("payments") == 1

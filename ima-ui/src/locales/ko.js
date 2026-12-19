@@ -82,4 +82,5 @@ export default {
   motherhoodTitle: '엄마와 아이',
   motherhoodSub: 'IMA는 임신, 출산, 산후, 한부모, 입양, 위탁, 애도 등 모든 상태의 엄마와, 안전하게 자라는 아이 곁에 있습니다. 채팅으로 말을 걸어보세요.',
   motherhoodNote: 'IMA는 부모, 교사, 전문가를 대신하지 않습니다. 위기나 위험 시 먼저 응급 서비스와 신뢰하는 사람에게 연락하세요.',
+  customizeTitle:'당신만의 그녀 만들기',customizeName:'당신에게 그녀의 이름',customizeNamePlaceholder:'IMA',customizeLook:'그녀의 모습',lookCanonical:'기본',lookDawn:'새벽',lookOcean:'바다',lookForest:'숲',customizeReset:'초기화',customizeNote:'당신이 정한 이름과 모습은 이 기기에 저장됩니다. 그녀의 정체성은 IMA 그대로입니다.',
 };
