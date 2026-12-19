@@ -2,7 +2,10 @@
 // and display currency across every surface (entry, tabs, store,
 // community, campaign links, accessibility labels).
 //
-// Mandate (Ori, 2026-12-18): IMA fully supports every language. The site
+// Mandate (Ori, 2026-12-18; global correction 2026-12-19): IMA is
+// global, not Hebrew-first. Hebrew is her origin, not her limit.
+// 25 UI languages today, extensible pack by pack; brain answers in
+// the person's language (ima_languages.py). The site
 // itself detects the device language and translates all components, before
 // and after Google sign-in; prices show in the correct currency for the
 // user's locale (he-IL -> ILS ₪), with an honest note that final checkout
@@ -24,6 +27,18 @@ import zh from './locales/zh.js';
 import ja from './locales/ja.js';
 import ko from './locales/ko.js';
 import hi from './locales/hi.js';
+import nl from './locales/nl.js';
+import pl from './locales/pl.js';
+import uk from './locales/uk.js';
+import tr from './locales/tr.js';
+import fa from './locales/fa.js';
+import ur from './locales/ur.js';
+import bn from './locales/bn.js';
+import ta from './locales/ta.js';
+import th from './locales/th.js';
+import vi from './locales/vi.js';
+import id from './locales/id.js';
+import sw from './locales/sw.js';
 
 export const LOCALES = [
   { code: 'he', name: 'עברית', dir: 'rtl', speech: 'he-IL' },
@@ -39,9 +54,21 @@ export const LOCALES = [
   { code: 'ja', name: '日本語', dir: 'ltr', speech: 'ja-JP' },
   { code: 'ko', name: '한국어', dir: 'ltr', speech: 'ko-KR' },
   { code: 'hi', name: 'हिन्दी', dir: 'ltr', speech: 'hi-IN' },
+  { code: 'nl', name: 'Nederlands', dir: 'ltr', speech: 'nl-NL' },
+  { code: 'pl', name: 'Polski', dir: 'ltr', speech: 'pl-PL' },
+  { code: 'uk', name: 'Українська', dir: 'ltr', speech: 'uk-UA' },
+  { code: 'tr', name: 'Türkçe', dir: 'ltr', speech: 'tr-TR' },
+  { code: 'fa', name: 'فارسی', dir: 'rtl', speech: 'fa-IR' },
+  { code: 'ur', name: 'اردو', dir: 'rtl', speech: 'ur-PK' },
+  { code: 'bn', name: 'বাংলা', dir: 'ltr', speech: 'bn-BD' },
+  { code: 'ta', name: 'தமிழ்', dir: 'ltr', speech: 'ta-IN' },
+  { code: 'th', name: 'ไทย', dir: 'ltr', speech: 'th-TH' },
+  { code: 'vi', name: 'Tiếng Việt', dir: 'ltr', speech: 'vi-VN' },
+  { code: 'id', name: 'Bahasa Indonesia', dir: 'ltr', speech: 'id-ID' },
+  { code: 'sw', name: 'Kiswahili', dir: 'ltr', speech: 'sw-KE' },
 ];
 export const SUPPORTED_CODES = LOCALES.map(l => l.code);
-export const MESSAGES = { he, en, ar, es, fr, de, it, pt, ru, zh, ja, ko, hi };
+export const MESSAGES = { he, en, ar, es, fr, de, it, pt, ru, zh, ja, ko, hi, nl, pl, uk, tr, fa, ur, bn, ta, th, vi, id, sw };
 export const LANGUAGE_STORAGE_KEY = 'ima-site-language';
 export const CURRENCY_STORAGE_KEY = 'ima-currency';
 
@@ -114,14 +141,14 @@ const REGION_CURRENCY = {
   IL: 'ILS', EG: 'EGP', AE: 'AED', SA: 'SAR', RU: 'RUB', BR: 'BRL', CN: 'CNY',
   IN: 'INR', GB: 'GBP', JP: 'JPY', MX: 'MXN', CA: 'CAD', AU: 'AUD', CH: 'CHF',
   PL: 'PLN', SE: 'SEK', TR: 'TRY', ZA: 'ZAR', SG: 'SGD', KR: 'KRW', US: 'USD',
-  AT: 'EUR', BE: 'EUR', HR: 'EUR', CY: 'EUR', EE: 'EUR', FI: 'EUR', FR: 'EUR',
+  NL: 'EUR', PL: 'PLN', TR: 'TRY', AT: 'EUR', BE: 'EUR', HR: 'EUR', CY: 'EUR', EE: 'EUR', FI: 'EUR', FR: 'EUR',
   DE: 'EUR', GR: 'EUR', IE: 'EUR', IT: 'EUR', LV: 'EUR', LT: 'EUR', LU: 'EUR',
   MT: 'EUR', NL: 'EUR', PT: 'EUR', SK: 'EUR', SI: 'EUR', ES: 'EUR', AD: 'EUR',
   MC: 'EUR', SM: 'EUR', VA: 'EUR',
 };
 // Bare languages with one dominant home currency. Ambiguous bare languages
 // (ar/es/pt/en) without a region show USD rather than guessing a country.
-const LANGUAGE_CURRENCY = { he: 'ILS', hi: 'INR', zh: 'CNY', ru: 'RUB', ja: 'JPY', de: 'EUR', fr: 'EUR', it: 'EUR', ko: 'KRW' };
+const LANGUAGE_CURRENCY = { he: 'ILS', hi: 'INR', ta: 'INR', zh: 'CNY', ru: 'RUB', ja: 'JPY', de: 'EUR', fr: 'EUR', it: 'EUR', nl: 'EUR', ko: 'KRW', pl: 'PLN', tr: 'TRY' };
 const TIMEZONE_REGION = { 'Asia/Jerusalem': 'IL', 'Asia/Tel_Aviv': 'IL' };
 
 export function regionFromTag(tag) {

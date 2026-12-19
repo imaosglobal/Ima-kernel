@@ -3,7 +3,8 @@
 
 Layered, provider-independent dialogue engine owned by IMA:
   1. Dialogue manager: per-user session history, intent/emotion/topic
-     tracking, Hebrew + English, warm mature-mother personality,
+     tracking, global languages (25; Hebrew is her origin, not her
+     limit), warm mature-mother personality,
      varied responses (never the same reply twice in a row).
   2. Consent-based fact memory: facts the person shares (name, favorite
      color, city, likes) are remembered in-session and recalled later.
@@ -31,6 +32,18 @@ try:
     from ima_motherhood import motherhood_reply
 except Exception:  # module optional; brain still answers honestly
     def motherhood_reply(text, lang='he'):
+        return None
+
+try:
+    from ima_languages import (SUPPORTED_LANGUAGES, detect_language,
+                               honest_general, localized_reply)
+except Exception:  # module optional; brain still answers honestly
+    SUPPORTED_LANGUAGES = ["he", "en"]
+    def detect_language(text):
+        return "he" if any("\u0590" <= c <= "\u05ff" for c in text) else "en"
+    def localized_reply(text, lang):
+        return None
+    def honest_general(lang):
         return None
 
 try:
@@ -180,7 +193,7 @@ def _pick(session, options):
 
 
 def _lang(text):
-    return "he" if any("\u0590" <= c <= "\u05ff" for c in text) else "en"
+    return detect_language(text)
 
 
 # ------------------------------------------------------------------- facts
@@ -533,8 +546,11 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
             if isinstance(item, dict):
                 _extract_facts(session, str(item.get("question") or ""))
 
+    localized = localized_reply(text, lang) if lang not in ("he", "en") else None
     recalled = _recall_fact(session, text, lang)
-    if recalled:
+    if localized:
+        reply = localized
+    elif recalled:
         reply = recalled
     elif learned and len(text) < 80 and not text.endswith("?"):
         key = learned[0]
@@ -689,6 +705,9 @@ def _emotion_reply(session, emotion, lang, address):
 def _honest_general(session, text, lang, address):
     """Complete honest answer when no helper model is available."""
     topic = session.get("topic")
+    localized = honest_general(lang)
+    if localized:
+        return localized
     if lang == "he":
         return _pick(session, [
             f"שמעתי אותך{address}. על זה אני רוצה לענות לך באמת ולא בתבנית — "
@@ -709,7 +728,7 @@ def status():
         "provider": PROVIDER,
         "model": VERSION,
         "external_tokens_required": False,
-        "languages": ["he", "en"],
+        "languages": SUPPORTED_LANGUAGES,
         "sessions_active": len(_SESSIONS),
         "knowledge_docs_indexed": len(_knowledge_docs()),
         "truth_state": "IMPLEMENTED_NOT_LIVE_VERIFIED_UNTIL_MERGED_AND_DEPLOYED",
