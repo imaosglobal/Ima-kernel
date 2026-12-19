@@ -83,4 +83,5 @@ export default {
   motherhoodSub: 'IMA begeleidt moeders in elke toestand — zwangerschap, bevalling, kraamtijd, alleenstaand, adoptief, pleeg en rouwend — en kinderen die veilig en veerkrachtig opgroeien, met erkenning van hun innerlijke krachten. Praat gewoon met haar in de chat.',
   motherhoodNote: 'IMA vervangt geen ouder, leraar of professional. Bij crisis of gevaar — eerst de hulpdiensten en een vertrouwd persoon.',
   customizeTitle: 'Maak haar van jou', customizeName: 'Haar naam voor jou', customizeNamePlaceholder: 'IMA', customizeLook: 'Haar uiterlijk', lookCanonical: 'Canoniek', lookDawn: 'Dageraad', lookOcean: 'Oceaan', lookForest: 'Bos', customizeReset: 'Resetten', customizeNote: 'Jouw naam en uiterlijk voor haar, opgeslagen op dit apparaat. Haar identiteit blijft IMA.',
+  affiliateTitle:"Partnerlinks", affiliateDisclosure:"Openbaarmaking: als je hier via een partnerlink koopt, kan IMA commissie verdienen zonder extra kosten voor jou. Aanbevelingen blijven eerlijk en worden nooit verkocht.", affiliateInactive:"Nog geen actieve partnerlink — links openen pas na verificatie van overeenkomst en uitbetaling.",
 };

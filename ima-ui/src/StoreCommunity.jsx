@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { IMA_PRODUCTS, STORE_PROVIDER, createOrderIntent, joinCommunity } from './services/storeAdapter';
 import { trackImaEvent } from './services/analytics';
+import { routableBrokerageLinks } from './services/brokerageLinks';
 import {
   CURRENCY_CHOICES, CURRENCY_STORAGE_KEY, FX_AS_OF,
   countryName, deviceRegion, formatPrice, resolveCurrency, translator,
@@ -87,6 +88,15 @@ export function StoreTab({ lang, user }) {
       })}
     </div>
     <p className="price-note">{anyConverted ? t('priceNote', { date: FX_AS_OF }) : t('priceNoteUsd')}</p>
+    <div className="affiliate-box">
+      <h3>{t('affiliateTitle')}</h3>
+      <p className="honest-note">{t('affiliateDisclosure')}</p>
+      {routableBrokerageLinks().length === 0
+        ? <p className="honest-note">{t('affiliateInactive')}</p>
+        : routableBrokerageLinks().map(link => (
+          <p key={link.id}><a href={link.url} target="_blank" rel="sponsored nofollow noopener noreferrer">{link.provider} — {link.program} ↗</a></p>
+        ))}
+    </div>
   </section>;
 }
 

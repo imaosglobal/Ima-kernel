@@ -83,4 +83,5 @@ export default {
   motherhoodSub: 'IMA, her durumda annelere — hamilelik, doğum, doğum sonrası, tek başına, evlat edinen, koruyucu ve yas tutan — ve güvenli, dayanıklı büyüyen, iç güçleri tanınan çocuklara eşlik eder. Sohbette onunla konuşman yeterli.',
   motherhoodNote: 'IMA, bir ebeveynin, öğretmenin ya da uzmanın yerini almaz. Kriz ya da tehlike durumunda — önce acil servisler ve güvendiğin bir kişi.',
   customizeTitle: 'Onu senin yap', customizeName: 'Senin için adı', customizeNamePlaceholder: 'IMA', customizeLook: 'Görünümü', lookCanonical: 'Kanonik', lookDawn: 'Şafak', lookOcean: 'Okyanus', lookForest: 'Orman', customizeReset: 'Sıfırla', customizeNote: 'Onun için seçtiğin ad ve görünüm, bu cihazda kaydedilir. Kimliği IMA olarak kalır.',
+  affiliateTitle:"Ortak bağlantıları", affiliateDisclosure:"Açıklama: Buradan bir ortak bağlantısıyla satın alırsanız, size ek maliyet olmadan IMA komisyon kazanabilir. Öneriler dürüsttür ve asla satılmaz.", affiliateInactive:"Henüz aktif ortak bağlantısı yok — bağlantılar yalnızca anlaşma ve ödeme yolu doğrulandıktan sonra açılır.",
 };
