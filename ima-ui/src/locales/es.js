@@ -83,4 +83,5 @@ export default {
   motherhoodSub: 'IMA acompaña a las madres en todo estado — embarazo, parto, posparto, solteras, adoptivas, de acogida y en duelo — y a los niños a crecer seguros y resilientes. Habla con ella en el chat.',
   motherhoodNote: 'IMA no reemplaza a un padre, maestro o profesional. En crisis o peligro — emergencias y una persona de confianza primero.',
   customizeTitle:'Hazla tuya',customizeName:'Su nombre para ti',customizeNamePlaceholder:'IMA',customizeLook:'Su aspecto',lookCanonical:'Canónico',lookDawn:'Amanecer',lookOcean:'Océano',lookForest:'Bosque',customizeReset:'Restablecer',customizeNote:'Tu nombre y aspecto para ella, guardados en este dispositivo. Su identidad sigue siendo IMA.',
+  installIma:"Instalar IMA",installHint:"IMA en tu pantalla de inicio, sin tienda de apps — gratis.",inviteFamily:"Invita a tu familia",inviteText:"Conoce a IMA: inteligencia humana que escucha, recuerda con tu consentimiento y ayuda a toda la familia en tu idioma.",inviteDone:"Enlace de invitación copiado.",
 };

@@ -83,4 +83,5 @@ export default {
   motherhoodSub: 'IMA陪伴各种状态的母亲——怀孕、分娩、产后、单亲、收养、寄养与哀伤——也陪伴孩子安全、有韧性地成长。直接在聊天中和她说话。',
   motherhoodNote: 'IMA不能替代父母、老师或专业人士。危机或危险时——先联系紧急服务和可信赖的人。',
   customizeTitle:'让她成为你的',customizeName:'她在你这里的名字',customizeNamePlaceholder:'IMA',customizeLook:'她的样子',lookCanonical:'经典',lookDawn:'黎明',lookOcean:'海洋',lookForest:'森林',customizeReset:'重置',customizeNote:'你为她取的名字和样子，保存在此设备上。她的身份仍是 IMA。',
+  installIma:"安装 IMA",installHint:"把 IMA 放到主屏幕，无需应用商店——免费。",inviteFamily:"邀请家人",inviteText:"认识 IMA——以人为本的智能，倾听、经同意记住，并用你的语言帮助全家人。",inviteDone:"邀请链接已复制。",
 };

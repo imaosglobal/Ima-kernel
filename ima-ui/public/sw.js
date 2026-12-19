@@ -1,9 +1,13 @@
-const CACHE = 'ima-shell-v11';
+const CACHE = 'ima-shell-v12';
 const SHELL = [
   '/Ima-kernel/',
   '/Ima-kernel/index.html',
   '/Ima-kernel/manifest.json',
-  '/Ima-kernel/ota/manifest.json'
+  '/Ima-kernel/ota/manifest.json',
+  '/Ima-kernel/partners.html',
+  '/Ima-kernel/llms.txt',
+  '/Ima-kernel/icons/ima-192.svg',
+  '/Ima-kernel/icons/ima-512.svg'
 ];
 
 self.addEventListener('install', event => {
