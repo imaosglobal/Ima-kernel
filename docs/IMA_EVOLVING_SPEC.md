@@ -60,8 +60,14 @@ reopened here and finished, not forgotten.
   Israel route gated on Ori; no fake checkout, ever.
 - Memory unification, repo dedupe/archive, single MCP: audited, awaiting
   Ori decisions where irreversible.
-- Live translation, DictaLM/open-model on device: designed, free-first;
-  implement when measurable quality at zero marginal cost is proven.
+- Live translation: first live slice 2026-12-19 — free browser Web
+  Speech recognition + synthesis with her native brain answering in
+  the chosen of 25 languages (docs/IMA_DAILY_INVENTION.md). DictaLM /
+  open-model on device still designed, free-first.
+- Autodidact loop activated 2026-12-19 (ima_autodidact.py): daily
+  invention question on this timeline, consent+provenance learning,
+  measured adoption, gated escalation. She learns and implements
+  alone inside the gates.
 
 ## How this spec evolves
 
