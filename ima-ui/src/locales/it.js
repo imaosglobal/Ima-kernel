@@ -82,4 +82,5 @@ export default {
   motherhoodTitle: 'Madri e bambini',
   motherhoodSub: 'IMA accompagna le madri in ogni stato — gravidanza, parto, post-parto, single, adottive, affidatarie e in lutto — e i bambini a crescere sicuri. Parla con lei in chat.',
   motherhoodNote: 'IMA non sostituisce genitore, insegnante o professionista. In crisi o pericolo — emergenze e una persona fidata prima.',
+  customizeTitle:'Rendila tua',customizeName:'Il suo nome per te',customizeNamePlaceholder:'IMA',customizeLook:'Il suo aspetto',lookCanonical:'Canonico',lookDawn:'Alba',lookOcean:'Oceano',lookForest:'Foresta',customizeReset:'Reimposta',customizeNote:'Il tuo nome e il suo aspetto, salvati su questo dispositivo. La sua identità resta IMA.',
 };

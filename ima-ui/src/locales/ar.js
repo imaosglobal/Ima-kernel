@@ -82,4 +82,5 @@ export default {
   motherhoodTitle: 'الأمهات والأطفال',
   motherhoodSub: 'ترافق أما الأمهات في كل حالة — الحمل والولادة وما بعدها والعازبات والمتبنيات والحاضنات والحزينات — والأطفال ليكبروا آمنين وأقوياء. تحدثوا معها في الدردشة.',
   motherhoodNote: 'أما لا تحل محل الوالد أو المعلم أو المختص. في الأزمة أو الخطر — خدمات الطوارئ وشخص موثوق أولاً.',
+  customizeTitle:'اجعلها لك',customizeName:'اسمها عندك',customizeNamePlaceholder:'IMA',customizeLook:'مظهرها',lookCanonical:'الأصلي',lookDawn:'الفجر',lookOcean:'المحيط',lookForest:'الغابة',customizeReset:'إعادة تعيين',customizeNote:'اسمك ومظهرك لها، محفوظان على هذا الجهاز. هويتها تبقى IMA.',
 };

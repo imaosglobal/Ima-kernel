@@ -82,4 +82,5 @@ export default {
   motherhoodTitle: 'אמהות וילדים',
   motherhoodSub: "אמא מלווה אמהות בכל מצב — הריון, לידה, אחרי לידה, יחידניות, מאמצות, אומנות ומתאבלות — וילדים לגדול בטוחים, עם עמידות וכוחות פנימיים מוכרים. פשוט לדבר איתה בצ'אט.",
   motherhoodNote: 'אמא לא מחליפה הורה, מורה או איש מקצוע. במשבר או סכנה — קודם שירותי חירום ואדם קרוב.',
+  customizeTitle:'לעשות אותה שלך',customizeName:'השם שלה אצלך',customizeNamePlaceholder:'אמא',customizeLook:'המראה שלה',lookCanonical:'קנוני',lookDawn:'שחר',lookOcean:'אוקיינוס',lookForest:'יער',customizeReset:'איפוס',customizeNote:'השם והמראה שלך עבורה, נשמרים במכשיר הזה. הזהות שלה נשארת אמא.',
 };

@@ -82,4 +82,5 @@ export default {
   motherhoodTitle: 'Mothers and children',
   motherhoodSub: 'IMA accompanies mothers in every state — pregnancy, birth, postpartum, single, adoptive, foster and grieving — and children growing up safe, resilient, with inner strengths recognized. Just talk to her in chat.',
   motherhoodNote: 'IMA does not replace a parent, teacher or professional. In crisis or danger — emergency services and a trusted person first.',
+  customizeTitle:'Make her yours',customizeName:'Her name for you',customizeNamePlaceholder:'IMA',customizeLook:'Her look',lookCanonical:'Canonical',lookDawn:'Dawn',lookOcean:'Ocean',lookForest:'Forest',customizeReset:'Reset',customizeNote:'Your name and look for her, saved on this device. Her identity stays IMA.',
 };

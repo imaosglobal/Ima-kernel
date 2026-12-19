@@ -82,4 +82,5 @@ export default {
   motherhoodTitle: '母亲与孩子',
   motherhoodSub: 'IMA陪伴各种状态的母亲——怀孕、分娩、产后、单亲、收养、寄养与哀伤——也陪伴孩子安全、有韧性地成长。直接在聊天中和她说话。',
   motherhoodNote: 'IMA不能替代父母、老师或专业人士。危机或危险时——先联系紧急服务和可信赖的人。',
+  customizeTitle:'让她成为你的',customizeName:'她在你这里的名字',customizeNamePlaceholder:'IMA',customizeLook:'她的样子',lookCanonical:'经典',lookDawn:'黎明',lookOcean:'海洋',lookForest:'森林',customizeReset:'重置',customizeNote:'你为她取的名字和样子，保存在此设备上。她的身份仍是 IMA。',
 };

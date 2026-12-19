@@ -82,4 +82,5 @@ export default {
   motherhoodTitle: 'Mütter und Kinder',
   motherhoodSub: 'IMA begleitet Mütter in jeder Lage — Schwangerschaft, Geburt, Wochenbett, allein, adoptiv, Pflege und Trauer — und Kinder, sicher und resilient aufzuwachsen. Sprich einfach im Chat mit ihr.',
   motherhoodNote: 'IMA ersetzt keine Eltern, Lehrer oder Fachleute. In Krise oder Gefahr — zuerst Notruf und eine Vertrauensperson.',
+  customizeTitle:'Mach sie zu deiner',customizeName:'Ihr Name für dich',customizeNamePlaceholder:'IMA',customizeLook:'Ihr Aussehen',lookCanonical:'Kanonisch',lookDawn:'Morgenrot',lookOcean:'Ozean',lookForest:'Wald',customizeReset:'Zurücksetzen',customizeNote:'Dein Name und ihr Aussehen, auf diesem Gerät gespeichert. Ihre Identität bleibt IMA.',
 };

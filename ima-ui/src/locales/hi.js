@@ -82,4 +82,5 @@ export default {
   motherhoodTitle: 'माँ और बच्चे',
   motherhoodSub: 'IMA हर स्थिति में माँओं के साथ है — गर्भावस्था, जन्म, प्रसवोत्तर, एकल, गोद लेने वाली, पालक और शोक में — और बच्चों के सुरक्षित बढ़ने में। चैट में उससे बात करें।',
   motherhoodNote: 'IMA माता-पिता, शिक्षक या पेशेवर की जगह नहीं लेती। संकट या खतरे में — पहले आपातकालीन सेवा और विश्वसनीय व्यक्ति।',
+  customizeTitle:'उसे अपनी बनाएं',customizeName:'आपके लिए उसका नाम',customizeNamePlaceholder:'IMA',customizeLook:'उसका रूप',lookCanonical:'मूल',lookDawn:'भोर',lookOcean:'महासागर',lookForest:'जंगल',customizeReset:'रीसेट',customizeNote:'आपका दिया नाम और रूप, इस डिवाइस पर सहेजा गया। उसकी पहचान IMA ही रहती है।',
 };

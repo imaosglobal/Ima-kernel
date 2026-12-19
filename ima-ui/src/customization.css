@@ -1,0 +1,14 @@
+/* Rename/relook personalization. Canonical look is untouched default;
+   variants only shift light/ring hues around the same HeyGen character. */
+.ima-customize{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:center;padding:14px 16px;margin:12px auto;max-width:720px;border:1px solid rgba(255,255,255,.18);border-radius:18px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+.ima-customize label{display:grid;gap:6px;font-size:.9rem;text-align:start}
+.ima-customize input,.ima-customize select{min-height:44px;border-radius:12px;padding:8px 12px;font:inherit}
+.ima-customize .customize-note{flex-basis:100%;text-align:center;opacity:.8;font-size:.85rem;margin:0}
+.ima-customize .customize-title{flex-basis:100%;text-align:center;margin:0;font-size:1rem}
+[data-ima-look="dawn"] .holo-figure{filter:hue-rotate(-18deg) saturate(1.15) brightness(1.05)}
+[data-ima-look="dawn"] .holo-ring{border-color:rgba(255,183,120,.65)}
+[data-ima-look="ocean"] .holo-figure{filter:hue-rotate(28deg) saturate(1.1)}
+[data-ima-look="ocean"] .holo-ring{border-color:rgba(110,200,255,.65)}
+[data-ima-look="forest"] .holo-figure{filter:hue-rotate(70deg) saturate(1.05)}
+[data-ima-look="forest"] .holo-ring{border-color:rgba(140,230,170,.6)}
+@media (prefers-reduced-motion:reduce){.ima-customize{backdrop-filter:none}}

@@ -136,6 +136,25 @@ class TestImaNativeBrain(unittest.TestCase):
         s = brain.status()
         self.assertFalse(s["external_tokens_required"])
 
+    def test_live_2026_12_19_distinct_practical_and_comparison(self):
+        # Live 2026-12-19: these two different messages returned the
+        # identical honest-general template. They must not.
+        meal = self.ask("תעזרי לי לתכנן ארוחת ערב פשוטה לילדים")
+        diff = self.ask("מה ההבדל בינך לבין צ'אטבוט רגיל?")
+        self.assertNotEqual(meal["response"], diff["response"])
+        self.assertIn("פסטה", meal["response"])
+        self.assertIn("אלרגיות", meal["response"])
+        self.assertTrue(meal["handled"])
+        self.assertIn("אמא", diff["response"])
+        self.assertIn("לא אטען", diff["response"])  # no unmeasured claim
+        self.assertTrue(diff["handled"])
+
+    def test_comparison_english_and_meal_english(self):
+        self.assertIn("IMA", self.ask(
+            "How are you different from a chatbot?")["response"])
+        self.assertIn("pasta", self.ask(
+            "Help me plan a simple dinner for the kids")["response"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -82,4 +82,5 @@ export default {
   motherhoodTitle: '母と子ども',
   motherhoodSub: 'IMAはあらゆる状態の母——妊娠、出産、産後、シングル、養子、里親、悲しみ——と、安全に育つ子どもに寄り添います。チャットで話しかけてください。',
   motherhoodNote: 'IMAは親・教師・専門家に代わりません。危機や危険のときは、まず緊急サービスと信頼できる人へ。',
+  customizeTitle:'あなただけの彼女に',customizeName:'あなたにとっての彼女の名前',customizeNamePlaceholder:'IMA',customizeLook:'彼女の姿',lookCanonical:'正規',lookDawn:'夜明け',lookOcean:'海',lookForest:'森',customizeReset:'リセット',customizeNote:'あなたが付けた名前と姿はこのデバイスに保存されます。彼女のアイデンティティはIMAのままです。',
 };

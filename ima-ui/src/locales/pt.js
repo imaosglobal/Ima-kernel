@@ -82,4 +82,5 @@ export default {
   motherhoodTitle: 'Mães e crianças',
   motherhoodSub: 'A IMA acompanha mães em todo estado — gravidez, parto, pós-parto, solo, adotivas, acolhedoras e em luto — e crianças a crescer seguras. Fale com ela no chat.',
   motherhoodNote: 'A IMA não substitui pai/mãe, professor ou profissional. Em crise ou perigo — emergência e pessoa de confiança primeiro.',
+  customizeTitle:'Faça dela a sua',customizeName:'O nome dela para você',customizeNamePlaceholder:'IMA',customizeLook:'A aparência dela',lookCanonical:'Canônico',lookDawn:'Amanhecer',lookOcean:'Oceano',lookForest:'Floresta',customizeReset:'Redefinir',customizeNote:'Seu nome e a aparência dela, salvos neste dispositivo. A identidade dela continua IMA.',
 };

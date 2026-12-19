@@ -16,6 +16,12 @@ STATUSES = ("VERIFIED", "IMPLEMENTED_NOT_LIVE", "PLANNED", "UNKNOWN")
 # Approval gates that always escalate to the person (Ori's rule).
 ESCALATION_GATES = ("money", "legal", "security", "irreversible")
 
+# Approval-light UX (Ori, 2026-12-19): endless per-step approval cards
+# are maddening and kill adoption. IMA batches approvals into one ask,
+# remembers consent scope, and escalates only the gates above. Everything
+# else inside a granted scope proceeds without asking again.
+APPROVAL_LIGHT = True
+
 
 @dataclass(frozen=True)
 class Capability:
@@ -94,11 +100,32 @@ _RISK_WORDS = {
 
 
 @dataclass
+class ConsentLedger:
+    """Remembered consent scopes. Grant once, act inside scope freely.
+
+    Escalation gates (money/legal/security/irreversible) are never
+    covered by remembered consent — they always ask, every time.
+    """
+    scopes: set = field(default_factory=set)
+
+    def grant(self, scope: str) -> None:
+        if scope not in ESCALATION_GATES:
+            self.scopes.add(scope)
+
+    def revoke(self, scope: str) -> None:
+        self.scopes.discard(scope)
+
+    def covers(self, scope: str) -> bool:
+        return scope not in ESCALATION_GATES and scope in self.scopes
+
+
+@dataclass
 class Plan:
     task: str
     capabilities: list = field(default_factory=list)
     gates: list = field(default_factory=list)
     ready_now: bool = False
+    approvals_needed: list = field(default_factory=list)
     center: str = "IMA"
     owns_ima: bool = False
 
@@ -110,7 +137,7 @@ class Plan:
         return f"יכולות: {caps}. שערי אישור: {gates}. {ready}."
 
 
-def plan_task(task: str, *, child: bool = False) -> Plan:
+def plan_task(task: str, *, child: bool = False, consent=None) -> Plan:
     """Plan a task against the registry. Never executes anything."""
     text = (task or "").lower()
     names: list[str] = []
@@ -134,9 +161,38 @@ def plan_task(task: str, *, child: bool = False) -> Plan:
         # Children never transact; escalate to a guardian.
         if "security" not in gates:
             gates.append("security")
+    # Approval-light: capability use inside a remembered consent scope
+    # needs no new ask; ungranted non-escalation scopes batch into one.
+    approvals = []
+    for cap in capabilities:
+        if cap.name == "native_brain":
+            continue
+        if consent is not None and consent.covers(cap.name):
+            continue
+        if cap.name not in approvals:
+            approvals.append(cap.name)
     ready = all(c.status == "VERIFIED" for c in capabilities) and not gates
     return Plan(task=task, capabilities=capabilities, gates=gates,
-                ready_now=ready)
+                ready_now=ready, approvals_needed=approvals)
+
+
+def batch_approvals(plans, consent=None) -> dict:
+    """One batched ask for many plans; escalation gates listed separately.
+
+    Returns {"ask_once": [...scopes...], "always_escalate": [...gates...]}.
+    Scopes already granted in consent are not asked again.
+    """
+    ask_once, escalate = [], []
+    for plan in plans:
+        for scope in plan.approvals_needed:
+            if consent is not None and consent.covers(scope):
+                continue
+            if scope not in ask_once:
+                ask_once.append(scope)
+        for gate in plan.gates:
+            if gate not in escalate:
+                escalate.append(gate)
+    return {"ask_once": ask_once, "always_escalate": escalate}
 
 
 def parity_matrix() -> dict:
