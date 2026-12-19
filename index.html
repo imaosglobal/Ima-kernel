@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <script>
   // Pre-paint locale: device language (or stored choice / ?lang=) sets
   // lang/dir before first paint so non-Hebrew devices never flash RTL.
   (function(){try{
-    var supported=['he','en','ar','ru','es','fr','de','pt','it','zh','ja','ko','hi'];
-    var rtl={he:1,ar:1};
+    var supported=['he','en','ar','ru','es','fr','de','pt','it','zh','ja','ko','hi','nl','pl','uk','tr','fa','ur','bn','ta','th','vi','id','sw'];
+    var rtl={he:1,ar:1,fa:1,ur:1};
     var q=new URLSearchParams(location.search).get('lang');
     var stored=localStorage.getItem('ima-site-language');
     var langs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];
@@ -25,15 +25,15 @@
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>אמא — IMA | בינה אנושית</title>
+  <title>IMA — Human-centered intelligence</title>
   <meta name="description" content="אמא — IMA: בינה אנושית ממוקדת אדם. תנו לה משימה אמיתית: לחשוב, ללמוד, ליצור או לפתור, עם אמת לפני הכרזה, פרטיות ויכולת פעולה אנושית." />
-  <meta name="keywords" content="IMA, אמא, human-centered intelligence, בינה אנושית, AI assistant, learning, creation, accessibility, privacy, Hebrew AI, multilingual AI" />
+  <meta name="keywords" content="IMA, אמא, human-centered intelligence, בינה אנושית, AI assistant, learning, creation, accessibility, privacy, multilingual AI, global AI" />
   <meta name="author" content="Ori Cohen — IMA" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <meta name="theme-color" content="#171717" />
   <meta name="application-name" content="IMA — אמא" />
-  <meta name="ima-build-version" content="c730fab7e5cd7e9842bcaa160b43ae5b0b04ce71" />
+  <meta name="ima-build-version" content="dc8c18e39119845b31772d343a1c7205b3d29705" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="IMA — אמא" />
   <meta property="og:type" content="website" />
@@ -73,7 +73,7 @@
 <style>
 #seo-fallback{max-width:850px;margin:0 auto;padding:24px 20px 60px;font-family:system-ui,sans-serif;line-height:1.7;color:#2c2522}#seo-fallback h1{font-size:2.2rem}#seo-fallback h2{margin-top:2rem}#seo-fallback nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}#seo-fallback a{color:#7b3f49}#root:not(:empty)+#seo-fallback{display:none}
 </style>
-  <script type="module" crossorigin src="/Ima-kernel/assets/index-W3ig_eBT.js"></script>
+  <script type="module" crossorigin src="/Ima-kernel/assets/index-DpiV5JhR.js"></script>
   <link rel="stylesheet" crossorigin href="/Ima-kernel/assets/index-Ckl3i-q0.css">
 </head>
 <body>
