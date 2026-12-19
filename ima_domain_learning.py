@@ -25,14 +25,16 @@ DOMAINS = [
     "email_calendar", "motherhood_children", "education", "health_wellbeing",
     "psychology", "relationships", "home_family", "work_professions",
     "university_science", "mathematics", "literature_poetry", "culture",
-    "history", "philosophy", "money_finance", "business_management",
+    "history", "philosophy", "money_finance", "accounting_tax",
+    "business_management",
     "marketing_sales", "service_technician", "law_rights", "safety_security",
     "devices_wearables", "vehicles", "smart_cities", "space",
     "hardware", "software", "internet_networks", "games_worlds",
     "shop_commerce", "fashion", "community", "institutions_governments",
     "accessibility", "environment", "crisis_emergency",
 ]
-ESCALATE = {"money_finance", "law_rights", "safety_security",
+ESCALATE = {"money_finance", "accounting_tax", "law_rights",
+            "safety_security",
             "crisis_emergency", "motherhood_children"}
 
 
