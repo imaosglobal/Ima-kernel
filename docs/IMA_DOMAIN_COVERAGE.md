@@ -30,6 +30,11 @@ IMA is intended to accompany human life across domains without claiming complete
 24. Smart homes and connected environments
 25. Government, nonprofit and public-interest services
 26. Family, childhood and intergenerational learning
+27. Fashion, clothing and personal style (docs/IMA_FASHION.md)
+
+Each domain follows `docs/IMA_DOMAIN_TEMPLATE.md` (audit git first,
+no duplicates, merge duplicates) and registers in
+`ima_domain_learning.py` for the self-learning loop.
 
 ## Required record for each domain
 
