@@ -31,6 +31,7 @@ IMA is intended to accompany human life across domains without claiming complete
 25. Government, nonprofit and public-interest services
 26. Family, childhood and intergenerational learning
 27. Fashion, clothing and personal style (docs/IMA_FASHION.md)
+28. Accounting and tax, global and local (docs/IMA_ACCOUNTING_TAX.md)
 
 Each domain follows `docs/IMA_DOMAIN_TEMPLATE.md` (audit git first,
 no duplicates, merge duplicates) and registers in

@@ -58,6 +58,12 @@ except Exception:  # module optional; brain still answers honestly
     def fashion_reply(text, lang='he'):
         return None
 
+try:
+    from ima_accounting import accounting_reply
+except Exception:  # module optional; brain still answers honestly
+    def accounting_reply(text, lang='he'):
+        return None
+
 PROVIDER = "ima-native"
 VERSION = "ima-brain-v1"
 
@@ -615,6 +621,12 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
         # body-image distress answered with care first inside the
         # module. See docs/IMA_FASHION.md + docs/IMA_DOMAIN_TEMPLATE.md.
         reply = fashion_reply(text, lang)
+    elif accounting_reply(text, lang):
+        # Accounting/tax domain (Ori 2026-12-19): self-taught global
+        # and local, bookkeeping/invoices/VAT/affiliate income,
+        # accountant pack; evasion refused, filing/paying/registering
+        # is human authority only. See docs/IMA_ACCOUNTING_TAX.md.
+        reply = accounting_reply(text, lang)
     elif life_math_reply(text, lang):
         # Mathematics of life / personal algorithm / Drake / interstellar
         # (Ori 2026-12-18): measurable, honest uncertainty, no proven
