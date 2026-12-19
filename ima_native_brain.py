@@ -52,6 +52,12 @@ except Exception:  # module optional; brain still answers honestly
     def life_math_reply(text, lang='he'):
         return None
 
+try:
+    from ima_fashion import fashion_reply
+except Exception:  # module optional; brain still answers honestly
+    def fashion_reply(text, lang='he'):
+        return None
+
 PROVIDER = "ima-native"
 VERSION = "ima-brain-v1"
 
@@ -603,6 +609,12 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
         # crisis escalation inside the module runs first; honest limits,
         # never diagnosis, never replacing parent/teacher/clinician.
         reply = motherhood_reply(text, lang)
+    elif fashion_reply(text, lang):
+        # Fashion/clothing domain (Ori 2026-12-19): outfit, style,
+        # sustainable, accessible, kids, cultural dress, budget;
+        # body-image distress answered with care first inside the
+        # module. See docs/IMA_FASHION.md + docs/IMA_DOMAIN_TEMPLATE.md.
+        reply = fashion_reply(text, lang)
     elif life_math_reply(text, lang):
         # Mathematics of life / personal algorithm / Drake / interstellar
         # (Ori 2026-12-18): measurable, honest uncertainty, no proven
