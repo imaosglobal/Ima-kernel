@@ -7,7 +7,8 @@ import {
   resolveCurrency, roundForCurrency, translate,
 } from '../src/localization.js';
 
-const REQUIRED = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'de', 'pt', 'zh', 'hi'];
+const REQUIRED = ['he','en','ar','es','fr','de','pt','it','ru','zh','ja','ko','hi','nl','pl','uk','tr','fa','ur','bn','ta','th','vi','id','sw'];
+assert.equal(LOCALES.length, 25, 'IMA is global: 25 UI languages');
 for (const code of REQUIRED) assert.ok(MESSAGES[code], `missing locale pack ${code}`);
 
 // Completeness: every pack has exactly the English key set, non-empty.
@@ -33,6 +34,14 @@ assert.equal(detectLocale({ languages: ['fr-FR', 'he-IL'] }).language, 'fr');
 assert.equal(detectLocale({ languages: ['he-IL', 'en-US'] }).language, 'he');
 assert.equal(detectLocale({ languages: ['iw-IL'] }).language, 'he');
 assert.equal(detectLocale({ languages: ['xx-XX'] }).language, 'en');
+assert.equal(detectLocale({ languages: ['fa-IR'] }).language, 'fa');
+assert.equal(detectLocale({ languages: ['ur-PK'] }).language, 'ur');
+assert.equal(detectLocale({ languages: ['bn-BD'] }).language, 'bn');
+assert.equal(detectLocale({ languages: ['sw-KE'] }).language, 'sw');
+assert.equal(detectLocale({ languages: ['uk-UA'] }).language, 'uk');
+assert.equal(LOCALES.find(l => l.code === 'fa').dir, 'rtl');
+assert.equal(LOCALES.find(l => l.code === 'ur').dir, 'rtl');
+assert.equal(LOCALES.find(l => l.code === 'th').dir, 'ltr');
 assert.equal(detectLocale({ stored: 'auto', languages: ['de-DE'] }).language, 'de');
 assert.equal(detectLocale({ stored: 'ar', languages: ['he-IL'] }).explicit, true);
 assert.equal(detectLocale({ languages: ['he-IL'] }).explicit, false);
@@ -54,6 +63,10 @@ assert.equal(resolveCurrency({ language: 'pt', languages: ['pt-BR'] }), 'BRL');
 assert.equal(resolveCurrency({ language: 'zh', languages: ['zh-CN'] }), 'CNY');
 assert.equal(resolveCurrency({ language: 'hi', languages: ['hi-IN'] }), 'INR');
 assert.equal(resolveCurrency({ language: 'ru', languages: ['ru-RU'] }), 'RUB');
+assert.equal(resolveCurrency({ language: 'nl', languages: ['nl-NL'] }), 'EUR');
+assert.equal(resolveCurrency({ language: 'pl', languages: ['pl-PL'] }), 'PLN');
+assert.equal(resolveCurrency({ language: 'tr', languages: ['tr-TR'] }), 'TRY');
+assert.equal(resolveCurrency({ language: 'ta', languages: ['ta-IN'] }), 'INR');
 assert.equal(resolveCurrency({ override: 'EUR', language: 'he', languages: ['he-IL'] }), 'EUR');
 assert.equal(resolveCurrency({ language: 'zh', languages: ['zh-TW'] }), 'CNY'); // unknown region -> dominant
 
