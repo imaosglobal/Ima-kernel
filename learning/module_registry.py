@@ -8,6 +8,7 @@ MODULES = [
     "health_check",
     "ima_learning_loop",
     "learning_memory_connector",
+    "intergenerational_memory",
     "knowledge_dedup",
     "knowledge_expander",
     "improvement_engine",
