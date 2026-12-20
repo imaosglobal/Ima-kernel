@@ -27,7 +27,8 @@ class GlobalGrowthContractTests(unittest.TestCase):
 
     def test_public_feedback_is_present(self):
         html = (ROOT / "ima-ui/src/PublicApp.jsx").read_text(encoding="utf-8")
-        self.assertIn("public-feedback", html)
+        self.assertIn("presence-feedback", html)
+        self.assertIn("submitFeedback(", html)
         self.assertNotIn("\\ntrack('page_view'", html)
 
 if __name__ == "__main__":
