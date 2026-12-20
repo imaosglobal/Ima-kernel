@@ -6,6 +6,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {askIma,submitFeedback,getAuthConfig,signInWithGoogleCredential,getStoredGoogleUser,signOutIma} from './services/imaChat';
 import {trackImaEvent} from './services/analytics';
 import {IMA_CHARACTER_DNA} from './imaCharacterDNA';
+import {IMA_CHARACTER} from './imaCharacter';
 import {StoreTab,CommunityTab} from './StoreCommunity';
 import {ComputerHome} from './ComputerHome';
 import {LivingMemory} from './LivingMemory';
@@ -21,7 +22,7 @@ import {listenOnce,speakText,recognitionSupported,unsupportedNote} from './voice
 // were removed from the home; campaign/support/privacy stay as quiet
 // footer links. See docs/IMA_PRESENCE_FIRST.md.
 
-const IMA_LOGO='https://dynamic.heygen.ai/image/f057cd08143342f2994f85d847572fa8/original.png';
+const IMA_LOGO=IMA_CHARACTER.referenceImageUrl; // single character source
 const CAMPAIGN_URL=(location.pathname.includes('/Ima-kernel/')?'/Ima-kernel/campaign.html':'./campaign.html');
 const TAB_IDS=['chat','computer','store','community'];
 const CHAT_KEY='ima-presence-chat-v1';
@@ -65,7 +66,7 @@ useEffect(()=>{localStorage.setItem('ima-intended-tab',tab);try{const u=new URL(
 useEffect(()=>{const meta=localeMeta(lang);document.documentElement.lang=lang;document.documentElement.dir=meta.dir;document.title=translate(lang,'metaTitle');const desc=document.querySelector('meta[name="description"]');if(desc)desc.setAttribute('content',translate(lang,'metaDescription'));try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{/* URL sync is best-effort */}},[lang]);
 function chooseLanguage(code){localStorage.setItem(LANGUAGE_STORAGE_KEY,code);setLocale({language:code,source:'picker',explicit:true});trackImaEvent('ima_language_change',{language:code})}
 function speak(){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();if(speaking){setSpeaking(false);setImaState('idle');return}const u=new SpeechSynthesisUtterance(t('speech'));u.lang=localeMeta(lang).speech;u.onend=()=>{setSpeaking(false);setImaState('idle')};u.onerror=()=>{setSpeaking(false);setImaState('uncertain')};setSpeaking(true);setImaState('speaking');window.speechSynthesis.speak(u)}
-async function share(){const url=location.href;try{if(navigator.share)await navigator.share({title:t('name'),text:t('footer'),url});else{await navigator.clipboard.writeText(url);alert(t('shareDone'))}}catch{/* intentional: share failure is non-fatal */}}
+async function share(){const url='https://imaosglobal.github.io/Ima-kernel/?lang='+lang+'&tab=chat&ref=share&utm_campaign=ima-share';trackImaEvent('ima_share_clicked',{language:lang});try{if(navigator.share)await navigator.share({title:t('name'),text:t('footer'),url});else{await navigator.clipboard.writeText(url);alert(t('shareDone'))}}catch{/* intentional: share failure is non-fatal */}}
 const places=[['chat','⌂',t('tabChat')],['computer','▦',computerStrings(lang).tab],['store','▲',t('tabStore')],['community','◎',t('tabCommunity')]];
 return <div className="ima-public ima-world presence-first" data-place={user?tab:'gate'} data-ima-look={customization.look}>
 <header className="site-header presence-header"><a className="brand" href="./"><img src={IMA_LOGO} alt="IMA"/><span><b>{imaName}</b></span></a><div className="header-right">{user&&<GoogleLogin lang={lang} user={user} setUser={setUser} hostId="header-google-login"/>}<select value={lang} onChange={e=>chooseLanguage(e.target.value)} aria-label={t('language')}>{LOCALES.map(l=><option key={l.code} value={l.code}>{l.name}</option>)}</select></div></header>
