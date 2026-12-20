@@ -25,21 +25,24 @@ with sync_playwright() as p:
         page.set_viewport_size({"width":width,"height":844})
         page.wait_for_timeout(250)
         assert page.locator(".site-header").is_visible(),f"header hidden at {width}px"
-        assert page.locator(".hero").is_visible(),f"hero hidden at {width}px"
+        assert page.locator(".entry").is_visible(),f"presence entry hidden at {width}px"
+        assert page.locator(".presence-greeting").is_visible(),f"presence greeting hidden at {width}px"
         assert page.locator(".holo-stage").is_visible(),f"holographic IMA hidden at {width}px"
         assert page.locator("select[aria-label='Language']").count()==1,f"language selector missing at {width}px"
 
     page.set_viewport_size({"width":390,"height":844})
-    assert page.locator(".ima-public").count()==1,"canonical IMA public surface missing"
-    assert page.locator("#hero-google-login").count()==1,"Google sign-in mount missing"
+    assert page.locator(".ima-public.presence-first").count()==1,"presence-first IMA surface missing"
+    assert page.locator("#entry-google-login").count()==1,"Google sign-in mount missing"
     assert page.locator(".chat-section").count()==0,"chat must remain behind authentication"
-    assert page.locator(".locked-chat").count()==1,"pre-auth chat gate missing"
+    assert page.locator(".presence-chat").count()==0,"chat must remain behind authentication"
+    assert page.locator(".campaign-strip").count()==0,"brochure campaign strip must not return"
     assert page.locator(".holo-stage").count()==1,"holographic IMA surface missing"
-    assert page.locator(".campaign-strip").get_attribute("href")=="./campaign.html","campaign link must target dedicated campaign page"
+    campaign_link=page.locator(".presence-footer a[href*='campaign.html']")
+    assert campaign_link.count()==1,"quiet footer campaign link missing"
 
-    page.locator("a.campaign-strip").click()
+    campaign_link.click()
     page.wait_for_load_state("networkidle")
-    assert page.url.endswith("/campaign.html"),f"campaign navigation failed: {page.url}"
+    assert "/campaign.html" in page.url,f"campaign navigation failed: {page.url}"
     assert page.locator(".holo").count()==1,"campaign hologram missing"
     assert "AliExpress" not in page.locator("body").inner_text(),"old unrelated campaign content remains"
 
