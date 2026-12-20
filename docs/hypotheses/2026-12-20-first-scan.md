@@ -68,3 +68,16 @@ shocks.
 - Confounding is the default explanation until controls are run.
 - Next step is a preregistered controlled model on the same open
   source, then human review. No outreach, no spending.
+## Correction 2026-12-20 (controlled model)
+
+The n=131 sample above apparently included World Bank regional aggregates
+as "economies" — a methodological flaw found while running the preregistered
+controlled model. The clean sample (real economies only, no aggregates) is
+n=93: correlation 0.761, literacy-only R²=0.579; with income, electricity
+and urbanization R²=0.872 and the literacy coefficient falls 1.166 → 0.183.
+Bhutan (+22.6) and Uganda (−24.4) remain the largest residuals under
+controls, so the anomalies are real, but Hypothesis 1 weakened as formulated
+(mobile coefficient negative, not significant) and Hypothesis 2 strengthened
+as description. Full preregistration, results, script and data:
+`2026-12-20-controlled-model*.md/.py/.json` in this directory.
+Hypotheses only — not discoveries.
