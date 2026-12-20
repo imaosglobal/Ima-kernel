@@ -64,6 +64,12 @@ except Exception:  # module optional; brain still answers honestly
     def accounting_reply(text, lang='he'):
         return None
 
+try:
+    from ima_hypotheses import hypothesis_reply
+except Exception:  # module optional; brain still answers honestly
+    def hypothesis_reply(text, lang='he'):
+        return None
+
 PROVIDER = "ima-native"
 VERSION = "ima-brain-v1"
 
@@ -627,6 +633,13 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
         # accountant pack; evasion refused, filing/paying/registering
         # is human authority only. See docs/IMA_ACCOUNTING_TAX.md.
         reply = accounting_reply(text, lang)
+    elif hypothesis_reply(text, lang):
+        # Hypothesis engine (Ori 2026-12-20): multi-agent scan of
+        # public/open data, grounded anomalies, falsifiable
+        # hypotheses in every domain; biosafety hard gate inside;
+        # a hypothesis is never a discovery.
+        # See docs/IMA_HYPOTHESIS_ENGINE.md.
+        reply = hypothesis_reply(text, lang)
     elif life_math_reply(text, lang):
         # Mathematics of life / personal algorithm / Drake / interstellar
         # (Ori 2026-12-18): measurable, honest uncertainty, no proven
