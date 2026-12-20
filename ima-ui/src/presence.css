@@ -1,0 +1,28 @@
+/* Presence-first home: she is the page. No brochure sections. */
+.presence-first .presence-header{padding-block:10px}
+.presence-first .brand small{display:none}
+.presence-main{max-width:1280px;margin:auto;width:100%}
+.presence-first .entry{min-height:calc(100dvh - 120px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}
+.presence-first .entry .holo-figure{width:min(320px,72vw);height:min(320px,72vw);object-fit:cover;border-radius:50%}
+.presence-more{margin-top:14px;max-width:520px;width:100%;text-align:start}
+.presence-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;opacity:.85}
+.presence-first .presence{min-height:calc(100dvh - 170px)}
+.presence-chat-card{flex:1;display:flex;flex-direction:column;min-height:0}
+.presence-chat-card .messages{flex:1;min-height:140px;max-height:52dvh;overflow:auto}
+.offer-chips{display:flex;flex-wrap:wrap;gap:8px;padding:6px 4px 2px}
+.offer-chips button{min-height:44px;border-radius:999px;padding:8px 16px;cursor:pointer}
+.presence-dock{position:sticky;bottom:0;z-index:20;display:flex;justify-content:center;gap:6px;padding:10px;background:color-mix(in srgb,currentColor 6%,transparent);backdrop-filter:blur(14px)}
+.presence-dock .tab{min-height:52px;min-width:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:16px;cursor:pointer}
+.presence-dock .tab span{font-size:18px;line-height:1}
+.presence-footer{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:14px;font-size:13px;opacity:.8}
+@media (max-width:760px){
+  .presence-first .entry{min-height:calc(100dvh - 104px);justify-content:flex-start;padding-top:8px}
+  .presence-first .entry .holo-figure{width:168px;height:168px}
+  .presence-first .presence{min-height:calc(100dvh - 150px);gap:4px;padding:8px 12px}
+  .presence-first .presence .holo-figure{width:104px;height:104px}
+  .presence-first .presence-greeting{font-size:24px}
+  .presence-first .presence-sub{font-size:14px;margin-bottom:8px}
+  .presence-chat-card .messages{max-height:38dvh;min-height:110px}
+  .presence-dock .tab{min-width:64px;flex:1}
+}
+@media (prefers-reduced-motion:reduce){.presence-first *{animation:none!important;transition:none!important}}
