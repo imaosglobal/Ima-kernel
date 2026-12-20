@@ -506,7 +506,7 @@ def _followup_reply(session, lang, address):
         "mind and I'll answer you truly.")
 
 
-def answer(message, user_id="anonymous", public_memory=None, personalization=None):
+def answer(message, user_id="anonymous", public_memory=None, personalization=None, living_consent=False):
     """Answer as IMA herself. Returns dict with response/provider/handled.
 
     handled=True  -> IMA-native answered fully; no external helper needed.
@@ -527,6 +527,24 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
     address = f", {name}" if name and lang == "he" else (f", {name}" if name else "")
     learned = _extract_facts(session, text)
     handled, reply = True, None
+    # Living Memory wiring (2026-12-20): explicit, consent-gated only.
+    # Without consent nothing is stored or retrieved; personal never publishes.
+    living_hits = []
+    _remember_match = None
+    import re as _re
+    _m = _re.match(r"^(?:זכור|זכרי|תזכור|תזכרי|remember)(?:\s+ש|\s+that)?\s*[:,-]?\s+(.+)$", text, _re.I)
+    if _m and not text.endswith("?"):
+        _remember_match = _m.group(1).strip()
+    if living_consent:
+        try:
+            import ima_living_memory as _lm
+            if _remember_match:
+                _lm.remember(user_id, _remember_match, consent=True)
+            for _k in (learned or []):
+                _lm.remember(user_id, f"{_k}: {session['facts'][_k]}", consent=True)
+            living_hits = _lm.recall(user_id, text, consent=True)
+        except Exception:
+            living_hits = []
 
     # seed facts from conversation history the client sends, so recall
     # works even on a fresh worker/process (live bug 2026-12-17)
@@ -566,7 +584,34 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
 
     localized = localized_reply(text, lang) if lang not in ("he", "en") else None
     recalled = _recall_fact(session, text, lang)
-    if localized:
+    _asks_memory = _contains(low, ("מה את זוכרת עליי", "מה אתה זוכר עליי", "מה זכרת", "what do you remember about me"))
+    if _remember_match and living_consent:
+        reply = (f"זכרתי{address} — {_remember_match}. זה נשמר בזיכרון החי שלך בלבד, בהסכמתך, ותוכל/י לראות, לייצא או למחוק אותו במקום המחשב שלי."
+                 if lang == "he" else
+                 f"Remembered{address} — {_remember_match}. It is kept in your living memory only, with your consent; you can view, export or delete it in my computer place.")
+    elif _remember_match and not living_consent:
+        reply = ("אשמח לזכור, אבל לא אשמור בלי הסכמה מפורשת. אפשר להפעיל זיכרון במקום המחשב שלי, ואז אזכור — ותוכל/י למחוק בכל רגע."
+                 if lang == "he" else
+                 "I would gladly remember, but I will not store without explicit consent. Enable memory in my computer place and I will remember — deletable any time.")
+    elif _asks_memory and living_consent:
+        try:
+            import ima_living_memory as _lm2
+            _recs = _lm2.list_records(user_id)
+        except Exception:
+            _recs = []
+        if _recs:
+            _items = "; ".join(r.claim for r in _recs[-5:])
+            reply = (f"מהזיכרון החי שלך, בהסכמתך: {_items}. כל פריט עם מקור ושושלת, ואפשר לבטל או למחוק במקום המחשב שלי."
+                     if lang == "he" else
+                     f"From your living memory, with your consent: {_items}. Each item keeps its source and lineage; revoke or delete any time in my computer place.")
+        else:
+            reply = ("הזיכרון החי שלך ריק כרגע. ספר/י לי דבר אחד ואבקש לזכור אותו בהסכמתך."
+                     if lang == "he" else "Your living memory is empty right now. Tell me one thing and I will remember it with your consent.")
+    elif _asks_memory and not living_consent:
+        reply = ("לא שמרתי עליך זיכרון חי, כי לא נתת הסכמה — וזה בסדר גמור. בלי הסכמה אני לא שומרת ולא שולפת."
+                 if lang == "he" else
+                 "I have stored no living memory about you, because you have not consented — and that is completely fine. Without consent I neither store nor retrieve.")
+    elif localized:
         reply = localized
     elif recalled:
         reply = recalled
@@ -706,6 +751,7 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
         "verified": False,  # conversation is not a verified fact claim
         "language": lang,
         "facts_known": sorted(session["facts"].keys()),
+        "living_memory_hits": [r.claim for r in living_hits],
         "history_turns": history_turns,
     }
 

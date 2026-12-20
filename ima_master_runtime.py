@@ -224,7 +224,8 @@ class IMAMaster:
             import ima_native_brain
             native_answer = ima_native_brain.answer(
                 message, user_id=user_id, public_memory=public_memory,
-                personalization=personalization)
+                personalization=personalization,
+                living_consent=bool(personalization.get("living_memory_consent")))
         except Exception as exc:
             result["native_brain_error"] = type(exc).__name__
         if native_answer and native_answer.get("handled"):
@@ -233,6 +234,7 @@ class IMAMaster:
             result["model"] = native_answer["model"]
             result["native_brain"] = {"handled": True, "external_tokens": 0}
             result["history_turns"] = int(native_answer.get("history_turns") or 0)
+            result["living_memory_hits"] = native_answer.get("living_memory_hits") or []
             return result
 
         gateway_answer = None

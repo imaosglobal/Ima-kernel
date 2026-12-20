@@ -38,3 +38,22 @@ This is an extension of existing IMA memory/learning infrastructure, not a secon
   branch-safe and append-only; records are hash-chained to their parent.
 - Default store path is outside the repo (`~/.ima/` or
   `IMA_LIVING_MEMORY_PATH`); personal writes inside a git tree are refused.
+
+## Live wiring (2026-12-20)
+
+Order: gates -> brain -> site -> personal -> shared -> intergenerational.
+
+- `ima_living_memory.py` adapter: consent-gated remember/recall/revoke/
+  export/delete; personal never publishes; shared/intergenerational are
+  retrievable by others only when `can_publish()` passes.
+- Native brain: explicit "remember that…" / "זכרי ש…" stores only with
+  consent (existing universal-memory consent is the authority, no second
+  consent store); "what do you remember about me" answers from living
+  memory; learned facts update it; hits return as `living_memory_hits`.
+- Site: computer place shows Living Memory panel — consent toggle, list
+  with scope/evidence, revoke, export, delete everything.
+- API: `GET /ima-api/memory/living`, `POST /ima-api/memory/living/revoke`;
+  export/delete now include living memory.
+- Honest limits: store is per-instance file storage (not yet durable
+  cross-instance DB), panel strings he/en, shared/intergenerational
+  promotion UI not yet built — gates enforced in code regardless.

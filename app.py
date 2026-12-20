@@ -791,6 +791,7 @@ def chat():
         spine = value_spine_envelope(message, personalization)
         personalization = {
             **personalization,
+            "living_memory_consent": consent.get("status") == "GRANTED",
             "value_spine": {
                 "contract": spine["contract"],
                 "version": spine["version"],
@@ -1031,7 +1032,10 @@ def memory_export():
         return jsonify({"error": "valid IMA session required"}), 401
     try:
         memory = _universal_memory()
-        return jsonify({"scope": "user", "records": memory.export_user_memory(user_id), "consent": memory.get_consent(user_id)})
+        import ima_living_memory
+        return jsonify({"scope": "user", "records": memory.export_user_memory(user_id),
+                        "living_memory": ima_living_memory.export_records(user_id),
+                        "consent": memory.get_consent(user_id)})
     except Exception:
         app.logger.exception("Universal memory export failed")
         return jsonify({"error": "universal memory export unavailable"}), 503
@@ -1043,12 +1047,39 @@ def memory_delete():
         return jsonify({"error": "valid IMA session required"}), 401
     try:
         memory = _universal_memory()
+        import ima_living_memory
+        living_deleted = ima_living_memory.delete_all(user_id)
         deleted = memory.delete_user_memory(user_id)
         memory.set_consent(user_id, "DENIED", source="public-runtime-delete")
-        return jsonify({"deleted": deleted, "scope": "user", "consent": memory.get_consent(user_id)})
+        return jsonify({"deleted": deleted, "living_deleted": living_deleted, "scope": "user", "consent": memory.get_consent(user_id)})
     except Exception:
         app.logger.exception("Universal memory deletion failed")
         return jsonify({"error": "universal memory deletion unavailable"}), 503
+
+@app.get("/ima-api/memory/living")
+def memory_living_list():
+    user_id = _session_user_id()
+    if not user_id:
+        return jsonify({"error": "valid IMA session required"}), 401
+    import ima_living_memory
+    consent = _universal_memory().get_consent(user_id)
+    return jsonify({"scope": "personal", "consent": consent,
+                    "records": ima_living_memory.export_records(user_id)})
+
+
+@app.post("/ima-api/memory/living/revoke")
+def memory_living_revoke():
+    user_id = _session_user_id()
+    if not user_id:
+        return jsonify({"error": "valid IMA session required"}), 401
+    payload = request.get_json(silent=True) or {}
+    import ima_living_memory
+    try:
+        ima_living_memory.revoke(user_id, str(payload.get("record_id") or ""))
+    except KeyError:
+        return jsonify({"error": "record not found"}), 404
+    return jsonify({"revoked": True, "records": ima_living_memory.export_records(user_id)})
+
 
 def _live_browser_headers():
     return {"Authorization": f"Bearer {FIRECRAWL_API_KEY}", "Content-Type": "application/json", "Accept": "application/json"}
