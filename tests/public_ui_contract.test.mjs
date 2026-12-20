@@ -22,5 +22,6 @@ for(const internal of ['Impact Window','Window capabilities','IMA Store','LIVE-0
   assert.equal(app.includes(internal),false,'internal system detail must not appear in public UI: '+internal);
 }
 
-assert.match(app,/מה קורה אצלך עכשיו\?|What is happening for you right now\?/,'direct human-facing product headline missing');
+assert.match(app,/className="presence-greeting"/,'direct human-facing product greeting missing');
+assert.match(app,/t\('entryGreeting'\)/,'entry greeting must be localized through the canonical localization layer');
 console.log('PUBLIC_UI_CONTRACT_OK',JSON.stringify({entry:'PublicApp',internalSurfacesHidden:true,directChat:true,pwa:true}));
