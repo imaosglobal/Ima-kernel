@@ -21,6 +21,7 @@ export const IMA_CHARACTER = Object.freeze({
   decidedAt: '2026-12-17',
   referenceImageUrl: IMA_HEYGEN.avatarImageUrl,
   videoPageUrl: IMA_HEYGEN.videoPageUrl,
+  videoEmbedUrl: IMA_HEYGEN.videoEmbedUrl,
   videoTitle: IMA_HEYGEN.videoTitle,
   avatarGroupId: IMA_HEYGEN.avatarGroupId,
   avatarLookId: IMA_HEYGEN.avatarLookId,
