@@ -3,32 +3,178 @@
   "$id": "https://imaosglobal.github.io/Ima-kernel/schemas/IMA_LIVING_MEMORY_RECORD.schema.json",
   "title": "IMA Living Memory Record",
   "type": "object",
-  "required": ["record_id","kind","claim","provenance","evidence_state","permissions","lineage","status","created_at","updated_at","content_hash"],
+  "required": [
+    "record_id",
+    "kind",
+    "claim",
+    "provenance",
+    "evidence_state",
+    "permissions",
+    "lineage",
+    "status",
+    "created_at",
+    "updated_at",
+    "content_hash"
+  ],
   "properties": {
-    "record_id": {"type":"string","minLength":1},
-    "kind": {"type":"string","enum":["experience","observation","claim","evidence","knowledge","lesson","teaching","revision"]},
-    "claim": {"type":"string","minLength":1},
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "experience",
+        "observation",
+        "claim",
+        "evidence",
+        "knowledge",
+        "lesson",
+        "teaching",
+        "revision"
+      ]
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 1
+    },
     "provenance": {
-      "type":"object",
-      "required":["source_type","source_id","captured_at"],
-      "properties":{
-        "source_type":{"type":"string"},
-        "source_id":{"type":"string","minLength":1},
-        "captured_at":{"type":"string"},
-        "author":{"type":["string","null"]},
-        "context":{"type":["string","null"]},
-        "evidence_refs":{"type":"array","items":{"type":"string"}}
+      "type": "object",
+      "required": [
+        "source_type",
+        "source_id",
+        "captured_at"
+      ],
+      "properties": {
+        "source_type": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "captured_at": {
+          "type": "string"
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "context": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
-    "evidence_state":{"type":"string","enum":["unknown","observed","supported","tested","validated","disputed","superseded"]},
-    "confidence":{"type":["number","null"],"minimum":0,"maximum":1},
-    "permissions":{"type":"object","required":["scope","consent"],"properties":{"scope":{"type":"string"},"consent":{"type":"boolean"}},"additionalProperties":true},
-    "lineage":{"type":"array","items":{"type":"string"}},
-    "status":{"type":"string"},
-    "created_at":{"type":"string"},
-    "updated_at":{"type":"string"},
-    "supersedes":{"type":["string","null"]},
-    "content_hash":{"type":"string","minLength":64,"maxLength":64}
+    "evidence_state": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "observed",
+        "supported",
+        "tested",
+        "validated",
+        "disputed",
+        "superseded"
+      ]
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "permissions": {
+      "type": "object",
+      "required": [
+        "scope",
+        "consent"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string",
+          "enum": [
+            "private",
+            "personal",
+            "shared",
+            "intergenerational",
+            "restricted"
+          ]
+        },
+        "consent": {
+          "type": "boolean"
+        },
+        "publish_consent": {
+          "type": "boolean"
+        },
+        "minor_origin": {
+          "type": "boolean"
+        },
+        "guardian_consent": {
+          "type": "boolean"
+        },
+        "adult_reconsent": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "lineage": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "observed",
+        "validated",
+        "published",
+        "taught",
+        "revised",
+        "revoked",
+        "superseded"
+      ]
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "content_hash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "parent_hash": {
+      "type": "string"
+    },
+    "revoked": {
+      "type": "boolean"
+    },
+    "purged": {
+      "type": "boolean"
+    }
   },
   "additionalProperties": false
 }

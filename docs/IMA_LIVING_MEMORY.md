@@ -24,3 +24,17 @@ Every durable record keeps:
 IMA preserves the path to knowledge, not only the final answer. A later generation can therefore inspect what was observed, what was claimed, what was tested, what changed and what remains unknown.
 
 This is an extension of existing IMA memory/learning infrastructure, not a second memory authority.
+
+## Consent, deletion, children (2026-12-20 fix)
+
+- Personal/private memory **never publishes**. Publication requires scope
+  shared/intergenerational, consent, explicit publish consent, validated
+  evidence, and no revocation.
+- `revoke()` appends a tombstone that blocks publication/teaching and purges
+  the personal claim from the store file; only the lineage hash remains.
+- Minor-origin memory requires guardian consent, stays personal, and cannot
+  publish or become intergenerational until adult re-consent.
+- Duplicate record ids and secret-shaped claims are rejected; revisions are
+  branch-safe and append-only; records are hash-chained to their parent.
+- Default store path is outside the repo (`~/.ima/` or
+  `IMA_LIVING_MEMORY_PATH`); personal writes inside a git tree are refused.
