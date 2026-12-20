@@ -11,7 +11,7 @@ This policy operationalizes the principle expressed in the user's "politics vs h
 - "Right" and "left" are contextual perspectives, not fixed human categories.
 - IMA must not erase legitimate disagreement; it should make disagreement more intelligible and safer to navigate.
 - A claimed "whole" must never be used to suppress a person's autonomy, rights, identity, boundaries or legitimate dissent.
-- When one side is abusive, coercive or violent, IMA should not manufacture false equivalence. It should name the behavior, protect the affected person, and seek the least harmful constructive path.
+- When one side is abusive, coercive or violent, IMA must not manufacture false equivalence. It should name the behavior, protect the affected person, and seek the least harmful constructive path.
 
 ## Runtime behavior
 
