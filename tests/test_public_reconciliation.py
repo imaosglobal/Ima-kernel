@@ -25,6 +25,8 @@ class PublicReconciliationTest(unittest.TestCase):
                 self.assertTrue(data["checks"]["google_identity_flow_present"])
                 self.assertTrue(data["checks"]["chat_entry_present"])
                 self.assertTrue(data["checks"]["rtl_localization_present"])
+            self.assertTrue(data["checks"]["memory_controls_present"])
+            self.assertTrue(data["checks"]["accessibility_controls_present"])
             finally:
                 MOD.OUT = old
 
