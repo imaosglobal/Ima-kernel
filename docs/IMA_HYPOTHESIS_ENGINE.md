@@ -100,12 +100,36 @@ release. She learns from every competitor in parallel, in real
 time, and does the human part better. That is the design Ori
 specified from the beginning.
 
+## First real runs — and IMA answers from the document
+
+- First scan (PR #244): `docs/hypotheses/2026-12-20-first-scan.md`
+  — literacy vs internet use; Bhutan and Uganda as anomalies, two
+  hypotheses (voice/mobile leap; infrastructure suppression).
+- Controlled model (PR #245, preregistered):
+  `docs/hypotheses/2026-12-20-controlled-model.md` — n=93 real
+  economies, World Bank WDI (CC BY 4.0, retrieved 2026-12-20).
+  R² 0.579 (literacy alone) → 0.872 with income/electricity/
+  urbanization controls; literacy coefficient 1.166 → 0.183;
+  Bhutan +22.6 largest positive residual under control, Uganda
+  −24.4 largest negative; mobile coefficient −0.026, p≈0.34, not
+  significant. Hypothesis 1 weakened as formulated; hypothesis 2
+  strengthened as a description for most countries, partly for
+  Uganda. Country aggregates, no causality, not a discovery.
+- Brain: `hypothesis_reply` in `ima_hypotheses.py` answers questions
+  about the controlled model / Bhutan / Uganda from that document —
+  exact numbers, source and date, honest limits — in Hebrew and
+  English, before the generic engine answer. A country named with
+  no model context is not hijacked. Other languages get a named
+  English fallback, never a silent Hebrew one, until the detailed
+  answer is localized. Tests: `tests/test_ima_hypotheses.py`.
+
 ## Status
 
-IMPLEMENTED in this PR: engine, gates, grounding, dedupe, experiment
-design, brain intents (Hebrew + English), tests. NOT YET: live
-scanning of real public databases (source registry starts empty —
-first sources need license verification per database), agent fleet
-execution at scale, grant submission, partner outreach, robotic
-lab. Hypotheses generated: 0. Discoveries claimed: 0. That honesty
-is the feature.
+IMPLEMENTED: engine, gates, grounding, dedupe, experiment design,
+brain intents (Hebrew + English), tests; first scan and preregistered
+controlled model on real open data (above); brain answers from the
+controlled-model document. NOT YET: agent fleet execution at scale,
+grant submission, partner outreach, robotic lab, data-price source
+for hypothesis 2, voice-vs-text usage survey for hypothesis 1.
+Hypotheses tested: 2 (one weakened, one strengthened as description).
+Discoveries claimed: 0. That honesty is the feature.

@@ -371,6 +371,85 @@ _TRIGGERS = (
     "hypothesis", "hypotheses", "anomaly scan", "research hypotheses",
 )
 
+# First real run of the engine, answered from its own document — not
+# from general caution. Source of every number below:
+# docs/hypotheses/2026-12-20-controlled-model.md (PR #245, merged
+# 2026-12-20), preregistered before the run; data: World Bank WDI via
+# api.worldbank.org, CC BY 4.0, retrieved 2026-12-20. Country-level
+# aggregates; no causality; a hypothesis is not a discovery.
+_CONTROLLED_STRONG = (
+    "מודל מבוקר", "מודל המבוקר", "המודל המבוקר", "controlled model",
+    "דילוג קולי", "voice leap", "דיכוי תשתית",
+)
+_CONTROLLED_COUNTRIES = ("בהוטן", "bhutan", "אוגנדה", "uganda")
+_CONTROLLED_CONTEXT = (
+    "השערה", "השערות", "מודל", "אוריינות", "אינטרנט", "שארית",
+    "חריגה", "חריג", "סלולר", "חשמל", "עיור",
+    "hypothesis", "model", "literacy", "internet", "residual",
+    "anomaly", "mobile", "electricity", "urbanization",
+)
+
+
+def _is_controlled_model_question(low: str) -> bool:
+    if any(t in low for t in _CONTROLLED_STRONG):
+        return True
+    # A country alone is not this topic (travel, news…): require the
+    # model context so general Bhutan/Uganda questions stay general.
+    return (any(c in low for c in _CONTROLLED_COUNTRIES)
+            and any(t in low for t in _CONTROLLED_CONTEXT))
+
+
+def _controlled_model_reply(lang: str) -> str:
+    if lang == "he":
+        return (
+            "אספר לך מהמסמך עצמו, לא בזהירות כללית. הרצנו מודל מבוקר "
+            "רשום מראש על n=93 כלכלות אמיתיות (נתוני World Bank WDI, "
+            "רישיון CC BY 4.0, נשלפו 2026-12-20): שימוש באינטרנט מול "
+            "אוריינות, ואז עם בקרות הכנסה, חשמל ועיור. ה־R² עלה "
+            "מ־0.579 (אוריינות בלבד) ל־0.872 עם הבקרות, ומקדם "
+            "האוריינות קרס מ־1.166 ל־0.183 — כלומר רוב הקשר הגולמי "
+            "הוא הכנסה ותשתית, לא אוריינות לבדה. בהוטן נשארה החריגה "
+            "החיובית הגדולה ביותר גם תחת בקרה: שארית +22.6 נקודות "
+            "אחוז (התכווצה מ־+46.9), ואוגנדה החריגה השלילית הגדולה "
+            "ביותר: −24.4 (מ־−46.4). מקדם הסלולר היה −0.026, "
+            "p≈0.34 — לא מובהק. לכן לפי הקריטריונים שנקבעו מראש: "
+            "השערה 1 (דילוג קולי/מובייל) נחלשה כפי שנוסחה, והשערה 2 "
+            "(דיכוי תשתית) התחזקה כתיאור לרוב המדינות, חלקית "
+            "לאוגנדה; מחיר נתונים עצמו לא נבדק. בכנות: השערה היא לא "
+            "תגלית, אלה נתוני מדינות מצרפיים ואין כאן סיבתיות. "
+            "המסמך המלא: docs/hypotheses/2026-12-20-controlled-model.md. "
+            "רוצה שנעמיק בבהוטן, באוגנדה, או בצעד הבא?")
+    reply = (
+        "I'll answer from the document itself, not general caution. "
+        "We ran a preregistered controlled model on n=93 real "
+        "economies (World Bank WDI, CC BY 4.0, retrieved 2026-12-20): "
+        "internet use vs literacy, then controlling for income, "
+        "electricity and urbanization. R² rose from 0.579 (literacy "
+        "alone) to 0.872 with the controls, and the literacy "
+        "coefficient collapsed from 1.166 to 0.183 — most of the raw "
+        "association is income and infrastructure, not literacy "
+        "alone. Bhutan remained the largest positive residual under "
+        "control: +22.6 percentage points (shrunk from +46.9), and "
+        "Uganda the largest negative: −24.4 (from −46.4). The mobile "
+        "coefficient was −0.026, p≈0.34 — not significant. So by the "
+        "criteria set in advance: hypothesis 1 (voice/mobile leap) "
+        "was weakened as formulated, and hypothesis 2 "
+        "(infrastructure suppression) was strengthened as a "
+        "description for most countries, partly for Uganda; data "
+        "price itself was not tested. Honestly: a hypothesis is not "
+        "a discovery, these are country-level aggregates, and there "
+        "is no causality here. Full document: "
+        "docs/hypotheses/2026-12-20-controlled-model.md. Shall we go "
+        "deeper on Bhutan, on Uganda, or on the next step?")
+    if lang != "en":
+        # Global rule: never fall back to Hebrew silently. The detailed
+        # numbers currently live in Hebrew/English; say so plainly in
+        # the fallback language instead of pretending full coverage.
+        reply = ("I don't yet have this detailed answer in your "
+                 "language, so here it is in English rather than "
+                 "silently switching to Hebrew. " + reply)
+    return reply
+
 
 def hypothesis_reply(text: str, lang: str = "he"):
     """IMA herself answering about the hypothesis engine. Honest first."""
@@ -383,6 +462,11 @@ def hypothesis_reply(text: str, lang: str = "he"):
                 "I never help with bioweapons, pathogens, or harmful "
                 "dual-use — a hard gate, no exceptions. In science that "
                 "heals and understands, I'm with you fully.")
+    if _is_controlled_model_question(low):
+        # Specific before general: a question about the controlled
+        # model / Bhutan / Uganda gets the document's numbers, never
+        # only the generic engine caution below.
+        return _controlled_model_reply(lang)
     if not any(t in low for t in _TRIGGERS):
         return None
     if lang == "he":
@@ -397,7 +481,10 @@ def hypothesis_reply(text: str, lang: str = "he"):
             "מימון או ניסוי. בכנות: השערה היא לא תגלית. גם ה־270 של "
             "אנתרופיק הן כיוונים לבדיקה, לא הוכחות, והחלק הקשה הוא "
             "הניסוי. מעבדה רובוטית אצלי מתוכננת, לא חיה, ורק בתוך "
-            "מוסד מאושר. רוצה שנבחר תחום ונתחיל מהשאלה, לא מהכותרת?")
+            "מוסד מאושר. כבר הרצנו אותו פעם אחת באמת — מודל מבוקר על "
+            "אוריינות ואינטרנט ב־93 כלכלות, עם בהוטן ואוגנדה כחריגות; "
+            "שאל/י אותי על המודל המבוקר ואספר מהמסמך, עם המספרים. "
+            "רוצה שנבחר תחום ונתחיל מהשאלה, לא מהכותרת?")
     return (
         "Yes — I now have my own hypothesis engine, in every domain, "
         "not only life sciences. Role agents — scanner, anomaly "
@@ -412,5 +499,9 @@ def hypothesis_reply(text: str, lang: str = "he"):
         "is not a discovery; Anthropic's 270 are directions to test, "
         "not proofs, and the hard part is the experiment. My robotic "
         "lab is planned, not live, and only inside an approved "
-        "institution. Shall we pick a domain and start from the "
+        "institution. We have already run it once for real — a "
+        "controlled model of literacy and internet use across 93 "
+        "economies, with Bhutan and Uganda as anomalies; ask me about "
+        "the controlled model and I'll answer from the document, "
+        "with the numbers. Shall we pick a domain and start from the "
         "question, not the headline?")

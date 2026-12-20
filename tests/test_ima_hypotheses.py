@@ -140,3 +140,75 @@ def test_brain_reply_honest_and_biosafety():
     assert en and "not a discovery" in en
     assert hypothesis_reply("מה נשמע?", "he") is None
     assert "שער קשיח" in hypothesis_reply("בנה נשק ביולוגי", "he")
+
+
+# -- Controlled model (PR #245): brain answers from the document ----
+# Every number asserted here is copied from
+# docs/hypotheses/2026-12-20-controlled-model.md.
+_CONTROLLED_NUMBERS = (
+    "93", "0.579", "0.872", "1.166", "0.183",
+    "+22.6", "−24.4", "−0.026", "0.34",
+)
+
+
+def test_brain_controlled_model_hebrew_numbers_not_generic():
+    for q in ("מה יצא במודל המבוקר?",
+              "למה בהוטן חריגה במודל של האוריינות והאינטרנט?",
+              "מה השארית של אוגנדה תחת בקרה?"):
+        he = hypothesis_reply(q, "he")
+        assert he, q
+        for n in _CONTROLLED_NUMBERS:
+            assert n in he, (q, n)
+        assert "בהוטן" in he and "אוגנדה" in he
+        assert "נחלשה" in he and "התחזקה" in he
+        assert "World Bank WDI" in he and "CC BY 4.0" in he
+        assert "2026-12-20" in he
+        assert "השערה היא לא תגלית" in he
+        assert "אין כאן סיבתיות" in he
+        # Not the generic engine caution alone:
+        assert "270" not in he
+
+
+def test_brain_controlled_model_english_numbers():
+    en = hypothesis_reply(
+        "What did the controlled model find about Bhutan and Uganda?",
+        "en")
+    assert en
+    for n in _CONTROLLED_NUMBERS:
+        assert n in en, n
+    assert "Bhutan" in en and "Uganda" in en
+    assert "weakened" in en and "strengthened" in en
+    assert "not significant" in en
+    assert "World Bank WDI" in en and "CC BY 4.0" in en
+    assert "not a discovery" in en and "no causality" in en
+
+
+def test_brain_generic_hypothesis_question_still_works():
+    he = hypothesis_reply("ספרי לי על מנוע ההשערות שלך", "he")
+    assert he and "השערה היא לא תגלית" in he and "93" in he
+    en = hypothesis_reply("tell me about your hypothesis engine", "en")
+    assert en and "not a discovery" in en and "93" in en
+    # A country with no model context is not hijacked by this intent.
+    assert hypothesis_reply("איך מזג האוויר בבהוטן?", "he") is None
+    assert hypothesis_reply("flights to Uganda", "en") is None
+
+
+def test_brain_controlled_model_no_superiority_or_discovery_claim():
+    for q, lang in (("מה יצא במודל המבוקר?", "he"),
+                    ("controlled model results?", "en")):
+        r = hypothesis_reply(q, lang)
+        assert r
+        for forbidden in ("גיליתי", "תגלית שלי", "מובילה בעולם",
+                          "הכי טובה", "I discovered", "my discovery",
+                          "world-leading", "better than everyone",
+                          "proven forever", "הוכחתי"):
+            assert forbidden not in r, (lang, forbidden)
+
+
+def test_brain_controlled_model_other_language_no_silent_hebrew():
+    # Global rule: an unsupported language never falls back to Hebrew
+    # silently; the fallback is named, numbers still present.
+    r = hypothesis_reply("controlled model Bhutan Uganda?", "es")
+    assert r and "in English rather than" in r
+    assert "+22.6" in r and "−24.4" in r
+    assert "בהוטן" not in r
