@@ -152,6 +152,17 @@ export async function deleteMemory() {
   return request('/ima-api/memory', { method: 'DELETE' });
 }
 
+export async function getLivingMemory() {
+  return request('/ima-api/memory/living', { cache: 'no-store' });
+}
+
+export async function revokeLivingMemory(recordId) {
+  return request('/ima-api/memory/living/revoke', {
+    method: 'POST',
+    body: JSON.stringify({ record_id: recordId }),
+  });
+}
+
 
 export async function getAuthConfig() {
   const response = await fetch(CANONICAL_API_BASE + '/ima-api/auth/config', { cache: 'no-store' });

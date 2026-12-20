@@ -8,6 +8,7 @@ import {trackImaEvent} from './services/analytics';
 import {IMA_CHARACTER_DNA} from './imaCharacterDNA';
 import {StoreTab,CommunityTab} from './StoreCommunity';
 import {ComputerHome} from './ComputerHome';
+import {LivingMemory} from './LivingMemory';
 import {computerStrings} from './computerHome';
 import {LOCALES,LANGUAGE_STORAGE_KEY,detectLocale,localeMeta,translate,translator} from './localization';
 import {listenOnce,speakText,recognitionSupported,unsupportedNote} from './voiceTranslate';
@@ -71,7 +72,7 @@ return <div className="ima-public ima-world presence-first" data-place={user?tab
 <main className="presence-main">
 {!user?<section className="entry" aria-label={t('entryAria')}><Hologram lang={lang} state={speaking?'speaking':imaState} onSpeak={speak} customName={imaName}/><h1 className="presence-greeting">{t('entryGreeting')}</h1><p className="presence-sub">{t('entrySub')}</p><GoogleLogin lang={lang} user={user} setUser={setUser} hostId="entry-google-login"/><p className="guest-note">{t('guestNote')}</p><details className="presence-more"><summary>{t('customizeTitle')}</summary><CustomizePanel lang={lang} value={customization} onChange={updateCustomization}/><InstallInvite lang={lang}/></details></section>:<>
 {tab==='chat'&&<section className="presence" aria-label={t('presenceAria')}><Hologram lang={lang} state={speaking?'speaking':imaState} onSpeak={speak} customName={imaName}/><div className="presence-chat"><h1 className="presence-greeting">{t('presenceGreeting')}{firstName?' '+firstName:''}</h1><p className="presence-sub">{t('presenceSub')}</p><Chat lang={lang} user={user} onState={setImaState} imaName={imaName}/></div></section>}
-{tab==='computer'&&<><ComputerHome lang={lang}/><details className="presence-more"><summary>{t('customizeTitle')}</summary><CustomizePanel lang={lang} value={customization} onChange={updateCustomization}/><InstallInvite lang={lang}/></details></>}
+{tab==='computer'&&<><ComputerHome lang={lang}/><LivingMemory lang={lang}/><details className="presence-more"><summary>{t('customizeTitle')}</summary><CustomizePanel lang={lang} value={customization} onChange={updateCustomization}/><InstallInvite lang={lang}/></details></>}
 {tab==='store'&&<StoreTab lang={lang} user={user}/>}
 {tab==='community'&&<CommunityTab lang={lang} user={user} onShare={share}/>}
 <nav className="ima-tabs presence-dock" role="tablist" aria-label={t('tabsAria')}>{places.map(([id,icon,label])=><button key={id} role="tab" aria-selected={tab===id} className={tab===id?'tab active':'tab'} onClick={()=>setTab(id)}><span aria-hidden="true">{icon}</span>{label}</button>)}</nav>
