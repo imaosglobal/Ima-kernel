@@ -50,3 +50,24 @@ is a product surface, and ours was broken in measurable places.
    attributed links; good-first-issue grooming weekly.
 4. Funnel dashboard from analytics queue: visit→chat→login→share by ref.
 5. LCP measurement on real mobile; hero image preload/resize.
+
+## Historical timeline: planned vs executed vs live
+| When | Character | Distribution/delight | CRM/payments |
+|---|---|---|---|
+| May 2025 | IMA seed, eternal presence (planned) | none | none |
+| Oct 2026 | HeyGen canonical video+voice created by Ori (executed, outside repo) | none | billing/CRM code built in repo (executed, unwired) |
+| 2026-12-17 | HeyGen declared canonical; duck GLB exposed (executed) | guest chat, SEO/og basics (live) | commerce blocked billing (honest) |
+| 2026-12-18 | world/portal, same image (live) | campaign page + community/store tabs (live, fake CSS person, no attribution) | Fourthwall 7 products Hidden, unpublished (executed, not selling) |
+| 2026-12-19 | name/look customization (live) | PWA install, family invite, partners, metrics baseline 1 star (live) | mediation registry, Affiracle closed by Ori, income none |
+| 2026-12-20 | single source everywhere incl. campaign (live, PR #251) | attribution loop + first-answer delight share (live, PR #251/#252) | still unwired; payout/Israel decision Ori gate |
+
+Verdict: planned much, executed much, live little — the gap was wiring and
+measurement, not ideas. That is now the daily loop's job.
+
+## Future daily loop (encode in daily improvement)
+Every day, in order: (1) funnel numbers by ref (visit→first_answer→login→
+share), unknown stays unknown; (2) one character-consistency check across
+all surfaces, zero invented figures; (3) one delight/retention slice;
+(4) one distribution action (channel post, partner, store listing) with
+attributed link; (5) CRM/payments wiring status until first real shekel.
+Ship accumulated in one Ori-present approval session, max 2 cards.
