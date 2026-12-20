@@ -13,11 +13,12 @@ import {
 } from './services/imaChat';
 import { initializeImaAnalytics, trackImaEvent } from './services/analytics';
 import { recordMarketEvent, getMarketCampaign, buildShareUrl } from './services/marketEntry';
+import { IMA_CHARACTER } from './imaCharacter';
 import { beginImaMission, beginImaExperience, completeImaMission } from './services/imaExperienceEngine';
 
 const BASE = '/Ima-kernel/';
 const GOOGLE_CAMPAIGN_URL = BASE + '?utm_source=google&utm_medium=cpc&utm_campaign=ima_initial_100ils&campaignId=24409551537';
-const CLEAN_LOGO_URL = 'https://dynamic.heygen.ai/image/f057cd08143342f2994f85d847572fa8/original.png';
+const CLEAN_LOGO_URL = IMA_CHARACTER.referenceImageUrl; // single character source
 const SUPPORTED_LOCALES = [
   ['he','עברית'],['en','English']
 ];

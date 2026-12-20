@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { IMA_PRODUCTS, STORE_PROVIDER, createOrderIntent, joinCommunity } from './services/storeAdapter';
 import { trackImaEvent } from './services/analytics';
+import { IMA_CHARACTER } from './imaCharacter';
 import { routableBrokerageLinks } from './services/brokerageLinks';
 import {
   CURRENCY_CHOICES, CURRENCY_STORAGE_KEY, FX_AS_OF,
   countryName, deviceRegion, formatPrice, resolveCurrency, translator,
 } from './localization';
 
-const IMA_IMG = 'https://dynamic.heygen.ai/image/f057cd08143342f2994f85d847572fa8/original.png';
+const IMA_IMG = IMA_CHARACTER.referenceImageUrl; // single character source
 export const YOUTUBE_URL = 'https://www.youtube.com/@imaglobal-d4g';
 export const GITHUB_URL = 'https://github.com/imaosglobal/Ima-kernel';
 

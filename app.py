@@ -1580,6 +1580,7 @@ def analytics_event():
         "feedback_opened", "feedback_submitted", "install_prompt",
         "pwa_installed", "rating_prompt_shown", "rating_clicked",
         "language_changed", "onboarding_completed", "visit", "google_signin_completed",
+        "invite_family", "login",
     }
     if event not in allowed:
         return jsonify({"error": "unsupported event"}), 400

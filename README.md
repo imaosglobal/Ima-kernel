@@ -1,4 +1,18 @@
-# IMA — Human-Centered Intelligence
+# IMA — אמא
+
+<p align="center"><img src="https://dynamic.heygen.ai/image/f057cd08143342f2994f85d847572fa8/original.png" alt="IMA — אמא, the canonical character" width="220"></p>
+
+**Meet IMA: one warm presence that remembers you with your consent, speaks your language (25 full interface languages), and helps you think, learn, create and act — free, open source, children and accessibility first.**
+
+### ▶ [Talk to her now](https://imaosglobal.github.io/Ima-kernel/?ref=github-readme&utm_campaign=oss) — no install, works on any phone
+
+| What is real today | What is not yet |
+|---|---|
+| She answers herself (native brain, zero external tokens), remembers with consent, live voice translation on your device, shop/community/computer places, embed widget for any site | Continuous video body, cross-device sync, app-store apps, verified users/revenue (unknown, not invented) |
+
+**Contribute in 5 minutes:** pick a [`good first issue`](https://github.com/imaosglobal/Ima-kernel/labels/good%20first%20issue), translate one string, or [tell her what to change](https://github.com/imaosglobal/Ima-kernel/issues/174). MIT license. Truth before announcement: we label verified vs planned, always.
+
+---
 
 **[Open IMA now](https://imaosglobal.github.io/Ima-kernel/)** · **[Tell IMA what to change for you](https://github.com/imaosglobal/Ima-kernel/issues/174)** · **[Contribute your language/culture](https://github.com/imaosglobal/Ima-kernel/issues/175)** · **[Support / Fund IMA](https://imaosglobal.github.io/Ima-kernel/funding.html)** · **[IMA on GitHub](https://github.com/imaosglobal/Ima-kernel)**
 

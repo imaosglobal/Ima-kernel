@@ -28,7 +28,17 @@ function loadGA4() {
   window.gtag('config', GA4_ID, { send_page_view: false });
 }
 
+function attribution() {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const fresh = { ref: q.get('ref') || '', campaign: q.get('campaign') || q.get('utm_campaign') || '', utm_source: q.get('utm_source') || '' };
+    if (fresh.ref || fresh.campaign || fresh.utm_source) sessionStorage.setItem('ima-attribution', JSON.stringify(fresh));
+    return JSON.parse(sessionStorage.getItem('ima-attribution') || '{}');
+  } catch { return {}; }
+}
+
 export function trackImaEvent(name, properties = {}) {
+  properties = { ...attribution(), ...properties };
   const payload = {
     name,
     anonymous_id: anonymousId(),
