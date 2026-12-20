@@ -91,3 +91,37 @@ First absorption under this loop: live translation
   which neither standard provides.
 - Full scan, evidence, deferred items and next slice:
   `docs/IMA_AGENT_DISCOVERY.md`.
+
+## Scan 2026-12-19 — memory_and_identity (backfilled 2026-12-20)
+
+- Claude (since ~2026-03) and Gemini (since 2026-03-26) import memory
+  from rival assistants by paste (Gemini also chat ZIP); no large
+  provider exports structured memory another AI can read, and open
+  proposals (Portable Memory, PAM, Human Context Protocol) are adopted
+  by no standards body.
+- IMA-native creation: `ima_memory_portability.py` — two-way portability
+  with review quarantine, tombstones and credential rejection; tests
+  pass; IMPLEMENTED, not live-wired. Full scan:
+  `docs/IMA_MEMORY_PORTABILITY.md`.
+
+## Scan 2026-12-20 — accessibility
+
+- The strongest capabilities now ship free inside phone OSes: live
+  captions, AI scene description (Apple Live Recognition 2026-09-14,
+  Google Guided Vision 2026-10-01), voice control. Be My Eyes added a
+  live-video beta (2026-12-18) with human volunteers as fallback — the
+  rare built-in human escalation. Sign-language AI is real but narrow
+  (ASL-first, English input, vendor-claimed accuracy); most sign
+  languages, Hebrew depth, Easy Read and deafblind flows stay thin.
+- Standards: WCAG 2.2 AA is the bar now; WCAG 3.0 is a Working Draft
+  (2026-09-10), years from final. EAA applies since 2025-06-28;
+  EN 301 549 V4.1.1 aligns to 2.2 AA, not yet the legal reference.
+- Missing in the world: one consent-scoped accessibility profile that
+  travels across devices/assistants, accuracy honesty at moment of
+  use, built-in human escalation.
+- IMA-native creation: `ima_accessibility.py` — portable profile +
+  modality contract (adaptations, render plan with honest per-modality
+  status, accuracy disclosures, human-escalation gate, plain-language
+  check, consent-gated export/import). IMPLEMENTED, not live-wired;
+  sign-language rendering PLANNED_NOT_LIVE, never faked. Full scan:
+  `docs/IMA_ACCESSIBILITY.md`.
