@@ -28,7 +28,7 @@ with sync_playwright() as p:
         assert page.locator(".entry").is_visible(),f"presence entry hidden at {width}px"
         assert page.locator(".presence-greeting").is_visible(),f"presence greeting hidden at {width}px"
         assert page.locator(".holo-stage").is_visible(),f"holographic IMA hidden at {width}px"
-        assert page.locator("select[aria-label='Language']").count()==1,f"language selector missing at {width}px"
+        assert page.locator(".site-header select[aria-label]").count()==1,f"language selector missing at {width}px"
 
     page.set_viewport_size({"width":390,"height":844})
     assert page.locator(".ima-public.presence-first").count()==1,"presence-first IMA surface missing"
