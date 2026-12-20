@@ -12,6 +12,11 @@ export const IMA_HEYGEN = Object.freeze({
   videoId: '4c4eba442cf94308b6548091b9d4a23d',
   videoTitle: 'Ima Introduction',
   videoPageUrl: 'https://app.heygen.com/videos/4c4eba442cf94308b6548091b9d4a23d',
+  // Official public embed (og:video on the public video page, verified
+  // 2026-12-20: author "Ima Global", 12s, published 2026-10-15).
+  // This is her real HeyGen character and initial voice, playable in-site.
+  videoEmbedUrl: 'https://app.heygen.com/embeds/4c4eba442cf94308b6548091b9d4a23d',
+  videoDurationSeconds: 12,
   createdAt: '2026-10-15',
   provider: 'HeyGen',
 });
