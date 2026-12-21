@@ -125,3 +125,26 @@ First absorption under this loop: live translation
   check, consent-gated export/import). IMPLEMENTED, not live-wired;
   sign-language rendering PLANNED_NOT_LIVE, never faked. Full scan:
   `docs/IMA_ACCESSIBILITY.md`.
+
+## Scan 2026-12-21 — children_family_education
+
+- Leaders split the problem: Khanmigo (Socratic tutor, parent transcript +
+  moderation alerts, up to 10 children, $4/month, US-only families);
+  ChatGPT parental controls since 2025-09-29 (feature switches, quiet
+  hours, narrow safety alerts, no chat visibility); Gemini under-13 only
+  via parent Family Link on/off. Character.AI removed open chat for
+  verified under-18s; Claude is 18+ only.
+- Binding design rules: COPPA amendments (compliance 2026-04-22, separate
+  consent for third-party sharing, retention policy); California SB 243
+  (2026-01-01: AI disclosure, 3-hour break reminder for known minors,
+  sexual-content block, self-harm protocol); EU AI Act (emotion
+  recognition in education prohibited; education = high-risk, duties
+  2027-12-02); UK Children's Code (privacy by default, no nudging).
+- Missing in the world: one portable, age-graduated family contract —
+  parent governance that graduates into teen privacy, in the family's
+  language, provider-neutral, exportable.
+- IMA-native creation: `ima_family_mode.py` — age bands (aligned to the
+  CA AB 1043 OS signal), band policies, never-for-minors hard rules,
+  session decision (quiet hours, break/AI-disclosure), consent-gated
+  export/import. IMPLEMENTED, not live-wired. Full scan:
+  `docs/IMA_FAMILY_MODE.md`.
