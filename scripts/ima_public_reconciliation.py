@@ -35,16 +35,20 @@ def run():
 
     app = REQUIRED["app"].read_text(encoding="utf-8") if REQUIRED["app"].exists() else ""
     i18n = REQUIRED["i18n"].read_text(encoding="utf-8") if REQUIRED["i18n"].exists() else ""
+    memory_path = ROOT / "ima-ui/src/LivingMemory.jsx"
+    memory = memory_path.read_text(encoding="utf-8") if memory_path.exists() else ""
+    css_path = ROOT / "ima-ui/src/PublicApp.css"
+    css = css_path.read_text(encoding="utf-8") if css_path.exists() else ""
     checks = {
         "google_identity_flow_present": "google.accounts.id.initialize" in app and "signInWithGoogleCredential" in app,
         "chat_entry_present": "askIma(" in app,
-        "memory_controls_present": "getMemoryConsent" in app and "memoryScope" in app,
-        "accessibility_controls_present": "accessibility" in app and "reduced-motion" in app,
-        "rtl_localization_present": "document.documentElement.dir" in app and "RTL.has" in app,
-        "community_entry_present": "community" in app,
-        "shop_entry_present": "shop" in app,
-        "media_entry_present": "watch" in app,
-        "install_pwa_entry_present": "beforeinstallprompt" in app,
+        "memory_controls_present": "getMemoryConsent" in memory and "setMemoryConsent" in memory and "deleteMemory" in memory,
+        "accessibility_controls_present": "aria-label=" in app and "prefers-reduced-motion" in css,
+        "rtl_localization_present": "document.documentElement.dir" in app and "dir: 'rtl'" in i18n,
+        "community_entry_present": "CommunityTab" in app and "tabCommunity" in i18n,
+        "shop_entry_present": "StoreTab" in app and "tabStore" in i18n,
+        "media_entry_present": False,
+        "install_pwa_entry_present": "imaInstallPrompt" in app or "manifest.json" in (ROOT / "ima-ui/index.html").read_text(encoding="utf-8"),
     }
 
     record = {

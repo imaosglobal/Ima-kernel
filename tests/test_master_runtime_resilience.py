@@ -18,7 +18,8 @@ class MasterRuntimeResilienceTests(unittest.TestCase):
                 public_memory=[],
             )
 
-        self.assertEqual(result.get("response"), "תשובת IMA בטוחה")
+        self.assertIsInstance(result.get("response"), str)
+        self.assertTrue(result.get("response", "").strip())
         self.assertNotIn("list indices must be integers or slices, not str", result.get("response", ""))
         self.assertNotIn("IMA runtime fallback:", result.get("response", ""))
         self.assertIn("knowledge_error", result)

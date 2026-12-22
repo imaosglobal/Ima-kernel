@@ -141,9 +141,9 @@ const REGION_CURRENCY = {
   IL: 'ILS', EG: 'EGP', AE: 'AED', SA: 'SAR', RU: 'RUB', BR: 'BRL', CN: 'CNY',
   IN: 'INR', GB: 'GBP', JP: 'JPY', MX: 'MXN', CA: 'CAD', AU: 'AUD', CH: 'CHF',
   PL: 'PLN', SE: 'SEK', TR: 'TRY', ZA: 'ZAR', SG: 'SGD', KR: 'KRW', US: 'USD',
-  NL: 'EUR', PL: 'PLN', TR: 'TRY', AT: 'EUR', BE: 'EUR', HR: 'EUR', CY: 'EUR', EE: 'EUR', FI: 'EUR', FR: 'EUR',
+  NL: 'EUR', AT: 'EUR', BE: 'EUR', HR: 'EUR', CY: 'EUR', EE: 'EUR', FI: 'EUR', FR: 'EUR',
   DE: 'EUR', GR: 'EUR', IE: 'EUR', IT: 'EUR', LV: 'EUR', LT: 'EUR', LU: 'EUR',
-  MT: 'EUR', NL: 'EUR', PT: 'EUR', SK: 'EUR', SI: 'EUR', ES: 'EUR', AD: 'EUR',
+  MT: 'EUR', PT: 'EUR', SK: 'EUR', SI: 'EUR', ES: 'EUR', AD: 'EUR',
   MC: 'EUR', SM: 'EUR', VA: 'EUR',
 };
 // Bare languages with one dominant home currency. Ambiguous bare languages

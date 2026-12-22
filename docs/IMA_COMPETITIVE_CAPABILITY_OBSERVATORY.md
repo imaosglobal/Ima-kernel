@@ -125,3 +125,64 @@ First absorption under this loop: live translation
   check, consent-gated export/import). IMPLEMENTED, not live-wired;
   sign-language rendering PLANNED_NOT_LIVE, never faked. Full scan:
   `docs/IMA_ACCESSIBILITY.md`.
+
+## Scan 2026-12-21 — children_family_education
+
+- Leaders split the problem: Khanmigo (Socratic tutor, parent transcript +
+  moderation alerts, up to 10 children, $4/month, US-only families);
+  ChatGPT parental controls since 2025-09-29 (feature switches, quiet
+  hours, narrow safety alerts, no chat visibility); Gemini under-13 only
+  via parent Family Link on/off. Character.AI removed open chat for
+  verified under-18s; Claude is 18+ only.
+- Binding design rules: COPPA amendments (compliance 2026-04-22, separate
+  consent for third-party sharing, retention policy); California SB 243
+  (2026-01-01: AI disclosure, 3-hour break reminder for known minors,
+  sexual-content block, self-harm protocol); EU AI Act (emotion
+  recognition in education prohibited; education = high-risk, duties
+  2027-12-02); UK Children's Code (privacy by default, no nudging).
+- Missing in the world: one portable, age-graduated family contract —
+  parent governance that graduates into teen privacy, in the family's
+  language, provider-neutral, exportable.
+- IMA-native creation: `ima_family_mode.py` — age bands (aligned to the
+  CA AB 1043 OS signal), band policies, never-for-minors hard rules,
+  session decision (quiet hours, break/AI-disclosure), consent-gated
+  export/import. IMPLEMENTED, not live-wired. Full scan:
+  `docs/IMA_FAMILY_MODE.md`.
+
+## Scan 2026-12-22 — commerce_and_payments
+
+- Layers, not one winner: ACP (OpenAI/Stripe, beta, spec 2026-04-17;
+  ChatGPT left in-chat checkout Mar 2026) and UCP (Google/Shopify,
+  spec 2026-08-25) do discovery/checkout; AP2 (FIDO Alliance since
+  2026-04-28, v0.2) proves authorisation; Visa TAP / Mastercard Agent
+  Pay bind network tokens to registered agents, never raw PAN, first
+  live pilots Oct 2026; x402 settles machine micropayments
+  (~235M payments / ~$56M to Oct 2026, mostly not agentic).
+- Missing in the world: one portable, plain-language, revocable
+  person-owned spending mandate across merchants/agents — nested caps
+  on total cost, categories, cooling-off, never-autonomous rules,
+  mediation-earnings disclosure, dispute-evidence receipts.
+- IMA-native creation: `ima_spending_mandate.py` — provider-neutral
+  mandate contract + evaluate() + hash-chained receipt
+  (`money_moved: false`); tests 8/8 local. IMPLEMENTED, not
+  live-wired; no rail, no PAN, no money moved. Full scan:
+  `docs/IMA_SPENDING_MANDATE.md`.
+
+## Scan 2026-12-22 — recursive self-improvement (Ori: today, not in a year)
+
+- Kan/FT report: Anthropic estimates recursive self-improvement by
+  mid-2027; Claude reportedly leads 26% of R&D, participates >90%
+  (company-reported). Amodei proposed 60-90 day wait before a new
+  advanced model builds the next generation; 14-day feasibility wait
+  run; external pretraining of successors on the most advanced model
+  restricted without safeguards. Fear: oversight shrinking.
+- Missing in the world at small scale: a self-improvement loop whose
+  oversight surface, cooling-off clocks and adoption evidence are
+  public and hash-chained, not internal estimates.
+- IMA-native creation: `ima_recursive_self_improvement.py` — daily
+  versioned next-generation candidate measured head-to-head, tiers
+  A/B/C/NEVER, 14-day / 60-90-day cooling-off, external
+  successor-training gate, oversight metrics (unknown until
+  measured). IMPLEMENTED locally, not live. She does not train
+  foundation models today. Full doc:
+  `docs/IMA_RECURSIVE_SELF_IMPROVEMENT.md`.

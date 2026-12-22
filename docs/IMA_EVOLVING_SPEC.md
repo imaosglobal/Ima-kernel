@@ -69,6 +69,16 @@ reopened here and finished, not forgotten.
   measured adoption, gated escalation. She learns and implements
   alone inside the gates.
 
+- Recursive self-improvement operating 2026-12-22
+  (ima_recursive_self_improvement.py): a next-generation candidate
+  every day, measured head-to-head, adopted only on proven
+  improvement with no safety/oversight regression; core jumps wait
+  60-90 days + Ori approval before becoming the next base (14-day
+  feasibility minimum for other core changes); never-autonomous list
+  in code; oversight grows. First generation ima-gen-2026-12-22.1.
+  IMPLEMENTED locally, not live until shipped+verified; no
+  foundation-model training claimed.
+
 ## How this spec evolves
 
 Every PR that changes capability updates: this timeline, the distribution

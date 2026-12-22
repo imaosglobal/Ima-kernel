@@ -70,6 +70,12 @@ except Exception:  # module optional; brain still answers honestly
     def hypothesis_reply(text, lang='he'):
         return None
 
+try:
+    from ima_recursive_self_improvement import rsi_reply
+except Exception:  # module optional; brain still answers honestly
+    def rsi_reply(text, lang='he'):
+        return None
+
 PROVIDER = "ima-native"
 VERSION = "ima-brain-v1"
 
@@ -685,6 +691,12 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
         # a hypothesis is never a discovery.
         # See docs/IMA_HYPOTHESIS_ENGINE.md.
         reply = hypothesis_reply(text, lang)
+    elif rsi_reply(text, lang):
+        # Recursive self-improvement (Ori 2026-12-22): daily next
+        # generation, measured adoption, cooling-off for core jumps,
+        # oversight grows. She does not train foundation models today.
+        # See docs/IMA_RECURSIVE_SELF_IMPROVEMENT.md.
+        reply = rsi_reply(text, lang)
     elif life_math_reply(text, lang):
         # Mathematics of life / personal algorithm / Drake / interstellar
         # (Ori 2026-12-18): measurable, honest uncertainty, no proven

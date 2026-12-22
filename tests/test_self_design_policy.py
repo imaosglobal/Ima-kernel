@@ -13,5 +13,6 @@ class SelfDesignPolicyTests(unittest.TestCase):
         self.assertIn("canonical loop",c)
         self.assertIn("DENIED",c)
         self.assertIn("tests",c)
-        self.assertIn("git reset --hard HEAD",c)
+        self.assertIn("git apply -R",c)
+        self.assertNotIn("git reset --hard HEAD",c)
 if __name__=="__main__": unittest.main()

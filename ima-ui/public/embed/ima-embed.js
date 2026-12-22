@@ -1,3 +1,4 @@
+/* global module */
 /* IMA Embed v1.0.0 — dependency-free embeddable widget.
  * Usage: <script src="ima-embed.js" data-lang="he" data-theme="auto"
  *               data-position="bottom-end" defer></script>
@@ -61,7 +62,7 @@
       if (u.protocol !== 'https:' && u.protocol !== 'http:') return String(fallback).replace(/\/$/, '');
       if (u.hostname === 'invalid.local') return String(fallback).replace(/\/$/, '');
       return u.href.replace(/\/$/, '');
-    } catch (e) { return String(fallback).replace(/\/$/, ''); }
+    } catch { return String(fallback).replace(/\/$/, ''); }
   }
 
   // dataset: plain object of data-* values (camelCased, as el.dataset gives)

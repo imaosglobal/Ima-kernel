@@ -26,7 +26,16 @@ export function LivingMemory({ lang }) {
       const l = await getLivingMemory(); setRecords(l.records || []);
     } catch { setNote(s.err); }
   }
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    let alive = true;
+    getMemoryConsent()
+      .then(c => { if (alive) setConsent(c.consent?.status || c.status); })
+      .catch(() => { if (alive) setNote(s.err); });
+    getLivingMemory()
+      .then(l => { if (alive) setRecords(l.records || []); })
+      .catch(() => { if (alive) setNote(s.err); });
+    return () => { alive = false; };
+  }, [s.err]);
   const granted = consent === 'GRANTED';
   async function toggle() {
     try { await setMemoryConsent(granted ? 'DENIED' : 'GRANTED'); await load(); }
