@@ -48,5 +48,6 @@ ja, ko, hi, nl, pl, uk, tr, fa, ur, bn, ta, th, vi, id, sw — of a
 languages are learned with their communities, never taken). Device
 language and local currency are detected before and after sign-in;
 rendered local-currency prices are verified per surface, not assumed.
-Embed widget strings currently ship he/en/ar with honest English
-fallback elsewhere.
+Embed widget ships all 25 languages with explicit fallback notice.
+Language landing pages: https://imaosglobal.github.io/Ima-kernel/he/ (25 languages, /<code>/)
+Answer pages: https://imaosglobal.github.io/Ima-kernel/he/answers/ (150 pages across 25 languages)
