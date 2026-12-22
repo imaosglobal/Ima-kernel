@@ -1,5 +1,6 @@
 import { trackImaEvent } from './analytics';
 import { observeIma } from './imaLearningBus';
+import { reliableFetch, warmUp } from './reliableFetch';
 const CANONICAL_API_BASE = 'https://ima-915m.onrender.com';
 const API_BASE = CANONICAL_API_BASE;
 const CHAT_TRANSPORT = 'canonical-live-v3';
@@ -26,17 +27,27 @@ export async function getSessionToken(forceRefresh = false) {
   const cached = localStorage.getItem(key);
   if (cached && !forceRefresh) return cached;
   if (forceRefresh) localStorage.removeItem(key);
-  const response = await fetch(CANONICAL_API_BASE + '/ima-api/session', { cache: 'no-store', headers: { 'X-IMA-Transport': CHAT_TRANSPORT } });
+  const response = await reliableFetch(CANONICAL_API_BASE + '/ima-api/session', { cache: 'no-store', headers: { 'X-IMA-Transport': CHAT_TRANSPORT }, attempts: 4, timeoutMs: 60000 });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.token) throw new Error('IMA session unavailable');
   localStorage.setItem(key, data.token);
   return data.token;
 }
 
+function _idempotencyKey() {
+  try { return crypto.randomUUID(); } catch { return String(Date.now()) + '-' + Math.random().toString(36).slice(2); }
+}
+
 async function request(path, options = {}, retry = true) {
   const url = API_BASE ? API_BASE + path : path;
   const token = await getSessionToken(retry === false);
-  const response = await fetch(url, {
+  const method = String(options.method || 'GET').toUpperCase();
+  const response = await reliableFetch(url, {
+    attempts: 3,
+    timeoutMs: 60000,
+    // One key per logical call, reused verbatim across transport retries
+    // so a dropped connection cannot double-post chat/feedback/memory.
+    idempotencyKey: method === 'GET' ? null : _idempotencyKey(),
     ...options,
     cache: 'no-store',
     headers: {
@@ -165,14 +176,15 @@ export async function revokeLivingMemory(recordId) {
 
 
 export async function getAuthConfig() {
-  const response = await fetch(CANONICAL_API_BASE + '/ima-api/auth/config', { cache: 'no-store' });
+  const response = await reliableFetch(CANONICAL_API_BASE + '/ima-api/auth/config', { cache: 'no-store', attempts: 3, timeoutMs: 60000 });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || 'IMA auth config unavailable');
   return data;
 }
 
 export async function signInWithGoogleCredential(credential, nonce, language) {
-  const response = await fetch(CANONICAL_API_BASE + '/ima-api/auth/google', {
+  const response = await reliableFetch(CANONICAL_API_BASE + '/ima-api/auth/google', {
+    retrySafe: false, timeoutMs: 60000,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ credential, nonce, language }),
@@ -236,3 +248,8 @@ export async function recordLiveWindowEvent(event_type, details = {}) {
     }),
   });
 }
+
+// Call when she appears (entry / chat open): wakes a sleeping instance
+// while the person reads her greeting. Deduped, fire-and-forget, no
+// interval pinging, no tracking. See reliableFetch.js.
+export function warmUpIma() { return warmUp(CANONICAL_API_BASE); }
