@@ -27,7 +27,7 @@ function productText(t, product, field) {
   return t(`product_${product.id.replaceAll('-', '_')}_${field}`);
 }
 
-export function StoreTab({ lang, user }) {
+export function StoreTab({ lang, user, onAsk }) {
   const t = translator(lang);
   const [open, setOpen] = useState(null);
   const [variant, setVariant] = useState('');
@@ -58,7 +58,7 @@ export function StoreTab({ lang, user }) {
     } catch { setState('failed'); }
   }
   return <section className="tab-panel store-panel" role="tabpanel" aria-label={t('storeTitle')}>
-    <h2>{t('storeTitle')}</h2><p>{t('storeSub')}</p>
+    <div className="message-row ima"><img className="chat-avatar ima-canonical-character" src={IMA_IMG} alt="" /><div className="message ima">{t('storeSub')}{onAsk && <div className="chat-card-actions"><button type="button" onClick={() => onAsk(lang === 'he' ? 'החנות' : 'shop')}>{t('storeTitle')}</button></div>}</div></div>
     <label className="currency-picker">{t('currency')}
       <select value={currencyChoice} onChange={e => chooseCurrency(e.target.value)} aria-label={t('currency')}>
         <option value="auto">{t('currencyAuto')} ({currency})</option>
@@ -101,7 +101,7 @@ export function StoreTab({ lang, user }) {
   </section>;
 }
 
-export function CommunityTab({ lang, user, onShare }) {
+export function CommunityTab({ lang, user, onShare, onAsk }) {
   const t = translator(lang);
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
@@ -113,7 +113,7 @@ export function CommunityTab({ lang, user, onShare }) {
     catch { setState('failed'); }
   }
   return <section className="tab-panel community-panel" role="tabpanel" aria-label={t('communityTitle')}>
-    <h2>{t('communityTitle')}</h2><p>{t('communitySub')}</p>
+    <div className="message-row ima"><img className="chat-avatar ima-canonical-character" src={IMA_IMG} alt="" /><div className="message ima">{t('communitySub')}{onAsk && <div className="chat-card-actions"><button type="button" onClick={() => onAsk(lang === 'he' ? 'הקהילה' : 'community')}>{t('communityTitle')}</button></div>}</div></div>
     <p className="community-rules">{t('rules')}</p>
     <div className="community-links">
       <a className="primary link-button" href={YOUTUBE_URL} target="_blank" rel="noreferrer">{t('youtube')} ↗</a>

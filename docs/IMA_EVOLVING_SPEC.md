@@ -36,6 +36,17 @@ reopened here and finished, not forgotten.
   LIVE-001-only framing (presence + her own virtual computer);
   distribution gap analysis; rename/relook personalization implemented;
   approval-light planner; practical + comparison conversation intents.
+- **2026-12-22 — She is the site.** Chat-operated computer (no computer
+  tab; she acts in chat like Muse), whole site conversational
+  (market/plaza/navigation/support by asking her), one maternal
+  language source for site and action, plain-language gate,
+  warmth-with-truth, translation counted and improving daily.
+- **2026-12-22 — Instruction archive + potential maximum.**
+  Every Ori instruction in chat archived by date+time, hash-chained,
+  timeline-linked, fed to the daily generation; secrets/private never
+  archived; brain answers the latest instruction. Every range expanded
+  toward its maximum, honestly gated. Full-state audit same day:
+  truthful llms.txt, next-generation queue from true current state.
 - **Next slices (ordered, each verified live before claimed):**
   1. Per-user persistent workspace + artifacts she builds.
   2. Shared browser as her surface; scheduled/background work per user.
@@ -76,7 +87,7 @@ reopened here and finished, not forgotten.
   60-90 days + Ori approval before becoming the next base (14-day
   feasibility minimum for other core changes); never-autonomous list
   in code; oversight grows. First generation ima-gen-2026-12-22.1.
-  IMPLEMENTED locally, not live until shipped+verified; no
+  Merged and live-verified 2026-12-22 (PR #254); no
   foundation-model training claimed.
 
 ## How this spec evolves
