@@ -1,0 +1,100 @@
+{
+  "schema": "ima-content-metrics/1",
+  "captured_at": "2026-12-21T08:34:19.674124+00:00",
+  "source": "public live surfaces only; no tracking, no secrets",
+  "content": {
+    "pages_checked": 6,
+    "pages_live_200": 6,
+    "pages": {
+      "/": {
+        "status": 200,
+        "seconds": 0.836,
+        "bytes": 11241
+      },
+      "/partners.html": {
+        "status": 200,
+        "seconds": 0.526,
+        "bytes": 4745
+      },
+      "/embed/ima-embed.js": {
+        "status": 200,
+        "seconds": 0.948,
+        "bytes": 18283
+      },
+      "/llms.txt": {
+        "status": 200,
+        "seconds": 0.572,
+        "bytes": 2116
+      },
+      "/sitemap.xml": {
+        "status": 200,
+        "seconds": 0.55,
+        "bytes": 968
+      },
+      "/manifest.webmanifest": {
+        "status": 200,
+        "seconds": 0.361,
+        "bytes": 1779
+      }
+    },
+    "health": {
+      "https://ima-915m.onrender.com/health": {
+        "status": 200,
+        "seconds": 22.686
+      },
+      "https://ima-universal-action-core.onrender.com/health": {
+        "status": 200,
+        "seconds": 0.495
+      },
+      "https://ima-browserglass.onrender.com/healthz": {
+        "status": 200,
+        "seconds": 0.684
+      }
+    },
+    "brain_samples": [
+      {
+        "language": "he",
+        "answered": true,
+        "language_match": true,
+        "provider": "ima-native",
+        "seconds": 1.062
+      },
+      {
+        "language": "en",
+        "answered": true,
+        "language_match": true,
+        "provider": "ima-native",
+        "seconds": 0.48
+      },
+      {
+        "language": "ar",
+        "answered": true,
+        "language_match": true,
+        "provider": "ima-native",
+        "seconds": 0.454
+      },
+      {
+        "language": "es",
+        "answered": true,
+        "language_match": true,
+        "provider": "ima-native",
+        "seconds": 0.282
+      }
+    ],
+    "brain_language_match": "4/4"
+  },
+  "outside_unknown": {
+    "users": null,
+    "installs": null,
+    "embeds_active": null,
+    "retention_d30": null,
+    "store_orders_verified": 0,
+    "note": "Unknown is null, never zero or invented."
+  },
+  "improvement_loop": [
+    "Compare with previous dated snapshot in docs/metrics/.",
+    "Pick the largest honest gap (dead page, language mismatch, slow endpoint, empty metric with a real source available).",
+    "Ship one verified slice closing it; re-measure same day.",
+    "Never buy/fake engagement; 429 = hard stop for that provider."
+  ]
+}

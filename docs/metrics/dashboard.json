@@ -1,1 +1,28 @@
-{"content":{"brain_language_match":null,"brain_language_match_note":"Not re-measured 2026-12-20; 4/4 ima-native on 2026-12-19 snapshot.","pages_checked":4,"pages_live":4,"ui_languages":25},"github":{"forks":1,"open_issues_and_prs":59,"source":"GitHub connector 2026-12-20","stars":1,"traffic_views_14d":null},"note":"null = unknown, never zero or invented. Dated snapshots in docs/metrics/.","outside":{"community_members":null,"embeds_active":null,"installs":null,"institutions":null,"retention_d30":null,"store_orders_verified":0,"users":null},"schema":"ima-metrics-dashboard/1","updated":"2026-12-20T10:31:31+02:00"}
+{
+  "schema": "ima-metrics-dashboard/1",
+  "updated": "2026-12-22T10:31:31+02:00",
+  "github": {
+    "stars": 1,
+    "forks": 1,
+    "open_issues_and_prs": 60,
+    "traffic_views_14d": null,
+    "source": "tools/ima-metrics.py public API 2026-12-22"
+  },
+  "content": {
+    "pages_checked": 6,
+    "pages_live": 6,
+    "ui_languages": 25,
+    "brain_language_match": "4/4",
+    "brain_language_match_note": "Re-measured 2026-12-22 he/en/ar/es ima-native 0.27-0.98s; health 200 x3 warm 0.36-0.54s (ima-915m cold-start gap documented 2026-12-21, not re-measured cold)."
+  },
+  "outside": {
+    "users": null,
+    "installs": null,
+    "embeds_active": null,
+    "retention_d30": null,
+    "institutions": null,
+    "community_members": null,
+    "store_orders_verified": 0
+  },
+  "note": "null = unknown, never zero or invented. Dated snapshots in docs/metrics/."
+}

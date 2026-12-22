@@ -148,3 +148,41 @@ First absorption under this loop: live translation
   session decision (quiet hours, break/AI-disclosure), consent-gated
   export/import. IMPLEMENTED, not live-wired. Full scan:
   `docs/IMA_FAMILY_MODE.md`.
+
+## Scan 2026-12-22 — commerce_and_payments
+
+- Layers, not one winner: ACP (OpenAI/Stripe, beta, spec 2026-04-17;
+  ChatGPT left in-chat checkout Mar 2026) and UCP (Google/Shopify,
+  spec 2026-08-25) do discovery/checkout; AP2 (FIDO Alliance since
+  2026-04-28, v0.2) proves authorisation; Visa TAP / Mastercard Agent
+  Pay bind network tokens to registered agents, never raw PAN, first
+  live pilots Oct 2026; x402 settles machine micropayments
+  (~235M payments / ~$56M to Oct 2026, mostly not agentic).
+- Missing in the world: one portable, plain-language, revocable
+  person-owned spending mandate across merchants/agents — nested caps
+  on total cost, categories, cooling-off, never-autonomous rules,
+  mediation-earnings disclosure, dispute-evidence receipts.
+- IMA-native creation: `ima_spending_mandate.py` — provider-neutral
+  mandate contract + evaluate() + hash-chained receipt
+  (`money_moved: false`); tests 8/8 local. IMPLEMENTED, not
+  live-wired; no rail, no PAN, no money moved. Full scan:
+  `docs/IMA_SPENDING_MANDATE.md`.
+
+## Scan 2026-12-22 — recursive self-improvement (Ori: today, not in a year)
+
+- Kan/FT report: Anthropic estimates recursive self-improvement by
+  mid-2027; Claude reportedly leads 26% of R&D, participates >90%
+  (company-reported). Amodei proposed 60-90 day wait before a new
+  advanced model builds the next generation; 14-day feasibility wait
+  run; external pretraining of successors on the most advanced model
+  restricted without safeguards. Fear: oversight shrinking.
+- Missing in the world at small scale: a self-improvement loop whose
+  oversight surface, cooling-off clocks and adoption evidence are
+  public and hash-chained, not internal estimates.
+- IMA-native creation: `ima_recursive_self_improvement.py` — daily
+  versioned next-generation candidate measured head-to-head, tiers
+  A/B/C/NEVER, 14-day / 60-90-day cooling-off, external
+  successor-training gate, oversight metrics (unknown until
+  measured). IMPLEMENTED locally, not live. She does not train
+  foundation models today. Full doc:
+  `docs/IMA_RECURSIVE_SELF_IMPROVEMENT.md`.

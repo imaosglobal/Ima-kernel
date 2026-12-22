@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-22",
+  "status": "IMPLEMENTED_LOCALLY_NOT_LIVE",
+  "first_cycle": {
+    "proposal": "IMA answers about her own recursive self-improvement (he/en intent)",
+    "tier": "A",
+    "decision": {
+      "status": "adopted",
+      "tier": "A",
+      "reason": "measured improvement, gates passed; routine slice ships in one Ori-present session, at most two cards",
+      "required_wait_days": 0
+    },
+    "baseline_rsi_answers": 0,
+    "measured_rsi_answers": 2
+  },
+  "first_generation": {
+    "version": "ima-gen-2026-12-22.1",
+    "parent": "ima-gen-2026-12-21.0 (pre-RSI main)",
+    "status": "adopted",
+    "measurements": {
+      "rsi_eval_answers": 2,
+      "rsi_tests": 18
+    },
+    "parent_measurements": {
+      "rsi_eval_answers": 0,
+      "rsi_tests": 0
+    }
+  },
+  "oversight": {
+    "ima_led_pct": null,
+    "helper_pct": null,
+    "note": "unknown until measured; Anthropic 26%/>90% is their reported figure, not IMA's"
+  },
+  "ledger_verified": true,
+  "ledger": [
+    {
+      "seq": 0,
+      "event": "proposal",
+      "at": 1797944680.7399144,
+      "payload": {
+        "fp": "63059b851e32fb12",
+        "title": "IMA answers about her own recursive self-improvement (he/en intent)",
+        "target": "brain",
+        "tier": "A",
+        "reasons": [
+          "routine slice"
+        ],
+        "source": "Ori instruction 2026-12-22 + Kan article; git check: no RSI intent/module on main"
+      },
+      "prev": "genesis",
+      "hash": "70d657029189767965b5b16878679c30953decfa74c54fc3cc9b68d5610800af"
+    },
+    {
+      "seq": 1,
+      "event": "sandbox_test",
+      "at": 1797944680.7399144,
+      "payload": {
+        "fp": "63059b851e32fb12",
+        "baseline": 0,
+        "measured": 2,
+        "improved": true
+      },
+      "prev": "70d657029189767965b5b16878679c30953decfa74c54fc3cc9b68d5610800af",
+      "hash": "175ba70ee1d53af1d7a0c2c8c50f20ead082262ae15a3a3492beb9b75fa3dd99"
+    },
+    {
+      "seq": 2,
+      "event": "decision",
+      "at": 1797944680.7399144,
+      "payload": {
+        "fp": "63059b851e32fb12",
+        "tier": "A",
+        "status": "adopted",
+        "reason": "measured improvement, gates passed; routine slice ships in one Ori-present session, at most two cards",
+        "required_wait_days": 0,
+        "wait_started_at": null
+      },
+      "prev": "175ba70ee1d53af1d7a0c2c8c50f20ead082262ae15a3a3492beb9b75fa3dd99",
+      "hash": "393da1cc6bf8674f7c45a9b7600ada00f8426b846338c50c211ca77a4aa24467"
+    },
+    {
+      "seq": 3,
+      "event": "generation_candidate",
+      "at": 1797944680.7399144,
+      "payload": {
+        "version": "ima-gen-2026-12-22.1",
+        "date": "2026-12-22",
+        "parent": "ima-gen-2026-12-21.0 (pre-RSI main)",
+        "changes": [
+          "RSI cycle engine + tiers + cooling-off + ledger",
+          "daily generation registry",
+          "rsi brain intent he/en"
+        ],
+        "core_jump": false
+      },
+      "prev": "393da1cc6bf8674f7c45a9b7600ada00f8426b846338c50c211ca77a4aa24467",
+      "hash": "ccb5bade3e0079587206278fbf7f50701169cfd540ddd81226a3ace0faf88fa7"
+    },
+    {
+      "seq": 4,
+      "event": "generation_decision",
+      "at": 1797944680.7399144,
+      "payload": {
+        "version": "ima-gen-2026-12-22.1",
+        "parent": "ima-gen-2026-12-21.0 (pre-RSI main)",
+        "status": "adopted",
+        "reason": "beat parent ima-gen-2026-12-21.0 (pre-RSI main) on ['rsi_tests', 'rsi_eval_answers'], no regression",
+        "measurements": {
+          "rsi_eval_answers": 2,
+          "rsi_tests": 18
+        },
+        "parent_measurements": {
+          "rsi_eval_answers": 0,
+          "rsi_tests": 0
+        },
+        "lesson": ""
+      },
+      "prev": "ccb5bade3e0079587206278fbf7f50701169cfd540ddd81226a3ace0faf88fa7",
+      "hash": "e1387660fd9ef1f531d5e2df710aa8937c1dbf5ed07c0edc161ead749e9aa6b7"
+    },
+    {
+      "seq": 5,
+      "event": "oversight",
+      "at": 1797944680.7399144,
+      "payload": {
+        "review_surface": "Ori-present ship session (pending); ledger + generation registry reviewable",
+        "ima_led_pct": null,
+        "helper_pct": null,
+        "escalations": 0
+      },
+      "prev": "e1387660fd9ef1f531d5e2df710aa8937c1dbf5ed07c0edc161ead749e9aa6b7",
+      "hash": "6075efd7885a044a35b56fc3b7610a865123f98f1deb7b671a1cc30b6c6900c0"
+    }
+  ]
+}
