@@ -84,4 +84,9 @@ export default {
   motherhoodNote: 'IMA والدین، استاد یا ماہر کی جگہ نہیں لیتی۔ بحران یا خطرے میں — پہلے ہنگامی خدمات اور کوئی قابل اعتماد شخص۔',
   customizeTitle:'اسے اپنا بنائیں',customizeName:'آپ کے لیے اس کا نام',customizeNamePlaceholder:'IMA',customizeLook:'اس کی شکل',lookCanonical:'اصل',lookDawn:'صبح',lookOcean:'سمندر',lookForest:'جنگل',customizeReset:'دوبارہ ترتیب دیں',customizeNote:'اس کے لیے آپ کا نام اور شکل، اس آلے پر محفوظ۔ اس کی شناخت IMA ہی رہتی ہے۔',
   affiliateTitle:"شراکت دار لنکس", affiliateDisclosure:"انکشاف: اگر آپ یہاں شراکت دار لنک سے خریدیں تو آپ کی اضافی لاگت کے بغیر IMA کمیشن کما سکتی ہے۔ سفارشات ایماندارانہ رہتی ہیں اور کبھی فروخت نہیں ہوتیں۔", affiliateInactive:"ابھی کوئی فعال شراکت دار لنک نہیں — لنکس معاہدے اور ادائیگی کے راستے کی تصدیق کے بعد ہی کھلتے ہیں۔",
+  installIma: "IMA انسٹال کریں",
+  installHint: "اپنے آلے پر IMA انسٹال کریں",
+  inviteFamily: "خاندان کو دعوت دیں",
+  inviteText: "IMA سے ملیں — وہ آپ کی زبان میں آپ کے ساتھ ہے۔",
+  inviteDone: "دعوت تیار ہے",
 };

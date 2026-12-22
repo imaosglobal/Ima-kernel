@@ -129,6 +129,16 @@ export function translator(language) {
 export const FX_AS_OF = '2026-12-17';
 export const FX_SOURCE = 'ECB reference rates (USD cross via EUR); EGP/AED/SAR/RUB 2026-12-18';
 export const FX_MAX_AGE_DAYS = 14;
+// Past FX_MAX_AGE_DAYS the rate is flagged stale but a converted estimate
+// is STILL shown with its date (priceNote) — silently dropping a Hebrew
+// user back to USD was the 2026-12-22 failure mode. Only past this hard
+// limit is conversion refused, and formatPrice says so via fxStale.
+export const FX_HARD_MAX_AGE_DAYS = 180;
+export const CHECKOUT_CURRENCY = 'USD'; // Fourthwall base; see header note
+// Literal glyphs, used when Intl narrowSymbol omits them (some Android
+// WebViews render ILS as a code): the ₪ must be in the bundle and on
+// screen for he-IL, not only produced by the runtime formatter.
+export const CURRENCY_GLYPHS = { ILS: '₪', USD: '$', EUR: '€', GBP: '£', JPY: '¥', INR: '₹', RUB: '₽', TRY: '₺', KRW: '₩' };
 export const FX_RATES_USD = {
   USD: 1, ILS: 3.3641, EUR: 0.9336, GBP: 0.7828, EGP: 54.157, AED: 3.6725,
   SAR: 3.75, RUB: 83.2852, BRL: 5.7207, CNY: 6.7051, INR: 92.3014,
@@ -186,9 +196,11 @@ export function roundForCurrency(value, currency) {
   }
   return Math.round(value * 100) / 100;
 }
+export function fxAgeDays(now = new Date()) {
+  return (now - new Date(`${FX_AS_OF}T00:00:00Z`)) / 86400000;
+}
 export function fxIsFresh(now = new Date()) {
-  const ageDays = (now - new Date(`${FX_AS_OF}T00:00:00Z`)) / 86400000;
-  return ageDays <= FX_MAX_AGE_DAYS;
+  return fxAgeDays(now) <= FX_MAX_AGE_DAYS;
 }
 
 const formatterCache = new Map();
@@ -204,19 +216,27 @@ function currencyFormatter(locale, currency) {
   return formatterCache.get(key);
 }
 
-// Returns { text, converted, currency } — text like "≈ ₪94 ($28)" for
-// converted display, "$28" when USD or FX table is stale. The USD base is
-// always shown alongside a conversion so the charge currency is unambiguous.
+// Returns { text, converted, currency, fxAsOf, fxStale,
+// checkoutCurrency } — text like "≈ ₪94 ($28)" for converted display.
+// The USD base always rides alongside a conversion and checkoutCurrency
+// names the charge currency, so the estimate can never pose as the
+// charge. A stale-but-usable rate keeps the local estimate and flags
+// fxStale (the dated priceNote carries the honesty); only a rate older
+// than FX_HARD_MAX_AGE_DAYS falls back to USD, still flagged.
 export function formatPrice(priceUsd, { language = 'en', locale = null, currency = 'USD', now = new Date() } = {}) {
   const fmtLocale = locale || language;
   const usd = currencyFormatter('en-US', 'USD').format(priceUsd);
   const rate = FX_RATES_USD[currency];
-  if (!rate || currency === 'USD' || !fxIsFresh(now)) {
-    return { text: usd, converted: false, currency: 'USD' };
+  const fxStale = !fxIsFresh(now);
+  const meta = { fxAsOf: FX_AS_OF, fxStale, checkoutCurrency: CHECKOUT_CURRENCY };
+  if (!rate || currency === 'USD' || fxAgeDays(now) > FX_HARD_MAX_AGE_DAYS) {
+    return { text: usd, converted: false, currency: 'USD', ...meta };
   }
   const value = roundForCurrency(priceUsd * rate, currency);
-  const local = currencyFormatter(fmtLocale, currency).format(value);
-  return { text: `≈ ${local} (${usd})`, converted: true, currency };
+  let local = currencyFormatter(fmtLocale, currency).format(value);
+  const glyph = CURRENCY_GLYPHS[currency];
+  if (glyph && !local.includes(glyph)) local = `${glyph}${local.replace(currency, '').trim()}`;
+  return { text: `≈ ${local} (${usd})`, converted: true, currency, ...meta };
 }
 
 export function countryName(region, language) {

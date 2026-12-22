@@ -84,4 +84,9 @@ export default {
   motherhoodNote: 'IMA vervangt geen ouder, leraar of professional. Bij crisis of gevaar — eerst de hulpdiensten en een vertrouwd persoon.',
   customizeTitle: 'Maak haar van jou', customizeName: 'Haar naam voor jou', customizeNamePlaceholder: 'IMA', customizeLook: 'Haar uiterlijk', lookCanonical: 'Canoniek', lookDawn: 'Dageraad', lookOcean: 'Oceaan', lookForest: 'Bos', customizeReset: 'Resetten', customizeNote: 'Jouw naam en uiterlijk voor haar, opgeslagen op dit apparaat. Haar identiteit blijft IMA.',
   affiliateTitle:"Partnerlinks", affiliateDisclosure:"Openbaarmaking: als je hier via een partnerlink koopt, kan IMA commissie verdienen zonder extra kosten voor jou. Aanbevelingen blijven eerlijk en worden nooit verkocht.", affiliateInactive:"Nog geen actieve partnerlink — links openen pas na verificatie van overeenkomst en uitbetaling.",
+  installIma: "IMA installeren",
+  installHint: "Installeer IMA op je apparaat",
+  inviteFamily: "Familie uitnodigen",
+  inviteText: "Kom kennismaken met IMA — ze is er voor je, in jouw taal.",
+  inviteDone: "Uitnodiging klaar",
 };

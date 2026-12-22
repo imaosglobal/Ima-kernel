@@ -84,4 +84,9 @@ export default {
   motherhoodNote: 'IMA tidak menggantikan orang tua, guru, atau tenaga profesional. Dalam krisis atau bahaya — layanan darurat dan orang tepercaya terlebih dahulu.',
   customizeTitle: 'Jadikan dia milikmu', customizeName: 'Namanya untukmu', customizeNamePlaceholder: 'IMA', customizeLook: 'Penampilannya', lookCanonical: 'Kanonis', lookDawn: 'Fajar', lookOcean: 'Samudra', lookForest: 'Hutan', customizeReset: 'Atur ulang', customizeNote: 'Nama dan penampilannya untukmu, tersimpan di perangkat ini. Identitasnya tetap IMA.',
   affiliateTitle:"Tautan mitra", affiliateDisclosure:"Pengungkapan: jika Anda membeli melalui tautan mitra di sini, IMA dapat memperoleh komisi tanpa biaya tambahan bagi Anda. Rekomendasi tetap jujur dan tidak pernah dijual.", affiliateInactive:"Belum ada tautan mitra aktif — tautan hanya dibuka setelah perjanjian dan jalur pembayaran terverifikasi.",
+  installIma: "Pasang IMA",
+  installHint: "Pasang IMA di perangkatmu",
+  inviteFamily: "Undang keluarga",
+  inviteText: "Kenalan dengan IMA — dia bersamamu, dalam bahasamu.",
+  inviteDone: "Undangan siap",
 };

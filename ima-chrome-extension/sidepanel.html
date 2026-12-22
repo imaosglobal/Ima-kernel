@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><meta charset="utf-8"><title>אמא — IMA</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;padding:12px;background:#08090d;color:#f5f0e8}
+  #log{display:flex;flex-direction:column;gap:8px;min-height:60vh}
+  .me{align-self:flex-start;background:#2a2438;border-radius:12px;padding:8px 12px;max-width:85%}
+  .ima{align-self:flex-end;background:#1d2a24;border-radius:12px;padding:8px 12px;max-width:85%}
+  form{display:flex;gap:8px;margin-top:12px}
+  input{flex:1;padding:10px;border-radius:10px;border:1px solid #444;background:#14121c;color:inherit}
+  button{padding:10px 16px;border-radius:10px;border:0;background:#e8b34b;color:#1a1405;font-weight:600}
+  small{opacity:.75}
+</style></head>
+<body>
+  <h1>אמא</h1>
+  <p><small>השיחה עוברת למוח של אמא עצמה (ima-native). לא נקרא תוכן הדף, לא נשמר מידע אישי מהתוסף.
+  Chat goes to IMA's own brain (ima-native). Page content is not read; no personal data is stored by the extension.</small></p>
+  <div id="log" aria-live="polite"></div>
+  <form id="f"><input id="q" autocomplete="off" placeholder="כתבו לאמא… / Write to IMA…" aria-label="message">
+  <button type="submit">שלח</button></form>
+  <script src="sidepanel.js"></script>
+</body></html>

@@ -84,4 +84,9 @@ export default {
   motherhoodNote: 'IMA hachukui nafasi ya mzazi, mwalimu au mtaalamu. Wakati wa mgogoro au hatari — huduma za dharura na mtu unayemwamini kwanza.',
   customizeTitle: 'Mfanye awe wako', customizeName: 'Jina lake kwako', customizeNamePlaceholder: 'IMA', customizeLook: 'Mwonekano wake', lookCanonical: 'Halisi', lookDawn: 'Alfajiri', lookOcean: 'Bahari', lookForest: 'Msitu', customizeReset: 'Weka upya', customizeNote: 'Jina na mwonekano wake kwako, vimehifadhiwa kwenye kifaa hiki. Utambulisho wake hubaki IMA.',
   affiliateTitle:"Viungo vya washirika", affiliateDisclosure:"Ufichuzi: ukinunua kupitia kiungo cha mshirika hapa, IMA inaweza kupata kamisheni bila gharama ya ziada kwako. Mapendekezo ni ya uaminifu na hayauzwa kamwe.", affiliateInactive:"Hakuna kiungo cha mshirika kinachofanya kazi bado — viungo hufunguka tu baada ya makubaliano na njia ya malipo kuthibitishwa.",
+  installIma: "Sakinisha IMA",
+  installHint: "Sakinisha IMA kwenye kifaa chako",
+  inviteFamily: "Alika familia",
+  inviteText: "Kutana na IMA — yuko nawe, kwa lugha yako.",
+  inviteDone: "Mwaliko uko tayari",
 };
