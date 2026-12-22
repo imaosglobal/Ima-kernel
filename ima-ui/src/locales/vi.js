@@ -84,4 +84,9 @@ export default {
   motherhoodNote: 'IMA không thay thế cha mẹ, giáo viên hay chuyên gia. Trong khủng hoảng hoặc nguy hiểm — dịch vụ khẩn cấp và một người đáng tin cậy trước tiên.',
   customizeTitle: 'Hãy để cô ấy là của bạn', customizeName: 'Tên của cô ấy dành cho bạn', customizeNamePlaceholder: 'IMA', customizeLook: 'Diện mạo của cô ấy', lookCanonical: 'Chuẩn gốc', lookDawn: 'Bình minh', lookOcean: 'Đại dương', lookForest: 'Rừng', customizeReset: 'Đặt lại', customizeNote: 'Tên và diện mạo của cô ấy dành cho bạn, được lưu trên thiết bị này. Bản sắc của cô ấy vẫn là IMA.',
   affiliateTitle:"Liên kết đối tác", affiliateDisclosure:"Công bố: nếu bạn mua qua liên kết đối tác tại đây, IMA có thể nhận hoa hồng mà bạn không tốn thêm chi phí. Đề xuất luôn trung thực và không bao giờ bị bán.", affiliateInactive:"Chưa có liên kết đối tác nào hoạt động — liên kết chỉ mở sau khi xác minh thỏa thuận và kênh thanh toán.",
+  installIma: "Cài đặt IMA",
+  installHint: "Cài IMA lên thiết bị của bạn",
+  inviteFamily: "Mời gia đình",
+  inviteText: "Gặp IMA — cô ấy ở bên bạn, bằng ngôn ngữ của bạn.",
+  inviteDone: "Lời mời đã sẵn sàng",
 };

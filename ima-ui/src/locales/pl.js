@@ -84,4 +84,9 @@ export default {
   motherhoodNote: 'IMA nie zastępuje rodzica, nauczyciela ani specjalisty. W kryzysie lub niebezpieczeństwie — najpierw służby ratunkowe i zaufana osoba.',
   customizeTitle: 'Spraw, by była Twoja', customizeName: 'Jej imię dla Ciebie', customizeNamePlaceholder: 'IMA', customizeLook: 'Jej wygląd', lookCanonical: 'Kanoniczny', lookDawn: 'Świt', lookOcean: 'Ocean', lookForest: 'Las', customizeReset: 'Resetuj', customizeNote: 'Twoje imię i wygląd dla niej, zapisane na tym urządzeniu. Jej tożsamość pozostaje IMA.',
   affiliateTitle:"Linki partnerskie", affiliateDisclosure:"Ujawnienie: jeśli kupisz tutaj przez link partnerski, IMA może zarobić prowizję bez dodatkowych kosztów dla Ciebie. Rekomendacje są uczciwe i nigdy nie są sprzedawane.", affiliateInactive:"Nie ma jeszcze aktywnych linków partnerskich — otwierają się dopiero po weryfikacji umowy i wypłaty.",
+  installIma: "Zainstaluj IMA",
+  installHint: "Zainstaluj IMA na swoim urządzeniu",
+  inviteFamily: "Zaproś rodzinę",
+  inviteText: "Poznaj IMA — jest przy tobie, w twoim języku.",
+  inviteDone: "Zaproszenie gotowe",
 };

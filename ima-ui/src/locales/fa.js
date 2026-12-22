@@ -84,4 +84,9 @@ export default {
   motherhoodNote: 'IMA جایگزین والد، آموزگار یا متخصص نیست. در بحران یا خطر — نخست خدمات اضطراری و فردی مورد اعتماد.',
   customizeTitle:'او را از آن خود کنید',customizeName:'نام او برای شما',customizeNamePlaceholder:'IMA',customizeLook:'ظاهر او',lookCanonical:'اصلی',lookDawn:'سپیده‌دم',lookOcean:'اقیانوس',lookForest:'جنگل',customizeReset:'بازنشانی',customizeNote:'نام و ظاهری که برای او برگزیده‌اید، روی این دستگاه ذخیره می‌شود. هویت او IMA می‌ماند.',
   affiliateTitle:"پیوندهای همکار", affiliateDisclosure:"افشا: اگر از پیوند همکار اینجا خرید کنید، IMA ممکن است بدون هزینهٔ اضافی برای شما کمیسیون بگیرد. پیشنهادها صادقانه‌اند و هرگز فروخته نمی‌شوند.", affiliateInactive:"هنوز پیوند همکار فعالی نیست — پیوندها فقط پس از تأیید توافق و مسیر پرداخت باز می‌شوند.",
+  installIma: "نصب IMA",
+  installHint: "IMA را روی دستگاهتان نصب کنید",
+  inviteFamily: "دعوت از خانواده",
+  inviteText: "با IMA آشنا شوید — کنار شماست، به زبان شما.",
+  inviteDone: "دعوت آماده است",
 };

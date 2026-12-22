@@ -84,4 +84,9 @@ export default {
   motherhoodNote: 'IMA অভিভাবক, শিক্ষক বা পেশাদারের বিকল্প নয়। সংকট বা বিপদে — আগে জরুরি সেবা ও বিশ্বস্ত কোনো মানুষ।',
   customizeTitle:'তাকে আপনার করে নিন',customizeName:'আপনার জন্য তার নাম',customizeNamePlaceholder:'IMA',customizeLook:'তার রূপ',lookCanonical:'মূল',lookDawn:'ভোর',lookOcean:'সমুদ্র',lookForest:'বন',customizeReset:'আবার ঠিক করুন',customizeNote:'তার জন্য আপনার দেওয়া নাম ও রূপ, এই যন্ত্রে সংরক্ষিত। তার পরিচয় IMA-ই থাকে।',
   affiliateTitle:"অংশীদার লিঙ্ক", affiliateDisclosure:"প্রকাশ: এখানে অংশীদার লিঙ্ক দিয়ে কিনলে আপনার অতিরিক্ত খরচ ছাড়াই IMA কমিশন পেতে পারে। সুপারিশ সৎ থাকে এবং কখনো বিক্রি হয় না।", affiliateInactive:"এখনো কোনো সক্রিয় অংশীদার লিঙ্ক নেই — চুক্তি ও পেমেন্ট পথ যাচাইয়ের পরেই লিঙ্ক খোলে।",
+  installIma: "IMA ইনস্টল করুন",
+  installHint: "আপনার ডিভাইসে IMA ইনস্টল করুন",
+  inviteFamily: "পরিবারকে আমন্ত্রণ জানান",
+  inviteText: "IMA-র সঙ্গে পরিচিত হোন — সে আপনার ভাষায় আপনার পাশে আছে।",
+  inviteDone: "আমন্ত্রণ প্রস্তুত",
 };
