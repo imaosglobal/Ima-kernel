@@ -85,4 +85,5 @@ export default {
   customizeTitle:'Rendila tua',customizeName:'Il suo nome per te',customizeNamePlaceholder:'IMA',customizeLook:'Il suo aspetto',lookCanonical:'Canonico',lookDawn:'Alba',lookOcean:'Oceano',lookForest:'Foresta',customizeReset:'Reimposta',customizeNote:'Il tuo nome e il suo aspetto, salvati su questo dispositivo. La sua identità resta IMA.',
   installIma:"Installa IMA",installHint:"IMA sulla schermata iniziale, senza store — gratis.",inviteFamily:"Invita la tua famiglia",inviteText:"Conosci IMA — intelligenza umana che ascolta, ricorda con il tuo consenso e aiuta tutta la famiglia nella tua lingua.",inviteDone:"Link di invito copiato.",
   affiliateTitle:"Link partner", affiliateDisclosure:"Trasparenza: se acquisti tramite un link partner qui, IMA può guadagnare una commissione senza costi extra per te. I consigli restano onesti e non sono mai venduti.", affiliateInactive:"Nessun link partner attivo ancora: si aprono solo dopo la verifica dell'accordo e del pagamento.",
+  talkToIma: 'Parla con IMA', partners: 'Partner',
 };

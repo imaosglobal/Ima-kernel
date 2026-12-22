@@ -85,4 +85,5 @@ export default {
   customizeTitle:'당신만의 그녀 만들기',customizeName:'당신에게 그녀의 이름',customizeNamePlaceholder:'IMA',customizeLook:'그녀의 모습',lookCanonical:'기본',lookDawn:'새벽',lookOcean:'바다',lookForest:'숲',customizeReset:'초기화',customizeNote:'당신이 정한 이름과 모습은 이 기기에 저장됩니다. 그녀의 정체성은 IMA 그대로입니다.',
   installIma:"IMA 설치",installHint:"앱 스토어 없이 홈 화면에 — 무료.",inviteFamily:"가족 초대하기",inviteText:"IMA를 만나세요. 경청하고, 동의하에 기억하며, 당신의 언어로 온 가족을 돕는 인간 중심 지능입니다.",inviteDone:"초대 링크가 복사되었습니다.",
   affiliateTitle:"파트너 링크", affiliateDisclosure:"공개: 여기서 파트너 링크로 구매하면 추가 비용 없이 IMA가 수수료를 받을 수 있습니다. 추천은 정직하며 절대 판매되지 않습니다.", affiliateInactive:"아직 활성 파트너 링크가 없습니다. 계약과 지급 경로가 확인된 후에만 열립니다.",
+  talkToIma: 'IMA와 대화하기', partners: '파트너',
 };

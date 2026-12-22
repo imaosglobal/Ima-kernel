@@ -89,4 +89,5 @@ export default {
   inviteFamily: "Undang keluarga",
   inviteText: "Kenalan dengan IMA — dia bersamamu, dalam bahasamu.",
   inviteDone: "Undangan siap",
+  talkToIma: 'Bicara dengan IMA', partners: 'Mitra',
 };

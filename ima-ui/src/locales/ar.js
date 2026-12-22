@@ -85,4 +85,5 @@ export default {
   customizeTitle:'اجعلها لك',customizeName:'اسمها عندك',customizeNamePlaceholder:'IMA',customizeLook:'مظهرها',lookCanonical:'الأصلي',lookDawn:'الفجر',lookOcean:'المحيط',lookForest:'الغابة',customizeReset:'إعادة تعيين',customizeNote:'اسمك ومظهرك لها، محفوظان على هذا الجهاز. هويتها تبقى IMA.',
   installIma:"ثبّت أمي",installHint:"أمي على شاشتك الرئيسية، بدون متجر تطبيقات — مجانًا.",inviteFamily:"ادعُ عائلتك",inviteText:"تعرّف على أمي — ذكاء إنساني يستمع ويتذكر بموافقتك ويساعد العائلة كلها بلغتك.",inviteDone:"تم نسخ رابط الدعوة.",
   affiliateTitle:"روابط الشركاء", affiliateDisclosure:"إفصاح: إذا اشتريت عبر رابط شريك هنا، فقد تكسب IMA عمولة دون تكلفة إضافية عليك. التوصيات صادقة ولا تُباع أبدًا.", affiliateInactive:"لا يوجد رابط شريك نشط بعد — تُفتح الروابط فقط بعد التحقق من الاتفاق ومسار الدفع.",
+  talkToIma: 'تحدث مع أمي', partners: 'للشركاء',
 };

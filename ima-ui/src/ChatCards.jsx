@@ -1,5 +1,6 @@
 import React from 'react';
 import { IMA_CHARACTER } from './imaCharacter';
+import { ImaAvatar } from './ImaAvatar';
 import { IMA_PRODUCTS } from './services/storeAdapter';
 import { computerStrings } from './computerHome';
 import { chatComputerStrings } from './chatComputer';
@@ -80,7 +81,7 @@ export function ChatCard({ card, lang, campaignHref, onComplete, onConfirmDelete
 export function PresenceBar({ lang, imaName, onSpeak }) {
   const t = translator(lang);
   return <div className="presence-bar" data-character-id="ima-canonical">
-    <img className="chat-avatar ima-canonical-character" src={IMA_IMG} alt={t('characterAlt')} />
+    <ImaAvatar lang={lang} state="idle" size="bar" customName={imaName} />
     <b>{imaName}</b>
     <button type="button" className="ghost-button" onClick={onSpeak}>◉ {t('speak')}</button>
   </div>;

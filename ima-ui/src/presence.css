@@ -42,3 +42,91 @@
 .presence-bar .chat-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .presence-bar button{min-height:44px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.chat-card-list,.chat-card-products,.presence-bar{animation:none!important;transition:none!important}}
+
+/* Mobile overflow fix (Ori + Muse live together, 2026-12-22 15:25 IST):
+   after Google sign-in on Hebrew RTL phone the left side was cut —
+   headline, bubble, action buttons, language selector; send off-screen;
+   dock icons doubled. Root causes: composer/header flex children kept
+   intrinsic min-content width (long locale names in <select>), presence
+   grid column sized by min-content, and world.css .tab::before icons
+   rendered on top of the JSX icon span. Fix is containment, not hiding:
+   every flex/grid child may shrink, controls keep 44px targets. */
+.ima-public.presence-first,.ima-public.presence-first .presence-main,
+.ima-public.presence-first .presence,.ima-public.presence-first .presence-chat,
+.ima-public.presence-first .presence-chat-card,.ima-public.presence-first .messages,
+.ima-public.presence-first .composer,.ima-public.presence-first .site-header,
+.ima-public.presence-first .header-right{min-width:0;max-width:100%}
+.ima-public.presence-first .presence-dock .tab::before{content:none}
+.ima-public.presence-first .composer textarea{min-width:0;flex:1 1 auto}
+.ima-public.presence-first .composer select{min-width:0;max-width:96px;flex:0 1 auto;text-overflow:ellipsis}
+.ima-public.presence-first .composer button{flex:0 0 auto}
+.ima-public.presence-first .message-row{max-width:100%;min-width:0}
+.ima-public.presence-first .message{min-width:0;overflow-wrap:anywhere}
+.ima-public.presence-first .chat-avatar{flex:0 0 auto}
+.ima-public.presence-first .offer-chips button{max-width:100%;white-space:normal;text-align:center}
+.ima-public.presence-first .presence-greeting,.ima-public.presence-first .presence-sub{overflow-wrap:break-word;letter-spacing:0}
+@media (max-width:760px){
+  .ima-public.presence-first .site-header{grid-template-columns:auto minmax(0,1fr);gap:8px;padding:6px 10px}
+  .ima-public.presence-first .header-right{justify-content:flex-end;gap:6px}
+  .ima-public.presence-first .header-right select{max-width:104px;min-width:0;padding:8px 6px}
+  .ima-public.presence-first .account-user{min-width:0}
+  .ima-public.presence-first .presence{grid-template-columns:minmax(0,1fr);padding:8px 12px;gap:4px}
+  .ima-public.presence-first .presence .holo-figure{width:96px;height:96px}
+  .ima-public.presence-first .presence .ring-a{width:min(190px,72vw)}
+  .ima-public.presence-first .presence .ring-b{width:min(225px,84vw)}
+  .ima-public.presence-first .entry::before{width:min(400px,92vw)}
+  .ima-public.presence-first .presence-greeting{font-size:clamp(22px,6.4vw,27px)}
+  .ima-public.presence-first .presence-chat-card .messages{max-height:30dvh;padding:12px}
+  .ima-public.presence-first .composer{gap:6px;padding:8px}
+  .ima-public.presence-first .composer select{max-width:76px;padding:8px 4px}
+  .ima-public.presence-first .composer button{padding:0 14px;min-width:44px}
+  .ima-public.presence-first .presence-dock{width:calc(100% - 16px);max-width:460px}
+  .ima-public.presence-first .presence-dock .tab{min-width:0;flex:1 1 0;padding:7px 4px}
+  .ima-public.presence-first .presence-footer{padding:12px 10px 96px}
+  .ima-public.presence-first .presence-feedback textarea{width:100%;max-width:100%}
+}
+
+/* Live defects Ori caught 2026-12-22 15:27: yellow links on white,
+   mixed language, logo instead of character, mobile adaptation. */
+/* Contrast: footer/nav/campaign links were --world-accent #ffd9a0 on a
+   light footer (world.css) — unreadable. Dark violet on paper = AA+. */
+.presence-first footer,.presence-first .presence-footer{color:#3d2c52;opacity:1;background:rgba(255,255,255,.92)}
+.presence-first footer a,.presence-first .presence-footer a,.presence-first .campaign-entry a{color:#4b2e83;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.presence-first footer a:hover,.presence-first .presence-footer a:hover{color:#2e1a52}
+.presence-first a:focus-visible,.presence-first button:focus-visible,.presence-first summary:focus-visible,.presence-first select:focus-visible{outline:3px solid #4b2e83;outline-offset:3px}
+.presence-first .presence-dock .tab{color:#3d2c52;background:rgba(255,255,255,.94)}
+.presence-first .presence-dock .tab.active{color:#2e1a52}
+/* Interactive character, not logo (Ori 2026-12-22). */
+.ima-avatar{position:relative;border:0;background:transparent;padding:0;cursor:pointer;border-radius:50%;display:inline-grid;place-items:center;flex:0 0 auto;transform:perspective(700px) rotateX(var(--ima-tilt-x,0deg)) rotateY(var(--ima-tilt-y,0deg));transition:transform .25s ease}
+.ima-avatar-face{border-radius:50%;object-fit:cover;display:block;box-shadow:0 18px 45px rgba(67,45,101,.35)}
+.ima-avatar-hero .ima-avatar-face{width:min(320px,72vw);height:min(320px,72vw)}
+.ima-avatar-brand .ima-avatar-face{width:44px;height:44px}
+.ima-avatar-bar .ima-avatar-face{width:52px;height:52px}
+.ima-avatar-chat .ima-avatar-face{width:36px;height:36px}
+.ima-avatar-depth{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 55%);pointer-events:none}
+.ima-avatar-ring{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(112,80,199,.45);pointer-events:none}
+.ima-avatar.state-listening .ima-avatar-ring{border-color:#2e7d5b;animation:ima-avatar-pulse 1.6s ease-in-out infinite}
+.ima-avatar.state-thinking .ima-avatar-ring{border-color:#4b2e83;animation:ima-avatar-pulse 1.1s ease-in-out infinite}
+.ima-avatar.state-speaking .ima-avatar-face{animation:ima-avatar-breathe 1.8s ease-in-out infinite}
+.ima-avatar.state-idle .ima-avatar-face{animation:ima-avatar-breathe 4.5s ease-in-out infinite}
+.ima-avatar-bubble{position:absolute;bottom:-10px;inset-inline-start:50%;transform:translateX(50%);background:#2e1a52;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap;pointer-events:none}
+[dir="ltr"] .ima-avatar-bubble{transform:translateX(-50%)}
+.ima-avatar-chat .ima-avatar-bubble,.ima-avatar-brand .ima-avatar-bubble{display:none}
+.ima-avatar-activity{position:absolute;top:-4px;inset-inline-end:-4px;background:#4b2e83;color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px}
+@keyframes ima-avatar-pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+@keyframes ima-avatar-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* Mobile: every place fits 360/390/430, nothing cut, send visible. */
+.presence-first,.presence-first *{max-width:100%}
+.presence-first img,.presence-first iframe{max-width:100%}
+.presence-first .presence-footer{gap:10px 16px;padding:14px 12px 84px}
+.presence-first .presence-footer a,.presence-first .presence-footer summary{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:640px){
+  .presence-first .entry .ima-avatar-hero .ima-avatar-face{width:168px;height:168px}
+  .presence-first .presence .ima-avatar-hero .ima-avatar-face{width:104px;height:104px}
+  .presence-first .site-header{gap:8px;padding-inline:10px}
+  .presence-first .brand{gap:8px;min-width:0}
+  .presence-first .header-right select{max-width:96px}
+  .presence-first .chat-card,.presence-first .store-grid,.presence-first .community-grid{margin-inline:0}
+  .presence-first .composer{position:sticky;bottom:64px;background:rgba(255,255,255,.96)}
+}
+@media (prefers-reduced-motion:reduce){.ima-avatar,.ima-avatar-face,.ima-avatar-ring{animation:none!important;transition:none!important;transform:none!important}}

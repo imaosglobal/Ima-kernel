@@ -89,4 +89,5 @@ export default {
   inviteFamily: "পরিবারকে আমন্ত্রণ জানান",
   inviteText: "IMA-র সঙ্গে পরিচিত হোন — সে আপনার ভাষায় আপনার পাশে আছে।",
   inviteDone: "আমন্ত্রণ প্রস্তুত",
+  talkToIma: 'IMA-র সঙ্গে কথা বলুন', partners: 'অংশীদার',
 };
