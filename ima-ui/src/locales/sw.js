@@ -89,4 +89,5 @@ export default {
   inviteFamily: "Alika familia",
   inviteText: "Kutana na IMA — yuko nawe, kwa lugha yako.",
   inviteDone: "Mwaliko uko tayari",
+  talkToIma: 'Ongea na IMA', partners: 'Washirika',
 };

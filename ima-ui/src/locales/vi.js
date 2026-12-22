@@ -89,4 +89,5 @@ export default {
   inviteFamily: "Mời gia đình",
   inviteText: "Gặp IMA — cô ấy ở bên bạn, bằng ngôn ngữ của bạn.",
   inviteDone: "Lời mời đã sẵn sàng",
+  talkToIma: 'Trò chuyện với IMA', partners: 'Đối tác',
 };

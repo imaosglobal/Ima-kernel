@@ -89,4 +89,5 @@ export default {
   inviteFamily: "เชิญครอบครัว",
   inviteText: "มาพบ IMA — เธออยู่ข้างคุณ ในภาษาของคุณ",
   inviteDone: "คำเชิญพร้อมแล้ว",
+  talkToIma: 'คุยกับ IMA', partners: 'พันธมิตร',
 };

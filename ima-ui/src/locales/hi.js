@@ -85,4 +85,5 @@ export default {
   customizeTitle:'उसे अपनी बनाएं',customizeName:'आपके लिए उसका नाम',customizeNamePlaceholder:'IMA',customizeLook:'उसका रूप',lookCanonical:'मूल',lookDawn:'भोर',lookOcean:'महासागर',lookForest:'जंगल',customizeReset:'रीसेट',customizeNote:'आपका दिया नाम और रूप, इस डिवाइस पर सहेजा गया। उसकी पहचान IMA ही रहती है।',
   installIma:"IMA इंस्टॉल करें",installHint:"IMA आपकी होम स्क्रीन पर, बिना ऐप स्टोर — मुफ़्त।",inviteFamily:"परिवार को आमंत्रित करें",inviteText:"IMA से मिलिए — मानव-केंद्रित बुद्धि जो सुनती है, आपकी सहमति से याद रखती है और आपकी भाषा में पूरे परिवार की मदद करती है।",inviteDone:"आमंत्रण लिंक कॉपी हो गया।",
   affiliateTitle:"साझेदार लिंक", affiliateDisclosure:"प्रकटीकरण: यदि आप यहाँ साझेदार लिंक से खरीदते हैं, तो बिना अतिरिक्त लागत के IMA कमीशन कमा सकती है। सिफ़ारिशें ईमानदार रहती हैं और कभी बेची नहीं जातीं।", affiliateInactive:"अभी कोई सक्रिय साझेदार लिंक नहीं है — लिंक समझौते और भुगतान मार्ग के सत्यापन के बाद ही खुलते हैं।",
+  talkToIma: 'IMA से बात करें', partners: 'साझेदार',
 };

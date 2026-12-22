@@ -89,4 +89,5 @@ export default {
   inviteFamily: "Familie uitnodigen",
   inviteText: "Kom kennismaken met IMA — ze is er voor je, in jouw taal.",
   inviteDone: "Uitnodiging klaar",
+  talkToIma: 'Praat met IMA', partners: 'Partners',
 };

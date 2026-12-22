@@ -89,4 +89,5 @@ export default {
   inviteFamily: "دعوت از خانواده",
   inviteText: "با IMA آشنا شوید — کنار شماست، به زبان شما.",
   inviteDone: "دعوت آماده است",
+  talkToIma: 'با IMA صحبت کنید', partners: 'شرکا',
 };

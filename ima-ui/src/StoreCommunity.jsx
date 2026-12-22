@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { IMA_PRODUCTS, STORE_PROVIDER, createOrderIntent, joinCommunity } from './services/storeAdapter';
 import { trackImaEvent } from './services/analytics';
 import { IMA_CHARACTER } from './imaCharacter';
+import { ImaAvatar } from './ImaAvatar';
 import { routableBrokerageLinks } from './services/brokerageLinks';
 import {
   CURRENCY_CHOICES, CURRENCY_STORAGE_KEY, FX_AS_OF,
@@ -58,7 +59,7 @@ export function StoreTab({ lang, user, onAsk }) {
     } catch { setState('failed'); }
   }
   return <section className="tab-panel store-panel" role="tabpanel" aria-label={t('storeTitle')}>
-    <div className="message-row ima"><img className="chat-avatar ima-canonical-character" src={IMA_IMG} alt="" /><div className="message ima">{t('storeSub')}{onAsk && <div className="chat-card-actions"><button type="button" onClick={() => onAsk(lang === 'he' ? 'החנות' : 'shop')}>{t('storeTitle')}</button></div>}</div></div>
+    <div className="message-row ima"><ImaAvatar lang={lang} state="idle" size="chat" /><div className="message ima">{t('storeSub')}{onAsk && <div className="chat-card-actions"><button type="button" onClick={() => onAsk(lang === 'he' ? 'החנות' : 'shop')}>{t('storeTitle')}</button></div>}</div></div>
     <label className="currency-picker">{t('currency')}
       <select value={currencyChoice} onChange={e => chooseCurrency(e.target.value)} aria-label={t('currency')}>
         <option value="auto">{t('currencyAuto')} ({currency})</option>
@@ -113,7 +114,7 @@ export function CommunityTab({ lang, user, onShare, onAsk }) {
     catch { setState('failed'); }
   }
   return <section className="tab-panel community-panel" role="tabpanel" aria-label={t('communityTitle')}>
-    <div className="message-row ima"><img className="chat-avatar ima-canonical-character" src={IMA_IMG} alt="" /><div className="message ima">{t('communitySub')}{onAsk && <div className="chat-card-actions"><button type="button" onClick={() => onAsk(lang === 'he' ? 'הקהילה' : 'community')}>{t('communityTitle')}</button></div>}</div></div>
+    <div className="message-row ima"><ImaAvatar lang={lang} state="idle" size="chat" /><div className="message ima">{t('communitySub')}{onAsk && <div className="chat-card-actions"><button type="button" onClick={() => onAsk(lang === 'he' ? 'הקהילה' : 'community')}>{t('communityTitle')}</button></div>}</div></div>
     <p className="community-rules">{t('rules')}</p>
     <div className="community-links">
       <a className="primary link-button" href={YOUTUBE_URL} target="_blank" rel="noreferrer">{t('youtube')} ↗</a>

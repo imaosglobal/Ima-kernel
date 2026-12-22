@@ -85,4 +85,5 @@ export default {
   customizeTitle:'Mach sie zu deiner',customizeName:'Ihr Name für dich',customizeNamePlaceholder:'IMA',customizeLook:'Ihr Aussehen',lookCanonical:'Kanonisch',lookDawn:'Morgenrot',lookOcean:'Ozean',lookForest:'Wald',customizeReset:'Zurücksetzen',customizeNote:'Dein Name und ihr Aussehen, auf diesem Gerät gespeichert. Ihre Identität bleibt IMA.',
   installIma:"IMA installieren",installHint:"IMA auf Ihrem Startbildschirm, ohne App-Store — kostenlos.",inviteFamily:"Familie einladen",inviteText:"Lernen Sie IMA kennen — menschliche Intelligenz, die zuhört, sich mit Ihrer Zustimmung erinnert und der ganzen Familie in Ihrer Sprache hilft.",inviteDone:"Einladungslink kopiert.",
   affiliateTitle:"Partnerlinks", affiliateDisclosure:"Offenlegung: Wenn du über einen Partnerlink hier kaufst, kann IMA eine Provision erhalten, ohne Mehrkosten für dich. Empfehlungen bleiben ehrlich und werden nie verkauft.", affiliateInactive:"Noch kein aktiver Partnerlink — Links öffnen erst nach geprüfter Vereinbarung und Auszahlungsweg.",
+  talkToIma: 'Mit IMA sprechen', partners: 'Partner',
 };
