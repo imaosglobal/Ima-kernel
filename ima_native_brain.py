@@ -76,6 +76,12 @@ except Exception:  # module optional; brain still answers honestly
     def rsi_reply(text, lang='he'):
         return None
 
+try:
+    from ima_instruction_archive import instruction_reply
+except Exception:  # module optional; brain still answers honestly
+    def instruction_reply(text, lang='he'):
+        return None
+
 PROVIDER = "ima-native"
 VERSION = "ima-brain-v1"
 
@@ -691,6 +697,12 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
         # a hypothesis is never a discovery.
         # See docs/IMA_HYPOTHESIS_ENGINE.md.
         reply = hypothesis_reply(text, lang)
+    elif instruction_reply(text, lang):
+        # Instruction archive (Ori 2026-12-22): every instruction here
+        # archived by date+time, timeline-linked, fed to daily
+        # generation; secrets/private never archived.
+        # See docs/IMA_INSTRUCTION_ARCHIVE.md.
+        reply = instruction_reply(text, lang)
     elif rsi_reply(text, lang):
         # Recursive self-improvement (Ori 2026-12-22): daily next
         # generation, measured adoption, cooling-off for core jumps,

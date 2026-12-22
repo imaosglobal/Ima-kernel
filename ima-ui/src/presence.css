@@ -26,3 +26,19 @@
   .presence-dock .tab{min-width:64px;flex:1}
 }
 @media (prefers-reduced-motion:reduce){.presence-first *{animation:none!important;transition:none!important}}
+
+/* Chat-operated computer + site (Ori, 2026-12-22): she acts in chat. */
+.chat-card-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.chat-card-list li{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chat-card-list li.done .computer-text{text-decoration:line-through;opacity:.65}
+.chat-card-list button,.chat-card-actions button,.chat-card-actions .link-button{min-height:44px;border-radius:999px;padding:8px 16px;cursor:pointer}
+.chat-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chat-card-products{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.chat-product{display:flex;gap:10px;align-items:center}
+.chat-product img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.chat-product div{flex:1;display:flex;flex-direction:column}
+.chat-product button{min-height:44px;border-radius:999px;padding:8px 14px;cursor:pointer}
+.presence-bar{display:flex;gap:10px;align-items:center;padding:10px 16px}
+.presence-bar .chat-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.presence-bar button{min-height:44px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.chat-card-list,.chat-card-products,.presence-bar{animation:none!important;transition:none!important}}

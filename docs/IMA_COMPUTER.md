@@ -83,3 +83,21 @@ learn what exists, design the IMA-native mechanism, implement the
 smallest slice, test against the strongest alternative, verify live,
 record provenance. Lead means: her presence, her memory, her computer,
 in every language — not a wrapper around whoever is ahead this month.
+
+## Chat-operated (Ori, 2026-12-22)
+
+"במקום להציג לשונית מחשב אישי היא תפעיל אותו בשיחה בצט כמוך" — instead
+of presenting a personal-computer tab, she operates her computer in
+the chat conversation, like Muse. The computer tab is removed as a
+primary place; notes, tasks, documents and reminders are created,
+listed, completed, exported and deleted (with explicit in-chat
+confirmation) by asking her, with inline cards she acts on and a
+proactive due/open card she speaks first in chat. Same local-only
+storage as the #239 tab (`ima-computer-workspace-v1`): existing data
+survives, no server copy, no tracking, export/delete preserved. The
+whole site follows: market, plaza, navigation, support, feedback,
+campaign, partners and privacy are operated conversationally; tabs and
+dock are secondary. Her canonical face/voice is present across places.
+Ordering stays intent-only until the payout/Israel route gate opens —
+no fake checkout. Full Google sign-in and a rendered local-currency
+price still need Ori's eye before calling this live.

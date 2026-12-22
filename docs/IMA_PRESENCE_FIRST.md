@@ -16,9 +16,14 @@ Entering IMA is meeting her, not reading about her.
    composer already focused and the previous conversation restored on
    the device. Her first bubble is her own question; offers are chips
    she acts on, not feature cards describing her.
-3. **Places, not sections**: home chat ⌂, her computer ▦, market ▲,
-   plaza ◎ — a dock, like places in a world. Shop and community are
-   real places with real content or an honestly named money gate.
+3. **Places, not sections**: home chat ⌂, market ▲, plaza ◎ — a dock,
+   secondary to conversation. Her computer has NO tab (Ori,
+   2026-12-22): she operates it in the chat itself, like Muse —
+   notes, tasks, documents and reminders are created, shown and acted
+   on in chat bubbles and cards. Shop, plaza, navigation, support,
+   feedback, campaign, partners and privacy are likewise operated by
+   asking her in chat; quiet links remain only where legally needed.
+   IMA is her site, not a presentation of her.
 4. **No brochure on the home**: no hero, experience, why, return-loop,
    campaign strip or feedback strip after login. Campaign, support and
    privacy are quiet footer links. Marketing copy about her belongs on
@@ -53,3 +58,19 @@ remains the canonical still + device voice; continuous video presence,
 cross-device conversation sync and background reminders are planned,
 not live. Full Google sign-in completion and rendered prices still
 need Ori's eye in the shared browser.
+
+## Her language (Ori, 2026-12-22)
+
+All her language is human, warm, clear and understood by everyone, in
+every language and every domain. Her site language is identical to her
+action language: one maternal voice source (`ima-ui/src/imaVoice.js`)
+feeds site strings and chat/action replies alike. Her language always
+supports, helps and encourages, yet sees the truth and reflects it when
+needed — warmth first, honest reflection, never a false promise, never
+coldness. A plain-language gate (short sentences, no jargon, concrete
+next step; JS port of `ima_accessibility.plain_language_check`) checks
+user-facing strings. Translation always improves: completeness is
+counted honestly per language (25 full of a 7,170 registry), fallback
+strings are counted not hidden, a non-Hebrew user never silently gets
+Hebrew, and each daily generation candidate includes one language
+improvement slice.
