@@ -1,0 +1,11 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>אמא · הדודל של היום</title></head>
+<body style="font-family:sans-serif;background:#fff7ec;color:#4b2e83;text-align:center;padding:2rem">
+<h1>אמא</h1><p id="doodle">טוענת את הדודל של היום…</p>
+<p><a href="https://imaosglobal.github.io/Ima-kernel/?character=doodle">דברו איתי</a></p>
+<script>
+// Outside the site too: same date-seeded doodle as on her site.
+const spaces=['home','nature','city','school','sea','community','shop','desert','future','space'];
+const d=new Date(),key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let h=2166136261;for(const c of key){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}
+document.getElementById('doodle').textContent=key+' · '+spaces[h%spaces.length];
+</script></body></html>

@@ -10,11 +10,13 @@ import { registerContinuity } from './services/deviceContinuity';
 import { scheduleDeviceHealth } from './services/deviceHealth';
 import { startImaUpdatePlane } from './services/updateCoordinator';
 import { initializeImaAnalytics } from './services/analytics';
+import { captureInstallPrompt } from './imaInstall';
 
 registerContinuity();
 scheduleDeviceHealth();
 startImaUpdatePlane();
 initializeImaAnalytics();
+captureInstallPrompt();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', async () => {
