@@ -4,9 +4,11 @@ import { translator } from './localization';
 import {
   AVATAR_DEFAULT_PLACEMENT, AVATAR_LONG_PRESS_MS, classifyGesture,
   clampOffset, clampScale, clearPlacement, isDoubleTap, keyboardPlacement,
-  loadPlacement, normalizeRotation, pinchStart, pinchTransform,
+  clampPitch, clampYaw, loadPlacement, pinchStart, pinchTransform, turnFromDrag,
   savePlacement, snapOffset,
 } from './imaAvatarManipulation';
+import { captionFor, livingCaption, parseCharacterCommand, resolveLivingScene, wardrobeFor, FULL_BODY_STATES } from './imaFullBody';
+import { IMA_BODY_ASSETS } from './imaBodyAssets';
 import { expressionFor, gazeOffset, isAwake, motionBudget, nextBlinkMs, proactiveBubble, reactionFor, sceneFor, seasonalAdornment } from './imaAvatarAlive';
 
 // IMA interactive character (Ori, 2026-12-22): she is a living character,
@@ -22,7 +24,7 @@ import { expressionFor, gazeOffset, isAwake, motionBudget, nextBlinkMs, proactiv
 // so message rows and the header never break (prop overrides).
 // Honest 3D: no rigged model exists yet (duck placeholder, never
 // render); interactive shell, rigged GLB drops into data-avatar-renderer.
-export const IMA_AVATAR_STATES = ['idle', 'listening', 'thinking', 'speaking', 'acting', 'verifying', 'learning', 'uncertain', 'error', 'recovery'];
+export const IMA_AVATAR_STATES = FULL_BODY_STATES;
 
 export function openImaChat() {
   window.dispatchEvent(new CustomEvent('ima-open-chat'));
@@ -47,6 +49,16 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   const [blinking, setBlinking] = useState(false);
   const [awake, setAwake] = useState(false);
   const [bubbleDismissed, setBubbleDismissed] = useState(false);
+  // Waking (Ori 11:01): hero presence wakes — sleeping, stretch, greeting.
+  const [wakePhase, setWakePhase] = useState(size === 'hero' ? 'sleeping' : null);
+  useEffect(() => {
+    if (size !== 'hero') return undefined;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) { setWakePhase(null); return undefined; }
+    const a = setTimeout(() => setWakePhase('waking'), 900);
+    const b = setTimeout(() => setWakePhase(null), 2600);
+    return () => { clearTimeout(a); clearTimeout(b); };
+  }, [size]);
   const budget = motionBudget({ reducedMotion: typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches });
   const adornment = seasonalAdornment(season, seasonOptIn);
   const sceneName = sceneFor(scene);
@@ -72,14 +84,26 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   const pointers = useRef(new Map());
   const lastTapAt = useRef(0);
   const suppressClick = useRef(false);
-  const safeState = IMA_AVATAR_STATES.includes(state) ? state : 'idle';
+  const safeState = wakePhase || (IMA_AVATAR_STATES.includes(state) ? state : 'idle');
+  const [living, setLiving] = useState(() => { try { return JSON.parse(window.localStorage.getItem('ima-living-character-v1')||'{}'); } catch { return {}; } });
+  useEffect(() => { // chat commands change her visibly (Ori 11:05)
+    const onCmd = e => { const patch = e.detail?.patch || parseCharacterCommand(e.detail?.text || '');
+      if (patch) setLiving(prev => { const next = { ...prev, ...patch, props: { ...(prev.props||{}), ...(patch.props||{}) } };
+        try { window.localStorage.setItem('ima-living-character-v1', JSON.stringify(next)); } catch {} return next; }); };
+    window.addEventListener('ima-character-command', onCmd);
+    return () => window.removeEventListener('ima-character-command', onCmd);
+  }, []);
+  const effectiveState = living.actionState || safeState;
+  const scene2 = resolveLivingScene(effectiveState, { wardrobe: wardrobeFor(), ...living });
+  const caption = activity || livingCaption(living, lang) || captionFor(effectiveState, lang);
+  const fullBody = size === 'hero' || size === 'bar';
   const expr = expressionFor(safeState, mood);
   const stateLabel = {
     idle: t('stateIdle'), listening: t('stateListening'), thinking: t('thinking'),
     speaking: t('stateSpeaking'), uncertain: t('stateUncertain'), acting: t('stateActing'),
     verifying: t('stateVerifying'), learning: t('stateLearning'), error: t('stateError'),
     recovery: t('stateRecovery'),
-  }[safeState];
+  }[safeState] || caption;
   useEffect(() => { if (canMove) savePlacement(window.localStorage, placement); }, [placement, canMove]);
   useEffect(() => { if (editing) panelRef.current?.querySelector('input,button')?.focus(); }, [editing]);
   function homeRect() {
@@ -108,7 +132,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
       gesture.current = { kind: 'pinch', start: pinchStart(placement, a, b) };
       return;
     }
-    const g = { kind: 'pending', sx: e.clientX, sy: e.clientY, ox: placement.x, oy: placement.y, longPressed: false };
+    const g = { kind: 'pending', sx: e.clientX, sy: e.clientY, ox: placement.x, oy: placement.y, yaw: placement.yaw ?? 0, pitch: placement.pitch ?? 0, longPressed: false };
     g.timer = setTimeout(() => {
       if (gesture.current === g && g.kind === 'pending') {
         g.longPressed = true; suppressClick.current = true; setEditing(true);
@@ -131,7 +155,8 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     const dx = e.clientX - g.sx, dy = e.clientY - g.sy;
     if (classifyGesture(dx, dy) === 'drag') {
       clearTimeout(g.timer); g.kind = 'drag';
-      setPlacement(p => ({ ...p, ...clampOffset({ x: g.ox + dx, y: g.oy + dy }, homeRect(), viewport()) }));
+      if (e.shiftKey) setPlacement(p => ({ ...p, ...clampOffset({ x: g.ox + dx, y: g.oy + dy }, homeRect(), viewport()) }));
+      else setPlacement(p => ({ ...p, ...turnFromDrag(g, dx, dy) })); // horizontal drag turns her left/right in 3D
     }
   }
   function onPointerUp(e) {
@@ -146,7 +171,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
       const now = Date.now();
       if (isDoubleTap(lastTapAt.current, now)) {
         suppressClick.current = true;
-        setPlacement(p => ({ ...p, rotation: 0 })); setReaction(reactionFor('double-tap')); setTimeout(() => setReaction(null), 1600);
+        setPlacement(p => ({ ...p, yaw: 0, pitch: 0 })); setReaction(reactionFor('double-tap')); setTimeout(() => setReaction(null), 1600);
         lastTapAt.current = 0;
       } else lastTapAt.current = now;
     }
@@ -170,11 +195,12 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
       <button
         ref={ref} type="button"
         className={`ima-avatar ima-avatar-${size} state-${safeState} mood-${expr.mood} scene-${sceneName}${adornment !== 'none' ? ` adorn-${adornment}` : ''}${blinking ? ' is-blinking' : ''}${awake ? ' is-awake' : ''}${shownReaction ? ` react-${shownReaction}` : ''}${expr.comfortGlow ? ' comfort-glow' : ''}${canMove ? ' ima-avatar-movable' : ''}`}
-        style={{ '--ima-aura-a': expr.aura[0], '--ima-aura-b': expr.aura[1], '--ima-glow': expr.glow, '--ima-particle': expr.particle, ...(canMove ? { transform: `translate(${placement.x}px, ${placement.y}px) rotate(${placement.rotation}deg) scale(${placement.scale})` } : {}) }}
+        style={{ '--ima-aura-a': expr.aura[0], '--ima-aura-b': expr.aura[1], '--ima-glow': expr.glow, '--ima-particle': expr.particle, ...(canMove ? { transform: `translate(${placement.x}px, ${placement.y}px) perspective(800px) rotateY(${placement.yaw ?? 0}deg) rotateX(${placement.pitch ?? 0}deg) scale(${placement.scale})` } : {}) }}
         data-character-id="ima-canonical"
         data-avatar-renderer="interactive-shell-awaiting-rigged-3d"
         data-avatar-state={safeState} data-avatar-mood={expr.mood} data-avatar-scene={sceneName}
-        data-avatar-placement={canMove ? `${Math.round(placement.x)},${Math.round(placement.y)},${placement.scale.toFixed(2)},${Math.round(placement.rotation)}` : undefined}
+        data-avatar-placement={canMove ? `${Math.round(placement.x)},${Math.round(placement.y)},${placement.scale.toFixed(2)},yaw${Math.round(placement.yaw ?? 0)},pitch${Math.round(placement.pitch ?? 0)}` : undefined}
+        data-avatar-3d="layered-interactive-shell" data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
         aria-label={`${customName || t('name')} — ${stateLabel}. ${t('talkToIma')}${canMove ? `. ${t('avatarMoveHint')}` : ''}`}
         title={t('talkToIma')}
         onClick={talk}
@@ -184,8 +210,15 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         onKeyDown={onKeyDown}
         onPointerLeave={() => { ref.current?.style.setProperty('--ima-tilt-x', '0deg'); ref.current?.style.setProperty('--ima-tilt-y', '0deg'); }}
       >
-        <span className="ima-avatar-depth" aria-hidden="true" />
-        {faceFailed ? <span className="ima-avatar-face ima-avatar-face-missing" role="img" aria-label={t('name')}>{t('name')}</span> : <img className="ima-avatar-face ima-canonical-character" src={faceSrc} srcSet={`${IMA_CHARACTER.faceImageUrl} 1x, ${IMA_CHARACTER.faceImage2xUrl} 2x`} onError={onFaceError} data-face-source="heygen-canonical-face" alt="" draggable="false" />}
+        <span className="ima-avatar-aura" aria-hidden="true" /><span className="ima-avatar-shadow" aria-hidden="true" /><span className="ima-avatar-depth" aria-hidden="true" /><span className="ima-avatar-hairlight" aria-hidden="true" />
+        {fullBody ? (
+          <span className={`ima-fullbody${scene2.headphones ? ' has-headphones' : ''}${scene2.laptop ? ' has-laptop' : ''}${scene2.typing ? ' is-typing' : ''}${scene2.nod ? ' is-nodding' : ''}${scene2.stretch ? ' is-stretching' : ''}${scene2.asleep ? ' is-asleep' : ''}`} aria-hidden="true">
+            <span className={`ima-space-backdrop space-${scene2.space} wardrobe-${scene2.wardrobe}`} aria-hidden="true" />
+            <img className="ima-body-photo" src={IMA_BODY_ASSETS[scene2.asset]} data-body-asset={scene2.asset} data-space={scene2.space} data-wardrobe={scene2.wardrobe} alt="" draggable="false" />
+            {scene2.orbit.map((item,i)=>(<span key={item} className={`ima-orbit ima-orbit-${i}`} data-connecting={item} aria-hidden="true">{item}</span>))}
+            {scene2.asleep ? <span className="ima-zzz" aria-hidden="true">z z</span> : null}
+          </span>
+        ) : (faceFailed ? <span className="ima-avatar-face ima-avatar-face-missing" role="img" aria-label={t('name')}>{t('name')}</span> : <img className="ima-avatar-face ima-canonical-character" src={faceSrc} srcSet={`${IMA_CHARACTER.faceImageUrl} 1x, ${IMA_CHARACTER.faceImage2xUrl} 2x`} onError={onFaceError} data-face-source="heygen-canonical-face" alt="" draggable="false" />)}
         <span className="ima-avatar-ring" aria-hidden="true" />
         {activity ? <span className="ima-avatar-activity">{activity}</span> : null}
         {reminderDue ? <span className="ima-avatar-badge" aria-label={t('avatarReminder')}>●</span> : null}
@@ -196,7 +229,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         {welcomeBack && safeState === 'idle' ? <span className="ima-avatar-bubble" aria-live="polite">{t('avatarWelcomeBack')}</span>
           : proactive ? <span className="ima-avatar-bubble" aria-live="polite">{t(proactive === 'reminder' ? 'avatarReminder' : 'avatarImprovedToday')}<button type="button" className="ima-avatar-bubble-x" aria-label={t('avatarDismiss')} onClick={e => { e.stopPropagation(); setBubbleDismissed(true); }}>×</button></span>
            : shownReaction === 'comfort' ? <span className="ima-avatar-bubble" aria-live="polite">{t('avatarComfort')}</span>
-          : <span className="ima-avatar-bubble" aria-live="polite">{stateLabel}</span>}
+          : <span className="ima-avatar-bubble ima-live-caption" aria-live="polite" data-live-caption={safeState}>{caption}</span>}
       </button>
       {canMove && editing ? (
         <span ref={panelRef} className="ima-avatar-edit" role="dialog" aria-label={t('avatarEditTitle')}
@@ -207,8 +240,12 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
               onChange={e => setPlacement(p => ({ ...p, scale: clampScale(Number(e.target.value)) }))} />
           </label>
           <label>{t('avatarRotation')}
-            <input type="range" min="0" max="360" step="1" value={placement.rotation} aria-label={t('avatarRotation')}
-              onChange={e => setPlacement(p => ({ ...p, rotation: normalizeRotation(Number(e.target.value)) }))} />
+            <input type="range" min="-70" max="70" step="1" value={placement.yaw ?? 0} aria-label={t('avatarRotation')}
+              onChange={e => setPlacement(p => ({ ...p, yaw: clampYaw(Number(e.target.value)) }))} />
+          </label>
+          <label>{t('avatarRotation')} ↕
+            <input type="range" min="-35" max="35" step="1" value={placement.pitch ?? 0} aria-label={`${t('avatarRotation')} pitch`}
+              onChange={e => setPlacement(p => ({ ...p, pitch: clampPitch(Number(e.target.value)) }))} />
           </label>
           <span className="ima-avatar-edit-actions">
             <button type="button" onClick={resetAll}>{t('avatarReset')}</button>
