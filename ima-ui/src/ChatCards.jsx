@@ -11,7 +11,7 @@ import {
 // Inline cards she acts with inside the chat (Ori, 2026-12-22): her
 // computer, market and plaza operate conversationally, like Muse's
 // cards — not as presentation tabs. Character: single source only.
-const IMA_IMG = IMA_CHARACTER.referenceImageUrl;
+const IMA_IMG = IMA_CHARACTER.campaignEmblemUrl; // merchandise artwork, not her face
 
 function priceFor(product, lang) {
   const languages = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];

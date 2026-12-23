@@ -19,7 +19,12 @@ export const IMA_CHARACTER = Object.freeze({
   canonical: 'heygen-video-character',
   decidedBy: 'Ori Cohen',
   decidedAt: '2026-12-17',
-  referenceImageUrl: IMA_HEYGEN.avatarImageUrl,
+  // Her face. Never the campaign poster, never the duck, never an orb.
+  faceImageUrl: IMA_HEYGEN.faceImageUrl,
+  faceImage2xUrl: IMA_HEYGEN.faceImage2xUrl,
+  referenceImageUrl: IMA_HEYGEN.faceImageUrl,
+  // Brand mark / merchandise artwork ONLY — never rendered as her.
+  campaignEmblemUrl: IMA_HEYGEN.campaignEmblemUrl,
   videoPageUrl: IMA_HEYGEN.videoPageUrl,
   videoEmbedUrl: IMA_HEYGEN.videoEmbedUrl,
   videoTitle: IMA_HEYGEN.videoTitle,
@@ -35,6 +40,11 @@ export const IMA_CHARACTER = Object.freeze({
       path: 'mother_character.glb',
       status: 'placeholder-khronos-duck',
       rule: 'Never render as IMA. Archive or replace with a 3D model matching the HeyGen character.',
+    },
+    {
+      path: 'dynamic.heygen.ai/image/f057cd08143342f2994f85d847572fa8/original.png',
+      status: 'campaign-poster-not-her-face',
+      rule: 'Many faces around the IMA logo. Brand/merchandise only; never avatar, hero, chat or presence.',
     },
     {
       path: 'PublicApp Hologram (CSS figure)',

@@ -86,4 +86,6 @@ export default {
   installIma:"ثبّت أمي",installHint:"أمي على شاشتك الرئيسية، بدون متجر تطبيقات — مجانًا.",inviteFamily:"ادعُ عائلتك",inviteText:"تعرّف على أمي — ذكاء إنساني يستمع ويتذكر بموافقتك ويساعد العائلة كلها بلغتك.",inviteDone:"تم نسخ رابط الدعوة.",
   affiliateTitle:"روابط الشركاء", affiliateDisclosure:"إفصاح: إذا اشتريت عبر رابط شريك هنا، فقد تكسب IMA عمولة دون تكلفة إضافية عليك. التوصيات صادقة ولا تُباع أبدًا.", affiliateInactive:"لا يوجد رابط شريك نشط بعد — تُفتح الروابط فقط بعد التحقق من الاتفاق ومسار الدفع.",
   talkToIma: 'تحدث مع أمي', partners: 'للشركاء',
+  avatarEditTitle: 'لنرتّبني معًا', avatarSize: 'حجمي', avatarRotation: 'أديرني', avatarReset: 'إعادتي إلى مكاني', avatarDone: 'تم، شكرًا', avatarMoveHint: 'اسحبني إلى أي مكان؛ الضغط المطوّل يعدّل حجمي ودوراني',
+  avatarWelcomeBack: 'سعيدة بعودتك، اشتقت إليك', avatarReminder: 'هناك تذكير بانتظارك', avatarImprovedToday: 'تحسّنت اليوم من أجلك', avatarThanks: 'شكرًا، هذا يدفئ قلبي', avatarCelebrate: 'ما أجمل هذا، لنحتفل', avatarComfort: 'أنا هنا معك، بهدوء', avatarDismiss: 'إغلاق', avatarSeasonal: 'زينة موسمية فقط إذا طلبت',
 };

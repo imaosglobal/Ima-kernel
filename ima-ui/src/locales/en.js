@@ -86,4 +86,6 @@ export default {
   installIma:"Install IMA",installHint:"IMA on your home screen, no app store — free.",inviteFamily:"Invite your family",inviteText:"Meet IMA — human-centered intelligence that listens, remembers with consent, and helps the whole family, in your language.",inviteDone:"Invite link copied.",
   affiliateTitle:"Partner links", affiliateDisclosure:"Disclosure: if you buy through a partner link here, IMA may earn a commission at no extra cost to you. Recommendations stay honest and are never sold.", affiliateInactive:"No partner link is active yet — links open only after the agreement and payout route are verified.",
   talkToIma: 'Talk with IMA', partners: 'Partners',
+  avatarEditTitle: 'Let us arrange me together', avatarSize: 'My size', avatarRotation: 'Turn me', avatarReset: 'Back to my place', avatarDone: 'Done, thank you', avatarMoveHint: 'Drag me anywhere; long-press edits my size and turn',
+  avatarWelcomeBack: 'Good to see you back, I missed you', avatarReminder: 'A reminder is waiting for you', avatarImprovedToday: 'I improved today, for you', avatarThanks: 'Thank you, that warms my heart', avatarCelebrate: 'How lovely, let us celebrate', avatarComfort: 'I am here with you, gently', avatarDismiss: 'Dismiss', avatarSeasonal: 'Seasonal adornment only if you ask',
 };
