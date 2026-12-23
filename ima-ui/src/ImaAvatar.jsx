@@ -7,6 +7,8 @@ import {
   clampPitch, clampYaw, loadPlacement, pinchStart, pinchTransform, turnFromDrag,
   savePlacement, snapOffset,
 } from './imaAvatarManipulation';
+import { doodleFor, applyDailyFavicon } from './imaDoodle';
+import { bestTier, detectCapabilities } from './imaCharacterTech';
 import { captionFor, livingCaption, parseCharacterCommand, resolveLivingScene, wardrobeFor, FULL_BODY_STATES } from './imaFullBody';
 import { IMA_BODY_ASSETS } from './imaBodyAssets';
 import { expressionFor, gazeOffset, isAwake, motionBudget, nextBlinkMs, proactiveBubble, reactionFor, sceneFor, seasonalAdornment } from './imaAvatarAlive';
@@ -62,6 +64,9 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   const budget = motionBudget({ reducedMotion: typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches });
   const adornment = seasonalAdornment(season, seasonOptIn);
   const sceneName = sceneFor(scene);
+  const doodle = doodleFor(new Date(), lang);
+  const techTier = bestTier(detectCapabilities());
+  React.useEffect(()=>{ applyDailyFavicon(); },[]);
   const proactive = proactiveBubble({ hour: new Date().getHours(), dismissed: bubbleDismissed, reminderDue, improvedToday });
   useEffect(() => { // blink + gaze-follow, rAF-throttled, budget-gated
     if (!budget.animate) return undefined;
@@ -95,7 +100,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   }, []);
   const effectiveState = living.actionState || safeState;
   const scene2 = resolveLivingScene(effectiveState, { wardrobe: wardrobeFor(), ...living });
-  const caption = activity || livingCaption(living, lang) || captionFor(effectiveState, lang);
+  const caption = activity || livingCaption(living, lang) || (effectiveState==='idle' ? doodle.greeting : captionFor(effectiveState, lang));
   const fullBody = size === 'hero' || size === 'bar';
   const expr = expressionFor(safeState, mood);
   const stateLabel = {
@@ -200,7 +205,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         data-avatar-renderer="interactive-shell-awaiting-rigged-3d"
         data-avatar-state={safeState} data-avatar-mood={expr.mood} data-avatar-scene={sceneName}
         data-avatar-placement={canMove ? `${Math.round(placement.x)},${Math.round(placement.y)},${placement.scale.toFixed(2)},yaw${Math.round(placement.yaw ?? 0)},pitch${Math.round(placement.pitch ?? 0)}` : undefined}
-        data-avatar-3d="layered-interactive-shell" data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
+        data-avatar-3d="layered-interactive-shell" data-doodle-date={doodle.date} data-doodle-space={doodle.space} data-doodle-accent={doodle.accent} data-tech-tier={techTier} data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
         aria-label={`${customName || t('name')} — ${stateLabel}. ${t('talkToIma')}${canMove ? `. ${t('avatarMoveHint')}` : ''}`}
         title={t('talkToIma')}
         onClick={talk}

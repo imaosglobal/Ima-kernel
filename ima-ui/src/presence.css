@@ -282,3 +282,17 @@
 @keyframes ima-orbit-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .ima-fullbody.is-typing .ima-body-photo{animation:ima-body-breathe 1.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.ima-orbit,.ima-body-photo{animation:none!important}}
+
+/* Daily doodle + voice + install (2026-12-23) */
+.ima-avatar[data-doodle-accent="gold"]{--doodle-accent:#d9a441}
+.ima-avatar[data-doodle-accent="rose"]{--doodle-accent:#e26d8d}
+.ima-avatar[data-doodle-accent="violet"]{--doodle-accent:#7c4dff}
+.ima-avatar[data-doodle-accent="teal"]{--doodle-accent:#159a9c}
+.ima-avatar .ima-live-caption{border:2px solid var(--doodle-accent,#d9a441)}
+.ima-fullbody{max-width:min(72vw,340px);max-height:62dvh}
+.ima-body-photo{width:100%;height:auto;object-fit:contain}
+.ima-voice-controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.5rem}
+.ima-voice-controls button,.ima-voice-controls select{min-height:44px}
+.ima-voice-caption{flex-basis:100%;margin:0}
+@media (max-width:640px){.ima-fullbody{max-width:min(84vw,300px);max-height:52dvh}.ima-voice-controls{font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){.ima-fullbody *{animation:none!important;transition:none!important}}
