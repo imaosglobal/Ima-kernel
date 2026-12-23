@@ -11,6 +11,7 @@ import { doodleFor, applyDailyFavicon } from './imaDoodle';
 import { bestTier, detectCapabilities } from './imaCharacterTech';
 import { captionFor, livingCaption, parseCharacterCommand, resolveLivingScene, wardrobeFor, FULL_BODY_STATES } from './imaFullBody';
 import { IMA_BODY_ASSETS } from './imaBodyAssets';
+import { mountDepthMesh } from './imaDepthMesh';
 import { expressionFor, gazeOffset, isAwake, motionBudget, nextBlinkMs, proactiveBubble, reactionFor, sceneFor, seasonalAdornment } from './imaAvatarAlive';
 
 // IMA interactive character (Ori, 2026-12-22): she is a living character,
@@ -36,6 +37,9 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   const t = translator(lang);
   const ref = useRef(null);
   const panelRef = useRef(null);
+  const depthCanvasRef = useRef(null);
+  const depthMeshRef = useRef(null);
+  const [depthReady, setDepthReady] = useState(false);
   const canMove = manipulable ?? (size === 'hero' || size === 'bar');
   const [placement, setPlacement] = useState(() => (canMove ? loadPlacement(window.localStorage) : AVATAR_DEFAULT_PLACEMENT));
   const [editing, setEditing] = useState(false);
@@ -102,6 +106,22 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   const scene2 = resolveLivingScene(effectiveState, { wardrobe: wardrobeFor(), ...living });
   const caption = activity || livingCaption(living, lang) || (effectiveState==='idle' ? doodle.greeting : captionFor(effectiveState, lang));
   const fullBody = size === 'hero' || size === 'bar';
+  // Depth mesh (Ori 2026-12-23): mount the WebGL relief of her own image
+  // in the hero so drag truly turns her in 3D; photo stays as fallback
+  // until the texture is ready, and forever if WebGL/texture fails.
+  useEffect(() => {
+    if (size !== 'hero' || !depthCanvasRef.current) return undefined;
+    const mesh = mountDepthMesh(depthCanvasRef.current, IMA_BODY_ASSETS[scene2.asset], {
+      hologram: scene2.mode === 'hologram', onReady: ok => setDepthReady(!!ok),
+    });
+    if (!mesh.ok) { setDepthReady(false); return undefined; }
+    depthMeshRef.current = mesh;
+    return () => { mesh.destroy(); depthMeshRef.current = null; setDepthReady(false); };
+  }, [size, scene2.asset]);
+  useEffect(() => { // drag yaw/pitch drives the mesh itself, not just CSS
+    depthMeshRef.current?.setYawPitch((placement.yaw ?? 0) * Math.PI / 180 * 0.35, -(placement.pitch ?? 0) * Math.PI / 180 * 0.35);
+  }, [placement.yaw, placement.pitch, depthReady]);
+  useEffect(() => { depthMeshRef.current?.setHologram(scene2.mode === 'hologram'); }, [scene2.mode, depthReady]);
   const expr = expressionFor(safeState, mood);
   const stateLabel = {
     idle: t('stateIdle'), listening: t('stateListening'), thinking: t('thinking'),
@@ -199,13 +219,13 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     <span className="ima-avatar-wrap">
       <button
         ref={ref} type="button"
-        className={`ima-avatar ima-avatar-${size} state-${safeState} mood-${expr.mood} scene-${sceneName}${adornment !== 'none' ? ` adorn-${adornment}` : ''}${blinking ? ' is-blinking' : ''}${awake ? ' is-awake' : ''}${shownReaction ? ` react-${shownReaction}` : ''}${expr.comfortGlow ? ' comfort-glow' : ''}${canMove ? ' ima-avatar-movable' : ''}`}
+        className={`ima-avatar ima-avatar-${size} state-${safeState} mood-${expr.mood} scene-${sceneName}${adornment !== 'none' ? ` adorn-${adornment}` : ''}${blinking ? ' is-blinking' : ''}${awake ? ' is-awake' : ''}${shownReaction ? ` react-${shownReaction}` : ''}${expr.comfortGlow ? ' comfort-glow' : ''}${canMove ? ' ima-avatar-movable' : ''}${scene2.mode==='hologram' ? ' mode-hologram' : ''}`}
         style={{ '--ima-aura-a': expr.aura[0], '--ima-aura-b': expr.aura[1], '--ima-glow': expr.glow, '--ima-particle': expr.particle, ...(canMove ? { transform: `translate(${placement.x}px, ${placement.y}px) perspective(800px) rotateY(${placement.yaw ?? 0}deg) rotateX(${placement.pitch ?? 0}deg) scale(${placement.scale})` } : {}) }}
         data-character-id="ima-canonical"
         data-avatar-renderer="interactive-shell-awaiting-rigged-3d"
         data-avatar-state={safeState} data-avatar-mood={expr.mood} data-avatar-scene={sceneName}
         data-avatar-placement={canMove ? `${Math.round(placement.x)},${Math.round(placement.y)},${placement.scale.toFixed(2)},yaw${Math.round(placement.yaw ?? 0)},pitch${Math.round(placement.pitch ?? 0)}` : undefined}
-        data-avatar-3d="layered-interactive-shell" data-doodle-date={doodle.date} data-doodle-space={doodle.space} data-doodle-accent={doodle.accent} data-tech-tier={techTier} data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
+        data-avatar-3d="depth-mesh-2.5d" data-mode={scene2.mode||'real'} data-doodle-date={doodle.date} data-doodle-space={doodle.space} data-doodle-accent={doodle.accent} data-tech-tier={techTier} data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
         aria-label={`${customName || t('name')} — ${stateLabel}. ${t('talkToIma')}${canMove ? `. ${t('avatarMoveHint')}` : ''}`}
         title={t('talkToIma')}
         onClick={talk}
@@ -219,7 +239,8 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         {fullBody ? (
           <span className={`ima-fullbody${scene2.headphones ? ' has-headphones' : ''}${scene2.laptop ? ' has-laptop' : ''}${scene2.typing ? ' is-typing' : ''}${scene2.nod ? ' is-nodding' : ''}${scene2.stretch ? ' is-stretching' : ''}${scene2.asleep ? ' is-asleep' : ''}`} aria-hidden="true">
             <span className={`ima-space-backdrop space-${scene2.space} wardrobe-${scene2.wardrobe}`} aria-hidden="true" />
-            <img className="ima-body-photo" src={IMA_BODY_ASSETS[scene2.asset]} data-body-asset={scene2.asset} data-space={scene2.space} data-wardrobe={scene2.wardrobe} alt="" draggable="false" />
+            <canvas ref={depthCanvasRef} className={`ima-depth-canvas${depthReady ? ' is-ready' : ''}`} width="480" height="600" aria-hidden="true" />
+            <img className={`ima-body-photo${depthReady ? ' depth-covered' : ''}`} src={IMA_BODY_ASSETS[scene2.asset]} data-body-asset={scene2.asset} data-space={scene2.space} data-wardrobe={scene2.wardrobe} alt="" draggable="false" />
             {scene2.orbit.map((item,i)=>(<span key={item} className={`ima-orbit ima-orbit-${i}`} data-connecting={item} aria-hidden="true">{item}</span>))}
             {scene2.asleep ? <span className="ima-zzz" aria-hidden="true">z z</span> : null}
           </span>

@@ -88,6 +88,7 @@ const CMD=[
  [/בגדי חורף|winter clothes/i,{wardrobe:'winter'}],[/בגדי קיץ|summer clothes/i,{wardrobe:'summer'}],
  [/בגדי ערב|evening/i,{wardrobe:'evening'}],[/בגדי חג|holiday/i,{wardrobe:'holiday'}],
  [/חליפת חלל|space suit/i,{wardrobe:'space',space:'space'}],
+ [/הולוגרמה|hologram/i,{mode:'hologram'}],[/בלי הולוגרמה|אמיתית|no hologram|real mode/i,{mode:'real'}],
 ];
 export function parseCharacterCommand(text=''){
   // Compound commands merge: "תורידי אוזניות ובואי לחלל" does both (Ori 11:06:
@@ -113,6 +114,8 @@ export function characterReply(patch,lang='he'){
   if(patch.props?.laptop===false) return he?'סגרתי את המחשב, כולי איתך.':'Laptop closed, fully with you.';
   if(patch.props?.laptop===true) return he?'פתחתי את המחשב, עובדת.':'Laptop open, working.';
   if(patch.device===null||patch.software===null) return he?'התנתקתי, כולי כאן איתך.':'Disconnected, fully here with you.';
+  if(patch.mode==='hologram') return he?'הנה אני כהולוגרמה, מרחפת איתך.':'Here I am as a hologram, floating with you.';
+  if(patch.mode==='real') return he?'חזרתי אמיתית, כאן איתך.':'Back to real, here with you.';
   if(patch.wardrobe) return he?'החלפתי בגדים לפי הזמן, איך נראה?':'Changed for the season, how does it look?';
   if(patch.space) return he?'הגעתי, איתך כאן.':'Arrived, here with you.';
   return he?'עשיתי, רואה אותי?':'Done, see me?';
@@ -137,7 +140,7 @@ export function resolveLivingScene(state='idle',living={}){
   const base=sceneForState(state);
   const props={headphones:living.props?.headphones??base.headphones,laptop:living.props?.laptop??base.laptop};
   return {...base,...props,space:living.space||'home',wardrobe:living.wardrobe||'day',
-    device:living.device||null,software:living.software||null,
+    device:living.device||null,software:living.software||null,mode:living.mode||'real',
     asset:assetForScene({space:living.space,wardrobe:living.wardrobe,state,props}),
     orbit:[...(living.device?[living.device]:[]),...(living.software?[living.software]:[])]};
 }
