@@ -217,3 +217,68 @@
   .ima-public.presence-first .presence-main{padding-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){.ima-avatar-chat .ima-avatar-ring{animation:none!important}}
+
+/* IMA 3D interactive character (Ori 2026-12-23): layered depth shell
+   around her smiling face — honest shell, no rigged model yet. */
+.ima-avatar{transform-style:preserve-3d;perspective:800px}
+.ima-avatar-face{object-position:50% 42%;transform:translateZ(34px) translate(var(--ima-gaze-x,0),var(--ima-gaze-y,0));backface-visibility:hidden}
+.ima-avatar-aura{position:absolute;inset:-7%;border-radius:50%;background:radial-gradient(circle,var(--ima-glow,rgba(192,132,252,.5)),transparent 68%);transform:translateZ(-24px);pointer-events:none;filter:blur(6px)}
+.ima-avatar-shadow{position:absolute;inset:auto 12% -6% 12%;height:14%;border-radius:50%;background:radial-gradient(ellipse,rgba(40,25,70,.38),transparent 70%);transform:translateZ(-30px);pointer-events:none}
+.ima-avatar-depth{transform:translateZ(48px);border-radius:50%}
+.ima-avatar-hairlight{position:absolute;inset:2%;border-radius:50%;background:linear-gradient(125deg,rgba(255,214,150,.5),transparent 42%,transparent 72%,rgba(255,255,255,.28));mix-blend-mode:soft-light;transform:translateZ(56px);pointer-events:none}
+.ima-avatar-ring{transform:translateZ(62px)}
+.ima-avatar-bubble,.ima-avatar-badge,.ima-avatar-sparkle{transform:translateZ(72px)}
+@media (prefers-reduced-motion:reduce){.ima-avatar-face,.ima-avatar-depth,.ima-avatar-hairlight,.ima-avatar-ring{transform:none!important}}
+
+/* Full-body IMA (Ori 2026-12-23 11:01): body, headphones, laptop,
+   waking, live caption — like Muse's avatar, in her maternal way. */
+.ima-avatar-hero{width:min(300px,76vw);aspect-ratio:200/260;border-radius:36px}
+.ima-avatar-bar{width:64px;aspect-ratio:200/260;border-radius:18px}
+.ima-fullbody{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;animation:ima-body-breathe 4.5s ease-in-out infinite}
+.ima-body-svg{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(10px)}
+.ima-hair{fill:#6b4226}.ima-dress{fill:#7c3aed}.ima-dress-light{fill:#fbbf24;opacity:.9}
+.ima-arm{fill:#f2c49b}.ima-legs{fill:#4b2e83}.ima-shoe{fill:#2e1a52}
+.ima-headphones path{stroke:#2e1a52}.ima-headphones rect{fill:#2e1a52}
+.ima-laptop rect{fill:#334155}.ima-laptop-screen{fill:#fef3c7!important}
+.ima-laptop-code{stroke:#7c3aed;stroke-width:4;stroke-linecap:round}
+.ima-zzz{fill:#4b2e83;font-size:20px;font-weight:800}
+.ima-fullbody-face{position:absolute;top:4%;inset-inline-start:50%;translate:50% 0;width:46%;height:auto;aspect-ratio:1}
+[dir="ltr"] .ima-fullbody-face{translate:-50% 0}
+.ima-avatar-bar .ima-fullbody-face{width:48%}
+.ima-fullbody.is-asleep{animation:ima-body-sleep 3.6s ease-in-out infinite;filter:saturate(.85)}
+.ima-fullbody.is-stretching{animation:ima-body-stretch 1.7s ease-in-out}
+.ima-fullbody.is-nodding .ima-fullbody-face{animation:ima-head-nod 1.8s ease-in-out infinite}
+.ima-fullbody.is-typing .ima-arm-l{animation:ima-type-l .45s ease-in-out infinite alternate;transform-origin:60px 120px}
+.ima-fullbody.is-typing .ima-arm-r{animation:ima-type-r .45s .22s ease-in-out infinite alternate;transform-origin:140px 120px}
+.ima-live-caption{bottom:-14px;font-size:13px;padding:5px 14px;max-width:92vw}
+.ima-avatar.state-celebrating .ima-fullbody{animation:ima-body-celebrate .9s ease-in-out 3}
+.ima-avatar.state-comforting .ima-fullbody{animation:ima-body-breathe 6s ease-in-out infinite}
+@keyframes ima-body-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes ima-body-sleep{0%,100%{transform:translateY(2px) rotate(-1deg)}50%{transform:translateY(5px) rotate(1deg)}}
+@keyframes ima-body-stretch{0%{transform:scale(.96) translateY(8px)}45%{transform:scale(1.04) translateY(-10px)}100%{transform:scale(1)}}
+@keyframes ima-head-nod{0%,100%{rotate:0deg}50%{rotate:3deg}}
+@keyframes ima-type-l{from{transform:rotate(0)}to{transform:rotate(-7deg)}}
+@keyframes ima-type-r{from{transform:rotate(0)}to{transform:rotate(7deg)}}
+@keyframes ima-body-celebrate{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+@media (max-width:640px){.ima-avatar-hero{width:min(220px,62vw)}}
+@media (prefers-reduced-motion:reduce){.ima-fullbody,.ima-fullbody-face,.ima-arm{animation:none!important}}
+/* Living character (Ori 11:05): photo body matching her head, any space,
+   device/software connection orbit, wardrobe by time/period. */
+.ima-body-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:inherit;transform:translateZ(20px)}
+.ima-space-backdrop{position:absolute;inset:-12%;border-radius:50%;filter:blur(2px);opacity:.85}
+.space-home{background:radial-gradient(circle,#ffe9c9,#f3d9ff)}
+.space-space,.space-future{background:radial-gradient(circle,#1b2a6b,#050816)}
+.space-nature{background:radial-gradient(circle,#dff5d2,#8fd0a0)}
+.space-city{background:radial-gradient(circle,#dfe9ff,#9db8e8)}
+.space-school{background:radial-gradient(circle,#fff3cf,#ffd98a)}
+.space-shop{background:radial-gradient(circle,#ffe3ef,#ffb3d1)}
+.space-community{background:radial-gradient(circle,#e6dcff,#b79cff)}
+.space-sea{background:radial-gradient(circle,#d8f6ff,#6fc7e8)}
+.space-desert{background:radial-gradient(circle,#ffedc2,#e8b96f)}
+.wardrobe-evening{filter:brightness(.82) saturate(1.1)}
+.wardrobe-summer{filter:brightness(1.08)}
+.ima-orbit{position:absolute;z-index:3;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:#4b2e83;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(75,46,131,.35);animation:ima-orbit-float 3s ease-in-out infinite}
+.ima-orbit-0{top:12%;inset-inline-end:2%}.ima-orbit-1{top:30%;inset-inline-start:2%;animation-delay:1.2s}
+@keyframes ima-orbit-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ima-fullbody.is-typing .ima-body-photo{animation:ima-body-breathe 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.ima-orbit,.ima-body-photo{animation:none!important}}

@@ -56,3 +56,11 @@ she never blocks the chat composer or send button.
   advanced-aliveness slice (gaze, blink, breathing, expression system,
   gestures/reactions, scenes, presence intelligence) enter the daily
   generation queue under this standard.
+
+## 2026-12-23 correction (Ori)
+Her face is her smiling HeyGen face, never an ugly crop or the poster.
+Rotation is a true left/right 3D turn (yaw -70..+70, pitch -35..+35,
+perspective rotateY/rotateX), never a flat 360 spin. She is a layered
+interactive 3D shell (aura, shadow, face, light, ring at depth) with
+pointer parallax, gaze, blink, breathing and expressions — honest
+shell until a rigged model of her exists; never claim rigged.

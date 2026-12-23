@@ -13,7 +13,16 @@ export const AVATAR_SIZE_MAX = 2.5;
 export const AVATAR_SNAP_PX = 24;               // gentle edge snap
 export const AVATAR_BOTTOM_RESERVE_PX = 104;    // never park over composer/send
 export const AVATAR_STORAGE_KEY = 'ima-avatar-placement-v1';
-export const AVATAR_DEFAULT_PLACEMENT = Object.freeze({ x: 0, y: 0, scale: 1, rotation: 0 });
+export const AVATAR_YAW_MIN = -70; export const AVATAR_YAW_MAX = 70; // true left/right turn
+export const AVATAR_PITCH_MIN = -35; export const AVATAR_PITCH_MAX = 35;
+export const AVATAR_DEFAULT_PLACEMENT = Object.freeze({ x: 0, y: 0, scale: 1, yaw: 0, pitch: 0 });
+export const clampYaw = v => clamp(finite(v, 0), AVATAR_YAW_MIN, AVATAR_YAW_MAX);
+export const clampPitch = v => clamp(finite(v, 0), AVATAR_PITCH_MIN, AVATAR_PITCH_MAX);
+// Dragging horizontally turns her head/body left-right in 3D (yaw),
+// vertically tilts (pitch) — never a flat 360 spin (Ori 2026-12-23).
+export function turnFromDrag(start, dx, dy) {
+  return { yaw: clampYaw((start.yaw ?? 0) + dx * 0.45), pitch: clampPitch((start.pitch ?? 0) - dy * 0.3) };
+}
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const finite = (v, fallback) => (Number.isFinite(v) ? v : fallback);
@@ -63,12 +72,13 @@ export function pinchTransform(start, a, b) {
   const angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
   return {
     scale: clampScale(start.scale * (start.dist > 0 ? dist / start.dist : 1)),
-    rotation: normalizeRotation(start.rotation + (angle - start.angle)),
+    yaw: clampYaw((start.yaw ?? 0) + ((a.x + b.x) / 2 - (start.midX ?? (a.x + b.x) / 2)) * 0.35),
+    pitch: clampPitch((start.pitch ?? 0) - ((a.y + b.y) / 2 - (start.midY ?? (a.y + b.y) / 2)) * 0.25),
   };
 }
 export function pinchStart(placement, a, b) {
   return {
-    scale: placement.scale, rotation: placement.rotation,
+    scale: placement.scale, yaw: placement.yaw ?? 0, pitch: placement.pitch ?? 0, midX: (a.x + b.x) / 2, midY: (a.y + b.y) / 2,
     dist: Math.hypot(b.x - a.x, b.y - a.y),
     angle: Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI,
   };
@@ -86,8 +96,10 @@ export function keyboardPlacement(placement, key, shift = false) {
     case 'ArrowDown': p.y += step; break;
     case '+': case '=': p.scale = clampScale(p.scale + 0.1); break;
     case '-': case '_': p.scale = clampScale(p.scale - 0.1); break;
-    case '[': p.rotation = normalizeRotation(p.rotation - 15); break;
-    case ']': p.rotation = normalizeRotation(p.rotation + 15); break;
+    case '[': p.yaw = clampYaw((p.yaw ?? 0) - 10); break; // turn left
+    case ']': p.yaw = clampYaw((p.yaw ?? 0) + 10); break; // turn right
+    case ';': p.pitch = clampPitch((p.pitch ?? 0) + 8); break;
+    case "'": p.pitch = clampPitch((p.pitch ?? 0) - 8); break;
     case '0': return { ...AVATAR_DEFAULT_PLACEMENT };
     default: return null;
   }
@@ -97,10 +109,12 @@ export function keyboardPlacement(placement, key, shift = false) {
 // Persistence: device-local only, global (one placement everywhere she
 // is present — she is one person, not per-place copies). Export/delete
 // ride the chat-computer privacy surface; nothing leaves the device.
+// Old flat-spin rotation migrates to a bounded left/right yaw.
+export function legacyYaw(rotation) { const r = normalizeRotation(rotation); return r > 180 ? r - 360 : r; }
 export function serializePlacement(p) {
   return JSON.stringify({
     x: Math.round(finite(p.x, 0)), y: Math.round(finite(p.y, 0)),
-    scale: clampScale(p.scale), rotation: normalizeRotation(p.rotation),
+    scale: clampScale(p.scale), yaw: clampYaw(p.yaw ?? legacyYaw(p.rotation)), pitch: clampPitch(p.pitch),
   });
 }
 export function parsePlacement(raw) {
@@ -109,7 +123,7 @@ export function parsePlacement(raw) {
     if (!p || typeof p !== 'object') return { ...AVATAR_DEFAULT_PLACEMENT };
     return {
       x: finite(p.x, 0), y: finite(p.y, 0),
-      scale: clampScale(p.scale), rotation: normalizeRotation(p.rotation),
+      scale: clampScale(p.scale), yaw: clampYaw(p.yaw ?? legacyYaw(p.rotation)), pitch: clampPitch(p.pitch),
     };
   } catch { return { ...AVATAR_DEFAULT_PLACEMENT }; }
 }
