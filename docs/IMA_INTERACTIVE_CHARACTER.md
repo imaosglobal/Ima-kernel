@@ -41,3 +41,17 @@ interactive character shell, and we say so. Never claim 3D before then.
 Phone widths 360/390/430, RTL containment, link contrast AA, one
 language per device, and character-not-logo are gates before any site
 delivery is called done. Verify on the rendered screen with Ori.
+
+## Manipulation (Ori, 2026-12-22 15:40)
+
+Drag her anywhere on screen (tap still opens chat; a drag never does),
+long-press / right-click / menu key opens her edit panel in her voice:
+size slider + two-finger pinch, rotation slider + two-finger rotate
+any direction 0-360, reset, done. Double-tap resets rotation.
+Keyboard: arrows move, +/- size, [ ] rotate, 0 reset, Esc closes.
+Placement (position/size/rotation) persists device-local only
+(`ima-avatar-placement-v1`), global across places — she is one person —
+restored on return, exportable/deletable via chat-computer privacy,
+never sent to a server. She cannot be parked over the chat composer
+(bottom reserve), targets are 44px, reduced-motion respected.
+Manipulable on hero/bar presence; small chat/brand instances stay put.

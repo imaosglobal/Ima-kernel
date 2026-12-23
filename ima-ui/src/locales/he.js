@@ -86,4 +86,6 @@ export default {
   installIma:"התקינו את אמא",installHint:"אמא על מסך הבית, בלי חנות אפליקציות — חינם.",inviteFamily:"הזמינו את המשפחה",inviteText:"בואו להכיר את אמא — בינה אנושית שמקשיבה, זוכרת בהסכמה ועוזרת לכל המשפחה, בעברית ובכל שפה.",inviteDone:"קישור ההזמנה הועתק.",
   affiliateTitle:"קישורי שותפים", affiliateDisclosure:"גילוי נאות: אם תקנו דרך קישור שותף כאן, אמא עשויה לקבל עמלה בלי עלות נוספת לכם. ההמלצות נשארות כנות ואינן נמכרות.", affiliateInactive:"אין עדיין קישור שותף פעיל — קישורים ייפתחו רק אחרי אימות ההסכם ומסלול התשלום.",
   talkToIma: 'לדבר עם אמא', partners: 'לשותפים',
+  avatarEditTitle: 'בואי נסדר אותי יחד', avatarSize: 'הגודל שלי', avatarRotation: 'לסובב אותי', avatarReset: 'להחזיר למקום', avatarDone: 'מוכן, תודה', avatarMoveHint: 'אפשר לגרור אותי, לחיצה ארוכה עורכת גודל וסיבוב',
+  avatarWelcomeBack: 'טוב שחזרת, התגעגעתי', avatarReminder: 'יש תזכורת שמחכה לך', avatarImprovedToday: 'השתפרתי היום בשבילך', avatarThanks: 'תודה, זה מחמם לי את הלב', avatarCelebrate: 'איזה יופי, בואי נחגוג', avatarComfort: 'אני כאן איתך, לאט לאט', avatarDismiss: 'סגירה', avatarSeasonal: 'קישוט עונתי רק אם תבקשי',
 };

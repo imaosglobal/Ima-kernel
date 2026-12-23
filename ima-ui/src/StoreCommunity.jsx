@@ -9,7 +9,7 @@ import {
   countryName, deviceRegion, formatPrice, resolveCurrency, translator,
 } from './localization';
 
-const IMA_IMG = IMA_CHARACTER.referenceImageUrl; // single character source
+const IMA_IMG = IMA_CHARACTER.campaignEmblemUrl; // merchandise artwork, not her face
 export const YOUTUBE_URL = 'https://www.youtube.com/@imaglobal-d4g';
 export const GITHUB_URL = 'https://github.com/imaosglobal/Ima-kernel';
 

@@ -1,0 +1,58 @@
+/* IMA chat standard — AA contrast, mobile 360/390/430, input+send visible */
+.ima-chat-standard{position:relative;display:flex;flex-direction:column;min-width:0;max-width:100%}
+.ima-chat-toolbar{display:flex;gap:8px;align-items:center;padding:8px;flex-wrap:wrap}
+.ima-chat-toolbar button,.ima-memory-consent button{min-height:44px;padding:8px 14px;border-radius:999px;
+  border:1px solid #4b2e83;background:#fff;color:#2e1a52;font-weight:600;cursor:pointer}
+.ima-chat-toolbar button:focus-visible,.ima-msg-action:focus-visible,.ima-scroll-down:focus-visible{
+  outline:3px solid #4b2e83;outline-offset:2px}
+.ima-chat-shortcuts{color:#4a3a63;margin-inline-start:auto}
+.ima-chat-fallback,.ima-attach-note,.ima-chat-offline{color:#3d2c52;background:#f3edff;
+  border-radius:12px;padding:8px 12px;margin:4px 8px;font-size:.92rem}
+.ima-chat-history{border:1px solid #d9cdf2;border-radius:16px;margin:4px 8px;padding:10px;background:#fff}
+.ima-chat-history input[type=search]{width:100%;min-height:44px;border:1px solid #4b2e83;
+  border-radius:12px;padding:8px 12px;box-sizing:border-box;color:#2e1a52}
+.ima-history-row{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #eee6fb}
+.ima-history-open{flex:1;min-width:0;text-align:start;background:none;border:0;color:#2e1a52;
+  font-weight:600;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
+.ima-history-open small{display:block;color:#4a3a63;font-weight:400}
+.ima-history-row>button{min-width:44px;min-height:44px;border:0;background:#f3edff;
+  border-radius:12px;color:#2e1a52;cursor:pointer}
+.ima-chat-standard .message.ima{background:#f3edff;color:#2e1a52}
+.ima-chat-standard .message.user{background:#4b2e83;color:#fff}
+.ima-msg-meta{display:flex;gap:8px;align-items:center;font-size:.78rem;color:#4a3a63;margin-top:4px}
+.ima-chat-standard .message.user .ima-msg-meta{color:#e9e2ff}
+.ima-msg-actions{display:flex;gap:2px;margin-top:2px}
+.ima-msg-action{min-width:36px;min-height:36px;border:0;border-radius:10px;background:transparent;
+  color:#4b2e83;cursor:pointer;font-size:.95rem}
+.ima-chat-standard .message.user .ima-msg-action{color:#fff}
+.ima-msg-action:hover{background:rgba(75,46,131,.12)}
+.ima-md p{margin:.25em 0}.ima-md ul{margin:.25em 0;padding-inline-start:1.2em}
+.ima-md code{background:rgba(75,46,131,.12);border-radius:6px;padding:0 4px}
+.ima-code{position:relative}.ima-code pre{background:#241243;color:#f3edff;border-radius:12px;
+  padding:12px;overflow:auto;max-width:100%}
+.ima-code .ima-msg-action{position:absolute;inset-inline-end:6px;top:6px;background:#f3edff;color:#2e1a52}
+.ima-typing .ima-dot{display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#4b2e83;margin-inline-end:3px;animation:ima-blink 1.2s infinite}
+.ima-typing .ima-dot:nth-child(2){animation-delay:.2s}.ima-typing .ima-dot:nth-child(3){animation-delay:.4s}
+@keyframes ima-blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ima-typing .ima-dot{animation:none;opacity:.7}}
+.ima-scroll-down{position:absolute;inset-inline-end:14px;bottom:84px;width:44px;height:44px;
+  border-radius:50%;border:1px solid #4b2e83;background:#fff;color:#2e1a52;cursor:pointer;z-index:3}
+.ima-memory-consent{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff7e8;
+  color:#3d2c52;border:1px solid #e5cf9e;border-radius:14px;padding:10px;margin:8px}
+.ima-queued{opacity:.75}
+.ima-chat-standard .composer{position:sticky;bottom:0;background:rgba(255,255,255,.97);
+  display:flex;gap:6px;align-items:center;padding:8px;min-width:0}
+.ima-chat-standard .composer textarea{flex:1 1 auto;min-width:0;min-height:44px}
+.ima-chat-standard .composer button{flex:0 0 auto;min-width:44px;min-height:44px}
+.ima-chat-standard .composer select{flex:0 1 auto;min-width:0;max-width:76px}
+@media (max-width:430px){
+  .ima-chat-standard .messages{max-height:44dvh;padding:10px}
+  .ima-chat-toolbar button{padding:8px 10px}
+}
+@media (max-width:390px){.ima-chat-standard .composer select{max-width:64px}}
+@media (max-width:360px){
+  .ima-chat-standard .composer{gap:4px;padding:6px}
+  .ima-chat-standard .composer select{display:none}
+  .ima-chat-shortcuts{display:none}
+}
