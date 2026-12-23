@@ -31,6 +31,7 @@ the world renders around it. Tier can be forced for testing/support with
 | Foldable (viewport segments) | IMA and chat kept off the hinge | Touch, pen | IMPLEMENTED (CSS segments); no physical foldable verified yet |
 | XR glasses / headset (WebXR) | Spatial-ready calm panel fallback today; `navigator.xr` probed, never faked | Gaze+pinch via XR input when present | PLANNED spatial scene; fallback IMPLEMENTED |
 | Display XR eyewear (wired, Android XR; XREAL AURA launched 2026-10-28, Chrome PWA installs rolling out 2026-12-14) | Installable PWA window first, WebXR session probed never faked; same identity/memory/language; gaze+pinch when the surface offers it | Voice, gaze+pinch, touchpad | PLANNED mapping to xr tier; no physical device verified yet; whether an installed PWA can launch immersive WebXR is UNKNOWN (checked 2026-12-21) |
+| Tethered spatial display glasses (host-powered, USB-C DisplayPort Alt Mode; URXR One shipping to backers Dec 2026, no standalone OS, WebXR launcher not open to third parties at launch) | Same IMA through the host browser/PWA window first; spatial session only when the surface truly offers it, never faked | Host touch/voice, gaze when offered | PLANNED mapping to xr tier via host; no physical device verified; third-party WebXR access UNKNOWN (checked 2026-12-23) |
 | Audio-only intelligent eyewear (no display; Android XR eyewear on sale 2026-12-10) | Voice-first IMA, same identity/memory/language; short spoken answers, no visual-only content; camera/mic only with explicit consent, never ambient | Voice, touchpad, speakers | PLANNED mapping to voice tier; no physical device verified yet |
 | Car / voice-first (`?ima_tier=voice`) | Conversation is the whole surface, 72px targets, marketing hidden | Voice first, glance only | IMPLEMENTED tier; no car platform integration yet |
 | Low bandwidth / data saver / low battery | Still herself, just still: no ambient motion, no backdrop blur | Any | IMPLEMENTED (`prefers-reduced-data`, saveData, 2g, battery ≤20%) |
@@ -94,3 +95,16 @@ display glasses still announced, no sale date found). No existing row
 status changed on evidence today; no physical device verified. Tier
 performance budgets remain targets, not measured against today's
 bundle — still UNKNOWN, not claimed.
+
+## Matrix check 2026-12-23
+
+New surface class found: tethered spatial display glasses (URXR One,
+shipping to Kickstarter backers in batches Dec 2026; host device over
+USB-C DisplayPort Alt Mode provides compute, no standalone OS; its
+WebXR-based launcher/OpenXR companion is not open to third-party
+developers at launch, SDK timing UNKNOWN). Row added above, mapped to
+the xr tier through the host browser/PWA; no physical device verified.
+WebXR Device API remains Candidate Recommendation Draft 2026-12-04,
+not a W3C Recommendation. No existing row status changed on evidence
+today. Tier performance budgets remain targets, not measured against
+today's bundle — still UNKNOWN, not claimed.

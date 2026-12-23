@@ -108,7 +108,39 @@ def main(argv: list[str] | None = None) -> int:
     try:
         data = snapshot(args.repo)
     except RateLimited as exc:
+        # Hard stop for this provider: no retry, no bypass. Still leave a
+        # dated, honest snapshot (nulls + recorded error) so the day is
+        # measured as unknown instead of silently missing or carried over.
+        data = {
+            "schema": "ima-leadership-metrics/1",
+            "repo": args.repo,
+            "captured_at": datetime.now(timezone.utc).isoformat(),
+            "source": "GitHub public REST API, unauthenticated, no secrets",
+            "github": {
+                "stars": None, "forks": None, "watchers": None,
+                "open_issues_and_prs": None,
+                "open_pull_requests_first_page": None,
+                "contributors_first_page": None, "releases_first_page": None,
+                "size_kb": None, "default_branch": None, "pushed_at": None,
+                "traffic_views_14d": None, "traffic_clones_14d": None,
+            },
+            "outside_github": {
+                "users": None, "installs": None, "embeds_active": None,
+                "languages_live": None, "retention_d30": None,
+                "institutions": None, "store_orders": None,
+                "community_members": None,
+                "note": "Unknown is reported as unknown, never zero.",
+            },
+            "errors": {"rate_limit": str(exc)},
+            "claim_allowed": False,
+            "claim_note": "Rate-limited: today is unknown, not carried over.",
+        }
+        text = json.dumps(data, ensure_ascii=False, indent=2)
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as fh:
+                fh.write(text + "\n")
         print(str(exc), file=sys.stderr)
+        print(text)
         return 2
     text = json.dumps(data, ensure_ascii=False, indent=2)
     if args.out:

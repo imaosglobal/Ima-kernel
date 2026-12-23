@@ -56,3 +56,16 @@
   .ima-chat-standard .composer select{display:none}
   .ima-chat-shortcuts{display:none}
 }
+
+/* Rendered polish 2026-12-23: composer above dock, placeholder one line,
+   chips one scroll row. Dock reserve matches presence.css --ima-dock-h. */
+.ima-chat-standard .composer{bottom:76px;z-index:15;align-items:center}
+.ima-chat-standard .composer textarea{height:48px;min-height:48px;line-height:1.25;
+  padding:12px 14px;font-size:16px;box-sizing:border-box}
+.ima-chat-standard .composer textarea::placeholder{white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;line-height:1.25}
+.ima-chat-standard .offer-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.ima-chat-standard .offer-chips::-webkit-scrollbar{display:none}
+.ima-chat-standard .offer-chips button{flex:0 0 auto;white-space:nowrap}
+.ima-chat-standard .messages{flex:1 1 auto;min-height:64px}
+@media (max-width:430px){.ima-chat-standard .messages{max-height:none}}

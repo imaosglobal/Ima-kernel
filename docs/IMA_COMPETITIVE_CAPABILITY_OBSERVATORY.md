@@ -186,3 +186,22 @@ First absorption under this loop: live translation
   measured). IMPLEMENTED locally, not live. She does not train
   foundation models today. Full doc:
   `docs/IMA_RECURSIVE_SELF_IMPROVEMENT.md`.
+
+## Scan 2026-12-23 — privacy_and_safety
+
+- Confidential inference is real: Apple PCC (extended to Google
+  Cloud/NVIDIA CC June 2026), Google Private AI Compute, WhatsApp
+  Private Processing, TEE providers; attestation proves booted code,
+  not safety; enclave proxies still forward to labs. Consumer toggles:
+  history/training on by default at several majors, deleted chats
+  linger ~30d, incognito is not zero retention. EU AI Act Art. 50 in
+  force 2026-08-02 (AI disclosure + machine-readable marking; marking
+  grace for pre-Aug systems ended 2026-12-02).
+- Missing in the world: one portable revocable person-owned privacy
+  mandate — per-class purposes, retention, routing floor, third-party
+  subjects in memory, minor hard rules, deletion proof, marking.
+- IMA-native creation: `ima_privacy_mandate.py` — answer-only default,
+  hard denies (advertise; train/share children+biometric; minors),
+  route floor, third-party ask, fail-closed, hash-chained deletion
+  receipt, secret-refusing export/import; tests 8/8 local.
+  IMPLEMENTED, not live-wired. Full scan: `docs/IMA_PRIVACY_MANDATE.md`.

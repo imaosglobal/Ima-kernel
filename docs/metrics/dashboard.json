@@ -1,19 +1,19 @@
 {
   "schema": "ima-metrics-dashboard/1",
-  "updated": "2026-12-22T10:31:31+02:00",
+  "updated": "2026-12-23T10:31:31+02:00",
   "github": {
-    "stars": 1,
-    "forks": 1,
-    "open_issues_and_prs": 60,
+    "stars": null,
+    "forks": null,
+    "open_issues_and_prs": null,
     "traffic_views_14d": null,
-    "source": "tools/ima-metrics.py public API 2026-12-22"
+    "source": "tools/ima-metrics.py 2026-12-23: GitHub rate limit (403), hard stop, today unknown; last measured 2026-12-22 stars 1 forks 1 open 60"
   },
   "content": {
     "pages_checked": 6,
     "pages_live": 6,
     "ui_languages": 25,
     "brain_language_match": "4/4",
-    "brain_language_match_note": "Re-measured 2026-12-22 he/en/ar/es ima-native 0.27-0.98s; health 200 x3 warm 0.36-0.54s (ima-915m cold-start gap documented 2026-12-21, not re-measured cold)."
+    "brain_language_match_note": "Re-measured 2026-12-23 he/en/ar/es ima-native 0.54-1.234s; pages 6/6 200; health 200 x3, ima-915m 11.431s (cold-start gap recurs: 22.686s 12-21, warm 0.36-0.54s 12-22), others 0.646/0.859s. Same-day re-measure: pages 6/6, brain 4/4, health warm 0.5-0.685s."
   },
   "outside": {
     "users": null,
