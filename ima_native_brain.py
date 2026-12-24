@@ -83,6 +83,12 @@ except Exception:  # module optional; brain still answers honestly
         return None
 
 try:
+    from ima_background_action import background_reply
+except Exception:  # module optional; brain still answers honestly
+    def background_reply(lang='he'):
+        return None
+
+try:
     from ima_instruction_archive import instruction_reply
 except Exception:  # module optional; brain still answers honestly
     def instruction_reply(text, lang='he'):
@@ -720,6 +726,10 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
         # source always, every language, teaches through her chat.
         # See docs/IMA_WORLD_CLASS.md.
         reply = world_class_reply(text, lang)
+    elif any(k in low for k in ('ברקע','פחות תצוגה','פחות יוצג','background action','less display')):
+        # Less display, more background action (Ori 2026-12-24).
+        # See docs/IMA_BACKGROUND_ACTION.md.
+        reply = background_reply(lang)
     elif life_math_reply(text, lang):
         # Mathematics of life / personal algorithm / Drake / interstellar
         # (Ori 2026-12-18): measurable, honest uncertainty, no proven
