@@ -1,28 +1,28 @@
 {
-  "schema": "ima-metrics-dashboard/1",
-  "updated": "2026-12-23T10:31:31+02:00",
-  "github": {
-    "stars": null,
-    "forks": null,
-    "open_issues_and_prs": null,
-    "traffic_views_14d": null,
-    "source": "tools/ima-metrics.py 2026-12-23: GitHub rate limit (403), hard stop, today unknown; last measured 2026-12-22 stars 1 forks 1 open 60"
-  },
-  "content": {
-    "pages_checked": 6,
-    "pages_live": 6,
-    "ui_languages": 25,
-    "brain_language_match": "4/4",
-    "brain_language_match_note": "Re-measured 2026-12-23 he/en/ar/es ima-native 0.54-1.234s; pages 6/6 200; health 200 x3, ima-915m 11.431s (cold-start gap recurs: 22.686s 12-21, warm 0.36-0.54s 12-22), others 0.646/0.859s. Same-day re-measure: pages 6/6, brain 4/4, health warm 0.5-0.685s."
-  },
-  "outside": {
-    "users": null,
-    "installs": null,
-    "embeds_active": null,
-    "retention_d30": null,
-    "institutions": null,
-    "community_members": null,
-    "store_orders_verified": 0
-  },
-  "note": "null = unknown, never zero or invented. Dated snapshots in docs/metrics/."
+    "content": {
+        "brain_language_match": "4/4",
+        "brain_language_match_note": "First measure 2026-12-24: pages 6/6 200; brain answered 3/4, matched 3/3 answered (es transport error, connection closed); health 200 x3, ima-915m 12.63s cold. Same-day re-measure with backoff fix: pages 6/6, brain 4/4 he/en/ar/es ima-native 0.315-1.859s, health warm 0.309-0.6s. Cold-start gap documented, not fixed.",
+        "pages_checked": 6,
+        "pages_live": 6,
+        "ui_languages": 25
+    },
+    "github": {
+        "forks": null,
+        "open_issues_and_prs": null,
+        "source": "tools/ima-metrics.py 2026-12-24: GitHub rate limit (403) second day, hard stop, today unknown; last measured 2026-12-22 stars 1 forks 1 open 60",
+        "stars": null,
+        "traffic_views_14d": null
+    },
+    "note": "null = unknown, never zero or invented. Dated snapshots in docs/metrics/.",
+    "outside": {
+        "community_members": null,
+        "embeds_active": null,
+        "installs": null,
+        "institutions": null,
+        "retention_d30": null,
+        "store_orders_verified": 0,
+        "users": null
+    },
+    "schema": "ima-metrics-dashboard/1",
+    "updated": "2026-12-24T10:37:12+02:00"
 }

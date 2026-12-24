@@ -1,0 +1,36 @@
+{
+    "captured_at": "2026-12-24T08:36:21+00:00",
+    "claim_allowed": false,
+    "claim_note": "Rate-limited: today is unknown, not carried over.",
+    "errors": {
+        "rate_limit": "GitHub rate limit (403) for https://api.github.com/repos/imaosglobal/Ima-kernel/contributors?per_page=100&anon=false; stopping."
+    },
+    "github": {
+        "contributors_first_page": null,
+        "default_branch": null,
+        "forks": null,
+        "open_issues_and_prs": null,
+        "open_pull_requests_first_page": null,
+        "pushed_at": null,
+        "releases_first_page": null,
+        "size_kb": null,
+        "stars": null,
+        "traffic_clones_14d": null,
+        "traffic_views_14d": null,
+        "watchers": null
+    },
+    "outside_github": {
+        "community_members": null,
+        "embeds_active": null,
+        "installs": null,
+        "institutions": null,
+        "languages_live": null,
+        "note": "Unknown is reported as unknown, never zero.",
+        "retention_d30": null,
+        "store_orders": null,
+        "users": null
+    },
+    "repo": "imaosglobal/Ima-kernel",
+    "schema": "ima-leadership-metrics/1",
+    "source": "GitHub public REST API, unauthenticated, no secrets"
+}

@@ -205,3 +205,26 @@ First absorption under this loop: live translation
   route floor, third-party ask, fail-closed, hash-chained deletion
   receipt, secret-refusing export/import; tests 8/8 local.
   IMPLEMENTED, not live-wired. Full scan: `docs/IMA_PRIVACY_MANDATE.md`.
+
+## Scan 2026-12-24 — languages_and_cultures
+
+- Counts inflate: nine MT systems together list 464 distinct languages
+  (~6.3% of 7,021 ISO 639-3 living; deployed alone ~209). Meta
+  Omnilingual MT (2026-03) reaches ~1,600 source / ~1,200 target but
+  "understands sufficiently well" only ~400, human-evaluated in 57
+  directions. Seamless speech: 101 in / 35 out. Dialect erasure
+  measured: correction retains 26% of South Asian English markers,
+  formalization 14%, dialect-aware prompt 92%. Cultural competence:
+  CulturALL top model 44.48%. FLAIR/SFU + CARE/OCAP: community owns
+  co-developed language AI; curriculum, then curated data, then ML.
+- Missing in the world: one portable revocable person/community-owned
+  language & culture mandate — dialect/script/formality/code-switching
+  preserved, honest evidenced quality tier per language, consent tiers
+  (person vs community vs train vs publish), restricted material never,
+  fallback disclosed never silent.
+- IMA-native creation: `ima_language_culture_mandate.py` — fail-closed
+  evaluate(), hard denies (restricted material; quality claim beyond
+  evidence; community language without confirmed authority), disclosed
+  fallback resolution, hash-chained consent receipt, secret-refusing
+  export/import; tests 10/10 local. IMPLEMENTED, not live-wired.
+  Full scan: `docs/IMA_LANGUAGE_CULTURE_MANDATE.md`.

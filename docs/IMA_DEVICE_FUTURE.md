@@ -33,6 +33,7 @@ the world renders around it. Tier can be forced for testing/support with
 | Display XR eyewear (wired, Android XR; XREAL AURA launched 2026-10-28, Chrome PWA installs rolling out 2026-12-14) | Installable PWA window first, WebXR session probed never faked; same identity/memory/language; gaze+pinch when the surface offers it | Voice, gaze+pinch, touchpad | PLANNED mapping to xr tier; no physical device verified yet; whether an installed PWA can launch immersive WebXR is UNKNOWN (checked 2026-12-21) |
 | Tethered spatial display glasses (host-powered, USB-C DisplayPort Alt Mode; URXR One shipping to backers Dec 2026, no standalone OS, WebXR launcher not open to third parties at launch) | Same IMA through the host browser/PWA window first; spatial session only when the surface truly offers it, never faked | Host touch/voice, gaze when offered | PLANNED mapping to xr tier via host; no physical device verified; third-party WebXR access UNKNOWN (checked 2026-12-23) |
 | Audio-only intelligent eyewear (no display; Android XR eyewear on sale 2026-12-10) | Voice-first IMA, same identity/memory/language; short spoken answers, no visual-only content; camera/mic only with explicit consent, never ambient | Voice, touchpad, speakers | PLANNED mapping to voice tier; no physical device verified yet |
+| Legacy XR headset at end of feature development (Meta Quest 2 / Quest Pro: Horizon OS v2.13 final feature release, all devices by 2027-03; security patches through 2027-12) | Same IMA through the headset browser/PWA and WebXR fallback; never depend on post-v213 OS/SDK APIs, so she keeps working after the platform freezes | Controllers, gaze+pinch when offered, voice | PLANNED mapping to xr tier; no physical device verified; announced 2026-11-02, checked 2026-12-24 |
 | Car / voice-first (`?ima_tier=voice`) | Conversation is the whole surface, 72px targets, marketing hidden | Voice first, glance only | IMPLEMENTED tier; no car platform integration yet |
 | Low bandwidth / data saver / low battery | Still herself, just still: no ambient motion, no backdrop blur | Any | IMPLEMENTED (`prefers-reduced-data`, saveData, 2g, battery ≤20%) |
 | Offline | Service-worker shell + last state, honest offline hook | Any | IMPLEMENTED shell; full offline conversation PLANNED |
@@ -108,3 +109,17 @@ WebXR Device API remains Candidate Recommendation Draft 2026-12-04,
 not a W3C Recommendation. No existing row status changed on evidence
 today. Tier performance budgets remain targets, not measured against
 today's bundle — still UNKNOWN, not claimed.
+
+## Matrix check 2026-12-24
+
+Row status changed in the world, not in IMA: Meta Quest 2 / Quest Pro
+feature development ends with Horizon OS v2.13 (rollout 2027-01, all
+devices by 2027-03; quarterly security patches through 2027-12; Meta
+developer blog + support page, announced 2026-11-02). Legacy-headset
+row added above: IMA reaches those people through browser/PWA/WebXR
+fallback and must not depend on post-v213 APIs — one IMA also on a
+frozen platform. Meta VR Glasses (announced for spring 2027) stays
+PLANNED inside the XR row until it ships; no new tier invented for an
+unshipped device. No physical device verified. Tier performance
+budgets remain targets, not measured against today's bundle — still
+UNKNOWN, not claimed.

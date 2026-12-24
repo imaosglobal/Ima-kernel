@@ -20,3 +20,23 @@ def test_pages_are_public_paths():
 
 def test_rate_limited_is_distinct():
     assert issubclass(mod.RateLimited, RuntimeError)
+
+
+def test_summarize_brain_separates_transport_from_language():
+    brain = [
+        {"answered": True, "language_match": True},
+        {"answered": True, "language_match": True},
+        {"answered": True, "language_match": True},
+        {"answered": False, "language_match": None,
+         "error": "Remote end closed connection without response"},
+    ]
+    s = mod.summarize_brain(brain)
+    assert s["brain_answered"] == "3/4"
+    assert s["brain_language_match"] == "3/4"  # legacy continuity
+    assert s["brain_language_match_answered"] == "3/3"
+
+
+def test_summarize_brain_none_answered_is_unknown_not_zero():
+    s = mod.summarize_brain([{"answered": False, "language_match": None}])
+    assert s["brain_answered"] == "0/1"
+    assert s["brain_language_match_answered"] is None

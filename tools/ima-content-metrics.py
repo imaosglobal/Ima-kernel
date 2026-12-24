@@ -54,6 +54,27 @@ def fetch(url: str, data: bytes | None = None, timeout: float = 30.0,
         except Exception:
             if attempt == 2:
                 raise
+            # Brief backoff: a cold-starting service can close the first
+            # connection and the immediate retry (2026-12-24 es sample).
+            time.sleep(1.0)
+
+
+def summarize_brain(brain: list) -> dict:
+    """Separate transport failure from language mismatch.
+
+    A sample that never answered (connection closed, cold start) is not a
+    language failure: 2026-12-24 measured 3 answered, 3 matched, 1 transport
+    error, which the legacy "3/4" alone misread as a language gap. Legacy
+    field kept for snapshot continuity; answered/matched fields are exact.
+    """
+    answered = [b for b in brain if b.get("answered")]
+    matched = sum(1 for b in brain if b.get("language_match"))
+    return {
+        "brain_answered": f"{len(answered)}/{len(brain)}",
+        "brain_language_match": f"{matched}/{len(brain)}",
+        "brain_language_match_answered": (
+            f"{matched}/{len(answered)}" if answered else None),
+    }
 
 
 def collect() -> dict:
@@ -106,7 +127,6 @@ def collect() -> dict:
                 entry["error"] = str(exc)
         brain.append(entry)
     live_pages = sum(1 for p in pages.values() if p.get("status") == 200)
-    matched = sum(1 for b in brain if b["language_match"])
     return {
         "schema": "ima-content-metrics/1",
         "captured_at": datetime.now(timezone.utc).isoformat(),
@@ -117,7 +137,7 @@ def collect() -> dict:
             "pages": pages,
             "health": health,
             "brain_samples": brain,
-            "brain_language_match": f"{matched}/{len(brain)}",
+            **summarize_brain(brain),
         },
         "outside_unknown": {
             "users": None, "installs": None, "embeds_active": None,
