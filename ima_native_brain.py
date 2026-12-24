@@ -77,6 +77,12 @@ except Exception:  # module optional; brain still answers honestly
         return None
 
 try:
+    from ima_world_class import world_class_reply
+except Exception:  # module optional; brain still answers honestly
+    def world_class_reply(text, lang='he'):
+        return None
+
+try:
     from ima_instruction_archive import instruction_reply
 except Exception:  # module optional; brain still answers honestly
     def instruction_reply(text, lang='he'):
@@ -709,6 +715,11 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
         # oversight grows. She does not train foundation models today.
         # See docs/IMA_RECURSIVE_SELF_IMPROVEMENT.md.
         reply = rsi_reply(text, lang)
+    elif world_class_reply(text, lang):
+        # World-class in every sense (Ori 2026-12-24): learns from every
+        # source always, every language, teaches through her chat.
+        # See docs/IMA_WORLD_CLASS.md.
+        reply = world_class_reply(text, lang)
     elif life_math_reply(text, lang):
         # Mathematics of life / personal algorithm / Drake / interstellar
         # (Ori 2026-12-18): measurable, honest uncertainty, no proven
