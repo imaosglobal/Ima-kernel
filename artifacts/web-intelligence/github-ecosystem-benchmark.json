@@ -1,6 +1,6 @@
 {
   "schema": "IMA-GITHUB-ECOSYSTEM-BENCHMARK-1.0",
-  "timestamp": "2026-12-23T22:58:19+00:00",
+  "timestamp": "2026-12-24T06:07:18+00:00",
   "scope": {
     "mode": "broad_representative_public_sample",
     "corpus_size": 17,
@@ -40,7 +40,7 @@
         "threejs"
       ],
       "default_branch": "main",
-      "pushed_at": "2026-12-23T20:00:58Z",
+      "pushed_at": "2026-12-23T23:26:23Z",
       "homepage": "https://imaosglobal.github.io/Ima-kernel/",
       "has_discussions": true,
       "has_projects": true,
@@ -120,8 +120,8 @@
     }
   },
   "benchmark_summary": {
-    "corpus_average_stars": 126726.56,
-    "corpus_average_forks": 24597.62,
+    "corpus_average_stars": 126742.25,
+    "corpus_average_forks": 24592.25,
     "lesson_signals": {
       "README_front_door": 5,
       "community_health": 4,
@@ -138,10 +138,10 @@
       "metrics": {
         "full_name": "openclaw/openclaw",
         "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
-        "stars": 396679,
-        "forks": 83276,
-        "open_issues": 9987,
-        "watchers": 396679,
+        "stars": 396694,
+        "forks": 83279,
+        "open_issues": 10013,
+        "watchers": 396694,
         "subscribers": 1684,
         "language": "TypeScript",
         "license": "MIT",
@@ -155,7 +155,7 @@
           "personal"
         ],
         "default_branch": "main",
-        "pushed_at": "2026-12-23T22:56:18Z",
+        "pushed_at": "2026-12-24T06:03:21Z",
         "homepage": "https://openclaw.ai",
         "has_discussions": false,
         "has_projects": true,
@@ -309,8 +309,8 @@
       },
       "latest_release": {
         "available": true,
-        "tag": "v2026.12.18",
-        "published_at": "2026-12-22T17:47:28Z"
+        "tag": "v2026.12.19",
+        "published_at": "2026-12-23T23:44:06Z"
       }
     },
     {
@@ -318,10 +318,10 @@
       "metrics": {
         "full_name": "vllm-project/vllm",
         "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
-        "stars": 99407,
-        "forks": 26709,
-        "open_issues": 13947,
-        "watchers": 99407,
+        "stars": 99461,
+        "forks": 26733,
+        "open_issues": 13979,
+        "watchers": 99461,
         "subscribers": 649,
         "language": "Python",
         "license": "Apache-2.0",
@@ -348,7 +348,7 @@
           "transformer"
         ],
         "default_branch": "main",
-        "pushed_at": "2026-12-23T22:47:56Z",
+        "pushed_at": "2026-12-24T05:58:01Z",
         "homepage": "https://vllm.ai",
         "has_discussions": true,
         "has_projects": true,
@@ -450,10 +450,10 @@
       "metrics": {
         "full_name": "ggml-org/llama.cpp",
         "description": "LLM inference in C/C++",
-        "stars": 140409,
-        "forks": 27723,
-        "open_issues": 3371,
-        "watchers": 140409,
+        "stars": 140453,
+        "forks": 27737,
+        "open_issues": 3378,
+        "watchers": 140453,
         "subscribers": 936,
         "language": "C++",
         "license": "MIT",
@@ -461,7 +461,7 @@
           "ggml"
         ],
         "default_branch": "master",
-        "pushed_at": "2026-12-23T22:50:07Z",
+        "pushed_at": "2026-12-24T05:11:11Z",
         "homepage": "https://llama.app",
         "has_discussions": true,
         "has_projects": true,
@@ -578,16 +578,16 @@
       "metrics": {
         "full_name": "openai/codex",
         "description": "Coding agent that runs in your terminal",
-        "stars": 139800,
-        "forks": 22151,
-        "open_issues": 30726,
-        "watchers": 139800,
-        "subscribers": 672,
+        "stars": 139820,
+        "forks": 22149,
+        "open_issues": 30766,
+        "watchers": 139820,
+        "subscribers": 674,
         "language": "Rust",
         "license": "Apache-2.0",
         "topics": [],
         "default_branch": "main",
-        "pushed_at": "2026-12-23T22:42:10Z",
+        "pushed_at": "2026-12-24T03:42:23Z",
         "homepage": "",
         "has_discussions": true,
         "has_projects": false,
@@ -686,16 +686,16 @@
       "metrics": {
         "full_name": "anthropics/claude-code",
         "description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.",
-        "stars": 160248,
-        "forks": 24860,
-        "open_issues": 12997,
-        "watchers": 160248,
-        "subscribers": 928,
+        "stars": 160271,
+        "forks": 24844,
+        "open_issues": 13079,
+        "watchers": 160271,
+        "subscribers": 926,
         "language": "TypeScript",
         "license": null,
         "topics": [],
         "default_branch": "main",
-        "pushed_at": "2026-12-23T07:15:57Z",
+        "pushed_at": "2026-12-24T03:55:01Z",
         "homepage": "https://code.claude.com/docs/en/overview",
         "has_discussions": false,
         "has_projects": false,
@@ -747,8 +747,8 @@
       },
       "latest_release": {
         "available": true,
-        "tag": "v2.1.357",
-        "published_at": "2026-12-23T03:05:04Z"
+        "tag": "v2.1.358",
+        "published_at": "2026-12-24T03:55:01Z"
       }
     },
     {
@@ -756,10 +756,10 @@
       "metrics": {
         "full_name": "BerriAI/litellm",
         "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
-        "stars": 65615,
-        "forks": 14346,
-        "open_issues": 6402,
-        "watchers": 65615,
+        "stars": 65631,
+        "forks": 14345,
+        "open_issues": 6415,
+        "watchers": 65631,
         "subscribers": 243,
         "language": "Python",
         "license": "NOASSERTION",
@@ -782,7 +782,7 @@
           "vertex-ai"
         ],
         "default_branch": "main",
-        "pushed_at": "2026-12-23T22:57:24Z",
+        "pushed_at": "2026-12-24T06:06:31Z",
         "homepage": "https://docs.litellm.ai/docs/",
         "has_discussions": true,
         "has_projects": true,
@@ -850,10 +850,10 @@
       "metrics": {
         "full_name": "astral-sh/uv",
         "description": "An extremely fast Python package and project manager, written in Rust.",
-        "stars": 93712,
-        "forks": 3975,
-        "open_issues": 3163,
-        "watchers": 93712,
+        "stars": 93743,
+        "forks": 3966,
+        "open_issues": 3162,
+        "watchers": 93743,
         "subscribers": 274,
         "language": "Rust",
         "license": "Apache-2.0",
@@ -864,7 +864,7 @@
           "uv"
         ],
         "default_branch": "main",
-        "pushed_at": "2026-12-23T18:17:43Z",
+        "pushed_at": "2026-12-24T04:26:49Z",
         "homepage": "https://docs.astral.sh/uv",
         "has_discussions": false,
         "has_projects": true,
@@ -972,10 +972,10 @@
       "metrics": {
         "full_name": "cline/cline",
         "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
-        "stars": 72316,
-        "forks": 8221,
-        "open_issues": 1922,
-        "watchers": 72316,
+        "stars": 72326,
+        "forks": 8226,
+        "open_issues": 1927,
+        "watchers": 72326,
         "subscribers": 289,
         "language": "TypeScript",
         "license": "Apache-2.0",
@@ -1084,10 +1084,10 @@
       "metrics": {
         "full_name": "zen-browser/desktop",
         "description": "Welcome to a calmer internet",
-        "stars": 46546,
-        "forks": 2140,
-        "open_issues": 996,
-        "watchers": 46546,
+        "stars": 46548,
+        "forks": 2143,
+        "open_issues": 1003,
+        "watchers": 46548,
         "subscribers": 103,
         "language": "C++",
         "license": "MPL-2.0",
@@ -1098,7 +1098,7 @@
           "zen-browser"
         ],
         "default_branch": "dev",
-        "pushed_at": "2026-12-23T22:45:41Z",
+        "pushed_at": "2026-12-24T00:06:35Z",
         "homepage": "https://zen-browser.app",
         "has_discussions": true,
         "has_projects": true,
@@ -1198,11 +1198,11 @@
       "metrics": {
         "full_name": "pytorch/pytorch",
         "description": "Tensors and Dynamic neural networks in Python with strong GPU acceleration",
-        "stars": 106303,
-        "forks": 30386,
-        "open_issues": 19594,
-        "watchers": 106303,
-        "subscribers": 1836,
+        "stars": 106280,
+        "forks": 30342,
+        "open_issues": 19619,
+        "watchers": 106280,
+        "subscribers": 1833,
         "language": "Python",
         "license": "NOASSERTION",
         "topics": [
@@ -1216,7 +1216,7 @@
           "tensor"
         ],
         "default_branch": "main",
-        "pushed_at": "2026-12-23T22:57:30Z",
+        "pushed_at": "2026-12-24T05:57:48Z",
         "homepage": "https://pytorch.org",
         "has_discussions": false,
         "has_projects": true,
@@ -1283,11 +1283,11 @@
       "metrics": {
         "full_name": "home-assistant/core",
         "description": ":house_with_garden: Open source home automation that puts local control and privacy first.",
-        "stars": 93164,
-        "forks": 39591,
-        "open_issues": 4130,
-        "watchers": 93164,
-        "subscribers": 1401,
+        "stars": 93173,
+        "forks": 39567,
+        "open_issues": 4145,
+        "watchers": 93173,
+        "subscribers": 1399,
         "language": "Python",
         "license": "Apache-2.0",
         "topics": [
@@ -1301,7 +1301,7 @@
           "raspberry-pi"
         ],
         "default_branch": "dev",
-        "pushed_at": "2026-12-23T21:44:48Z",
+        "pushed_at": "2026-12-24T03:09:16Z",
         "homepage": "https://www.home-assistant.io",
         "has_discussions": false,
         "has_projects": true,
@@ -1414,11 +1414,11 @@
       "metrics": {
         "full_name": "python/cpython",
         "description": "The Python programming language",
-        "stars": 76843,
-        "forks": 36142,
-        "open_issues": 9152,
-        "watchers": 76843,
-        "subscribers": 1717,
+        "stars": 76816,
+        "forks": 36099,
+        "open_issues": 9160,
+        "watchers": 76816,
+        "subscribers": 1718,
         "language": "Python",
         "license": "NOASSERTION",
         "topics": [],
@@ -1528,10 +1528,10 @@
       "metrics": {
         "full_name": "ollama/ollama",
         "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
-        "stars": 191208,
-        "forks": 19854,
-        "open_issues": 5340,
-        "watchers": 191208,
+        "stars": 191230,
+        "forks": 19847,
+        "open_issues": 5342,
+        "watchers": 191230,
         "subscribers": 1105,
         "language": "Go",
         "license": "MIT",
@@ -1552,7 +1552,7 @@
           "qwen"
         ],
         "default_branch": "main",
-        "pushed_at": "2026-12-23T22:01:12Z",
+        "pushed_at": "2026-12-24T04:44:23Z",
         "homepage": "https://ollama.com",
         "has_discussions": false,
         "has_projects": false,
@@ -1667,10 +1667,10 @@
       "metrics": {
         "full_name": "punkpeye/awesome-mcp-servers",
         "description": "A collection of MCP servers.",
-        "stars": 99530,
-        "forks": 23650,
-        "open_issues": 8544,
-        "watchers": 99530,
+        "stars": 99537,
+        "forks": 23669,
+        "open_issues": 8568,
+        "watchers": 99537,
         "subscribers": 60,
         "language": null,
         "license": "MIT",
@@ -1744,10 +1744,10 @@
       "metrics": {
         "full_name": "modelcontextprotocol/servers",
         "description": "Model Context Protocol Reference Servers",
-        "stars": 93133,
-        "forks": 12087,
-        "open_issues": 13,
-        "watchers": 93133,
+        "stars": 93140,
+        "forks": 12088,
+        "open_issues": 14,
+        "watchers": 93140,
         "subscribers": 631,
         "language": "TypeScript",
         "license": "NOASSERTION",
@@ -1844,11 +1844,11 @@
       "metrics": {
         "full_name": "Comfy-Org/ComfyUI",
         "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
-        "stars": 152712,
-        "forks": 18451,
-        "open_issues": 5943,
-        "watchers": 152712,
-        "subscribers": 934,
+        "stars": 152753,
+        "forks": 18442,
+        "open_issues": 5944,
+        "watchers": 152753,
+        "subscribers": 933,
         "language": "Python",
         "license": "GPL-3.0",
         "topics": [
@@ -1860,7 +1860,7 @@
           "stable-diffusion"
         ],
         "default_branch": "master",
-        "pushed_at": "2026-12-23T22:44:18Z",
+        "pushed_at": "2026-12-24T03:11:04Z",
         "homepage": "https://www.comfy.org/",
         "has_discussions": true,
         "has_projects": true,
@@ -1958,8 +1958,8 @@
       },
       "latest_release": {
         "available": true,
-        "tag": "v0.49.0",
-        "published_at": "2026-12-15T01:20:26Z"
+        "tag": "v0.50.0",
+        "published_at": "2026-12-23T23:44:35Z"
       }
     },
     {
@@ -1990,7 +1990,7 @@
           "threejs"
         ],
         "default_branch": "main",
-        "pushed_at": "2026-12-23T20:00:58Z",
+        "pushed_at": "2026-12-23T23:26:23Z",
         "homepage": "https://imaosglobal.github.io/Ima-kernel/",
         "has_discussions": true,
         "has_projects": true,
@@ -2597,143 +2597,143 @@
     {
       "query": "stars:>10000 topic:ai",
       "repo": "morluto/rea",
-      "stars": 508910,
-      "forks": 121189,
+      "stars": 509171,
+      "forks": 121234,
       "language": "TypeScript",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools"
     },
     {
       "query": "stars:>10000 topic:ai",
       "repo": "openclaw/openclaw",
-      "stars": 396679,
-      "forks": 83276,
+      "stars": 396694,
+      "forks": 83279,
       "language": "TypeScript",
       "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 "
     },
     {
       "query": "stars:>10000 topic:ai",
       "repo": "obra/superpowers",
-      "stars": 342888,
-      "forks": 30360,
+      "stars": 343001,
+      "forks": 30359,
       "language": "Shell",
       "description": "An agentic skills framework & software development methodology that works."
     },
     {
       "query": "stars:>10000 topic:ai",
       "repo": "NousResearch/hermes-agent",
-      "stars": 275736,
-      "forks": 63169,
+      "stars": 275816,
+      "forks": 63202,
       "language": "Python",
       "description": "The agent that grows with you"
     },
     {
       "query": "stars:>10000 topic:ai",
       "repo": "firecrawl/firecrawl",
-      "stars": 223460,
-      "forks": 11647,
+      "stars": 223530,
+      "forks": 11655,
       "language": "TypeScript",
       "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else."
     },
     {
       "query": "stars:>10000 topic:ai",
       "repo": "n8n-io/n8n",
-      "stars": 215099,
-      "forks": 61961,
+      "stars": 215237,
+      "forks": 61972,
       "language": "TypeScript",
       "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations."
     },
     {
       "query": "stars:>10000 topic:ai",
       "repo": "Significant-Gravitas/AutoGPT",
-      "stars": 188693,
-      "forks": 45762,
+      "stars": 188701,
+      "forks": 45758,
       "language": "Python",
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access."
     },
     {
       "query": "stars:>10000 topic:ai",
       "repo": "f/prompts.chat",
-      "stars": 180705,
-      "forks": 22905,
+      "stars": 180732,
+      "forks": 22906,
       "language": "MDX",
       "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy."
     },
     {
       "query": "stars:>10000 topic:ai",
       "repo": "AUTOMATIC1111/stable-diffusion-webui",
-      "stars": 165490,
-      "forks": 30374,
+      "stars": 165493,
+      "forks": 30347,
       "language": "Python",
       "description": "Stable Diffusion web UI"
     },
     {
       "query": "stars:>10000 topic:ai",
       "repo": "langgenius/dify",
-      "stars": 163600,
-      "forks": 25952,
+      "stars": 163616,
+      "forks": 25954,
       "language": "Python",
       "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack."
     },
     {
       "query": "stars:>5000 topic:agents",
       "repo": "Significant-Gravitas/AutoGPT",
-      "stars": 188693,
-      "forks": 45762,
+      "stars": 188701,
+      "forks": 45758,
       "language": "Python",
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access."
     },
     {
       "query": "stars:>5000 topic:agents",
       "repo": "langflow-ai/langflow",
-      "stars": 157459,
-      "forks": 10543,
+      "stars": 157463,
+      "forks": 10535,
       "language": "Python",
       "description": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows."
     },
     {
       "query": "stars:>5000 topic:agents",
       "repo": "langchain-ai/langchain",
-      "stars": 151144,
-      "forks": 25383,
+      "stars": 151134,
+      "forks": 25377,
       "language": "Python",
       "description": "The agent engineering platform."
     },
     {
       "query": "stars:>5000 topic:agents",
       "repo": "Shubhamsaboo/awesome-llm-apps",
-      "stars": 149144,
-      "forks": 22011,
+      "stars": 149177,
+      "forks": 22018,
       "language": "Python",
       "description": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source."
     },
     {
       "query": "stars:>5000 topic:agents",
       "repo": "pingdotgg/t3code",
-      "stars": 109829,
-      "forks": 18200,
+      "stars": 110087,
+      "forks": 18229,
       "language": "TypeScript",
       "description": "The best way to control Claude Code, Codex and more from any computer or phone"
     },
     {
       "query": "stars:>5000 topic:agents",
       "repo": "rohitg00/ai-engineering-from-scratch",
-      "stars": 83998,
-      "forks": 15184,
+      "stars": 84019,
+      "forks": 15186,
       "language": "Python",
       "description": "Learn AI Engineering! Learn it. Build it. Ship it for others."
     },
     {
       "query": "stars:>5000 topic:agents",
       "repo": "usestrix/strix",
-      "stars": 81903,
-      "forks": 9614,
+      "stars": 81942,
+      "forks": 9608,
       "language": "Python",
       "description": "Open-source AI penetration testing tool to find and fix your app’s vulnerabilities."
     },
     {
       "query": "stars:>5000 topic:agents",
       "repo": "dair-ai/Prompt-Engineering-Guide",
-      "stars": 80989,
+      "stars": 80990,
       "forks": 8840,
       "language": "MDX",
       "description": "🐙 Guides, papers, lessons, notebooks and resources for prompt engineering, context engineering, RAG, and AI Agents."
@@ -2741,7 +2741,7 @@
     {
       "query": "stars:>5000 topic:agents",
       "repo": "hindsightai/hindsight",
-      "stars": 76067,
+      "stars": 76116,
       "forks": 9290,
       "language": "Python",
       "description": "Hindsight: Agent Memory That Learns"
@@ -2749,248 +2749,248 @@
     {
       "query": "stars:>5000 topic:agents",
       "repo": "mem0ai/mem0",
-      "stars": 70890,
-      "forks": 8491,
+      "stars": 70907,
+      "forks": 8493,
       "language": "Python",
       "description": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production."
     },
     {
       "query": "stars:>2000 topic:mcp",
       "repo": "morluto/rea",
-      "stars": 508910,
-      "forks": 121189,
+      "stars": 509171,
+      "forks": 121234,
       "language": "TypeScript",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools"
     },
     {
       "query": "stars:>2000 topic:mcp",
       "repo": "affaan-m/ECC",
-      "stars": 327467,
-      "forks": 47778,
+      "stars": 327571,
+      "forks": 47780,
       "language": "JavaScript",
       "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond."
     },
     {
       "query": "stars:>2000 topic:mcp",
       "repo": "n8n-io/n8n",
-      "stars": 215099,
-      "forks": 61961,
+      "stars": 215237,
+      "forks": 61972,
       "language": "TypeScript",
       "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations."
     },
     {
       "query": "stars:>2000 topic:mcp",
       "repo": "Significant-Gravitas/AutoGPT",
-      "stars": 188693,
-      "forks": 45762,
+      "stars": 188701,
+      "forks": 45758,
       "language": "Python",
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access."
     },
     {
       "query": "stars:>2000 topic:mcp",
       "repo": "Graphify-Labs/graphify",
-      "stars": 164362,
-      "forks": 15883,
+      "stars": 164435,
+      "forks": 15892,
       "language": "Python",
       "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store."
     },
     {
       "query": "stars:>2000 topic:mcp",
       "repo": "langgenius/dify",
-      "stars": 163600,
-      "forks": 25952,
+      "stars": 163616,
+      "forks": 25954,
       "language": "Python",
       "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack."
     },
     {
       "query": "stars:>2000 topic:mcp",
       "repo": "farion1231/cc-switch",
-      "stars": 163504,
-      "forks": 10595,
+      "stars": 163609,
+      "forks": 10601,
       "language": "Rust",
       "description": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io"
     },
     {
       "query": "stars:>2000 topic:mcp",
       "repo": "open-webui/open-webui",
-      "stars": 161862,
-      "forks": 23456,
+      "stars": 161893,
+      "forks": 23457,
       "language": "Svelte",
       "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)"
     },
     {
       "query": "stars:>2000 topic:mcp",
       "repo": "Snailclimb/JavaGuide",
-      "stars": 159970,
-      "forks": 46050,
+      "stars": 159976,
+      "forks": 46046,
       "language": "JavaScript",
       "description": "从 Java 面试到后端 + AI 全栈开发，覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、AI 应用开发和 AI 编程。"
     },
     {
       "query": "stars:>2000 topic:mcp",
       "repo": "browser-use/browser-use",
-      "stars": 124212,
-      "forks": 13949,
+      "stars": 124231,
+      "forks": 13951,
       "language": "Python",
       "description": "Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7."
     },
     {
       "query": "stars:>5000 language:TypeScript ai",
       "repo": "morluto/rea",
-      "stars": 508910,
-      "forks": 121189,
+      "stars": 509171,
+      "forks": 121234,
       "language": "TypeScript",
       "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools"
     },
     {
       "query": "stars:>5000 language:TypeScript ai",
       "repo": "openclaw/openclaw",
-      "stars": 396679,
-      "forks": 83276,
+      "stars": 396694,
+      "forks": 83279,
       "language": "TypeScript",
       "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 "
     },
     {
       "query": "stars:>5000 language:TypeScript ai",
       "repo": "firecrawl/firecrawl",
-      "stars": 223460,
-      "forks": 11647,
+      "stars": 223530,
+      "forks": 11655,
       "language": "TypeScript",
       "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else."
     },
     {
       "query": "stars:>5000 language:TypeScript ai",
       "repo": "n8n-io/n8n",
-      "stars": 215099,
-      "forks": 61961,
+      "stars": 215237,
+      "forks": 61972,
       "language": "TypeScript",
       "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations."
     },
     {
       "query": "stars:>5000 language:TypeScript ai",
       "repo": "shadcn-ui/ui",
-      "stars": 131415,
-      "forks": 11159,
+      "stars": 131447,
+      "forks": 11138,
       "language": "TypeScript",
       "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own."
     },
     {
       "query": "stars:>5000 language:TypeScript ai",
       "repo": "earendil-works/pi",
-      "stars": 128945,
-      "forks": 16759,
+      "stars": 129070,
+      "forks": 16775,
       "language": "TypeScript",
       "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI"
     },
     {
       "query": "stars:>5000 language:TypeScript ai",
       "repo": "thedotmack/claude-mem",
-      "stars": 123965,
-      "forks": 10930,
+      "stars": 123989,
+      "forks": 10934,
       "language": "TypeScript",
       "description": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More"
     },
     {
       "query": "stars:>5000 language:TypeScript ai",
       "repo": "supabase/supabase",
-      "stars": 116243,
-      "forks": 14802,
+      "stars": 116270,
+      "forks": 14785,
       "language": "TypeScript",
       "description": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications."
     },
     {
       "query": "stars:>5000 language:TypeScript ai",
       "repo": "nexu-io/open-design",
-      "stars": 113259,
-      "forks": 12673,
+      "stars": 113318,
+      "forks": 12674,
       "language": "TypeScript",
       "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace."
     },
     {
       "query": "stars:>5000 language:TypeScript ai",
       "repo": "heygen-com/hyperframes",
-      "stars": 112858,
-      "forks": 10622,
+      "stars": 113025,
+      "forks": 10633,
       "language": "TypeScript",
       "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen."
     },
     {
       "query": "stars:>5000 language:Python ai",
       "repo": "NousResearch/hermes-agent",
-      "stars": 275736,
-      "forks": 63169,
+      "stars": 275816,
+      "forks": 63202,
       "language": "Python",
       "description": "The agent that grows with you"
     },
     {
       "query": "stars:>5000 language:Python ai",
       "repo": "Significant-Gravitas/AutoGPT",
-      "stars": 188693,
-      "forks": 45762,
+      "stars": 188701,
+      "forks": 45758,
       "language": "Python",
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access."
     },
     {
       "query": "stars:>5000 language:Python ai",
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "stars": 168467,
-      "forks": 17597,
+      "stars": 168825,
+      "forks": 17625,
       "language": "Python",
       "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
     },
     {
       "query": "stars:>5000 language:Python ai",
       "repo": "AUTOMATIC1111/stable-diffusion-webui",
-      "stars": 165490,
-      "forks": 30374,
+      "stars": 165493,
+      "forks": 30347,
       "language": "Python",
       "description": "Stable Diffusion web UI"
     },
     {
       "query": "stars:>5000 language:Python ai",
       "repo": "langgenius/dify",
-      "stars": 163600,
-      "forks": 25952,
+      "stars": 163616,
+      "forks": 25954,
       "language": "Python",
       "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack."
     },
     {
       "query": "stars:>5000 language:Python ai",
       "repo": "langflow-ai/langflow",
-      "stars": 157459,
-      "forks": 10543,
+      "stars": 157463,
+      "forks": 10535,
       "language": "Python",
       "description": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows."
     },
     {
       "query": "stars:>5000 language:Python ai",
       "repo": "github/spec-kit",
-      "stars": 156695,
-      "forks": 14047,
+      "stars": 156724,
+      "forks": 14050,
       "language": "Python",
       "description": "💫 Toolkit to help you get started with SDD or any other process!"
     },
     {
       "query": "stars:>5000 language:Python ai",
       "repo": "Comfy-Org/ComfyUI",
-      "stars": 152712,
-      "forks": 18451,
+      "stars": 152753,
+      "forks": 18442,
       "language": "Python",
       "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world."
     },
     {
       "query": "stars:>5000 language:Python ai",
       "repo": "langchain-ai/langchain",
-      "stars": 151144,
-      "forks": 25383,
+      "stars": 151134,
+      "forks": 25377,
       "language": "Python",
       "description": "The agent engineering platform."
     },
     {
       "query": "stars:>5000 language:Python ai",
       "repo": "harry0703/MoneyPrinterTurbo",
-      "stars": 150528,
-      "forks": 24334,
+      "stars": 150578,
+      "forks": 24331,
       "language": "Python",
       "description": "利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow."
     }
