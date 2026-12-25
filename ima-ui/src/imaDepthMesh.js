@@ -41,5 +41,5 @@ export function mountDepthMesh(canvas,imgSrc,{yaw=0,pitch=0,hologram=false,onRea
     gl.uniform1f(U('yaw'),Y);gl.uniform1f(U('pitch'),P);gl.uniform1f(U('holo'),H);
     gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);}
   return {ok:true,tier:'depth-mesh-2.5d',draw,setYawPitch(y,p){Y=y;P=p;draw();},
-    setHologram(h){H=h?1:0;draw();},destroy(){gl.getExtension('WEBGL_lose_context')?.loseContext();}};
+    setHologram(h){H=h?1:0;draw();},destroy(){ready=false;}/* never loseContext: canvas is reused on remount, lost context = blank character */};
 }

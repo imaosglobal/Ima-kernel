@@ -30,12 +30,12 @@ export function ImaVoiceControls({ lang = 'he', onTranscript, lastReply }) {
       <button type="button" aria-pressed={pref.muted} onClick={() => { update({ muted: !pref.muted }); stopSpeaking(); }}>{labels.mute}</button>
       <label>{labels.voice}
         <select value={pref.voiceURI} onChange={(e) => update({ voiceURI: e.target.value })}>
-          <option value="">{declaredFallback ? 'Default (no voice in this language yet)' : 'Default'}</option>
+          <option value="">{declaredFallback ? (labels.noVoice||labels.def||'Default') : (labels.def||'Default')}</option>
           {langVoices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} ({v.lang})</option>)}
         </select>
       </label>
-      <label>Pitch<input type="range" min="0.5" max="2" step="0.05" value={pref.pitch} onChange={(e) => update({ pitch: Number(e.target.value) })} /></label>
-      <label>Rate<input type="range" min="0.5" max="2" step="0.05" value={pref.rate} onChange={(e) => update({ rate: Number(e.target.value) })} /></label>
+      <label>{labels.pitch||'Pitch'}<input type="range" min="0.5" max="2" step="0.05" value={pref.pitch} onChange={(e) => update({ pitch: Number(e.target.value) })} /></label>
+      <label>{labels.rate||'Rate'}<input type="range" min="0.5" max="2" step="0.05" value={pref.rate} onChange={(e) => update({ rate: Number(e.target.value) })} /></label>
       <button type="button" onClick={() => speak(labels.preview + '. ' + (lastReply || ''), { lang, pref })}>{labels.preview}</button>
       {caption ? <p className="ima-voice-caption" aria-live="polite">{caption}</p> : null}
     </div>
