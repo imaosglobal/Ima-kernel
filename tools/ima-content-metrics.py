@@ -77,6 +77,54 @@ def summarize_brain(brain: list) -> dict:
     }
 
 
+def ask_brain(session, lang, message, pattern, fetch_fn=fetch,
+              sleep=time.sleep) -> dict:
+    """One brain sample, with one recorded retry on transport failure.
+
+    2026-12-25: the Arabic sample died with IncompleteRead after fetch's
+    own retry, while he/en/es answered ima-native — a cold-start transport
+    drop misread as a missing language. A sample gets one more attempt
+    after a short backoff; attempts and any first error stay in the
+    snapshot, so recovery is measured, never hidden. HTTP 429 is a hard
+    stop and is never retried.
+    """
+    entry = {"language": lang, "answered": False, "language_match": None,
+             "provider": None, "seconds": None, "attempts": 0}
+    payload = json.dumps({
+        "message": message,
+        "personalization": {"language": lang,
+                            "source": "ima-content-metrics"},
+    }).encode()
+    for attempt in (1, 2):
+        entry["attempts"] = attempt
+        try:
+            status, secs, raw = fetch_fn(
+                f"{API}/ima-api/chat", payload,
+                headers={"Authorization": f"Bearer {session}"})
+            data = json.loads(raw)
+            ans = data.get("answer")
+            answer = str(data.get("response")
+                         or (ans.get("response") if isinstance(ans, dict)
+                             else ans)
+                         or data.get("reply") or data.get("text") or "")
+            entry.update(answered=bool(answer), seconds=secs,
+                         provider=data.get("provider"),
+                         language_match=bool(re.search(pattern, answer)))
+            entry.pop("error", None)
+            entry.pop("error_kind", None)
+            return entry
+        except RateLimited:
+            raise
+        except Exception as exc:  # recorded, not hidden
+            if attempt == 1:
+                entry["first_error"] = str(exc)
+                sleep(2.0)
+            else:
+                entry["error"] = str(exc)
+                entry["error_kind"] = "transport"
+    return entry
+
+
 def collect() -> dict:
     pages = {}
     for path in PAGES:
@@ -100,31 +148,13 @@ def collect() -> dict:
     except Exception:
         session = None
     for lang, message, pattern in SAMPLES:
-        entry = {"language": lang, "answered": False,
-                 "language_match": None, "provider": None, "seconds": None}
         if session:
-            try:
-                payload = json.dumps({
-                    "message": message,
-                    "personalization": {"language": lang,
-                                        "source": "ima-content-metrics"},
-                }).encode()
-                status, secs, raw = fetch(
-                    f"{API}/ima-api/chat", payload,
-                    headers={"Authorization": f"Bearer {session}"})
-                data = json.loads(raw)
-                ans = data.get("answer")
-                answer = str(data.get("response")
-                             or (ans.get("response") if isinstance(ans, dict)
-                                 else ans)
-                             or data.get("reply") or data.get("text") or "")
-                entry.update(answered=bool(answer), seconds=secs,
-                             provider=data.get("provider"),
-                             language_match=bool(re.search(pattern, answer)))
-            except RateLimited:
-                raise
-            except Exception as exc:
-                entry["error"] = str(exc)
+            entry = ask_brain(session, lang, message, pattern)
+        else:
+            entry = {"language": lang, "answered": False,
+                     "language_match": None, "provider": None,
+                     "seconds": None, "attempts": 0,
+                     "error": "no session", "error_kind": "transport"}
         brain.append(entry)
     live_pages = sum(1 for p in pages.values() if p.get("status") == 200)
     return {
