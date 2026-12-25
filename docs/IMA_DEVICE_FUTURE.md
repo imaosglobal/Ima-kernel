@@ -123,3 +123,15 @@ PLANNED inside the XR row until it ships; no new tier invented for an
 unshipped device. No physical device verified. Tier performance
 budgets remain targets, not measured against today's bundle — still
 UNKNOWN, not claimed.
+
+## Matrix check 2026-12-25
+
+No new device surface or standard found today beyond rows already in
+the matrix: Android XR audio-only eyewear (on sale 2026-12-10, voice
+tier row) and the Quest 2 / Quest Pro feature freeze (legacy-headset
+row, checked 2026-12-24) remain the newest classes; Snap Specs and
+Apple glasses are still announced-for-2026, not shipped surfaces, so
+no row or tier is invented for them. No existing row status changed
+on evidence today; no physical device verified. Tier performance
+budgets remain targets, not measured against today's bundle — still
+UNKNOWN, not claimed.

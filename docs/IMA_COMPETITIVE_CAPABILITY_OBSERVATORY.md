@@ -228,3 +228,25 @@ First absorption under this loop: live translation
   fallback resolution, hash-chained consent receipt, secret-refusing
   export/import; tests 10/10 local. IMPLEMENTED, not live-wired.
   Full scan: `docs/IMA_LANGUAGE_CULTURE_MANDATE.md`.
+
+## Scan 2026-12-25 — distribution_and_community
+
+- Scale is preinstall/default: ChatGPT 1.2B weekly users, 100M+ paying
+  (OpenAI 2026-12-02); Gemini app 1B+ monthly; Meta AI 1.2B monthly;
+  web share Nov 2026 ChatGPT 55.6% / Gemini 23.6% / Claude 13.2%
+  (Similarweb). Messaging-native spread removes install, but WhatsApp
+  barred general-purpose AI assistants 2026-01-15 (EU access restored
+  by EC order 2026-06-09, appeal pending); Telegram (~1B MAU, 1.7M+
+  bots) stays open to deep-link/referral/inline mechanics.
+- MCP registry 104,119 servers 2026-12-24, yet ~21% of re-read servers
+  no longer served their tool list, 16 verified publishers — listing
+  is not distribution. llms.txt: 97% of files got zero requests
+  (Ahrefs May 2026), no measured citation effect; Google ignores it.
+- Missing in the world: one portable person-owned invite mandate —
+  consent, channel gatekeeper status, no spam/scraping/dark patterns,
+  reward only on genuine activation, never cash to a minor,
+  attribution by count only, honest metrics (unknown stays unknown).
+- IMA-native creation: `ima_invite_mandate.py` — channel registry,
+  evaluate() hard denies, honest_metrics(), hash-chained receipt,
+  secret-refusing export/import; tests 10/10 local. IMPLEMENTED, not
+  live-wired. Full scan: `docs/IMA_INVITE_MANDATE.md`.
