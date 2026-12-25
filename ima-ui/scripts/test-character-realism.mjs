@@ -1,0 +1,16 @@
+import assert from 'node:assert';import fs from 'node:fs';
+const css=fs.readFileSync(new URL('../src/presence.css',import.meta.url),'utf8');
+const av=fs.readFileSync(new URL('../src/ImaAvatar.jsx',import.meta.url),'utf8');
+const {parseCharacterCommand,resolveLivingScene}=await import('../src/imaFullBody.js');
+const {depthAt,meshGrid,detectTech,GLB_SLOT}=await import('../src/imaDepthMesh.js');
+let n=0;const t=(name,fn)=>{fn();n++;console.log('ok',name);};
+t('pink circle removed hero/bar',()=>{assert.ok(css.includes('.ima-avatar-hero .ima-avatar-ring'));assert.ok(css.includes('display:none!important'));});
+t('fullbody full frame grounded',()=>{assert.ok(css.includes('border-radius:28px'));assert.ok(css.includes('ima-breathe'));});
+t('living animations',()=>{for(const k of ['ima-typing','ima-nod','ima-stretch','ima-hairlight'])assert.ok(css.includes(k),k);});
+t('hologram mode css+command',()=>{assert.ok(css.includes('mode-hologram'));assert.equal(parseCharacterCommand('הולוגרמה').mode,'hologram');assert.equal(parseCharacterCommand('בלי הולוגרמה').mode,'real');});
+t('scene carries mode',()=>{assert.equal(resolveLivingScene('idle',{mode:'hologram'}).mode,'hologram');});
+t('depth mesh math',()=>{assert.ok(depthAt(.5,.45)>.8);assert.ok(depthAt(0,0)<.4);assert.equal(meshGrid(4).length,75);});
+t('honest tiers',()=>{assert.equal(GLB_SLOT.status,'PLANNED');assert.equal(detectTech({},{}).tier,'depth-mesh-2.5d');assert.equal(detectTech({xr:{}},{}).webxr,true);});
+t('avatar hologram class',()=>{assert.ok(av.includes('mode-hologram'));assert.ok(av.includes('depth-mesh-2.5d'));});
+t('depth mesh actually mounted in hero',()=>{assert.ok(av.includes('mountDepthMesh(depthCanvasRef.current'));assert.ok(av.includes('ima-depth-canvas'));assert.ok(av.includes('setYawPitch'));assert.ok(css.includes('.ima-depth-canvas.is-ready'));});
+console.log(n+'/'+n);

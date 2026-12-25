@@ -296,3 +296,31 @@
 .ima-voice-caption{flex-basis:100%;margin:0}
 @media (max-width:640px){.ima-fullbody{max-width:min(84vw,300px);max-height:52dvh}.ima-voice-controls{font-size:.95rem}}
 @media (prefers-reduced-motion:reduce){.ima-fullbody *{animation:none!important;transition:none!important}}
+
+/* Realism (Ori 11:16): NO pink circle behind her. Fullbody stands in her
+   world scene full-frame, grounded shadow, living depth layers. */
+.ima-avatar-hero,.ima-avatar-bar{border-radius:28px;overflow:visible;background:transparent}
+.ima-avatar-hero .ima-avatar-aura,.ima-avatar-bar .ima-avatar-aura,
+.ima-avatar-hero .ima-avatar-ring,.ima-avatar-bar .ima-avatar-ring,
+.ima-avatar-hero .ima-avatar-depth,.ima-avatar-bar .ima-avatar-depth{display:none!important}
+.ima-avatar-hero .ima-body-photo,.ima-avatar-bar .ima-body-photo{border-radius:28px;box-shadow:none;animation:ima-breathe 4.2s ease-in-out infinite;transform-origin:50% 88%}
+.ima-space-backdrop{inset:0!important;border-radius:28px!important;filter:none!important;opacity:1}
+.ima-avatar-hero .ima-avatar-shadow,.ima-avatar-bar .ima-avatar-shadow{inset:auto 8% -3% 8%;height:9%;background:radial-gradient(ellipse,rgba(40,25,70,.42),transparent 70%)}
+.ima-avatar-hero .ima-avatar-hairlight,.ima-avatar-bar .ima-avatar-hairlight{inset:0;border-radius:28px;animation:ima-hairlight 7s ease-in-out infinite}
+@keyframes ima-breathe{0%,100%{transform:translateZ(20px) scale(1)}50%{transform:translateZ(26px) scale(1.012) translateY(-2px)}}
+@keyframes ima-hairlight{0%,100%{opacity:.55}50%{opacity:.95}}
+.ima-fullbody.is-typing .ima-body-photo{animation:ima-breathe 4.2s ease-in-out infinite,ima-typing .5s ease-in-out infinite}
+@keyframes ima-typing{0%,100%{translate:0 0}50%{translate:0 1.5px}}
+.ima-fullbody.is-nodding .ima-body-photo{animation:ima-nod 1.8s ease-in-out infinite}
+@keyframes ima-nod{0%,100%{rotate:0deg}50%{rotate:.7deg}}
+.ima-fullbody.is-stretching .ima-body-photo{animation:ima-stretch 1.6s ease-out}
+@keyframes ima-stretch{0%{scale:.97;translate:0 6px}55%{scale:1.03;translate:0 -8px}100%{scale:1;translate:0 0}}
+.ima-avatar.is-blinking .ima-body-photo{filter:brightness(1.03)}
+/* Hologram mode: volumetric glow, subtle scanlines, floating */
+.ima-avatar.mode-hologram .ima-body-photo{opacity:.86;filter:saturate(1.2) hue-rotate(18deg) brightness(1.12) drop-shadow(0 0 18px rgba(90,200,255,.75));animation:ima-holo-float 3.4s ease-in-out infinite}
+.ima-avatar.mode-hologram::after{content:"";position:absolute;inset:0;border-radius:28px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(140,220,255,.10) 0 1px,transparent 1px 4px);mix-blend-mode:screen}
+@keyframes ima-holo-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.ima-depth-canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:28px;opacity:0;pointer-events:none;z-index:2}
+.ima-depth-canvas.is-ready{opacity:1}
+.ima-body-photo.depth-covered{opacity:0}
+@media (prefers-reduced-motion:reduce){.ima-body-photo,.ima-avatar-hairlight{animation:none!important}}
