@@ -89,6 +89,12 @@ except Exception:  # module optional; brain still answers honestly
         return None
 
 try:
+    from ima_unification_registry import unify_reply
+except Exception:  # module optional; brain still answers honestly
+    def unify_reply(lang='he'):
+        return None
+
+try:
     from ima_instruction_archive import instruction_reply
 except Exception:  # module optional; brain still answers honestly
     def instruction_reply(text, lang='he'):
@@ -730,6 +736,10 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
         # Less display, more background action (Ori 2026-12-24).
         # See docs/IMA_BACKGROUND_ACTION.md.
         reply = background_reply(lang)
+    elif any(k in low for k in ('איחוד','אחד את הכל','כל מה שנבנה','unify everything','unification')):
+        # Audit/unify everything ever built (Ori 2026-12-24).
+        # See docs/IMA_UNIFICATION.md.
+        reply = unify_reply(lang)
     elif life_math_reply(text, lang):
         # Mathematics of life / personal algorithm / Drake / interstellar
         # (Ori 2026-12-18): measurable, honest uncertainty, no proven
