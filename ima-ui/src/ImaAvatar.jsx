@@ -9,7 +9,7 @@ import {
 } from './imaAvatarManipulation';
 import { doodleFor, applyDailyFavicon } from './imaDoodle';
 import { bestTier, detectCapabilities } from './imaCharacterTech';
-import { captionFor, livingCaption, parseCharacterCommand, resolveLivingScene, wardrobeFor, FULL_BODY_STATES } from './imaFullBody';
+import { captionFor, livingCaption, orbitLabel, parseCharacterCommand, resolveLivingScene, wardrobeFor, FULL_BODY_STATES } from './imaFullBody';
 import { IMA_BODY_ASSETS } from './imaBodyAssets';
 import { mountDepthMesh } from './imaDepthMesh';
 import { expressionFor, gazeOffset, isAwake, motionBudget, nextBlinkMs, proactiveBubble, reactionFor, sceneFor, seasonalAdornment } from './imaAvatarAlive';
@@ -241,7 +241,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
             <span className={`ima-space-backdrop space-${scene2.space} wardrobe-${scene2.wardrobe}`} aria-hidden="true" />
             <canvas ref={depthCanvasRef} className={`ima-depth-canvas${depthReady ? ' is-ready' : ''}`} width="480" height="600" aria-hidden="true" />
             <img className={`ima-body-photo${depthReady ? ' depth-covered' : ''}`} src={IMA_BODY_ASSETS[scene2.asset]} data-body-asset={scene2.asset} data-space={scene2.space} data-wardrobe={scene2.wardrobe} alt="" draggable="false" />
-            {scene2.orbit.map((item,i)=>(<span key={item} className={`ima-orbit ima-orbit-${i}`} data-connecting={item} aria-hidden="true">{item}</span>))}
+            {scene2.orbit.map((item,i)=>(<span key={item} className={`ima-orbit ima-orbit-${i}`} data-connecting={item} aria-hidden="true">{orbitLabel(item,lang)}</span>))}
             {scene2.asleep ? <span className="ima-zzz" aria-hidden="true">z z</span> : null}
           </span>
         ) : (faceFailed ? <span className="ima-avatar-face ima-avatar-face-missing" role="img" aria-label={t('name')}>{t('name')}</span> : <img className="ima-avatar-face ima-canonical-character" src={faceSrc} srcSet={`${IMA_CHARACTER.faceImageUrl} 1x, ${IMA_CHARACTER.faceImage2xUrl} 2x`} onError={onFaceError} data-face-source="heygen-canonical-face" alt="" draggable="false" />)}

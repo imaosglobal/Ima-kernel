@@ -1,0 +1,12 @@
+import assert from 'node:assert';
+import {dispatchCharacterChat,parseCharacterCommand,orbitLabel} from '../ima-ui/src/imaFullBody.js';
+assert.match(dispatchCharacterChat('היי','he').reply,/טוב שבאת/);
+assert.match(dispatchCharacterChat('שלום!','he').reply,/אמא/);
+assert.equal(parseCharacterCommand('תציגי את עצמך בהוחוגרמה').mode,'hologram');
+assert.equal(parseCharacterCommand('הולוגרמה').mode,'hologram');
+assert.equal(parseCharacterCommand('בלי הולוגרמה').mode,'real');
+assert.equal(orbitLabel('spacecraft','he'),'חללית');
+console.log('6/6');
+import {LIVING_DOODLE,DAILY_UPGRADE_2026_12_25} from '../ima-ui/src/imaFullBody.js';
+assert.equal(LIVING_DOODLE.oneBeing,true); assert.match(DAILY_UPGRADE_2026_12_25.he,/השתדרגתי/);
+console.log('living doodle ok');

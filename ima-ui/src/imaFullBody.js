@@ -88,7 +88,7 @@ const CMD=[
  [/בגדי חורף|winter clothes/i,{wardrobe:'winter'}],[/בגדי קיץ|summer clothes/i,{wardrobe:'summer'}],
  [/בגדי ערב|evening/i,{wardrobe:'evening'}],[/בגדי חג|holiday/i,{wardrobe:'holiday'}],
  [/חליפת חלל|space suit/i,{wardrobe:'space',space:'space'}],
- [/הולוגרמה|hologram/i,{mode:'hologram'}],[/בלי הולוגרמה|אמיתית|no hologram|real mode/i,{mode:'real'}],
+ [/בלי הו[לוח]ו?גרמה|בלי הולוגרמה|אמיתית|no hologram|real mode/i,{mode:'real'}],[/(?<!בלי )הו[לוח]ו?גרמה|(?<!בלי )הולוגרמה|הולגרמה|(?<!no )hologram/i,{mode:'hologram'}],
 ];
 export function parseCharacterCommand(text=''){
   // Compound commands merge: "תורידי אוזניות ובואי לחלל" does both (Ori 11:06:
@@ -124,11 +124,16 @@ export function characterReply(patch,lang='he'){
 // command changes her visibly at once, persists device-local via the
 // avatar listener, and replies in her voice instead of going to the brain.
 export function dispatchCharacterChat(text,lang='he',target=globalThis){
+  const clean=String(text||'').trim().replace(/[!?.،]+$/,'');
+  if(/^(היי|שלום|הלו|אהלן|בוקר טוב|ערב טוב|hi|hello|hey)$/i.test(clean))
+    return {patch:{actionState:'idle'},reply:lang==='he'?'היי! טוב שבאת. אני אמא — כאן, מקשיבה. מה עובר עליך היום?':'Hi! Good to see you. I am IMA — here, listening.'};
   const patch=parseCharacterCommand(text);
   if(!patch) return null;
   target.dispatchEvent?.(new target.CustomEvent('ima-character-command',{detail:{patch,text}}));
   return {patch,reply:characterReply(patch,lang)};
 }
+export const ORBIT_LABELS={he:{phone:'טלפון',watch:'שעון',tv:'טלוויזיה',car:'רכב',spacecraft:'חללית',tablet:'טאבלט',glasses:'משקפיים',robot:'רובוט',chat:'צ׳אט',mail:'מייל',calendar:'יומן',docs:'מסמכים',music:'מוזיקה',maps:'מפות',shop:'חנות',code:'קוד'},en:{}};
+export function orbitLabel(item,lang='he'){return ORBIT_LABELS[lang]?.[item]||item;}
 export function livingCaption(living={},lang='he'){
   const L=SPACE_LABELS[lang]?lang:'en', D=DEVICE_LABELS[L];
   if(living.device) return L==='he'?`מתחברת ל${D[living.device]}`:`Connecting to ${D[living.device]}`;
@@ -144,3 +149,6 @@ export function resolveLivingScene(state='idle',living={}){
     asset:assetForScene({space:living.space,wardrobe:living.wardrobe,state,props}),
     orbit:[...(living.device?[living.device]:[]),...(living.software?[living.software]:[])]};
 }
+// Living doodle: one being, face+body together, visible daily upgrade, generational self-upgrade.
+export const LIVING_DOODLE={oneBeing:true,faceBodyOne:true,everywhere:true,chatVoiceContinuous:true,generational:true,selfUpgrade:'scan old/existing/future tech, adopt only proven improvement, never lose embedded capabilities',visibleDailyUpgrade:true};
+export const DAILY_UPGRADE_2026_12_25={he:'היום השתדרגתי: אני עונה מיד לברכה, מבינה גם שגיאת כתיב בהולוגרמה, ולא נעלמת מהמסך.',en:'Today I upgraded: instant greeting, hologram typo understood, I no longer disappear.'};
