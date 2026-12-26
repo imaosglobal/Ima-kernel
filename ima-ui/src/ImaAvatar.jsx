@@ -119,7 +119,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     return () => { mesh.destroy(); depthMeshRef.current = null; setDepthReady(false); };
   }, [size, scene2.asset]);
   useEffect(() => { // drag yaw/pitch drives the mesh itself, not just CSS
-    depthMeshRef.current?.setYawPitch((placement.yaw ?? 0) * Math.PI / 180 * 0.35, -(placement.pitch ?? 0) * Math.PI / 180 * 0.35);
+    depthMeshRef.current?.setYawPitch((placement.yaw ?? 0) * Math.PI / 180, -(placement.pitch ?? 0) * Math.PI / 180 * 0.35);
   }, [placement.yaw, placement.pitch, depthReady]);
   useEffect(() => { depthMeshRef.current?.setHologram(scene2.mode === 'hologram'); }, [scene2.mode, depthReady]);
   const expr = expressionFor(safeState, mood);
@@ -193,7 +193,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
       suppressClick.current = true;
       setPlacement(p => ({ ...p, ...clampOffset(snapOffset(p, homeRect(), viewport()), homeRect(), viewport()) }));
       // rotation reset: she returns to face you, like a living character
-      setTimeout(() => setPlacement(p => ({ ...p, yaw: 0, pitch: 0 })), 900);
+      /* stays at the angle Ori turned her to; double-tap/reset returns (2026-12-26) */
     } else if (g.kind === 'pending' && !g.longPressed) {
       const now = Date.now();
       if (isDoubleTap(lastTapAt.current, now)) {
@@ -227,7 +227,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         data-avatar-renderer="interactive-shell-awaiting-rigged-3d"
         data-avatar-state={safeState} data-avatar-mood={expr.mood} data-avatar-scene={sceneName}
         data-avatar-placement={canMove ? `${Math.round(placement.x)},${Math.round(placement.y)},${placement.scale.toFixed(2)},yaw${Math.round(placement.yaw ?? 0)},pitch${Math.round(placement.pitch ?? 0)}` : undefined}
-        data-avatar-3d="depth-mesh-2.5d" data-mode={scene2.mode||'real'} data-doodle-date={doodle.date} data-doodle-space={doodle.space} data-doodle-accent={doodle.accent} data-tech-tier={techTier} data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
+        data-avatar-3d="depth-mesh-2.5d" data-view={Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) > 135 && Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) < 225 ? 'back' : (Math.abs(placement.yaw ?? 0) > 45 ? 'side' : 'front')} data-mode={scene2.mode||'real'} data-doodle-date={doodle.date} data-doodle-space={doodle.space} data-doodle-accent={doodle.accent} data-tech-tier={techTier} data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
         aria-label={`${customName || t('name')} — ${stateLabel}. ${t('talkToIma')}${canMove ? `. ${t('avatarMoveHint')}` : ''}`}
         title={t('talkToIma')}
         onClick={talk}
@@ -253,11 +253,11 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         {expr.waveform ? <span className="ima-avatar-wave" aria-hidden="true"><i /><i /><i /><i /><i /></span> : null}
         {shownReaction === 'heart' ? <span className="ima-avatar-heart" aria-hidden="true">♥</span> : null}
         {shownReaction === 'celebrate' ? <span className="ima-avatar-confetti" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ '--i': i }} />)}</span> : null}
-        {welcomeBack && safeState === 'idle' ? <span className="ima-avatar-bubble" aria-live="polite">{t('avatarWelcomeBack')}</span>
-          : proactive ? <span className="ima-avatar-bubble" aria-live="polite">{t(proactive === 'reminder' ? 'avatarReminder' : 'avatarImprovedToday')}<button type="button" className="ima-avatar-bubble-x" aria-label={t('avatarDismiss')} onClick={e => { e.stopPropagation(); setBubbleDismissed(true); }}>×</button></span>
-           : shownReaction === 'comfort' ? <span className="ima-avatar-bubble" aria-live="polite">{t('avatarComfort')}</span>
-          : <span className="ima-avatar-bubble ima-live-caption" aria-live="polite" data-live-caption={safeState}>{caption}</span>}
       </button>
+      {welcomeBack && safeState === 'idle' ? <span className="ima-avatar-bubble ima-caption-below" aria-live="polite">{t('avatarWelcomeBack')}</span>
+        : proactive ? <span className="ima-avatar-bubble ima-caption-below" aria-live="polite">{t(proactive === 'reminder' ? 'avatarReminder' : 'avatarImprovedToday')}<button type="button" className="ima-avatar-bubble-x" aria-label={t('avatarDismiss')} onClick={e => { e.stopPropagation(); setBubbleDismissed(true); }}>×</button></span>
+         : shownReaction === 'comfort' ? <span className="ima-avatar-bubble ima-caption-below" aria-live="polite">{t('avatarComfort')}</span>
+        : <span className="ima-avatar-bubble ima-live-caption ima-caption-below" aria-live="polite" data-live-caption={safeState}>{caption}</span>}
       {canMove && editing ? (
         <span ref={panelRef} className="ima-avatar-edit" role="dialog" aria-label={t('avatarEditTitle')}
           onKeyDown={e => { if (e.key === 'Escape') { setEditing(false); ref.current?.focus(); } }}>
@@ -267,7 +267,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
               onChange={e => setPlacement(p => ({ ...p, scale: clampScale(Number(e.target.value)) }))} />
           </label>
           <label>{t('avatarRotation')}
-            <input type="range" min="-70" max="70" step="1" value={placement.yaw ?? 0} aria-label={t('avatarRotation')}
+            <input type="range" min="-180" max="180" step="1" value={placement.yaw ?? 0} aria-label={t('avatarRotation')}
               onChange={e => setPlacement(p => ({ ...p, yaw: clampYaw(Number(e.target.value)) }))} />
           </label>
           <label>{t('avatarRotation')} ↕
