@@ -114,6 +114,8 @@
   // may pin a stale shell, then reload cache-busted) — a plain reload
   // loops on the same stale cache (Ori 2026-12-26). Sign-in and personal
   // memory in localStorage are preserved; only caches are cleared.
+  window.__imaBootDiag=[];
+  window.addEventListener("error",function(e){try{var t=e.target;window.__imaBootDiag.push(t&&t.src?("resource:"+t.src):("error:"+(e.message||"unknown")));}catch(x){}},true);
   window.__imaHardRetry=function(){
     var done=function(){var u=new URL(location.href);u.searchParams.set("ima-retry",Date.now());location.replace(u.toString());};
     var jobs=[];
@@ -121,6 +123,16 @@
     try{if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}
     Promise.all(jobs).then(done,done);
     setTimeout(done,3000);
+  };
+  // Full reset (Ori 2026-12-26): removing the installed app or clearing
+  // its cache does NOT clear this origin's localStorage/service worker
+  // in Chrome, and hard retry deliberately preserves localStorage — so
+  // corrupted app state loops forever. Full reset clears ima-* state
+  // too (sign-in will be asked again), then hard-recovers.
+  window.__imaFullReset=function(){
+    try{Object.keys(localStorage).filter(function(k){return k.indexOf("ima-")===0||k.indexOf("ima_")===0;}).forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+    try{sessionStorage.clear();}catch(e){}
+    window.__imaHardRetry();
   };
   setTimeout(function(){
     var el=document.getElementById("ima-entry-loading");
@@ -132,9 +144,17 @@
     var el=document.getElementById("ima-entry-loading");
     if(!el)return;
     var he=(document.documentElement.lang||"").indexOf("he")===0;
+    var lastErr="";try{lastErr=localStorage.getItem("ima-last-boot-error")||"";}catch(e){}
+    var diag=["path=watchdog-35s bundle-did-not-render"].concat((window.__imaBootDiag||[]).slice(0,3)).concat(lastErr?["last:"+lastErr]:[]).join(" | ");
     el.innerHTML=(he?"אמא לא נטענה הפעם.":"IMA did not load this time.")+
+      '<br><small dir="ltr" style="font-size:.72rem;opacity:.75">'+diag.replace(/</g,"&lt;")+"</small>"+
       '<br><button type="button" onclick="window.__imaHardRetry()" style="margin-top:16px;padding:12px 28px;font-size:1rem;border-radius:999px;border:1px solid #4b2e83;background:#fff;color:#2e1a52;cursor:pointer">'+
-      (he?"נסו שוב":"Try again")+"</button>";
+      (he?"נסו שוב":"Try again")+"</button>"+
+      '<br><button type="button" onclick="window.__imaFullReset()" style="margin-top:10px;padding:10px 22px;font-size:.95rem;border-radius:999px;border:1px solid #999;background:transparent;color:#2e1a52;cursor:pointer">'+
+      (he?"איפוס מלא (כניסה מחדש)":"Full reset (sign in again)")+"</button>"+
+      '<br><a href="https://imaosglobal.github.io/Ima-kernel/?source=browser" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px;color:#4b2e83">'+
+      (he?"פתיחה בדפדפן":"Open in browser")+"</a>"+
+      '<br><small style="opacity:.8">'+(he?"אם זה חוזר: הסירו את האפליקציה המותקנת והתקינו מחדש מהאתר.":"If this repeats: uninstall the installed app and reinstall from the site.")+"</small>";
   },35000);
   </script>
   <script type="module" src="/src/main.jsx"></script>
