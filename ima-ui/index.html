@@ -108,16 +108,34 @@
     <p><a href="https://github.com/imaosglobal/Ima-kernel">קוד המקור והראיות הציבוריות של IMA ב-GitHub</a></p>
   </section></noscript>
   <script>
-  // Boot watchdog: if her app has not rendered, offer a retry gate —
-  // never fall back to a page about her. Sign-in state is preserved.
+  // Boot watchdog: slow is not failed. A phone on a weak connection can
+  // need well over 12s for the bundle; only a long stall offers retry,
+  // and retry is a hard recovery (drop the service worker + caches that
+  // may pin a stale shell, then reload cache-busted) — a plain reload
+  // loops on the same stale cache (Ori 2026-12-26). Sign-in and personal
+  // memory in localStorage are preserved; only caches are cleared.
+  window.__imaHardRetry=function(){
+    var done=function(){var u=new URL(location.href);u.searchParams.set("ima-retry",Date.now());location.replace(u.toString());};
+    var jobs=[];
+    try{if("serviceWorker" in navigator)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));}catch(e){}
+    try{if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}
+    Promise.all(jobs).then(done,done);
+    setTimeout(done,3000);
+  };
+  setTimeout(function(){
+    var el=document.getElementById("ima-entry-loading");
+    if(!el)return;
+    var he=(document.documentElement.lang||"").indexOf("he")===0;
+    el.textContent=he?"אמא כאן, עוד רגע…":"IMA is here, one more moment…";
+  },12000);
   setTimeout(function(){
     var el=document.getElementById("ima-entry-loading");
     if(!el)return;
     var he=(document.documentElement.lang||"").indexOf("he")===0;
     el.innerHTML=(he?"אמא לא נטענה הפעם.":"IMA did not load this time.")+
-      '<br><button type="button" onclick="location.reload()" style="margin-top:16px;padding:12px 28px;font-size:1rem;border-radius:999px;border:1px solid #4b2e83;background:#fff;color:#2e1a52;cursor:pointer">'+
+      '<br><button type="button" onclick="window.__imaHardRetry()" style="margin-top:16px;padding:12px 28px;font-size:1rem;border-radius:999px;border:1px solid #4b2e83;background:#fff;color:#2e1a52;cursor:pointer">'+
       (he?"נסו שוב":"Try again")+"</button>";
-  },12000);
+  },35000);
   </script>
   <script type="module" src="/src/main.jsx"></script>
 
