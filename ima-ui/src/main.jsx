@@ -57,8 +57,8 @@ window.addEventListener('appinstalled', () => {
 // If rendering ever fails, she shows a retry gate — not a blank page
 // and not a brochure about her (Ori 2026-12-26). Sign-in is preserved.
 class EntryBoundary extends React.Component {
-  constructor(props) { super(props); this.state = { failed: false }; }
-  static getDerivedStateFromError() { return { failed: true }; }
+  constructor(props) { super(props); this.state = { failed: false, message: '' }; }
+  static getDerivedStateFromError(error) { return { failed: true, message: String(error && error.message || error) }; }
   componentDidCatch(error) {
     console.error('IMA entry render failed', error);
     // Record the real cause for diagnosis, and self-heal once: a stale
@@ -79,12 +79,25 @@ class EntryBoundary extends React.Component {
     return (
       <main style={{ maxWidth: 640, margin: '18vh auto 0', padding: '0 20px', textAlign: 'center', fontFamily: 'system-ui,sans-serif', lineHeight: 1.7, color: '#3d2c52' }}>
         <p>{he ? 'אמא לא נטענה הפעם.' : 'IMA did not load this time.'}</p>
+        <p dir="ltr" style={{ fontSize: '.72rem', opacity: .75 }}>{'path=render-crash | ' + this.state.message}</p>
         <button type="button" onClick={() => (window.__imaHardRetry ? window.__imaHardRetry() : location.reload())}>{he ? 'נסו שוב' : 'Try again'}</button>
+        <br />
+        <button type="button" style={{ marginTop: 10 }} onClick={() => (window.__imaFullReset ? window.__imaFullReset() : location.reload())}>{he ? 'איפוס מלא (כניסה מחדש)' : 'Full reset (sign in again)'}</button>
       </main>
     );
   }
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<EntryBoundary><App /></EntryBoundary>);
+// Boot-ok only after a real paint without the loading shell — setting
+// it synchronously after render() proved nothing (render is async).
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  try {
+    if (!document.getElementById('ima-entry-loading')) {
+      localStorage.setItem('ima-last-boot-ok', new Date().toISOString());
+      localStorage.removeItem('ima-last-boot-error');
+    }
+  } catch (e) { /* private mode */ }
+}));
 // Skip link, chat live region and field labels until PublicApp.jsx
 // carries them natively (see accessibility.js).
 enhanceAccessibility();
