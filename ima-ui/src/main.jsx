@@ -59,14 +59,27 @@ window.addEventListener('appinstalled', () => {
 class EntryBoundary extends React.Component {
   constructor(props) { super(props); this.state = { failed: false }; }
   static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch(error) { console.error('IMA entry render failed', error); }
+  componentDidCatch(error) {
+    console.error('IMA entry render failed', error);
+    // Record the real cause for diagnosis, and self-heal once: a stale
+    // service worker/cache after a deploy is the known cause of a render
+    // crash loop in the installed app (Ori 2026-12-26). One automatic
+    // hard recovery per session; never a reload loop.
+    try { localStorage.setItem('ima-last-boot-error', JSON.stringify({ at: new Date().toISOString(), message: String(error && error.message || error) })); } catch (e) { /* private mode */ }
+    try {
+      if (!sessionStorage.getItem('ima-boot-recovered') && window.__imaHardRetry) {
+        sessionStorage.setItem('ima-boot-recovered', '1');
+        window.__imaHardRetry();
+      }
+    } catch (e) { /* storage unavailable: manual retry below */ }
+  }
   render() {
     if (!this.state.failed) return this.props.children;
     const he = (document.documentElement.lang || '').startsWith('he');
     return (
       <main style={{ maxWidth: 640, margin: '18vh auto 0', padding: '0 20px', textAlign: 'center', fontFamily: 'system-ui,sans-serif', lineHeight: 1.7, color: '#3d2c52' }}>
         <p>{he ? 'אמא לא נטענה הפעם.' : 'IMA did not load this time.'}</p>
-        <button type="button" onClick={() => location.reload()}>{he ? 'נסו שוב' : 'Try again'}</button>
+        <button type="button" onClick={() => (window.__imaHardRetry ? window.__imaHardRetry() : location.reload())}>{he ? 'נסו שוב' : 'Try again'}</button>
       </main>
     );
   }
