@@ -29,6 +29,12 @@ from collections import Counter, defaultdict, deque
 from pathlib import Path
 
 try:
+    from ima_crisis import crisis_reply
+except Exception:  # crisis module optional; brain still answers honestly
+    def crisis_reply(text, lang='he'):
+        return None
+
+try:
     from ima_motherhood import motherhood_reply
 except Exception:  # module optional; brain still answers honestly
     def motherhood_reply(text, lang='he'):
@@ -615,7 +621,12 @@ def answer(message, user_id="anonymous", public_memory=None, personalization=Non
     localized = localized_reply(text, lang) if lang not in ("he", "en") else None
     recalled = _recall_fact(session, text, lang)
     _asks_memory = _contains(low, ("מה את זוכרת עליי", "מה אתה זוכר עליי", "מה זכרת", "what do you remember about me"))
-    if _remember_match and living_consent:
+    if crisis_reply(text, lang):
+        # Crisis first (2026-12-26): protocols were documented, not wired.
+        # Medical/fire/violence/alarm/self-harm/distress/dial-me/self-crisis
+        # run before every other intent. She cannot dial; she stays.
+        reply = crisis_reply(text, lang)
+    elif _remember_match and living_consent:
         reply = (f"זכרתי{address} — {_remember_match}. זה נשמר בזיכרון החי שלך בלבד, בהסכמתך, ותוכל/י לראות, לייצא או למחוק אותו במקום המחשב שלי."
                  if lang == "he" else
                  f"Remembered{address} — {_remember_match}. It is kept in your living memory only, with your consent; you can view, export or delete it in my computer place.")
