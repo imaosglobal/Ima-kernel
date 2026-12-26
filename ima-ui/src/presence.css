@@ -466,3 +466,22 @@
   filter:drop-shadow(0 8px 20px rgba(46,26,82,.30))}
 @media (max-width:640px){
   .entry .ima-avatar-hero,.presence .ima-avatar-hero{width:min(264px,78vw)}}
+
+/* === NO WHITE CIRCLE, permanently (Ori 2026-12-26 17:17+17:40) ===
+   The white circle returned twice from layered aura/depth/hairlight
+   radial whites + inset white ring. Guard: those layers never render
+   on her, in any state, before/after sign-in. Gold round frame stays.
+   Finger rotate + drag: touch-action none, no transition lag. */
+.ima-avatar .ima-avatar-aura,.ima-avatar .ima-avatar-depth,
+.ima-avatar .ima-avatar-hairlight{display:none!important;background:none!important}
+.ima-avatar .ima-fullbody{box-shadow:inset 0 -34px 54px rgba(46,26,82,.38),0 26px 60px rgba(46,26,82,.34)!important}
+.ima-avatar-hero .ima-avatar-ring,.ima-avatar-bar .ima-avatar-ring{border:3px solid rgba(217,164,65,.85);box-shadow:0 18px 42px rgba(46,26,82,.28)}
+.ima-avatar-movable{touch-action:none!important;transition:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ima-avatar-movable *{pointer-events:none!important}
+/* Daily doodle VISIBLE: accent of the day on frame + caption + badge */
+.ima-avatar[data-doodle-accent] .ima-avatar-ring{border-color:var(--doodle-accent,#d9a441)}
+.ima-doodle-badge{position:absolute;top:4%;inset-inline-end:4%;z-index:8;background:var(--doodle-accent,#d9a441);color:#2e1a52;font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;pointer-events:none}
+.ima-avatar[data-doodle-accent="rose"]{--doodle-accent:#e26d8d}.ima-avatar[data-doodle-accent="violet"]{--doodle-accent:#7c4dff}
+.ima-avatar[data-doodle-accent="teal"]{--doodle-accent:#159a9c}.ima-avatar[data-doodle-accent="amber"]{--doodle-accent:#e08a1e}
+.ima-avatar[data-doodle-accent="sky"]{--doodle-accent:#3d8bfd}.ima-avatar[data-doodle-accent="coral"]{--doodle-accent:#ff7a59}
+.ima-avatar[data-doodle-accent="mint"]{--doodle-accent:#2fbf8f}

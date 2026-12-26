@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { IMA_CHARACTER } from './imaCharacter';
 import { translator } from './localization';
 import {
-  AVATAR_DEFAULT_PLACEMENT, AVATAR_LONG_PRESS_MS, classifyGesture,
-  clampOffset, clampScale, clearPlacement, isDoubleTap, keyboardPlacement,
-  clampPitch, clampYaw, loadPlacement, pinchStart, pinchTransform, turnFromDrag,
+  AVATAR_DEFAULT_PLACEMENT, classifyGesture,
+  clampOffset, isDoubleTap, keyboardPlacement,
+  loadPlacement, pinchStart, pinchTransform, turnFromDrag,
   savePlacement, snapOffset,
 } from './imaAvatarManipulation';
 import { doodleFor, applyDailyFavicon } from './imaDoodle';
@@ -18,9 +18,8 @@ import { expressionFor, gazeOffset, isAwake, motionBudget, nextBlinkMs, proactiv
 // not the campaign logo. Canonical HeyGen face from the single source
 // IMA_CHARACTER; click/tap her opens the chat with her. States reflect
 // live activity in real time. Manipulation (Ori 15:40): drag her
-// anywhere, long-press/right-click/menu-key opens her edit panel (size
-// slider + pinch, rotation slider + two-finger rotate any direction,
-// reset), double-tap resets rotation. Placement persists device-local
+// anywhere: one finger turns her, two fingers drag her on screen +
+// pinch; NO long-press settings (Ori 2026-12-26), double-tap resets. Placement persists device-local
 // only (ima-avatar-placement-v1, global: one person, one placement),
 // exportable/deletable via chat-computer privacy. Manipulable by
 // default on hero/bar presence; small chat/brand instances stay put
@@ -36,13 +35,11 @@ export function openImaChat() {
 export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, size = 'hero', activity, manipulable, mood, scene, season, seasonOptIn = false, reminderDue = false, improvedToday = false, achievement = false, distress = false, welcomeBack = false }) {
   const t = translator(lang);
   const ref = useRef(null);
-  const panelRef = useRef(null);
   const depthCanvasRef = useRef(null);
   const depthMeshRef = useRef(null);
   const [depthReady, setDepthReady] = useState(false);
   const canMove = manipulable ?? (size === 'hero' || size === 'bar');
   const [placement, setPlacement] = useState(() => (canMove ? loadPlacement(window.localStorage) : AVATAR_DEFAULT_PLACEMENT));
-  const [editing, setEditing] = useState(false);
   // Her face, with honest failure: one cache-bust retry, then a maternal
   // message — never the campaign logo, duck or orb in her place.
   const [faceSrc, setFaceSrc] = useState(IMA_CHARACTER.faceImageUrl);
@@ -130,7 +127,6 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     recovery: t('stateRecovery'),
   }[safeState] || caption;
   useEffect(() => { if (canMove) savePlacement(window.localStorage, placement); }, [placement, canMove]);
-  useEffect(() => { if (editing) panelRef.current?.querySelector('input,button')?.focus(); }, [editing]);
   function homeRect() {
     const r = ref.current.getBoundingClientRect();
     return { left: r.left - placement.x, right: r.right - placement.x, top: r.top - placement.y, bottom: r.bottom - placement.y };
@@ -154,16 +150,10 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     e.currentTarget.setPointerCapture?.(e.pointerId);
     if (pointers.current.size === 2) {
       const [a, b] = [...pointers.current.values()];
-      gesture.current = { kind: 'pinch', start: pinchStart(placement, a, b) };
+      gesture.current = { kind: 'pinch', start: { ...pinchStart(placement, a, b), ox: placement.x, oy: placement.y } };
       return;
     }
-    const g = { kind: 'pending', sx: e.clientX, sy: e.clientY, ox: placement.x, oy: placement.y, yaw: placement.yaw ?? 0, pitch: placement.pitch ?? 0, longPressed: false };
-    g.timer = setTimeout(() => {
-      if (gesture.current === g && g.kind === 'pending') {
-        g.longPressed = true; suppressClick.current = true; setEditing(true);
-      }
-    }, AVATAR_LONG_PRESS_MS);
-    gesture.current = g;
+    gesture.current = { kind: 'pending', sx: e.clientX, sy: e.clientY, ox: placement.x, oy: placement.y, yaw: placement.yaw ?? 0, pitch: placement.pitch ?? 0 };
   }
   function onPointerMove(e) {
     parallax(e);
@@ -179,7 +169,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     }
     const dx = e.clientX - g.sx, dy = e.clientY - g.sy;
     if (classifyGesture(dx, dy) === 'drag') {
-      clearTimeout(g.timer); g.kind = 'drag';
+      g.kind = 'drag';
       if (e.shiftKey) setPlacement(p => ({ ...p, ...clampOffset({ x: g.ox + dx, y: g.oy + dy }, homeRect(), viewport()) }));
       else setPlacement(p => ({ ...p, ...turnFromDrag(g, dx, dy) })); // horizontal drag turns her left/right in 3D
     }
@@ -188,13 +178,12 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     pointers.current.delete(e.pointerId);
     const g = gesture.current;
     if (!g) return;
-    clearTimeout(g.timer);
     if (g.kind === 'drag') {
       suppressClick.current = true;
       setPlacement(p => ({ ...p, ...clampOffset(snapOffset(p, homeRect(), viewport()), homeRect(), viewport()) }));
       // rotation reset: she returns to face you, like a living character
       /* stays at the angle Ori turned her to; double-tap/reset returns (2026-12-26) */
-    } else if (g.kind === 'pending' && !g.longPressed) {
+    } else if (g.kind === 'pending') {
       const now = Date.now();
       if (isDoubleTap(lastTapAt.current, now)) {
         suppressClick.current = true;
@@ -206,16 +195,11 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   }
   function onKeyDown(e) {
     if (!canMove) return;
-    if (e.key === 'ContextMenu') { e.preventDefault(); setEditing(true); return; }
     const next = keyboardPlacement(placement, e.key, e.shiftKey);
     if (next) {
       e.preventDefault();
       setPlacement({ ...next, ...clampOffset(next, homeRect(), viewport()) });
     }
-  }
-  function resetAll() {
-    clearPlacement(window.localStorage);
-    setPlacement({ ...AVATAR_DEFAULT_PLACEMENT });
   }
   return (
     <span className="ima-avatar-wrap">
@@ -233,7 +217,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         onClick={talk}
         onPointerDown={onPointerDown} onPointerMove={onPointerMove}
         onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
-        onContextMenu={canMove ? e => { e.preventDefault(); setEditing(true); } : undefined}
+        onContextMenu={e => e.preventDefault()}
         onKeyDown={onKeyDown}
         onPointerLeave={() => { ref.current?.style.setProperty('--ima-tilt-x', '0deg'); ref.current?.style.setProperty('--ima-tilt-y', '0deg'); }}
       >
@@ -247,6 +231,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
             {scene2.asleep ? <span className="ima-zzz" aria-hidden="true">z z</span> : null}
           </span>
         ) : (faceFailed ? <span className="ima-avatar-face ima-avatar-face-missing" role="img" aria-label={t('name')}>{t('name')}</span> : <img className="ima-avatar-face ima-canonical-character" src={faceSrc} srcSet={`${IMA_CHARACTER.faceImageUrl} 1x, ${IMA_CHARACTER.faceImage2xUrl} 2x`} onError={onFaceError} data-face-source="heygen-canonical-face" alt="" draggable="false" />)}
+        {size==='hero' ? <span className="ima-doodle-badge" data-doodle-badge={doodle.date}>{doodle.prop!=='none'?doodle.prop:doodle.accent}</span> : null}
         {activity ? <span className="ima-avatar-activity">{activity}</span> : null}
         {reminderDue ? <span className="ima-avatar-badge" aria-label={t('avatarReminder')}>●</span> : null}
         {improvedToday ? <span className="ima-avatar-sparkle" aria-label={t('avatarImprovedToday')}>✦</span> : null}
@@ -258,28 +243,6 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         : proactive ? <span className="ima-avatar-bubble ima-caption-below" aria-live="polite">{t(proactive === 'reminder' ? 'avatarReminder' : 'avatarImprovedToday')}<button type="button" className="ima-avatar-bubble-x" aria-label={t('avatarDismiss')} onClick={e => { e.stopPropagation(); setBubbleDismissed(true); }}>×</button></span>
          : shownReaction === 'comfort' ? <span className="ima-avatar-bubble ima-caption-below" aria-live="polite">{t('avatarComfort')}</span>
         : <span className="ima-avatar-bubble ima-live-caption ima-caption-below" aria-live="polite" data-live-caption={safeState}>{caption}</span>}
-      {canMove && editing ? (
-        <span ref={panelRef} className="ima-avatar-edit" role="dialog" aria-label={t('avatarEditTitle')}
-          onKeyDown={e => { if (e.key === 'Escape') { setEditing(false); ref.current?.focus(); } }}>
-          <strong>{t('avatarEditTitle')}</strong>
-          <label>{t('avatarSize')}
-            <input type="range" min="0.5" max="2.5" step="0.05" value={placement.scale} aria-label={t('avatarSize')}
-              onChange={e => setPlacement(p => ({ ...p, scale: clampScale(Number(e.target.value)) }))} />
-          </label>
-          <label>{t('avatarRotation')}
-            <input type="range" min="-180" max="180" step="1" value={placement.yaw ?? 0} aria-label={t('avatarRotation')}
-              onChange={e => setPlacement(p => ({ ...p, yaw: clampYaw(Number(e.target.value)) }))} />
-          </label>
-          <label>{t('avatarRotation')} ↕
-            <input type="range" min="-35" max="35" step="1" value={placement.pitch ?? 0} aria-label={`${t('avatarRotation')} pitch`}
-              onChange={e => setPlacement(p => ({ ...p, pitch: clampPitch(Number(e.target.value)) }))} />
-          </label>
-          <span className="ima-avatar-edit-actions">
-            <button type="button" onClick={resetAll}>{t('avatarReset')}</button>
-            <button type="button" onClick={() => { setEditing(false); ref.current?.focus(); }}>{t('avatarDone')}</button>
-          </span>
-        </span>
-      ) : null}
     </span>
   );
 }

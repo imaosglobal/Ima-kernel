@@ -3,7 +3,7 @@
 // her and choose her look; the canonical HeyGen character stays the
 // default and her identity stays IMA. Persisted per device, no tracking.
 export const CUSTOMIZATION_KEY = 'ima-customization-v1';
-export const LOOKS = ['canonical', 'dawn', 'ocean', 'forest'];
+export const LOOKS = ['canonical']; // ONE look (Ori 2026-12-26): change only through chat
 export const DEFAULT_CUSTOMIZATION = { name: '', look: 'canonical' };
 
 export function loadCustomization(storage) {
