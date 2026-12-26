@@ -192,6 +192,8 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     if (g.kind === 'drag') {
       suppressClick.current = true;
       setPlacement(p => ({ ...p, ...clampOffset(snapOffset(p, homeRect(), viewport()), homeRect(), viewport()) }));
+      // rotation reset: she returns to face you, like a living character
+      setTimeout(() => setPlacement(p => ({ ...p, yaw: 0, pitch: 0 })), 900);
     } else if (g.kind === 'pending' && !g.longPressed) {
       const now = Date.now();
       if (isDoubleTap(lastTapAt.current, now)) {
@@ -245,7 +247,6 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
             {scene2.asleep ? <span className="ima-zzz" aria-hidden="true">z z</span> : null}
           </span>
         ) : (faceFailed ? <span className="ima-avatar-face ima-avatar-face-missing" role="img" aria-label={t('name')}>{t('name')}</span> : <img className="ima-avatar-face ima-canonical-character" src={faceSrc} srcSet={`${IMA_CHARACTER.faceImageUrl} 1x, ${IMA_CHARACTER.faceImage2xUrl} 2x`} onError={onFaceError} data-face-source="heygen-canonical-face" alt="" draggable="false" />)}
-        <span className="ima-avatar-ring" aria-hidden="true" />
         {activity ? <span className="ima-avatar-activity">{activity}</span> : null}
         {reminderDue ? <span className="ima-avatar-badge" aria-label={t('avatarReminder')}>●</span> : null}
         {improvedToday ? <span className="ima-avatar-sparkle" aria-label={t('avatarImprovedToday')}>✦</span> : null}

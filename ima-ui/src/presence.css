@@ -324,3 +324,38 @@
 .ima-depth-canvas.is-ready{opacity:1}
 .ima-body-photo.depth-covered{opacity:1}/* photo stays under canvas: never blank if WebGL fails (Ori 2026-12-25) */
 @media (prefers-reduced-motion:reduce){.ima-body-photo,.ima-avatar-hairlight{animation:none!important}}
+
+/* === Character fix (Ori 2026-12-26): no square, no circle, caption in flow ===
+   She is a living presence in her world, not a picture in a frame.
+   Caption sits below her, centered, never overlapping text beneath. */
+.ima-avatar-ring,.ima-avatar-aura,.ima-space-backdrop,.holo-ring,.holo-particles{display:none!important}
+.ima-avatar{border-radius:0;overflow:visible;background:transparent;box-shadow:none}
+.ima-avatar-hero,.ima-avatar-bar{border-radius:0;background:transparent}
+.ima-body-photo,.ima-depth-canvas{border-radius:0;box-shadow:none;
+  -webkit-mask-image:radial-gradient(ellipse 88% 92% at 50% 42%,#000 62%,transparent 98%);
+  mask-image:radial-gradient(ellipse 88% 92% at 50% 42%,#000 62%,transparent 98%)}
+.ima-avatar-face{box-shadow:0 18px 45px rgba(67,45,101,.28)}
+.ima-avatar-wrap{display:grid;justify-items:center;gap:10px;max-width:100%}
+.ima-avatar .ima-avatar-bubble,.ima-avatar .ima-live-caption{
+  position:static;inset:auto;bottom:auto;transform:none;translate:none;
+  display:block;margin:10px auto 0;max-width:min(92vw,340px);
+  white-space:normal;text-align:center;line-height:1.35;overflow-wrap:break-word}
+.ima-avatar-hero .ima-avatar-bubble{font-size:14px;padding:6px 16px}
+.entry .presence-greeting,.entry .presence-sub{margin-top:14px;position:relative;z-index:1}
+/* Google entry: always visible, centered, never clipped in RTL */
+.entry .login-wrap,.login-wrap{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;min-height:48px;max-width:100%;overflow:visible}
+.login-wrap>div{max-width:min(92vw,320px)}
+/* Voice controls: one clear דברי איתי, rest quiet, no RTL clipping */
+.ima-voice-controls{flex-wrap:wrap;max-width:100%;overflow-x:clip;direction:inherit}
+.ima-voice-controls .ima-voice-talk{min-height:48px;padding:10px 22px;border-radius:999px;
+  font-weight:900;font-size:1rem}
+.ima-voice-controls label{display:flex;align-items:center;gap:6px;max-width:100%}
+.ima-voice-controls select{max-width:52vw}
+.ima-voice-caption{flex-basis:100%;text-align:center;overflow-wrap:break-word}
+.holo-speak{min-height:48px}
+@media (max-width:640px){
+  .ima-avatar-hero{width:min(240px,72vw)}
+  .ima-avatar .ima-avatar-bubble{max-width:88vw}
+  .ima-voice-controls{justify-content:center}
+}
