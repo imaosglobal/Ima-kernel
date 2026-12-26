@@ -74,6 +74,8 @@ export function pinchTransform(start, a, b) {
     scale: clampScale(start.scale * (start.dist > 0 ? dist / start.dist : 1)),
     yaw: clampYaw((start.yaw ?? 0) + ((a.x + b.x) / 2 - (start.midX ?? (a.x + b.x) / 2)) * 0.35),
     pitch: clampPitch((start.pitch ?? 0) - ((a.y + b.y) / 2 - (start.midY ?? (a.y + b.y) / 2)) * 0.25),
+    x: (start.ox ?? 0) + ((a.x + b.x) / 2 - (start.midX ?? (a.x + b.x) / 2)),
+    y: (start.oy ?? 0) + ((a.y + b.y) / 2 - (start.midY ?? (a.y + b.y) / 2)),
   };
 }
 export function pinchStart(placement, a, b) {
