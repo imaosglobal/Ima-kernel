@@ -1,4 +1,4 @@
-const CACHE = 'ima-shell-v12';
+const CACHE = 'ima-shell-v13';
 const SHELL = [
   '/Ima-kernel/',
   '/Ima-kernel/index.html',
@@ -39,7 +39,9 @@ self.addEventListener('fetch', event => {
   const isReleaseControl = url.pathname === '/Ima-kernel/' ||
     url.pathname === '/Ima-kernel/index.html' ||
     url.pathname === '/Ima-kernel/ota/manifest.json' ||
-    url.pathname === '/Ima-kernel/campaign.html';
+    url.pathname === '/Ima-kernel/campaign.html' ||
+    url.pathname === '/Ima-kernel/version.json' ||
+    url.pathname === '/Ima-kernel/sw.js';
 
   event.respondWith(
     fetch(event.request, { cache: 'no-store' })
