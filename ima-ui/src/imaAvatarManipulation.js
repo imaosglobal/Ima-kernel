@@ -13,10 +13,10 @@ export const AVATAR_SIZE_MAX = 2.5;
 export const AVATAR_SNAP_PX = 24;               // gentle edge snap
 export const AVATAR_BOTTOM_RESERVE_PX = 104;    // never park over composer/send
 export const AVATAR_STORAGE_KEY = 'ima-avatar-placement-v1';
-export const AVATAR_YAW_MIN = -70; export const AVATAR_YAW_MAX = 70; // true left/right turn
+export const AVATAR_YAW_MIN = -180; export const AVATAR_YAW_MAX = 180; // full 360 turn, every angle (Ori 2026-12-26)
 export const AVATAR_PITCH_MIN = -35; export const AVATAR_PITCH_MAX = 35;
 export const AVATAR_DEFAULT_PLACEMENT = Object.freeze({ x: 0, y: 0, scale: 1, yaw: 0, pitch: 0 });
-export const clampYaw = v => clamp(finite(v, 0), AVATAR_YAW_MIN, AVATAR_YAW_MAX);
+export const clampYaw = v => { const d = finite(v, 0) % 360; return d > 180 ? d - 360 : d < -180 ? d + 360 : d; }; // wraps: 270 -> -90, never stuck
 export const clampPitch = v => clamp(finite(v, 0), AVATAR_PITCH_MIN, AVATAR_PITCH_MAX);
 // Dragging horizontally turns her head/body left-right in 3D (yaw),
 // vertically tilts (pitch) — never a flat 360 spin (Ori 2026-12-23).

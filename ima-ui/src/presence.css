@@ -353,6 +353,10 @@
 .ima-voice-controls label{display:flex;align-items:center;gap:6px;max-width:100%}
 .ima-voice-controls select{max-width:52vw}
 .ima-voice-caption{flex-basis:100%;text-align:center;overflow-wrap:break-word}
+/* Caption below her, in flow, centered — never under her picture (Ori 2026-12-26) */
+.ima-caption-below{position:static!important;transform:none!important;translate:none!important;display:block;margin:10px auto 0;text-align:center;max-width:min(92vw,340px);white-space:normal}
+.ima-avatar[data-view='back'] .ima-body-photo,.ima-avatar[data-view='back'] .ima-avatar-face{filter:brightness(.72) saturate(.85)} /* honest back: depth reverse until rigged 3D */
+.product-visual svg{border-radius:16px;background:linear-gradient(160deg,#f7f1e3,#efe6f7)}
 .holo-speak{min-height:48px}
 @media (max-width:640px){
   .ima-avatar-hero{width:min(240px,72vw)}
