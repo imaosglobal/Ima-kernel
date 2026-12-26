@@ -54,7 +54,24 @@ window.addEventListener('appinstalled', () => {
   window.dispatchEvent(new Event('ima-install-completed'));
 });
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+// If rendering ever fails, she shows a retry gate — not a blank page
+// and not a brochure about her (Ori 2026-12-26). Sign-in is preserved.
+class EntryBoundary extends React.Component {
+  constructor(props) { super(props); this.state = { failed: false }; }
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error) { console.error('IMA entry render failed', error); }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    const he = (document.documentElement.lang || '').startsWith('he');
+    return (
+      <main style={{ maxWidth: 640, margin: '18vh auto 0', padding: '0 20px', textAlign: 'center', fontFamily: 'system-ui,sans-serif', lineHeight: 1.7, color: '#3d2c52' }}>
+        <p>{he ? 'אמא לא נטענה הפעם.' : 'IMA did not load this time.'}</p>
+        <button type="button" onClick={() => location.reload()}>{he ? 'נסו שוב' : 'Try again'}</button>
+      </main>
+    );
+  }
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<EntryBoundary><App /></EntryBoundary>);
 // Skip link, chat live region and field labels until PublicApp.jsx
 // carries them natively (see accessibility.js).
 enhanceAccessibility();
