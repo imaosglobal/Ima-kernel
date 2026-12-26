@@ -119,7 +119,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     return () => { mesh.destroy(); depthMeshRef.current = null; setDepthReady(false); };
   }, [size, scene2.asset]);
   useEffect(() => { // drag yaw/pitch drives the mesh itself, not just CSS
-    depthMeshRef.current?.setYawPitch((placement.yaw ?? 0) * Math.PI / 180, -(placement.pitch ?? 0) * Math.PI / 180 * 0.35);
+    depthMeshRef.current?.setYawPitch(Math.sin((placement.yaw ?? 0) * Math.PI / 180) * 0.66, -(placement.pitch ?? 0) * Math.PI / 180 * 0.35);
   }, [placement.yaw, placement.pitch, depthReady]);
   useEffect(() => { depthMeshRef.current?.setHologram(scene2.mode === 'hologram'); }, [scene2.mode, depthReady]);
   const expr = expressionFor(safeState, mood);
@@ -222,7 +222,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
       <button
         ref={ref} type="button"
         className={`ima-avatar ima-avatar-${size} state-${safeState} mood-${expr.mood} scene-${sceneName}${adornment !== 'none' ? ` adorn-${adornment}` : ''}${blinking ? ' is-blinking' : ''}${awake ? ' is-awake' : ''}${shownReaction ? ` react-${shownReaction}` : ''}${expr.comfortGlow ? ' comfort-glow' : ''}${canMove ? ' ima-avatar-movable' : ''}${scene2.mode==='hologram' ? ' mode-hologram' : ''}`}
-        style={{ '--ima-aura-a': expr.aura[0], '--ima-aura-b': expr.aura[1], '--ima-glow': expr.glow, '--ima-particle': expr.particle, ...(canMove ? { transform: `translate(${placement.x}px, ${placement.y}px) perspective(800px) rotateY(${placement.yaw ?? 0}deg) rotateX(${placement.pitch ?? 0}deg) scale(${placement.scale})` } : {}) }}
+        style={{ '--ima-aura-a': expr.aura[0], '--ima-aura-b': expr.aura[1], '--ima-glow': expr.glow, '--ima-particle': expr.particle, ...(canMove ? { transform: `translate(${placement.x}px, ${placement.y}px) scale(${placement.scale})`, '--ima-yaw': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * 38}deg`, '--ima-pitch': `${placement.pitch ?? 0}deg`, '--ima-parallax': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * -14}px` } : {}) }}
         data-character-id="ima-canonical"
         data-avatar-renderer="interactive-shell-awaiting-rigged-3d"
         data-avatar-state={safeState} data-avatar-mood={expr.mood} data-avatar-scene={sceneName}
