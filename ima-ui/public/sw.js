@@ -1,13 +1,17 @@
-const CACHE = 'ima-shell-v13';
+const CACHE = 'ima-shell-v14';
 const SHELL = [
   '/Ima-kernel/',
   '/Ima-kernel/index.html',
-  '/Ima-kernel/manifest.json',
+  '/Ima-kernel/manifest.json?v=20261227-character',
+  '/Ima-kernel/manifest.webmanifest?v=20261227-character',
   '/Ima-kernel/ota/manifest.json',
   '/Ima-kernel/partners.html',
   '/Ima-kernel/llms.txt',
-  '/Ima-kernel/icons/ima-192.svg',
-  '/Ima-kernel/icons/ima-512.svg'
+  '/Ima-kernel/icons/ima-character-20261227-192.png',
+  '/Ima-kernel/icons/ima-character-20261227-512.png',
+  '/Ima-kernel/icons/ima-character-20261227-maskable-512.png',
+  '/Ima-kernel/apple-touch-icon.png',
+  '/Ima-kernel/favicon-64.png'
 ];
 
 self.addEventListener('install', event => {
@@ -41,7 +45,10 @@ self.addEventListener('fetch', event => {
     url.pathname === '/Ima-kernel/ota/manifest.json' ||
     url.pathname === '/Ima-kernel/campaign.html' ||
     url.pathname === '/Ima-kernel/version.json' ||
-    url.pathname === '/Ima-kernel/sw.js';
+    url.pathname === '/Ima-kernel/sw.js' ||
+    url.pathname === '/Ima-kernel/manifest.json' ||
+    url.pathname === '/Ima-kernel/manifest.webmanifest' ||
+    url.pathname.startsWith('/Ima-kernel/icons/ima-character-');
 
   event.respondWith(
     fetch(event.request, { cache: 'no-store' })

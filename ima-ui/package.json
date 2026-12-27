@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-distribution-pages.mjs && vite build",
+    "build": "node scripts/generate-distribution-pages.mjs && vite build && node scripts/generate-character-icons.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "verify:mother-glb": "node scripts/verify-mother-glb.mjs",
