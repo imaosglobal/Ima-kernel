@@ -33,6 +33,7 @@ the world renders around it. Tier can be forced for testing/support with
 | Display XR eyewear (wired, Android XR; XREAL AURA launched 2026-10-28, Chrome PWA installs rolling out 2026-12-14) | Installable PWA window first, WebXR session probed never faked; same identity/memory/language; gaze+pinch when the surface offers it | Voice, gaze+pinch, touchpad | PLANNED mapping to xr tier; no physical device verified yet; whether an installed PWA can launch immersive WebXR is UNKNOWN (checked 2026-12-21) |
 | Tethered spatial display glasses (host-powered, USB-C DisplayPort Alt Mode; URXR One shipping to backers Dec 2026, no standalone OS, WebXR launcher not open to third parties at launch) | Same IMA through the host browser/PWA window first; spatial session only when the surface truly offers it, never faked | Host touch/voice, gaze when offered | PLANNED mapping to xr tier via host; no physical device verified; third-party WebXR access UNKNOWN (checked 2026-12-23) |
 | Audio-only intelligent eyewear (no display; Android XR eyewear on sale 2026-12-10) | Voice-first IMA, same identity/memory/language; short spoken answers, no visual-only content; camera/mic only with explicit consent, never ambient | Voice, touchpad, speakers | PLANNED mapping to voice tier; no physical device verified yet |
+| Standalone AR glasses (Snap Specs shipping since 2026-12-03, SPECS OS, browser with WebXR support) | Same IMA through the glasses browser/WebXR first, calm spatial panel, never a lesser copy; camera/mic only with explicit consent | Hand gestures, voice | PLANNED mapping to xr tier via browser; no physical device verified yet; checked 2026-12-27 |
 | Legacy XR headset at end of feature development (Meta Quest 2 / Quest Pro: Horizon OS v2.13 final feature release, all devices by 2027-03; security patches through 2027-12) | Same IMA through the headset browser/PWA and WebXR fallback; never depend on post-v213 OS/SDK APIs, so she keeps working after the platform freezes | Controllers, gaze+pinch when offered, voice | PLANNED mapping to xr tier; no physical device verified; announced 2026-11-02, checked 2026-12-24 |
 | Car / voice-first (`?ima_tier=voice`) | Conversation is the whole surface, 72px targets, marketing hidden | Voice first, glance only | IMPLEMENTED tier; no car platform integration yet |
 | Low bandwidth / data saver / low battery | Still herself, just still: no ambient motion, no backdrop blur | Any | IMPLEMENTED (`prefers-reduced-data`, saveData, 2g, battery ≤20%) |
@@ -135,3 +136,25 @@ no row or tier is invented for them. No existing row status changed
 on evidence today; no physical device verified. Tier performance
 budgets remain targets, not measured against today's bundle — still
 UNKNOWN, not claimed.
+
+## Matrix check 2026-12-26
+
+No new device surface or standard found today beyond rows already in
+the matrix: XREAL Aura wired XR glasses (shipping since Nov 2026) map
+to the existing tethered spatial-display row; Samsung/Android XR
+audio eyewear (on sale 2026-12-10) maps to the voice-tier row; WebXR
+Device API remains Candidate Recommendation Draft 2026-12-04, not a
+W3C Recommendation. No existing row status changed on evidence today;
+no physical device verified. Tier performance budgets remain targets,
+not measured against today's bundle — still UNKNOWN, not claimed.
+
+## Matrix check 2026-12-27
+
+One new surface class added: standalone AR glasses (Snap Specs, shipping
+since 2026-12-03, SPECS OS with a WebXR-capable browser, gesture + voice
+input) — distinct from wired/tethered display glasses and from audio-only
+eyewear, so it gets its own row mapping to the xr tier via the browser.
+WebXR Device API remains Candidate Recommendation Draft 2026-12-04, not a
+W3C Recommendation. No existing row status changed on evidence today; no
+physical device verified. Tier performance budgets remain targets, not
+measured against today's bundle — still UNKNOWN, not claimed.

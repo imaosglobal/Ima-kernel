@@ -75,6 +75,27 @@ def test_first_try_success_records_one_attempt():
     assert "first_error" not in entry
 
 
+def test_earning_surfaces_are_measured():
+    for page in ("/donate-he.html", "/funding.html", "/support.html",
+                 "/campaign.html"):
+        assert page in mod.PAGES, page
+    assert len(mod.PAGES) == len(set(mod.PAGES)), "duplicate page rows"
+
+
+def test_served_version_is_measured():
+    # 2026-12-26: merged code was not served and metrics read all-live.
+    assert "/version.json" in mod.PAGES
+    assert len(mod.PAGES) == len(set(mod.PAGES)), "duplicate page rows"
+
+
+def test_parse_served_version_honest_unknown():
+    assert mod.parse_served_version(b'{"version": "abc123"}') == "abc123"
+    assert mod.parse_served_version(b"not json") is None
+    assert mod.parse_served_version(b"{}") is None
+    assert mod.parse_served_version(b'{"version": ""}') is None
+    assert mod.parse_served_version(b'{"version": 7}') is None
+
+
 if __name__ == "__main__":
     for name, fn in sorted(list(globals().items())):
         if name.startswith("test_"):

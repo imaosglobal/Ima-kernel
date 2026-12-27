@@ -18,8 +18,17 @@ from datetime import datetime, timezone
 
 SITE = "https://imaosglobal.github.io/Ima-kernel"
 API = "https://ima-915m.onrender.com"
-PAGES = ["/", "/partners.html", "/embed/ima-embed.js", "/llms.txt",
-         "/sitemap.xml", "/manifest.webmanifest"]
+# Earning/distribution surfaces are measured too (2026-12-26): donate,
+# funding, support and campaign pages were live but invisible to metrics,
+# so a dead money page would have read as "all pages live".
+# /version.json is measured too (2026-12-27): on 2026-12-26 Pages served
+# an old bundle while new code merged elsewhere, and metrics read all-live.
+# The served version is now recorded in every snapshot, so merged-but-not-
+# served is visible the same day instead of caught by Ori on his phone.
+PAGES = ["/", "/partners.html", "/donate-he.html", "/funding.html",
+         "/support.html", "/campaign.html", "/embed/ima-embed.js",
+         "/llms.txt", "/sitemap.xml", "/manifest.webmanifest",
+         "/version.json"]
 HEALTH = [f"{API}/health",
           "https://ima-universal-action-core.onrender.com/health",
           "https://ima-browserglass.onrender.com/healthz"]
@@ -125,13 +134,29 @@ def ask_brain(session, lang, message, pattern, fetch_fn=fetch,
     return entry
 
 
+def parse_served_version(body: bytes) -> str | None:
+    """The exact build the public site serves, or None if unreadable.
+
+    Unknown stays unknown: a missing/malformed version.json is recorded
+    as null, never guessed from a commit or a merge.
+    """
+    try:
+        version = json.loads(body).get("version")
+    except Exception:
+        return None
+    return version if isinstance(version, str) and version else None
+
+
 def collect() -> dict:
     pages = {}
+    served_version = None
     for path in PAGES:
         try:
             status, secs, body = fetch(SITE + path)
             pages[path] = {"status": status, "seconds": secs,
                            "bytes": len(body)}
+            if path == "/version.json" and status == 200:
+                served_version = parse_served_version(body)
         except Exception as exc:  # recorded, not hidden
             pages[path] = {"status": None, "error": str(exc)}
     health = {}
@@ -164,6 +189,7 @@ def collect() -> dict:
         "content": {
             "pages_checked": len(pages),
             "pages_live_200": live_pages,
+            "served_version": served_version,
             "pages": pages,
             "health": health,
             "brain_samples": brain,

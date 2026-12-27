@@ -126,29 +126,6 @@ First absorption under this loop: live translation
   sign-language rendering PLANNED_NOT_LIVE, never faked. Full scan:
   `docs/IMA_ACCESSIBILITY.md`.
 
-## Scan 2026-12-21 — children_family_education
-
-- Leaders split the problem: Khanmigo (Socratic tutor, parent transcript +
-  moderation alerts, up to 10 children, $4/month, US-only families);
-  ChatGPT parental controls since 2025-09-29 (feature switches, quiet
-  hours, narrow safety alerts, no chat visibility); Gemini under-13 only
-  via parent Family Link on/off. Character.AI removed open chat for
-  verified under-18s; Claude is 18+ only.
-- Binding design rules: COPPA amendments (compliance 2026-04-22, separate
-  consent for third-party sharing, retention policy); California SB 243
-  (2026-01-01: AI disclosure, 3-hour break reminder for known minors,
-  sexual-content block, self-harm protocol); EU AI Act (emotion
-  recognition in education prohibited; education = high-risk, duties
-  2027-12-02); UK Children's Code (privacy by default, no nudging).
-- Missing in the world: one portable, age-graduated family contract —
-  parent governance that graduates into teen privacy, in the family's
-  language, provider-neutral, exportable.
-- IMA-native creation: `ima_family_mode.py` — age bands (aligned to the
-  CA AB 1043 OS signal), band policies, never-for-minors hard rules,
-  session decision (quiet hours, break/AI-disclosure), consent-gated
-  export/import. IMPLEMENTED, not live-wired. Full scan:
-  `docs/IMA_FAMILY_MODE.md`.
-
 ## Scan 2026-12-22 — commerce_and_payments
 
 - Layers, not one winner: ACP (OpenAI/Stripe, beta, spec 2026-04-17;
@@ -167,25 +144,6 @@ First absorption under this loop: live translation
   (`money_moved: false`); tests 8/8 local. IMPLEMENTED, not
   live-wired; no rail, no PAN, no money moved. Full scan:
   `docs/IMA_SPENDING_MANDATE.md`.
-
-## Scan 2026-12-22 — recursive self-improvement (Ori: today, not in a year)
-
-- Kan/FT report: Anthropic estimates recursive self-improvement by
-  mid-2027; Claude reportedly leads 26% of R&D, participates >90%
-  (company-reported). Amodei proposed 60-90 day wait before a new
-  advanced model builds the next generation; 14-day feasibility wait
-  run; external pretraining of successors on the most advanced model
-  restricted without safeguards. Fear: oversight shrinking.
-- Missing in the world at small scale: a self-improvement loop whose
-  oversight surface, cooling-off clocks and adoption evidence are
-  public and hash-chained, not internal estimates.
-- IMA-native creation: `ima_recursive_self_improvement.py` — daily
-  versioned next-generation candidate measured head-to-head, tiers
-  A/B/C/NEVER, 14-day / 60-90-day cooling-off, external
-  successor-training gate, oversight metrics (unknown until
-  measured). IMPLEMENTED locally, not live. She does not train
-  foundation models today. Full doc:
-  `docs/IMA_RECURSIVE_SELF_IMPROVEMENT.md`.
 
 ## Scan 2026-12-23 — privacy_and_safety
 
@@ -250,3 +208,53 @@ First absorption under this loop: live translation
   evaluate() hard denies, honest_metrics(), hash-chained receipt,
   secret-refusing export/import; tests 10/10 local. IMPLEMENTED, not
   live-wired. Full scan: `docs/IMA_INVITE_MANDATE.md`.
+
+## Scan 2026-12-26 — live_translation_and_voice
+
+- Native speech-to-speech is production: Gemini 4 Live Translate 70+
+  spoken output languages, ~1.83 s start, ~4.81 s streaming lag,
+  ~$0.037/min; OpenAI gpt-realtime-translate ~0.71 s first audio,
+  $0.034/min, 13 output languages in one eval; DeepL Voice 48,
+  Azure Live Interpreter, Krisp 61. Open research preserves voice:
+  Hibiki (FR-EN, naturalness 3.73/5 vs human 4.12), SeamlessM4T
+  (research licence), FAST-CAP (-26% latency, +1.2 BLEU), S3-S2ST.
+- Measured failures are silent/irreversible: code-switch dropped the
+  final 28% of a clip with no output (Gemini 3.5/4 + OpenAI);
+  "sales rose 15%" spoken as a goal; 20.3 s drift on dense speech;
+  caption erasures up to ~353 per 120 s in cascades. EU AI Act Art. 50
+  (2026-08-02; marking grace ended 2026-12-02): consented clone still
+  needs marking + disclosure; no voice property/consent/takedown.
+- Missing in the world: one portable person-owned live-translation
+  mandate — own language in, each listener's out, voice preserved only
+  with explicit consent + disclosure + marking, never a silent drop,
+  high-stakes confirmed before spoken, honest tier per pair, recording/
+  training opt-in only, free-first cost cap.
+- IMA-native creation: `ima_live_translation_mandate.py` — provider
+  registry, fail-closed evaluate() hard denies, three separate voice
+  gates, honest_session() unknown stays unknown, hash-chained receipt,
+  secret-refusing export/import; tests 14/14 local. IMPLEMENTED, not
+  live-wired. Full scan: `docs/IMA_LIVE_TRANSLATION_MANDATE.md`.
+
+## Scan 2026-12-27 — conversation_and_models
+
+- Frontier churn: Claude Opus 5.6 (2026-12-21, AA index 65, $4/$20
+  per 1M), GPT-6.3 Astra (2026-12-11, $8/$40), Gemini Helium
+  (2026-12-18, $1.50/$7.50, free tier), Sonnet 5.6 ($2/$10); best
+  open-weights ~47. Leaderboards disagree on the winner; index
+  version changes break month-to-month comparison; vendor tables
+  are vendor-reported. Silent reroutes of deprecated model ids and
+  announced price doublings (2027-01-01) are normal. Cheap tier
+  $0.10/$0.50 (Haiku 5.5, GPT-6 Luna); main free tier (Gemini)
+  trains on input. Assistant memory is on by default almost
+  everywhere; "private" chats retained ~30 days to ~2 months.
+- Missing in the world: one portable person-owned conversation
+  mandate — native/free-first, hard spend cap, allowed tiers, no
+  silent swap, every answer labelled who answered / degraded,
+  memory consent-gated, training opt-in only, private data never
+  to a training tier.
+- IMA-native creation: `ima_conversation_mandate.py` — model
+  registry, fail-closed evaluate() with native fallback,
+  honest_answer_meta() (degraded never verified), hash-chained
+  content-free receipt, secret-refusing export/import; tests
+  14/14 local. IMPLEMENTED, not live-wired, no superiority claim.
+  Full scan: `docs/IMA_CONVERSATION_MANDATE.md`.

@@ -12,20 +12,26 @@
     "standalone",
     "minimal-ui"
   ],
-  "background_color": "#08090d",
-  "theme_color": "#08090d",
+  "background_color": "#100e26",
+  "theme_color": "#100e26",
   "icons": [
     {
       "src": "/Ima-kernel/icons/ima-192.svg",
       "sizes": "192x192",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/Ima-kernel/icons/ima-512.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/Ima-kernel/icons/ima-maskable-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ],
   "categories": [

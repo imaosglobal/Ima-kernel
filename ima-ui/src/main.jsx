@@ -11,12 +11,14 @@ import { scheduleDeviceHealth } from './services/deviceHealth';
 import { startImaUpdatePlane } from './services/updateCoordinator';
 import { initializeImaAnalytics } from './services/analytics';
 import { captureInstallPrompt } from './imaInstall';
+import { startOtaCompletion } from './imaOtaUpdate';
 
 registerContinuity();
 scheduleDeviceHealth();
 startImaUpdatePlane();
 initializeImaAnalytics();
 captureInstallPrompt();
+startOtaCompletion({ canReload: () => !document.querySelector('textarea:focus, input:focus') && !window.speechSynthesis?.speaking });
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', async () => {
