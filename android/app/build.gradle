@@ -36,3 +36,19 @@ dependencies {
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
 }
+
+// Canonical IMA character launcher icon: PNG bytes stored as base64 text
+// (UTF-8 snapshot push) and decoded before resources are processed.
+// The campaign poster must never be the external logo.
+def generateImaLauncherIcons = tasks.register("generateImaLauncherIcons") {
+    doLast {
+        ["mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"].each { density ->
+            def src = file("src/main/icon-assets/ic_launcher-${density}.png.b64")
+            def outDir = file("src/main/res/mipmap-${density}")
+            outDir.mkdirs()
+            def bytes = src.text.replaceAll(/\s/, "").decodeBase64()
+            new File(outDir, "ic_launcher.png").bytes = bytes
+        }
+    }
+}
+tasks.named("preBuild").configure { dependsOn(generateImaLauncherIcons) }
