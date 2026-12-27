@@ -1,0 +1,106 @@
+{
+  "schema": "ima-content-metrics/1",
+  "captured_at": "2026-12-27T08:34:42.077024+00:00",
+  "source": "public live surfaces only; no tracking, no secrets",
+  "content": {
+    "pages_checked": 6,
+    "pages_live_200": 6,
+    "pages": {
+      "/": {
+        "status": 200,
+        "seconds": 0.554,
+        "bytes": 12324
+      },
+      "/partners.html": {
+        "status": 200,
+        "seconds": 0.844,
+        "bytes": 4745
+      },
+      "/embed/ima-embed.js": {
+        "status": 200,
+        "seconds": 0.592,
+        "bytes": 46779
+      },
+      "/llms.txt": {
+        "status": 200,
+        "seconds": 0.688,
+        "bytes": 3218
+      },
+      "/sitemap.xml": {
+        "status": 200,
+        "seconds": 0.625,
+        "bytes": 23013
+      },
+      "/manifest.webmanifest": {
+        "status": 200,
+        "seconds": 0.503,
+        "bytes": 1779
+      }
+    },
+    "health": {
+      "https://ima-915m.onrender.com/health": {
+        "status": 200,
+        "seconds": 0.315
+      },
+      "https://ima-universal-action-core.onrender.com/health": {
+        "status": 200,
+        "seconds": 0.844
+      },
+      "https://ima-browserglass.onrender.com/healthz": {
+        "status": 200,
+        "seconds": 1.157
+      }
+    },
+    "brain_samples": [
+      {
+        "language": "he",
+        "answered": true,
+        "language_match": true,
+        "provider": "ima-native",
+        "seconds": 1.136,
+        "attempts": 1
+      },
+      {
+        "language": "en",
+        "answered": true,
+        "language_match": true,
+        "provider": "ima-native",
+        "seconds": 0.785,
+        "attempts": 1
+      },
+      {
+        "language": "ar",
+        "answered": true,
+        "language_match": true,
+        "provider": "ima-native",
+        "seconds": 0.382,
+        "attempts": 1
+      },
+      {
+        "language": "es",
+        "answered": true,
+        "language_match": true,
+        "provider": "ima-native",
+        "seconds": 0.32,
+        "attempts": 1
+      }
+    ],
+    "brain_answered": "4/4",
+    "brain_language_match": "4/4",
+    "brain_language_match_answered": "4/4"
+  },
+  "outside_unknown": {
+    "users": null,
+    "installs": null,
+    "embeds_active": null,
+    "retention_d30": null,
+    "store_orders_verified": 0,
+    "note": "Unknown is null, never zero or invented."
+  },
+  "improvement_loop": [
+    "Compare with previous dated snapshot in docs/metrics/.",
+    "Pick the largest honest gap (dead page, language mismatch, slow endpoint, empty metric with a real source available).",
+    "Ship one verified slice closing it; re-measure same day.",
+    "Never buy/fake engagement; 429 = hard stop for that provider."
+  ]
+}

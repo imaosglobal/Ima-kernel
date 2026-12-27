@@ -485,3 +485,33 @@
 .ima-avatar[data-doodle-accent="teal"]{--doodle-accent:#159a9c}.ima-avatar[data-doodle-accent="amber"]{--doodle-accent:#e08a1e}
 .ima-avatar[data-doodle-accent="sky"]{--doodle-accent:#3d8bfd}.ima-avatar[data-doodle-accent="coral"]{--doodle-accent:#ff7a59}
 .ima-avatar[data-doodle-accent="mint"]{--doodle-accent:#2fbf8f}
+
+/* Unified look (Ori, 2026-12-27): one dawn-galaxy background for site, app
+   and Facebook; Hebrew bold at center, language names around it. Personal
+   adaptation (language/region/customs/holidays) layers above this agreed
+   base; changeable only through chat. Shown to Ori before any upload. */
+.ima-public.presence-first{background:#100e26 url('/Ima-kernel/ima-background.svg') center top/cover no-repeat fixed;color:#fff8ec}
+.ima-public.presence-first::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(16,14,38,.18),rgba(16,14,38,.55) 55%,rgba(16,14,38,.88))}
+.ima-public.presence-first .presence-main,.ima-public.presence-first .site-header{position:relative;z-index:1}
+.ima-public.presence-first .presence-greeting,.ima-public.presence-first .presence-sub{color:#fff8ec;text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.ima-public.presence-first .ima-avatar img{border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #f5c56e,0 18px 50px rgba(0,0,0,.5)}
+
+/* === APP AUDIT 2026-12-27: white circle after language switch ===
+   Ori: switching language and back brought a white circle on her.
+   Root cause class: the 2026-12-26 guard hid only aura/depth/
+   hairlight. Remaining circular light layers: space-backdrop
+   (space-home radial #ffe9c9), avatar-shadow, face photo circular
+   crop with light background + aura ring shadow, scene depth.
+   Language switch flips dir and re-renders her, exposing them.
+   Fix: NO circular light layer renders on her in any language,
+   direction, state, before/after sign-in. Gold frame only. */
+[dir] .ima-avatar .ima-avatar-aura,[dir] .ima-avatar .ima-avatar-depth,
+[dir] .ima-avatar .ima-avatar-hairlight,[dir] .ima-avatar .ima-space-backdrop,
+[dir] .ima-avatar .ima-avatar-shadow,.holo-ring,.holo-particles{
+  display:none!important;background:none!important;box-shadow:none!important}
+[dir] .ima-avatar-hero .ima-avatar-face,[dir] .ima-avatar-bar .ima-avatar-face{
+  border-radius:28px!important;background:transparent!important;
+  box-shadow:0 18px 42px rgba(46,26,82,.28)!important}
+[dir] .ima-avatar .ima-body-photo{background:transparent!important}
+[dir] .ima-avatar{background:transparent!important;box-shadow:none!important}
