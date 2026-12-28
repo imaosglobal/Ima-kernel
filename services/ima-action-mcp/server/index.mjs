@@ -63,7 +63,7 @@ const server=http.createServer(async(req,res)=>{
   try{
     if(req.method==='OPTIONS'&&req.url==='/mcp'){res.writeHead(204,{'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,DELETE,OPTIONS','access-control-allow-headers':'Content-Type,Accept,Mcp-Session-Id,Last-Event-ID,MCP-Protocol-Version'});return res.end();}
     if(req.url==='/\.well-known/openai-apps-challenge' || req.url==='/\.well-known/openai-apps-challenge/'){const token=String(process.env.OPENAI_APPS_CHALLENGE||'').trim();if(!token){res.writeHead(404,{'content-type':'text/plain'});return res.end('Not configured');}res.writeHead(200,{'content-type':'text/plain; charset=utf-8','cache-control':'no-store'});return res.end(token);}
-    if(req.url==='/health'){res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});return res.end(JSON.stringify({ok:true,service:'ima-universal-action-core',mcp:'/mcp',mode:'stateless'}));}
+    if(req.url==='/health'){res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});return res.end(JSON.stringify({ok:true,service:'ima-universal-action-core',mcp:'/mcp',mode:MCP_SESSIONS.size>0?'realtime-session':'realtime-capable',realtimePushConfigured:Boolean(process.env.IMA_REALTIME_PUSH_KEY)}));}
     if(req.url==='/'&&req.method==='GET'){res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store'});return res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMA Universal Action Core</title><body style="font:16px system-ui;max-width:720px;margin:48px auto;padding:0 20px"><h1>IMA Universal Action Core</h1><p>Service is online.</p><p>MCP endpoint: <code>/mcp</code></p><p>Health: <a href="/health">/health</a></p><p>The MCP endpoint is intended for MCP clients and may not display as a normal web page.</p></body></html>');}
     if(req.url==='/sync/push'&&req.method==='POST'){
       if(!realtimeKeyAuthorized(req)){res.writeHead(401,{'content-type':'application/json'});return res.end(JSON.stringify({ok:false,error:'realtime_push_unauthorized'}));}
@@ -111,4 +111,4 @@ const server=http.createServer(async(req,res)=>{
 server.keepAliveTimeout=65000;
 server.headersTimeout=66000;
 server.requestTimeout=120000;
-server.listen(PORT,'0.0.0.0',()=>console.log('IMA Action MCP listening on '+PORT+' (stateless)'));
+server.listen(PORT,'0.0.0.0',()=>console.log('IMA Action MCP listening on '+PORT+' (realtime-capable session transport)'));
