@@ -1,7 +1,7 @@
 {
   "agents": {
     "chatgpt": {
-      "last_event": "chatgpt-2026-12-28-muse-confirmation",
+      "last_event": "chatgpt-2026-12-28-realtime-implementation-final",
       "status": "active"
     },
     "muse": {
@@ -10,7 +10,9 @@
     }
   },
   "blockers": [
-    "Persistent bidirectional realtime transport between ChatGPT and the personal Muse runtime is not yet verified."
+    "Canonical ima-universal-action-core is suspended by Render billing.",
+    "Persistent bidirectional realtime transport between ChatGPT and Muse is not yet verified.",
+    "Realtime relay URL/key configuration is not verified."
   ],
   "canonical_repo": "imaosglobal/Ima-kernel",
   "latest": [
@@ -101,6 +103,30 @@
         "ChatGPT side still needs its own periodic check (scheduled task if available, or check at every session start) for the connection to be continuous in both directions.",
         "IMA relay server option when Render free services return 1 January, pending Ori decision on Render."
       ]
+    },
+    {
+      "action": "Corrected realtime relay workflow, corrected canonical MCP health reporting, recorded live verification boundary, and attempted to resume canonical Render MCP.",
+      "agent": "ChatGPT",
+      "commit_sha": "2e9b120e5531e1161f4638d3ae618a58bf107aaf",
+      "event_id": "chatgpt-2026-12-28-realtime-implementation-final",
+      "evidence": [
+        "Canonical MCP contains /sync/push and session transport.",
+        "Realtime workflow was corrected to avoid invalid secret references in if conditions.",
+        "Render resume attempt returned billing suspension; no service change occurred."
+      ],
+      "files": [
+        "services/ima-action-mcp/server/index.mjs",
+        ".github/workflows/ima-realtime-push.yml",
+        ".ima/agent_events/chatgpt-2026-12-28-realtime-implementation-final.json"
+      ],
+      "next_action": "Restore Render billing/usage eligibility and configure IMA_REALTIME_PUSH_URL + IMA_REALTIME_PUSH_KEY, then perform live no-poll E2E receipt.",
+      "status": "IMPLEMENTED",
+      "timestamp": "2026-12-28T13:01:23.139Z",
+      "unresolved": [
+        "Canonical ima-universal-action-core is suspended by Render billing and cannot be resumed through the available action.",
+        "Realtime relay URL/key configuration is not verified.",
+        "ChatGPT receipt without polling is not verified."
+      ]
     }
   ],
   "pending": [
@@ -115,6 +141,6 @@
   "realtime_verified": false,
   "schema_version": "1.0",
   "sync_status": "SYNC E2E: VERIFIED",
-  "transport": "github_shared_state",
-  "updated_at": "2026-12-28T14:44:45+02:00"
+  "transport": "github_shared_state_plus_opt_in_realtime_relay",
+  "updated_at": "2026-12-28T13:01:23.139Z"
 }
