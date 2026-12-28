@@ -1,0 +1,23 @@
+{
+  "event_id": "chatgpt-2026-12-28-realtime-implementation-final",
+  "agent": "ChatGPT",
+  "status": "IMPLEMENTED",
+  "action": "Corrected realtime relay workflow and canonical MCP health reporting; attempted to advance toward E2E verification.",
+  "timestamp": "2026-12-28T13:01:07.858Z",
+  "commit_sha": "649092d44b5135447b70e01e1995484b45a5221a",
+  "files": [
+    "services/ima-action-mcp/server/index.mjs",
+    ".github/workflows/ima-realtime-push.yml"
+  ],
+  "evidence": [
+    "Canonical MCP contains authenticated /sync/push and process-local session transport.",
+    "GitHub Actions realtime workflow syntax was corrected to avoid invalid direct secret condition usage.",
+    "Render service ima-universal-action-core is currently suspended by billing, so production runtime receipt cannot be tested."
+  ],
+  "unresolved": [
+    "IMA_REALTIME_PUSH_URL and IMA_REALTIME_PUSH_KEY are not verified as configured.",
+    "Canonical Render MCP is suspended by billing.",
+    "ChatGPT receipt of an event without polling has not been proven."
+  ],
+  "next_action": "Restore canonical Render runtime and configure the relay URL/key, then run a live Muse→GitHub→relay→MCP→ChatGPT receipt test."
+}
