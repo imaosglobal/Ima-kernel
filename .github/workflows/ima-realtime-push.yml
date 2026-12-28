@@ -32,6 +32,7 @@ jobs:
             -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             --data-urlencode "audience=$OIDC_AUDIENCE" \
             "$ACTIONS_ID_TOKEN_REQUEST_URL" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')
+          export OIDC_TOKEN="$TOKEN"
           python - <<'PY'
           import json, os, urllib.request
           url = os.environ["IMA_REALTIME_PUSH_URL"].rstrip("/") + "/sync/push"
