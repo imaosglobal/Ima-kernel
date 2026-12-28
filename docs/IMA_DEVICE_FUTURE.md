@@ -158,3 +158,15 @@ WebXR Device API remains Candidate Recommendation Draft 2026-12-04, not a
 W3C Recommendation. No existing row status changed on evidence today; no
 physical device verified. Tier performance budgets remain targets, not
 measured against today's bundle — still UNKNOWN, not claimed.
+
+## Matrix check 2026-12-28
+
+Row status sharpened, no new tier: Meta VR Glasses are announced for
+spring 2027 (~100 g on the face, compute in a separate puck, eyes /
+hands / voice input, controllers optional); which WebXR features its
+browser will support is UNKNOWN as of December 2026. It stays PLANNED
+inside the XR row until it ships — when it does, IMA maps to the xr
+tier through its browser, probed never faked, same identity, memory
+and language. No existing row status changed on evidence today; no
+physical device verified. Tier performance budgets remain targets,
+not measured against today's bundle — still UNKNOWN, not claimed.

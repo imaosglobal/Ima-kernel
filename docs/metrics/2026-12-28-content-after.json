@@ -1,0 +1,132 @@
+{
+  "schema": "ima-content-metrics/1",
+  "captured_at": "2026-12-28T08:34:57.880984+00:00",
+  "source": "public live surfaces only; no tracking, no secrets",
+  "content": {
+    "pages_checked": 11,
+    "pages_live_200": 11,
+    "served_version": "269d290f5f646f843e6adef4e039d2ecbe9ca2e4",
+    "pages": {
+      "/": {
+        "status": 200,
+        "seconds": 0.438,
+        "bytes": 12610
+      },
+      "/partners.html": {
+        "status": 200,
+        "seconds": 0.519,
+        "bytes": 4745
+      },
+      "/donate-he.html": {
+        "status": 200,
+        "seconds": 0.407,
+        "bytes": 2508
+      },
+      "/funding.html": {
+        "status": 200,
+        "seconds": 0.482,
+        "bytes": 7711
+      },
+      "/support.html": {
+        "status": 200,
+        "seconds": 0.593,
+        "bytes": 8879
+      },
+      "/campaign.html": {
+        "status": 200,
+        "seconds": 0.418,
+        "bytes": 17741
+      },
+      "/embed/ima-embed.js": {
+        "status": 200,
+        "seconds": 0.734,
+        "bytes": 46779
+      },
+      "/llms.txt": {
+        "status": 200,
+        "seconds": 0.511,
+        "bytes": 3218
+      },
+      "/sitemap.xml": {
+        "status": 200,
+        "seconds": 0.403,
+        "bytes": 23013
+      },
+      "/manifest.webmanifest": {
+        "status": 200,
+        "seconds": 0.43,
+        "bytes": 2004
+      },
+      "/version.json": {
+        "status": 200,
+        "seconds": 0.472,
+        "bytes": 55
+      }
+    },
+    "health": {
+      "https://ima-915m.onrender.com/health": {
+        "status": 200,
+        "seconds": 0.432
+      },
+      "https://ima-universal-action-core.onrender.com/health": {
+        "status": 200,
+        "seconds": 0.376
+      },
+      "https://ima-browserglass.onrender.com/healthz": {
+        "status": 200,
+        "seconds": 0.473
+      }
+    },
+    "brain_samples": [
+      {
+        "language": "he",
+        "answered": true,
+        "language_match": true,
+        "provider": "ima-native",
+        "seconds": 0.251,
+        "attempts": 1
+      },
+      {
+        "language": "en",
+        "answered": true,
+        "language_match": true,
+        "provider": "ima-native",
+        "seconds": 0.337,
+        "attempts": 1
+      },
+      {
+        "language": "ar",
+        "answered": true,
+        "language_match": true,
+        "provider": "ima-native",
+        "seconds": 0.52,
+        "attempts": 1
+      },
+      {
+        "language": "es",
+        "answered": true,
+        "language_match": true,
+        "provider": "ima-native",
+        "seconds": 0.766,
+        "attempts": 1
+      }
+    ],
+    "brain_answered": "4/4",
+    "brain_language_match": "4/4",
+    "brain_language_match_answered": "4/4"
+  },
+  "outside_unknown": {
+    "users": null,
+    "installs": null,
+    "embeds_active": null,
+    "retention_d30": null,
+    "store_orders_verified": 0,
+    "note": "Unknown is null, never zero or invented."
+  },
+  "improvement_loop": [
+    "Compare with previous dated snapshot in docs/metrics/.",
+    "Pick the largest honest gap (dead page, language mismatch, slow endpoint, empty metric with a real source available).",
+    "Ship one verified slice closing it; re-measure same day.",
+    "Never buy/fake engagement; 429 = hard stop for that provider."
+  ]
+}
