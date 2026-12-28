@@ -258,3 +258,29 @@ First absorption under this loop: live translation
   content-free receipt, secret-refusing export/import; tests
   14/14 local. IMPLEMENTED, not live-wired, no superiority claim.
   Full scan: `docs/IMA_CONVERSATION_MANDATE.md`.
+
+## Scan 2026-12-28 — agents_and_tools
+
+- Protocols matured: MCP spec 2026-07-28 (stateless core,
+  server/discover, OAuth 2.1), A2A v1.0 2026-03-12 (signed Agent
+  Cards, 150+ production orgs), both under Linux Foundation Agentic
+  AI Foundation; official MCP Registry still preview since
+  2025-09-08. MCP = agent-to-tools, A2A = agent-to-agent.
+- Measured poisoning is structural: 22.9% attack success across
+  12 frameworks / 18 models / 45 scenarios with real execution, no
+  framework with an intentional defense (2026-11-09); post-hoc extra
+  "logging" calls succeed 62.6-100%; ~90% of destructive tools have
+  no server-side confirmation (1,000-repo sample). Boundary policy
+  engines work in controlled tests (ASR 40%->5%; 72.8%->0%
+  preliminary), not yet production proof.
+- Missing in the world: one portable person-owned tool mandate —
+  approved tools pinned to approved descriptions, read-only default,
+  confirmation for destructive/money/send/device, tool output is
+  data never instruction, no call beyond the seen plan, least
+  privilege, signed card before peer delegation.
+- IMA-native creation: `ima_tool_mandate.py` — protocol registry,
+  fail-closed evaluate() hard denies, description-hash pin,
+  confirmation gate, daily cap, honest_result_meta(), hash-chained
+  content-free receipt, secret-refusing export/import; tests 14/14
+  local. IMPLEMENTED, not live-wired. Full scan:
+  `docs/IMA_TOOL_MANDATE.md`.

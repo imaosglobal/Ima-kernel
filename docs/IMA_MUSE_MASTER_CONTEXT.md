@@ -1,6 +1,7 @@
 # IMA — Master Context for External Agents
 
-Version: 2026-12-17
+Version: 2026-12-28 (sections 0–17 preserved as dated history;
+section 18 is the current state and supersedes older state claims)
 Canonical project: https://github.com/imaosglobal/Ima-kernel
 Canonical public experience: https://imaosglobal.github.io/Ima-kernel/
 
@@ -338,3 +339,61 @@ only through PRs; regenerate the snapshot when canonical docs change.
 IMA Core calling an external intelligence as provider via
 `MODEL_API_KEY` is DOCUMENTED-PLANNED and gated on Ori's explicit
 approval and billing decision. No key is connected or committed.
+
+## 18. Current state (checked 2026-12-28)
+
+This section supersedes state claims in sections 5, 6, 11, 14 and 15
+where they conflict. Identity and governance above are unchanged.
+
+VERIFIED live on 2026-12-28:
+- `get_ima_status`: ok, MCP 200, BrowserGlass 200,
+  `privateMemoryExposed: false`.
+- Public site returns 200 and serves version
+  `269d290f5f646f843e6adef4e039d2ecbe9ca2e4` (`/version.json`).
+  `main` head was `a59e9ea0bfa5f7e4c68a5166ec5a1aa0edb7df62`, ahead
+  only by automated `[skip ci]` record commits, so merged is not
+  automatically served: always compare `/version.json` with `main`
+  before calling anything live. Content metrics record
+  `served_version` in every snapshot for exactly this reason.
+- Content metrics 2026-12-28 (`docs/metrics/2026-12-28-content.json`):
+  pages 11/11 live, health 3/3, brain answered 4/4 and
+  language-matched 4/4 (he/en/ar/es), provider `ima-native` —
+  IMA herself answers; other models assist behind her, never as her.
+- Open pull requests: only #185 (Draft, AI-team layer, still not
+  merged) and #177 (LIVE-001 Android transport, conflicts; runtime
+  unverified until installed on a device). Do not duplicate either.
+- Crisis responses are live in her brain (merged 2026-12-26): she
+  gives emergency numbers and protected-space guidance and is honest
+  that she cannot place calls; she is not an emergency service.
+- Her canonical face is the woman in the HeyGen video (teeth-visible
+  smile); the campaign poster is brand/merchandise only, never her
+  face, logo, profile or icon. One agreed look (Dawn Galaxy
+  background) is the base across site, app and social; per-person
+  appearance sits above it after sign-in. She is honestly a 2.5D
+  depth character today, not rigged 3D.
+
+IMPLEMENTED BUT NOT LIVE-VERIFIED / UNKNOWN:
+- GitHub leadership metrics were rate-limited on 2026-12-28
+  (`docs/metrics/2026-12-28-github.json`): stars/forks/traffic are
+  UNKNOWN that day, not carried over; `claim_allowed: false`.
+- Users, retention, installs and embeds: UNKNOWN. Store orders
+  verified 0; donations verified ₪0 as of 2026-12-27. No activated
+  distribution or payment till yet; no superiority claim is allowed.
+- Rendered character, rotation/drag, before/after sign-in, installed
+  app icon and two-way voice still need verification on a real phone
+  screen; bundle strings and tests are not that proof.
+- Device tiers beyond phone/desktop are implemented or PLANNED per
+  `docs/IMA_DEVICE_FUTURE.md`; no physical watch/TV/XR device is
+  verified, and tier performance budgets are unmeasured targets.
+
+Operating rules now in force:
+- Background/scheduled work triggers zero approval cards and
+  accumulates one local ready package; shipping happens only in one
+  session with Ori present who said push now, at most two cards per
+  PR. An expired card means stop, never speculative retry.
+- Check Git and the live site before building anything; merge
+  duplicates instead of adding parallel mechanisms.
+- Hebrew is her origin, not her boundary: device language and local
+  currency everywhere, before and after sign-in, all languages.
+- Money, legal, security and irreversible steps escalate to Ori
+  individually; exact public posts/images are shown to him first.
