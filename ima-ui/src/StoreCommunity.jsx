@@ -4,6 +4,7 @@ import { trackImaEvent } from './services/analytics';
 import { IMA_CHARACTER } from './imaCharacter';
 import { ImaAvatar } from './ImaAvatar';
 import { routableBrokerageLinks } from './services/brokerageLinks';
+import { InventionsSection } from './InventionsSection';
 import {
   CURRENCY_CHOICES, CURRENCY_STORAGE_KEY, FX_AS_OF,
   countryName, deviceRegion, formatPrice, resolveCurrency, translator,
@@ -57,6 +58,7 @@ function productText(t, product, field) {
 
 export function StoreTab({ lang, user, onAsk }) {
   const t = translator(lang);
+  const [shopView, setShopView] = useState('products'); // products | inventions
   const [open, setOpen] = useState(null);
   const [variant, setVariant] = useState('');
   const [qty, setQty] = useState(1);
@@ -93,6 +95,17 @@ export function StoreTab({ lang, user, onAsk }) {
         {CURRENCY_CHOICES.map(code => <option key={code} value={code}>{code}</option>)}
       </select>
     </label>
+    <div className="shop-view-toggle" role="tablist" aria-label={t('storeTitle')}>
+      <button type="button" role="tab" aria-selected={shopView === 'products'}
+        className={shopView === 'products' ? 'primary' : 'secondary'}
+        onClick={() => setShopView('products')}>{t('storeTitle')}</button>
+      <button type="button" role="tab" aria-selected={shopView === 'inventions'}
+        className={shopView === 'inventions' ? 'primary' : 'secondary'}
+        onClick={() => setShopView('inventions')}>{t('inventionsTab')}</button>
+    </div>
+    {shopView === 'inventions'
+      ? <InventionsSection lang={lang} user={user} currency={currency} localeTag={localeTag} onAsk={onAsk} />
+      : <>
     {!STORE_PROVIDER.connected && <p className="honest-note">{t('honest')}</p>}
     <div className="product-grid">
       {IMA_PRODUCTS.map(p => {
@@ -117,6 +130,7 @@ export function StoreTab({ lang, user, onAsk }) {
       })}
     </div>
     <p className="price-note">{anyConverted ? t('priceNote', { date: FX_AS_OF }) : t('priceNoteUsd')}</p>
+    </>}
     <div className="affiliate-box">
       <h3>{t('affiliateTitle')}</h3>
       <p className="honest-note">{t('affiliateDisclosure')}</p>
