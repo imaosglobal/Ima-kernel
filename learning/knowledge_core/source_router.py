@@ -33,7 +33,22 @@ SOURCE_MAP = {
         "Wikipedia",
         "DuckDuckGo",
         "Nature",
-        "arXiv"
+        "arXiv",
+        "PubMed",
+        "NASA",
+        "MIT",
+        "Google Scholar",
+        "Britannica",
+        "OshoWorld",
+        "OSHOmedia"
+    ],
+
+    "arts_culture": [
+        "Wikipedia", "Britannica", "OshoWorld", "OSHOmedia", "DuckDuckGo"
+    ],
+
+    "creative_media": [
+        "Wikipedia", "DuckDuckGo", "OshoWorld", "OSHOmedia"
     ]
 
 }
@@ -64,6 +79,14 @@ def detect_topic(question):
 
 
     q=question.lower()
+
+    if any(x in q for x in [
+        "osho", "אושו", "poetry", "poem", "שירה", "שיר", "music",
+        "מוזיקה", "film", "movie", "סרט", "book", "ספר", "art",
+        "אמנות", "culture", "תרבות", "philosophy", "פילוסופיה"
+    ]):
+        return "arts_culture"
+
 
     if any(x in q for x in [
         "who was",
