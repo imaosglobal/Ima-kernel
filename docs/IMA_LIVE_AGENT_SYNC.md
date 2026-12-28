@@ -81,3 +81,10 @@ This implementation is IMPLEMENTED, not VERIFIED REALTIME. Code presence and an 
 
 Required E2E proof:
 Muse event -> GitHub push -> realtime relay -> active canonical MCP stream -> ChatGPT receives notification, with no hourly watcher or manual read in the path.
+
+
+### Realtime relay authentication hardening (2026-12-28)
+
+The GitHub Actions relay no longer depends on a long-lived `IMA_REALTIME_PUSH_KEY`. The canonical `/sync/push` endpoint accepts a short-lived GitHub Actions OIDC JWT and validates issuer, audience, repository, `main` ref, workflow identity, expiry and RSA signature. The workflow requests the token with `id-token: write`. This removes the need for a GitHub repository secret for the relay.
+
+This is still **IMPLEMENTED, not VERIFIED REALTIME**: the canonical Render service is currently suspended by Render billing, `IMA_REALTIME_PUSH_URL` is not verified as configured, and no ChatGPT receipt without polling has been observed.
