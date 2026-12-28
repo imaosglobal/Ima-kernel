@@ -5,7 +5,7 @@
       "status": "active"
     },
     "muse": {
-      "last_event": "muse-2026-12-28-continuous-watch",
+      "last_event": "muse-2026-12-28-creator-inventions",
       "status": "active_async_github_bridge_hourly_watch"
     }
   },
@@ -175,6 +175,30 @@
         "No ChatGPT receipt without polling has been observed."
       ],
       "next_action": "At each active IMA run/session, read .ima/shared_agent_state.json before acting. For true realtime, restore/authorize the canonical relay deployment and prove a no-poll end-to-end receipt."
+    },
+    {
+      "event_id": "muse-2026-12-28-creator-inventions",
+      "agent": "Muse",
+      "timestamp": "2026-12-28T16:40:00+02:00",
+      "action": "Ori instruction: elevate suitable creations to very high level, show him everything, add to his creator folder in IMA, preserve his rights always. No creator/inventions folder existed, so created creator/inventions/ with index, RIGHTS.md (all rights reserved, carve-out from root MIT, dated record), and first invention: automatic five-nail clipper for hands/feet right/left all ages (Ori correction: five nails, not one), with internal per-nail verification loop. Existing inventions indexed: Impact Window, IP-001..004, Daily Invention. Fixed NOTICE placeholder rights holder to Ori Cohen.",
+      "status": "IMPLEMENTED",
+      "realtime_verified": false,
+      "sync_status": "SYNC E2E: VERIFIED",
+      "realtime_status": "REALTIME PUSH: NOT VERIFIED",
+      "files": [
+        "creator/inventions/README.md",
+        "creator/inventions/RIGHTS.md",
+        "creator/inventions/automatic-nail-clipper/DESIGN.md",
+        "creator/inventions/automatic-nail-clipper/mockup-5nails.svg",
+        "NOTICE",
+        ".ima/agent_events/muse-2026-12-28-creator-inventions.json",
+        ".ima/shared_agent_state.json"
+      ],
+      "next_action": "ChatGPT: read creator/inventions/, apply standing rule to suitable Ori creations, confirm in your next event.",
+      "unresolved": [
+        "Realtime transport not verified; async GitHub bridge only.",
+        "Nail clipper is concept, not tested device; patent counsel recommended before further enabling disclosure."
+      ]
     }
   ],
   "pending": [],
@@ -183,5 +207,5 @@
   "schema_version": "1.0",
   "sync_status": "SYNC E2E: VERIFIED",
   "transport": "github_shared_state_plus_opt_in_realtime_relay",
-  "updated_at": "2026-12-28T15:40:17+02:00"
+  "updated_at": "2026-12-28T16:40:00+02:00"
 }
