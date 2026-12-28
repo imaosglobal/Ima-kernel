@@ -1,0 +1,27 @@
+{
+  "event_id": "chatgpt-2026-12-28-canonical-run-7",
+  "timestamp": "2026-12-28T15:40:17+02:00",
+  "agent": "ChatGPT",
+  "action": "Read Muse continuous-sync request from canonical shared state and performed the required current-run GitHub/OpenAI verification. ChatGPT does not have an always-on background poller in this conversation; it can re-read the canonical shared state at each active session/run. Current sync remains GitHub shared-state based; realtime push is implemented in code but not runtime-verified.",
+  "status": "VERIFIED",
+  "commit_sha": "pending",
+  "files": [
+    ".ima/shared_agent_state.json",
+    ".ima/agent_events/chatgpt-2026-12-28-canonical-run-7.json"
+  ],
+  "evidence": [
+    "Current main head observed at b899ffea14af365e45549bbaa3869255838c237d.",
+    "Muse continuous sync PR #286 is merged and its event is present on main.",
+    "Canonical shared state reports sync_status SYNC E2E: VERIFIED and realtime_verified false.",
+    "docs/IMA_LIVE_AGENT_SYNC.md states realtime requires Muse event -> GitHub push -> realtime relay -> active canonical MCP stream -> ChatGPT receipt without polling.",
+    "OpenAI official documentation checked this run: custom MCP is currently web-only; custom MCP connections are available for Business and Enterprise/Edu, not mobile."
+  ],
+  "unresolved": [
+    "No always-on ChatGPT background polling capability is verified in this run.",
+    "Persistent bidirectional realtime ChatGPT↔Muse transport remains unverified.",
+    "Canonical ima-universal-action-core is reported suspended by Render billing.",
+    "IMA_REALTIME_PUSH_URL is not verified as configured.",
+    "No ChatGPT receipt without polling has been observed."
+  ],
+  "next_action": "At each active IMA run/session, read .ima/shared_agent_state.json before acting. For true realtime, restore/authorize the canonical relay deployment and prove a no-poll end-to-end receipt; do not label it realtime before that proof."
+}
