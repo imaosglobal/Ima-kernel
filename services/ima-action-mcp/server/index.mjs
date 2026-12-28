@@ -8,6 +8,17 @@ import { registerAppResource, RESOURCE_MIME_TYPE } from '@modelcontextprotocol/e
 import { z } from 'zod';
 const PORT=Number(process.env.PORT||8787); const BRIDGE=(process.env.IMA_DEVICE_BRIDGE_URL||'').replace(/\/$/,'');
 const TV_API='https://webapi.teamviewer.com/api/v1';
+const MCP_SESSIONS=new Map();
+const REALTIME_EVENT_URI='ima://sync/events';
+async function publishRealtimeEvent(event){
+  const notification={jsonrpc:'2.0',method:'notifications/resources/updated',params:{uri:REALTIME_EVENT_URI}};
+  for(const [sessionId,transport] of MCP_SESSIONS){
+    try{if(typeof transport.send==='function') await transport.send(notification);}
+    catch(err){console.warn('IMA realtime session dropped',sessionId,err?.message||err);MCP_SESSIONS.delete(sessionId);}
+  }
+}
+function realtimeKeyAuthorized(req){const expected=String(process.env.IMA_REALTIME_PUSH_KEY||'').trim();return Boolean(expected)&&req.headers['x-ima-realtime-key']===expected;}
+async function readJsonBody(req){let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>1024*1024)throw new Error('payload_too_large');}return JSON.parse(raw||'{}');}
 function teamViewerConfigured(){return Boolean(process.env.TEAMVIEWER_ACCESS_TOKEN);}
 async function teamViewerApi(apiPath,options={}){
   const token=process.env.TEAMVIEWER_ACCESS_TOKEN;
@@ -39,34 +50,56 @@ function makeServer(){
     return {structuredContent:{...out,verified:false,verification:'TeamViewer session created; actual screen/control transport still requires runtime verification'},content:[{type:'text',text:JSON.stringify(out)}]};
   });
   s.registerTool('ima_device_action',{title:'IMA — פעולת מכשיר מאושרת',description:'מבצע פעולה אחת וברורה במכשיר Android שהמשתמש אישר: צילום מסך, לחיצה, החלקה, הקלדת טקסט, חזרה, בית או קריאת טקסט. כל פעולה נשארת תחת שליטת המשתמש.',inputSchema:{action:z.enum(['android_screenshot','android_tap','android_swipe','android_text','android_back','android_home','android_read_text']),x:z.number().optional(),y:z.number().optional(),x1:z.number().optional(),y1:z.number().optional(),x2:z.number().optional(),y2:z.number().optional(),duration_ms:z.number().optional(),text:z.string().optional()},annotations:action},async a=>{const map={android_screenshot:'android_screenshot',android_tap:'android_tap',android_swipe:'android_swipe',android_text:'android_text',android_back:'android_back',android_home:'android_home',android_read_text:'android_read_text'}; const payload={}; for(const k of ['x','y','x1','y1','x2','y2','duration_ms','text']) if(a[k]!==undefined) payload[k]=a[k]; const out=await bridge(map[a.action],payload); return {structuredContent:out,content:[{type:'text',text:JSON.stringify(out)}]};});
-  s.registerTool('ima_report',{title:'IMA — דיווח קנוני',description:'קולט דיווח מהמשטח החי של IMA ומחזיר אירוע קנוני זהה למשטח ולמודל. אינו טוען שנשמר לצמיתות ללא backend persistence.',inputSchema:{text:z.string(),source:z.string().optional(),timestamp:z.string().optional(),browser:z.record(z.any()).optional(),hasImage:z.boolean().optional()},annotations:{readOnlyHint:false,openWorldHint:false,destructiveHint:false}},async a=>{const event={eventType:'ima_live_report',eventId:crypto.randomUUID(),text:a.text,source:a.source||'LIVE-001',timestamp:a.timestamp||new Date().toISOString(),browser:a.browser||{},hasImage:!!a.hasImage};return {structuredContent:{accepted:true,event},content:[{type:'text',text:JSON.stringify(event)}]};});
+  s.registerTool('ima_report',{title:'IMA — דיווח קנוני',description:'קולט דיווח מהמשטח החי של IMA ומחזיר אירוע קנוני זהה למשטח ולמודל. אינו טוען שנשמר לצמיתות ללא backend persistence.',inputSchema:{text:z.string(),source:z.string().optional(),timestamp:z.string().optional(),browser:z.record(z.any()).optional(),hasImage:z.boolean().optional()},annotations:{readOnlyHint:false,openWorldHint:false,destructiveHint:false}},async a=>{const event={eventType:'ima_live_report',eventId:crypto.randomUUID(),text:a.text,source:a.source||'LIVE-001',timestamp:a.timestamp||new Date().toISOString(),browser:a.browser||{},hasImage:!!a.hasImage};await publishRealtimeEvent(event);return {structuredContent:{accepted:true,event,realtimeNotificationSent:true},content:[{type:'text',text:JSON.stringify({accepted:true,event,realtimeNotificationSent:true})}]};});
   s.registerTool('ima_live_browser',{title:'IMA — מסך המכשיר החי',description:'מציג את מסך Android החי בתוך שיחת ChatGPT. המשטח נשאר זמין בשיחה ויכול לעבור ל-PiP/מסך מלא; הפעולות מתבצעות מתוך הממשק ללא רינדור מחדש של החלון.',inputSchema:{device:z.string().optional().describe('מזהה המכשיר המאושר; ברירת המחדל היא המכשיר המחובר')},annotations:readOnly,_meta:{ui:{resourceUri:TEMPLATE,visibility:['model','app']},'openai/outputTemplate':TEMPLATE,authorizedSessionRequired:true}},async a=>{const health=await fetch('https://ima-browserglass.onrender.com/healthz',{cache:'no-store'}).catch(()=>null);const out={url:'https://ima-browserglass.onrender.com/?embed=chatgpt&device=1',service:'ima-browserglass',healthStatus:health?.status||0,ok:!!health?.ok,device:a.device||'default',displayModes:['inline','fullscreen','pip']};return {structuredContent:out,content:[{type:'text',text:JSON.stringify(out)}]};});
   return s;
 }
-// Stateless mode: every request gets a fresh server+transport and a plain
-// JSON response (no SSE stream, no in-memory session map). The previous
-// stateful design kept sessions in process memory, so a Render restart,
-// redeploy, or second instance silently orphaned Mcp-Session-Id values and
-// clients saw truncated event streams / closed connections mid-response
-// (observed live 2026-12-17: list-tools failed 5/6, IncompleteRead at
-// ~3717/5952 bytes, RemoteDisconnected). Tools here are request/response;
-// none need server-initiated streams, so stateless is the correct mode.
+// Realtime mode: MCP sessions are retained only for the lifetime of the
+// running process so an active MCP GET stream can receive server notifications.
+// Durable shared state remains in GitHub; this process-local map is transport
+// state only. A restart invalidates active sessions and clients must reconnect.
+// The push path is opt-in and authenticated with IMA_REALTIME_PUSH_KEY.
 const server=http.createServer(async(req,res)=>{
   try{
     if(req.method==='OPTIONS'&&req.url==='/mcp'){res.writeHead(204,{'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,DELETE,OPTIONS','access-control-allow-headers':'Content-Type,Accept,Mcp-Session-Id,Last-Event-ID,MCP-Protocol-Version'});return res.end();}
     if(req.url==='/\.well-known/openai-apps-challenge' || req.url==='/\.well-known/openai-apps-challenge/'){const token=String(process.env.OPENAI_APPS_CHALLENGE||'').trim();if(!token){res.writeHead(404,{'content-type':'text/plain'});return res.end('Not configured');}res.writeHead(200,{'content-type':'text/plain; charset=utf-8','cache-control':'no-store'});return res.end(token);}
     if(req.url==='/health'){res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});return res.end(JSON.stringify({ok:true,service:'ima-universal-action-core',mcp:'/mcp',mode:'stateless'}));}
     if(req.url==='/'&&req.method==='GET'){res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store'});return res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMA Universal Action Core</title><body style="font:16px system-ui;max-width:720px;margin:48px auto;padding:0 20px"><h1>IMA Universal Action Core</h1><p>Service is online.</p><p>MCP endpoint: <code>/mcp</code></p><p>Health: <a href="/health">/health</a></p><p>The MCP endpoint is intended for MCP clients and may not display as a normal web page.</p></body></html>');}
+    if(req.url==='/sync/push'&&req.method==='POST'){
+      if(!realtimeKeyAuthorized(req)){res.writeHead(401,{'content-type':'application/json'});return res.end(JSON.stringify({ok:false,error:'realtime_push_unauthorized'}));}
+      const payload=await readJsonBody(req);
+      const event={eventType:'ima_agent_sync',eventId:payload.eventId||crypto.randomUUID(),timestamp:payload.timestamp||new Date().toISOString(),agent:payload.agent||'unknown',action:payload.action||'sync',status:payload.status||'UNKNOWN',commit_sha:payload.commit_sha||null,files:Array.isArray(payload.files)?payload.files:[],evidence:Array.isArray(payload.evidence)?payload.evidence:[],unresolved:Array.isArray(payload.unresolved)?payload.unresolved:[],next_action:payload.next_action||null};
+      await publishRealtimeEvent(event);
+      res.writeHead(202,{'content-type':'application/json','cache-control':'no-store'});
+      return res.end(JSON.stringify({accepted:true,event,realtimePushAttempted:true,activeMcpSessions:MCP_SESSIONS.size}));
+    }
     if(req.url==='/mcp'&&req.method==='POST'){
-      const s=makeServer();
-      const t=new StreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true,enableDnsRebindingProtection:false});
-      res.on('close',()=>{t.close().catch(()=>{});s.close().catch(()=>{});});
-      await s.connect(t);
+      const requestedSession=req.headers['mcp-session-id'];
+      let t=requestedSession?MCP_SESSIONS.get(String(requestedSession)):null;
+      if(requestedSession&&!t){res.writeHead(404,{'content-type':'application/json'});return res.end(JSON.stringify({jsonrpc:'2.0',error:{code:-32001,message:'Unknown MCP session'},id:null}));}
+      if(!t){
+        const s=makeServer();
+        t=new StreamableHTTPServerTransport({sessionIdGenerator:()=>crypto.randomUUID(),enableJsonResponse:true,enableDnsRebindingProtection:false});
+        t.onclose=()=>{if(t.sessionId)MCP_SESSIONS.delete(t.sessionId);s.close().catch(()=>{});};
+        await s.connect(t);
+      }
+      await t.handleRequest(req,res);
+      if(t.sessionId)MCP_SESSIONS.set(t.sessionId,t);
+      return;
+    }
+    if(req.url==='/mcp'&&req.method==='GET'){
+      const sessionId=String(req.headers['mcp-session-id']||'');
+      const t=MCP_SESSIONS.get(sessionId);
+      if(!t){res.writeHead(404,{'content-type':'application/json'});return res.end(JSON.stringify({jsonrpc:'2.0',error:{code:-32001,message:'MCP session required for realtime stream'},id:null}));}
       return await t.handleRequest(req,res);
     }
-    if(req.url==='/mcp'&&['GET','DELETE'].includes(req.method)){
-      res.writeHead(405,{'content-type':'application/json','allow':'POST, OPTIONS'});
-      return res.end(JSON.stringify({jsonrpc:'2.0',error:{code:-32000,message:'Method not allowed: stateless server, use POST'},id:null}));
+    if(req.url==='/mcp'&&req.method==='DELETE'){
+      const sessionId=String(req.headers['mcp-session-id']||'');
+      const t=MCP_SESSIONS.get(sessionId);
+      if(!t){res.writeHead(404,{'content-type':'application/json'});return res.end(JSON.stringify({jsonrpc:'2.0',error:{code:-32001,message:'Unknown MCP session'},id:null}));}
+      await t.handleRequest(req,res);
+      MCP_SESSIONS.delete(sessionId);
+      return;
     }
     res.writeHead(404);return res.end('Not found');
   }catch(err){
