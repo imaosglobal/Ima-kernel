@@ -9,14 +9,20 @@ on:
 
 jobs:
   push-event:
-    if: ${{ secrets.IMA_REALTIME_PUSH_KEY != '' && vars.IMA_REALTIME_PUSH_URL != '' }}
     runs-on: ubuntu-latest
+    env:
+      IMA_REALTIME_PUSH_URL: ${{ vars.IMA_REALTIME_PUSH_URL }}
+      IMA_REALTIME_PUSH_KEY: ${{ secrets.IMA_REALTIME_PUSH_KEY }}
+      GITHUB_SHA: ${{ github.sha }}
     steps:
+      - name: Check realtime relay configuration
+        run: |
+          if [ -z "${IMA_REALTIME_PUSH_URL}" ] || [ -z "${IMA_REALTIME_PUSH_KEY}" ]; then
+            echo "Realtime relay is not configured; implementation remains non-verified."
+            exit 0
+          fi
       - name: Push latest agent state to IMA realtime relay
-        env:
-          IMA_REALTIME_PUSH_URL: ${{ vars.IMA_REALTIME_PUSH_URL }}
-          IMA_REALTIME_PUSH_KEY: ${{ secrets.IMA_REALTIME_PUSH_KEY }}
-          GITHUB_SHA: ${{ github.sha }}
+        if: ${{ vars.IMA_REALTIME_PUSH_URL != '' && secrets.IMA_REALTIME_PUSH_KEY != '' }}
         run: |
           python - <<'PY'
           import json, os, urllib.request
@@ -42,5 +48,8 @@ jobs:
               method="POST",
           )
           with urllib.request.urlopen(req, timeout=20) as resp:
-              print(resp.status, resp.read().decode())
+              body = resp.read().decode()
+              print(resp.status, body)
+              if resp.status < 200 or resp.status >= 300:
+                  raise SystemExit(1)
           PY
