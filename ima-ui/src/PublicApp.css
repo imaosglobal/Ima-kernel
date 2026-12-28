@@ -151,3 +151,18 @@ html,body{overflow-x:clip;max-width:100%}
 .product-price{overflow-wrap:anywhere}
 
 .install-invite{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:14px auto}.install-invite small{flex-basis:100%;text-align:center;opacity:.85}
+
+/* Creator inventions in the shop (Ori 2026-12-28): concept + interest
+   only. Same Dawn Galaxy palette/vars as the store, no circle frame
+   around any character or product, nothing wider than the phone. */
+.shop-view-toggle{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px auto 4px}
+.inventions-section h3{text-align:center}
+.invention-email{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;max-width:520px;margin:12px auto;text-align:start}
+.invention-email input{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;min-width:0;width:100%;box-sizing:border-box}
+.invention-card p{overflow-wrap:anywhere}
+.invention-status{align-self:flex-start;background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:900}
+.invention-tiers{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:17px}
+.invention-tiers li{overflow-wrap:anywhere}
+.invention-design{border-top:1px solid var(--line);padding-top:10px}
+.invention-design h4{margin:0 0 6px;font-size:16px}
+.invention-visual svg{max-width:100%}

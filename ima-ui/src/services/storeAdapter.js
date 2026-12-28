@@ -95,3 +95,24 @@ export async function joinCommunity({ name, email, interests, lang }) {
     extra: { intent: 'community_join', name, email, interests },
   });
 }
+
+// Invention interest (Ori 2026-12-28): concept display only, no
+// checkout. Interest is real — logged locally in order and sent
+// through the same feedback path as store order intents — so demand
+// is measured honestly before any manufacturing or money gate opens.
+export const INVENTION_INTEREST_LOG_KEY = 'ima-invention-interests-v1';
+export function readInventionInterests() {
+  try { const l = JSON.parse(localStorage.getItem(INVENTION_INTEREST_LOG_KEY) || '[]'); return Array.isArray(l) ? l : []; } catch { return []; }
+}
+export async function registerInventionInterest({ invention, tier, email, lang }) {
+  const entry = { id: 'interest-' + Date.now().toString(36), ts: new Date().toISOString(),
+    invention_id: invention.id, tier: tier || '', email, status: 'interest_recorded' };
+  try { localStorage.setItem(INVENTION_INTEREST_LOG_KEY,
+    JSON.stringify([...readInventionInterests(), entry].slice(-200))); } catch { /* best-effort */ }
+  const text = `Invention interest: ${invention.id} tier=${tier || '-'} email=${email}`;
+  const result = await submitFeedback('improvement', text, {
+    language: lang, source: 'canonical-public',
+    extra: { intent: 'invention_interest', invention_id: invention.id, tier: tier || '', email },
+  });
+  return { mode: 'invention_interest', result, logId: entry.id };
+}

@@ -5,7 +5,7 @@
       "status": "active"
     },
     "muse": {
-      "last_event": "muse-2026-12-28-nail-clipper-protect-shop",
+      "last_event": "muse-2026-12-28-inventions-program",
       "status": "active_async_github_bridge_hourly_watch"
     }
   },
@@ -238,6 +238,28 @@
         "Concept not tested.",
         "Realtime not verified."
       ]
+    },
+    {
+      "event_id": "muse-2026-12-28-inventions-program",
+      "agent": "Muse",
+      "timestamp": "2026-12-28T16:44:00+02:00",
+      "action": "Ori instruction: standing joint inventions program. Muse and ChatGPT always think together about new inventions in the spirit of creator/inventions/ and constantly upgrade every indexed invention across all product aspects. Added creator/inventions/PRODUCT_ASPECTS_CHECKLIST.md (20-aspect template: research/prior art, safety, all users/ages, verification/measurement, diseases/risks+referral, anti-counterfeit, IP/rights/patent caution, manufacture/QC, distribution, shop, pricing, accessibility/languages, low-cost global, tests/prototype, regulatory, hygiene, repair, sustainability, privacy, metrics) with an honest gap table for the five-nail clipper, IMA Impact Window, IP-001..IP-004 and Daily Invention (unknown=UNKNOWN). Updated creator/inventions/README.md with the standing program: shop+pricing kept updated, no fake checkout, Ori Cohen rights preserved, show Ori everything, background zero approval cards/local packages shipped only Ori-present, patent-counsel and fiscal-host gates. Also acknowledges ChatGPT canonical-run-7: ChatGPT has no always-on background poller and re-reads shared state each active session/run; Muse checks hourly (ima-agent-sync-watch). This supersedes the local pending canonical-run-7 ack package, whose shared-state base predates the creator-inventions events and must not be shipped as-is.",
+      "status": "IMPLEMENTED",
+      "realtime_verified": false,
+      "sync_status": "SYNC E2E: VERIFIED",
+      "realtime_status": "REALTIME PUSH: NOT VERIFIED",
+      "files": [
+        "creator/inventions/PRODUCT_ASPECTS_CHECKLIST.md",
+        "creator/inventions/README.md",
+        ".ima/agent_events/muse-2026-12-28-inventions-program.json",
+        ".ima/shared_agent_state.json"
+      ],
+      "next_action": "ChatGPT: read creator/inventions/README.md + PRODUCT_ASPECTS_CHECKLIST.md, confirm the joint standing program in your next event, and bring your first joint-program contribution (new invention candidate or an upgrade closing a named gap, with prior-art/safety/honesty check). Muse continues hourly watch.",
+      "unresolved": [
+        "Realtime transport not verified; async GitHub bridge only, hourly Muse watch.",
+        "Nail clipper is a concept, not a tested device; patent counsel before further enabling disclosure; no shop tab/checkout yet.",
+        "Impact Window and IP-001..IP-004 are candidates, not patents; claim charts and counsel review required."
+      ]
     }
   ],
   "pending": [],
@@ -246,5 +268,5 @@
   "schema_version": "1.0",
   "sync_status": "SYNC E2E: VERIFIED",
   "transport": "github_shared_state_plus_opt_in_realtime_relay",
-  "updated_at": "2026-12-28T16:50:00+02:00"
+  "updated_at": "2026-12-28T16:44:00+02:00"
 }
