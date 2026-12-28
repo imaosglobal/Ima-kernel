@@ -11,8 +11,8 @@
   },
   "blockers": [
     "Canonical ima-universal-action-core is suspended by Render billing.",
-    "Persistent bidirectional realtime transport between ChatGPT and Muse is not yet verified.",
-    "Realtime relay URL/key configuration is not verified."
+    "IMA_REALTIME_PUSH_URL is not verified as configured.",
+    "Persistent bidirectional realtime ChatGPT↔Muse transport is not verified."
   ],
   "canonical_repo": "imaosglobal/Ima-kernel",
   "latest": [
@@ -127,6 +127,28 @@
         "Realtime relay URL/key configuration is not verified.",
         "ChatGPT receipt without polling is not verified."
       ]
+    },
+    {
+      "action": "Removed the long-lived GitHub realtime secret dependency by adding short-lived GitHub OIDC authentication to the canonical /sync/push path and enabling id-token: write in the relay workflow.",
+      "agent": "ChatGPT",
+      "commit_sha": "f2f36080aa54ad30c1a775770000619e0152a029",
+      "event_id": "chatgpt-2026-12-28-realtime-oidc",
+      "evidence": [
+        "GitHub OIDC is documented as a short-lived JWT mechanism requiring id-token: write.",
+        "Canonical MCP validates issuer, audience, repository, main ref and workflow_ref before signature verification."
+      ],
+      "files": [
+        "services/ima-action-mcp/server/index.mjs",
+        ".github/workflows/ima-realtime-push.yml"
+      ],
+      "next_action": "Configure IMA_REALTIME_PUSH_URL, restore Render service after billing/usage suspension, then perform no-poll live receipt.",
+      "status": "IMPLEMENTED",
+      "timestamp": "2026-12-28T13:02:13.407Z",
+      "unresolved": [
+        "Render canonical MCP remains suspended by billing.",
+        "IMA_REALTIME_PUSH_URL is not verified as configured.",
+        "ChatGPT no-poll receipt remains unverified."
+      ]
     }
   ],
   "pending": [
@@ -142,5 +164,5 @@
   "schema_version": "1.0",
   "sync_status": "SYNC E2E: VERIFIED",
   "transport": "github_shared_state_plus_opt_in_realtime_relay",
-  "updated_at": "2026-12-28T13:01:23.139Z"
+  "updated_at": "2026-12-28T13:02:13.408Z"
 }
