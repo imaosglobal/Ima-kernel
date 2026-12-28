@@ -397,3 +397,26 @@ Operating rules now in force:
   currency everywhere, before and after sign-in, all languages.
 - Money, legal, security and irreversible steps escalate to Ori
   individually; exact public posts/images are shown to him first.
+
+## 19. Universal knowledge scope (added 2026-12-28)
+
+Canonical knowledge scope: `docs/IMA_UNIVERSAL_KNOWLEDGE_SCOPE.md`.
+Machine-readable source registry: `knowledge/source_registry.json`.
+
+IMA's intended learning surface spans books, poetry, music, audio, film,
+video, visual art, science, datasets, software, standards, archives,
+oral history, culture, languages and other media across historical,
+present and future time ranges. Osho is explicitly registered as a
+knowledge-source family, including discourse/transcript, book, audio,
+video, meditation, translation and contextual material.
+
+This is a capability and governance contract, not a claim that every
+work has already been ingested. Copyrighted and restricted works require
+lawful access/licensing; metadata and discovery do not imply permission
+to copy or redistribute. User-provided material may be processed within
+applicable permissions. Every learned item must retain provenance,
+rights/licence state, verification state and source identity.
+
+The canonical learning loop remains:
+discover → identify → verify → contextualize → connect → authorize → use
+→ observe → update.
