@@ -14,6 +14,7 @@ jobs:
       IMA_REALTIME_PUSH_URL: ${{ vars.IMA_REALTIME_PUSH_URL }}
       IMA_REALTIME_PUSH_KEY: ${{ secrets.IMA_REALTIME_PUSH_KEY }}
       GITHUB_SHA: ${{ github.sha }}
+      IMA_REALTIME_CONFIGURED: ${{ secrets.IMA_REALTIME_PUSH_KEY != '' && vars.IMA_REALTIME_PUSH_URL != '' }}
     steps:
       - name: Check realtime relay configuration
         run: |
@@ -22,7 +23,7 @@ jobs:
             exit 0
           fi
       - name: Push latest agent state to IMA realtime relay
-        if: ${{ vars.IMA_REALTIME_PUSH_URL != '' && secrets.IMA_REALTIME_PUSH_KEY != '' }}
+        if: ${{ env.IMA_REALTIME_CONFIGURED == 'true' }}
         run: |
           python - <<'PY'
           import json, os, urllib.request
