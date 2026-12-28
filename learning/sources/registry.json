@@ -87,6 +87,22 @@
       "priority": 95,
       "enabled": true,
       "trust": "high"
+    },
+    {
+      "name": "OshoWorld",
+      "module": "learning.sources.oshoworld",
+      "function": "search",
+      "priority": 75,
+      "enabled": true,
+      "trust": "medium"
+    },
+    {
+      "name": "OSHOmedia",
+      "module": "learning.sources.oshomedia",
+      "function": "search",
+      "priority": 75,
+      "enabled": true,
+      "trust": "medium"
     }
   ]
 }
