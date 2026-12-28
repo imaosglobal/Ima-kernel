@@ -1,0 +1,46 @@
+name: IMA Realtime Agent Push
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.ima/agent_events/**'
+      - '.ima/shared_agent_state.json'
+
+jobs:
+  push-event:
+    if: ${{ secrets.IMA_REALTIME_PUSH_KEY != '' && vars.IMA_REALTIME_PUSH_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Push latest agent state to IMA realtime relay
+        env:
+          IMA_REALTIME_PUSH_URL: ${{ vars.IMA_REALTIME_PUSH_URL }}
+          IMA_REALTIME_PUSH_KEY: ${{ secrets.IMA_REALTIME_PUSH_KEY }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          url = os.environ["IMA_REALTIME_PUSH_URL"].rstrip("/") + "/sync/push"
+          payload = {
+              "eventId": "github-push-" + os.environ["GITHUB_SHA"],
+              "agent": "github-actions",
+              "action": "agent-state-push",
+              "status": "IMPLEMENTED",
+              "commit_sha": os.environ["GITHUB_SHA"],
+              "files": [".ima/shared_agent_state.json", ".ima/agent_events/"],
+              "evidence": ["GitHub push event"],
+              "unresolved": ["ChatGPT client receipt still requires an active MCP stream and client support for server notifications"],
+              "next_action": "Verify end-to-end receipt without polling"
+          }
+          req = urllib.request.Request(
+              url,
+              data=json.dumps(payload).encode(),
+              headers={
+                  "Content-Type": "application/json",
+                  "X-IMA-Realtime-Key": os.environ["IMA_REALTIME_PUSH_KEY"],
+              },
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              print(resp.status, resp.read().decode())
+          PY
