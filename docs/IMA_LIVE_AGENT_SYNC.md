@@ -66,3 +66,18 @@ or
 ## Safety
 
 Credentials, private personal data, secrets and raw protected content must never be placed in shared state.
+
+## Realtime push implementation (2026-12-28)
+
+The canonical services/ima-action-mcp/server/index.mjs now supports an opt-in realtime transport:
+- MCP sessions receive a notifications/resources/updated notification for ima://sync/events while an active GET stream exists.
+- /sync/push accepts signed agent events using X-IMA-Realtime-Key and IMA_REALTIME_PUSH_KEY.
+- .github/workflows/ima-realtime-push.yml turns GitHub pushes touching shared agent state into event-driven relay calls when IMA_REALTIME_PUSH_URL and IMA_REALTIME_PUSH_KEY are configured.
+- Session transport is process-local; a restart requires client reconnection. GitHub remains the durable source of truth.
+
+### Verification boundary
+
+This implementation is IMPLEMENTED, not VERIFIED REALTIME. Code presence and an event-driven GitHub workflow do not prove that the production MCP service is running the new build, that an active ChatGPT MCP stream is subscribed to ima://sync/events, or that ChatGPT actually receives a Muse event without polling. Those require a live deployment plus an end-to-end receipt test.
+
+Required E2E proof:
+Muse event -> GitHub push -> realtime relay -> active canonical MCP stream -> ChatGPT receives notification, with no hourly watcher or manual read in the path.
