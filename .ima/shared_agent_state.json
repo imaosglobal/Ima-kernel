@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "canonical_repo": "imaosglobal/Ima-kernel",
+  "updated_at": "2026-12-28T12:40:18.079Z",
+  "transport": "github_shared_state",
+  "realtime_verified": false,
+  "agents": {
+    "chatgpt": {
+      "status": "active",
+      "last_event": null
+    },
+    "muse": {
+      "status": "external_not_realtime_verified",
+      "last_event": null
+    }
+  },
+  "latest": [],
+  "pending": [],
+  "blockers": [
+    "Persistent bidirectional realtime transport between ChatGPT and the personal Muse runtime is not yet verified."
+  ]
+}
