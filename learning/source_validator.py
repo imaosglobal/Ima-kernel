@@ -1,19 +1,24 @@
+"""Compatibility validator backed by the universal knowledge runtime."""
+
+from learning.universal_knowledge_runtime import validate_source
+
 
 def validate(source):
-
     if not source:
         return {
-            "verified":False,
-            "confidence":0
+            "verified": False,
+            "confidence": 0,
+            "checks": [],
+            "failures": ["empty_source"],
         }
 
-    confidence=source.get("confidence",0)
+    result = validate_source(source)
 
+    # Preserve the historical validator contract while exposing richer audit data.
     return {
-        "verified": confidence >= 0.7,
-        "confidence": confidence,
-        "checks":[
-            "source_exists",
-            "confidence_score"
-        ]
+        "verified": result["verified"],
+        "confidence": result["confidence"],
+        "checks": result["checks"],
+        "failures": result["failures"],
+        "record": result["record"],
     }
