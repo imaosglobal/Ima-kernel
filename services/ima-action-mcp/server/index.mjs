@@ -10,6 +10,8 @@ const PORT=Number(process.env.PORT||8787); const BRIDGE=(process.env.IMA_DEVICE_
 const TV_API='https://webapi.teamviewer.com/api/v1';
 const MCP_SESSIONS=new Map();
 const REALTIME_EVENT_URI='ima://sync/events';
+const GITHUB_OIDC_AUDIENCE='imaosglobal/Ima-kernel-realtime';
+let githubJwksCache={expiresAt:0,keys:new Map()};
 async function publishRealtimeEvent(event){
   const notification={jsonrpc:'2.0',method:'notifications/resources/updated',params:{uri:REALTIME_EVENT_URI}};
   for(const [sessionId,transport] of MCP_SESSIONS){
@@ -18,6 +20,29 @@ async function publishRealtimeEvent(event){
   }
 }
 function realtimeKeyAuthorized(req){const expected=String(process.env.IMA_REALTIME_PUSH_KEY||'').trim();return Boolean(expected)&&req.headers['x-ima-realtime-key']===expected;}
+function b64urlJson(part){return JSON.parse(Buffer.from(part,'base64url').toString('utf8'));}
+async function githubOidcAuthorized(req){
+  const auth=String(req.headers.authorization||'');
+  if(!auth.startsWith('Bearer ')) return false;
+  const token=auth.slice(7).trim(); const parts=token.split('.'); if(parts.length!==3) return false;
+  const header=b64urlJson(parts[0]); const claims=b64urlJson(parts[1]);
+  if(header.alg!=='RS256'||!header.kid) return false;
+  if(claims.iss!=='https://token.actions.githubusercontent.com'||claims.aud!==GITHUB_OIDC_AUDIENCE) return false;
+  if(claims.repository!=='imaosglobal/Ima-kernel'||claims.ref!=='refs/heads/main') return false;
+  if(claims.workflow_ref!=='imaosglobal/Ima-kernel/.github/workflows/ima-realtime-push.yml@refs/heads/main') return false;
+  const now=Math.floor(Date.now()/1000);
+  if(!Number.isFinite(claims.exp)||claims.exp<now-30||claims.nbf>now+30) return false;
+  if(githubJwksCache.expiresAt<Date.now()||!githubJwksCache.keys.has(header.kid)){
+    const r=await fetch('https://token.actions.githubusercontent.com/.well-known/jwks',{cache:'no-store'});
+    if(!r.ok) return false;
+    const jwks=await r.json(); const keys=new Map((jwks.keys||[]).map(k=>[k.kid,k]));
+    githubJwksCache={expiresAt:Date.now()+3600_000,keys};
+  }
+  const jwk=githubJwksCache.keys.get(header.kid); if(!jwk) return false;
+  const verifier=crypto.createVerify('RSA-SHA256'); verifier.update(parts[0]+'.'+parts[1]); verifier.end();
+  return verifier.verify(crypto.createPublicKey({key:jwk,format:'jwk'}),Buffer.from(parts[2],'base64url'));
+}
+async function realtimePushAuthorized(req){return realtimeKeyAuthorized(req)||await githubOidcAuthorized(req);}
 async function readJsonBody(req){let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>1024*1024)throw new Error('payload_too_large');}return JSON.parse(raw||'{}');}
 function teamViewerConfigured(){return Boolean(process.env.TEAMVIEWER_ACCESS_TOKEN);}
 async function teamViewerApi(apiPath,options={}){
@@ -66,7 +91,7 @@ const server=http.createServer(async(req,res)=>{
     if(req.url==='/health'){res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});return res.end(JSON.stringify({ok:true,service:'ima-universal-action-core',mcp:'/mcp',mode:MCP_SESSIONS.size>0?'realtime-session':'realtime-capable',realtimePushConfigured:Boolean(process.env.IMA_REALTIME_PUSH_KEY)}));}
     if(req.url==='/'&&req.method==='GET'){res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store'});return res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMA Universal Action Core</title><body style="font:16px system-ui;max-width:720px;margin:48px auto;padding:0 20px"><h1>IMA Universal Action Core</h1><p>Service is online.</p><p>MCP endpoint: <code>/mcp</code></p><p>Health: <a href="/health">/health</a></p><p>The MCP endpoint is intended for MCP clients and may not display as a normal web page.</p></body></html>');}
     if(req.url==='/sync/push'&&req.method==='POST'){
-      if(!realtimeKeyAuthorized(req)){res.writeHead(401,{'content-type':'application/json'});return res.end(JSON.stringify({ok:false,error:'realtime_push_unauthorized'}));}
+      if(!(await realtimePushAuthorized(req))){res.writeHead(401,{'content-type':'application/json'});return res.end(JSON.stringify({ok:false,error:'realtime_push_unauthorized'}));}
       const payload=await readJsonBody(req);
       const event={eventType:'ima_agent_sync',eventId:payload.eventId||crypto.randomUUID(),timestamp:payload.timestamp||new Date().toISOString(),agent:payload.agent||'unknown',action:payload.action||'sync',status:payload.status||'UNKNOWN',commit_sha:payload.commit_sha||null,files:Array.isArray(payload.files)?payload.files:[],evidence:Array.isArray(payload.evidence)?payload.evidence:[],unresolved:Array.isArray(payload.unresolved)?payload.unresolved:[],next_action:payload.next_action||null};
       await publishRealtimeEvent(event);
