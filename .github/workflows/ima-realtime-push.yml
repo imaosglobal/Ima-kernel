@@ -7,24 +7,42 @@ on:
       - '.ima/agent_events/**'
       - '.ima/shared_agent_state.json'
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   push-event:
     runs-on: ubuntu-latest
     env:
       IMA_REALTIME_PUSH_URL: ${{ vars.IMA_REALTIME_PUSH_URL }}
-      IMA_REALTIME_PUSH_KEY: ${{ secrets.IMA_REALTIME_PUSH_KEY }}
       GITHUB_SHA: ${{ github.sha }}
-      IMA_REALTIME_CONFIGURED: ${{ secrets.IMA_REALTIME_PUSH_KEY != '' && vars.IMA_REALTIME_PUSH_URL != '' }}
+      OIDC_AUDIENCE: imaosglobal/Ima-kernel-realtime
     steps:
-      - name: Check realtime relay configuration
+      - id: oidc-token
+        name: Request GitHub OIDC token
+        env:
+          ACTIONS_ID_TOKEN_REQUEST_URL: ${{ env.ACTIONS_ID_TOKEN_REQUEST_URL }}
+          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ${{ env.ACTIONS_ID_TOKEN_REQUEST_TOKEN }}
         run: |
-          if [ -z "${IMA_REALTIME_PUSH_URL}" ] || [ -z "${IMA_REALTIME_PUSH_KEY}" ]; then
-            echo "Realtime relay is not configured; implementation remains non-verified."
+          TOKEN=$(curl -fsSL -G \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            --data-urlencode "audience=$OIDC_AUDIENCE" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')
+          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
+      - name: Check realtime relay URL
+        run: |
+          if [ -z "${IMA_REALTIME_PUSH_URL}" ]; then
+            echo "IMA_REALTIME_PUSH_URL is not configured; realtime push remains unverified."
             exit 0
           fi
-      - name: Push latest agent state to IMA realtime relay
-        if: ${{ env.IMA_REALTIME_CONFIGURED == 'true' }}
+      - name: Push latest agent state using GitHub OIDC
+        if: ${{ vars.IMA_REALTIME_PUSH_URL != '' }}
         run: |
+          TOKEN=$(curl -fsSL -G \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            --data-urlencode "audience=$OIDC_AUDIENCE" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')
           python - <<'PY'
           import json, os, urllib.request
           url = os.environ["IMA_REALTIME_PUSH_URL"].rstrip("/") + "/sync/push"
@@ -35,22 +53,22 @@ jobs:
               "status": "IMPLEMENTED",
               "commit_sha": os.environ["GITHUB_SHA"],
               "files": [".ima/shared_agent_state.json", ".ima/agent_events/"],
-              "evidence": ["GitHub push event"],
-              "unresolved": ["ChatGPT client receipt still requires an active MCP stream and client support for server notifications"],
+              "evidence": ["GitHub push event", "GitHub OIDC identity"],
+              "unresolved": ["ChatGPT client receipt still requires an active MCP subscription/stream and client support for server notifications"],
               "next_action": "Verify end-to-end receipt without polling"
           }
+          token=os.environ["OIDC_TOKEN"]
           req = urllib.request.Request(
               url,
               data=json.dumps(payload).encode(),
               headers={
                   "Content-Type": "application/json",
-                  "X-IMA-Realtime-Key": os.environ["IMA_REALTIME_PUSH_KEY"],
+                  "Authorization": "Bearer " + token,
               },
               method="POST",
           )
           with urllib.request.urlopen(req, timeout=20) as resp:
-              body = resp.read().decode()
-              print(resp.status, body)
-              if resp.status < 200 or resp.status >= 300:
-                  raise SystemExit(1)
+              print(resp.status, resp.read().decode())
           PY
+        env:
+          OIDC_TOKEN: ${{ steps.oidc-token.outputs.token }}
