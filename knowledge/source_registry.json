@@ -1,0 +1,107 @@
+{
+  "schema": "IMA-UNIVERSAL-KNOWLEDGE-SCOPE-1.0",
+  "updated": "2026-12-28",
+  "purpose": "Canonical registry of knowledge domains, media and source-governance rules for IMA.",
+  "media_types": [
+    "text",
+    "book",
+    "poetry",
+    "lyrics",
+    "music",
+    "audio",
+    "film",
+    "video",
+    "image",
+    "art",
+    "lecture",
+    "podcast",
+    "dataset",
+    "scientific_paper",
+    "software",
+    "code",
+    "standard",
+    "archive",
+    "oral_history",
+    "interactive"
+  ],
+  "time_scope": [
+    "ancient",
+    "classical",
+    "medieval",
+    "early_modern",
+    "modern",
+    "present",
+    "near_future",
+    "far_future"
+  ],
+  "rights_states": [
+    "unknown",
+    "public_domain",
+    "open_license",
+    "licensed",
+    "user_provided",
+    "lawful_access_only",
+    "restricted",
+    "prohibited"
+  ],
+  "source_principles": [
+    "provenance",
+    "versioning",
+    "verification",
+    "context",
+    "permissions",
+    "licence",
+    "attribution",
+    "reversibility",
+    "auditability"
+  ],
+  "sources": [
+    {
+      "id": "osho_official_media",
+      "name": "OSHOmedia",
+      "subject": "Osho",
+      "role": "official archive/catalog information and original-source discovery",
+      "url": "https://oshomedia.blog.osho.com/about/",
+      "media": [
+        "text",
+        "audio",
+        "video",
+        "book",
+        "ebook",
+        "meditation",
+        "music"
+      ],
+      "rights_policy": "metadata/discovery by default; protected works require lawful access or licence"
+    },
+    {
+      "id": "osho_official_shop",
+      "name": "OSHO Shop",
+      "subject": "Osho",
+      "role": "official catalogue and lawful access/licensing route",
+      "url": "https://shop.osho.com/",
+      "media": [
+        "book",
+        "ebook",
+        "audio",
+        "video",
+        "music",
+        "meditation"
+      ],
+      "rights_policy": "do not copy or redistribute protected catalogue content without authorization"
+    },
+    {
+      "id": "osho_world_archive",
+      "name": "OSHO World",
+      "subject": "Osho",
+      "role": "archive and search/discovery source",
+      "url": "https://oshoworld.com/search-archive-books",
+      "media": [
+        "text",
+        "audio",
+        "book",
+        "darshan_diary"
+      ],
+      "rights_policy": "verify provenance and rights for each use; archive availability is not by itself a licence"
+    }
+  ]
+}
