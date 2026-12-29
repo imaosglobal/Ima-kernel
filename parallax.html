@@ -1,0 +1,15 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פרלקסה מלאה — אמא מכל זווית</title>
+<style>body{font-family:system-ui;background:#171233;color:#fff;margin:0;padding:20px}button{font-size:18px;padding:12px 16px;margin:6px;border-radius:999px;border:0;background:#3b2a7a;color:#fff}button[aria-pressed=true]{background:#f5b942;color:#171233}#ball{width:min(80vw,340px);aspect-ratio:1;border-radius:50%;margin:24px auto;background:radial-gradient(circle at 35% 30%,#ffe9b0,#b565d8 55%,#24165c);display:grid;place-items:center;font-size:28px;font-weight:800;text-align:center;box-shadow:inset -40px -30px 80px #0008;transition:transform .2s}input{width:100%}p{font-size:19px;line-height:1.6}</style>
+<h1>פרלקסה מלאה</h1><p>כמו תמונת הילדות שזזה עם הראש. בחרו תחום, הזיזו זווית, ואמא מחברת תמונה שלמה. המצאה של אורי כהן.</p>
+<div id="domains"></div><div id="ball">אמא</div>
+<label>זווית צפייה <input id="angle" type="range" min="-60" max="60" value="0"></label>
+<p id="view" aria-live="polite"></p><p><a style="color:#ffd97a" href="./">חזרה לאמא</a> · <a style="color:#ffd97a" href="living-photo.html">עורך תמונות עתידני</a></p>
+<script>
+const D={בריאות:["המטופל","הרופא","המשפחה","לאורך זמן"],חינוך:["הילד","המורה","ההורה","העתיד"],זכויות:["האזרח","הגוף","הוועדה","ציר הזמן"],כסף:["היום","החודש","השנה","הזכות"],מוצר:["מבחוץ","מבפנים","החלקים","בשימוש"],בית:["הדייר","השכן","העירייה","הטבע"],מדע:["הניסוי","הביקורת","השחזור","הלא־ידוע"],אמנות:["היוצר","הקורא","התקופה","הלב"],אנשים:["אני","הוא","אנחנו","המערכת"],נגישות:["העין","האוזן","היד","הקול"]};
+let cur="בריאות";const box=document.getElementById('domains');
+Object.keys(D).forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{cur=k;render()};box.append(b)});
+const a=document.getElementById('angle');a.oninput=render;
+function render(){[...box.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===cur));let v=+a.value,i=Math.min(3,Math.max(0,Math.floor((v+60)/30)));document.getElementById('ball').style.transform=`rotateY(${v}deg) rotateX(${-v/2}deg)`;document.getElementById('ball').textContent=cur;document.getElementById('view').textContent=`זווית ${D[cur][i]}. כל הזוויות יחד: ${D[cur].join(' · ')}. מה שלא ידוע מסומן, לא מומצא.`}
+render();
+</script></html>
