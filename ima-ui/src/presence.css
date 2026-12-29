@@ -490,7 +490,7 @@
    and Facebook; Hebrew bold at center, language names around it. Personal
    adaptation (language/region/customs/holidays) layers above this agreed
    base; changeable only through chat. Shown to Ori before any upload. */
-.ima-public.presence-first{background:#100e26 url('/Ima-kernel/ima-background.svg') center top/cover no-repeat fixed;color:#fff8ec}
+.ima-public.presence-first{background:#100e26 url('/Ima-kernel/ima-background.svg?v=20261229-textfree') center top/cover no-repeat fixed;color:#fff8ec}
 .ima-public.presence-first::before{content:"";position:fixed;inset:0;pointer-events:none;
   background:linear-gradient(to bottom,rgba(16,14,38,.18),rgba(16,14,38,.55) 55%,rgba(16,14,38,.88))}
 .ima-public.presence-first .presence-main,.ima-public.presence-first .site-header{position:relative;z-index:1}
@@ -609,12 +609,11 @@
 .holo-speak{margin-inline:auto!important;align-self:center!important}
 .ima-heygen-video{display:flex;justify-content:center;margin-inline:auto}
 
-/* Language-linked background words (Ori 2026-12-29): the words behind
-   her are live text tied to the language selector, not baked Hebrew.
-   Opaque dawn panel covers the baked words; manual language choice
-   changes name + tagline immediately, in every language. */
-.ima-bg-words{position:relative;z-index:1;margin:0 auto;padding:26px 16px 20px;text-align:center;
-  background:linear-gradient(180deg,#141033 0%,#241a52 70%,rgba(36,26,82,0) 100%)}
+/* Language-linked background words (Ori 2026-12-29): the background
+   image carries NO baked words at all (text-free dawn-galaxy SVG).
+   The only words behind her are this live text, tied to the language
+   selector: manual choice changes name + tagline immediately. */
+.ima-bg-words{position:relative;z-index:1;margin:0 auto;padding:26px 16px 20px;text-align:center;background:transparent}
 .ima-bg-words b{display:block;font-size:clamp(44px,13vw,92px);line-height:1.05;font-weight:950;color:#fff8ec;text-shadow:0 4px 30px rgba(0,0,0,.55)}
 .ima-bg-words span{display:block;margin-top:6px;font-size:clamp(17px,4.6vw,26px);font-weight:800;color:#ffd9a0;text-shadow:0 2px 16px rgba(0,0,0,.6)}
 /* Caption/greeting overlap (Ori screenshots 2026-12-29): greeting gets
