@@ -395,28 +395,6 @@ function editMove(e){const pt=editPt(e);userInputAt=performance.now();
  else curEdit.pts[1]=pt;return true}
 function editUp(){if(curEdit){if(curEdit.pts.length>1||curEdit.tool==='draw')edits.push(curEdit);curEdit=null}
  moveTarget=null}
-// --- Inside view: Ori's nail clipper opened, every part labeled ---
-function drawInside(t){x.fillStyle='#0a0f24';x.fillRect(0,0,720,720);
- const open=+document.getElementById('cut').value/100,bob=Math.sin(t/1400)*6*motionMul;
- const parts=[
-  ['מעטפת חיצונית','#e88ca0',0,-190],['חמש תעלות אצבע','#ffd23f',0,-120],
-  ['חיישני מיקום ומצלמה','#7ee0ff',-190,-40],['להב סגור ולא חשוף','#c0c8ff',190,-40],
-  ['מנוע מדויק','#ffb26b',-190,50],['סוללה נטענת USB-C','#9dff9d',190,50],
-  ['תא גזירים אטום','#d8b4ff',0,130],['מוח ובקרה','#ffffff',0,205]];
- x.save();x.translate(360,360+bob);x.scale(zoomF,zoomF);
- // body shell outline opening with slider
- x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=3;
- x.beginPath();x.ellipse(0,0,250+open*40,275,0,0,7);x.stroke();
- for(const[name,col,dx,dy]of parts){const px2=dx*open,py2=dy*(0.35+0.65*open);
-  x.fillStyle=col;x.globalAlpha=.92;
-  x.beginPath();x.roundRect(px2-105,py2-26,210,52,16);x.fill();x.globalAlpha=1;
-  x.fillStyle='#111';x.font='700 23px system-ui';x.textAlign='center';
-  x.fillText(name,px2,py2+8);
-  x.strokeStyle='rgba(255,255,255,.35)';x.beginPath();x.moveTo(0,0);x.lineTo(px2,py2);x.stroke()}
- x.restore();
- x.fillStyle='rgba(255,255,255,.9)';x.font='25px system-ui';x.textAlign='center';
- x.fillText('קוצץ הציפורניים של אורי, מבפנים — כל רכיב גלוי',360,692)}
-
 // --- Multi-image tabs, layers, save/download (phone-simple CAD) ---
 // Learned from AutoCAD/Revit/SketchUp/Blender/Figma/Photoshop core:
 // tabs per drawing, layers, measure, annotate, export. Here: one tap each.
