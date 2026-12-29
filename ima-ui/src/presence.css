@@ -515,3 +515,14 @@
   box-shadow:0 18px 42px rgba(46,26,82,.28)!important}
 [dir] .ima-avatar .ima-body-photo{background:transparent!important}
 [dir] .ima-avatar{background:transparent!important;box-shadow:none!important}
+
+/* Entry fix 2026-12-29 (Ori): Google button always visible even when auth server sleeps; her face fitted inside the circle, never cut; deeper 2.5D parallax (not rigged 3D). */
+.google-fallback{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:12px 26px;border-radius:999px;border:1px solid #dadce0;background:#fff;color:#1f1f1f;font:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(46,26,82,.22)}
+.google-fallback .google-g{font-weight:900;font-size:22px;background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ima-avatar{transform-style:preserve-3d;will-change:transform}
+.ima-avatar-face{object-position:50% 16%;background:radial-gradient(circle at 50% 32%,#ffe9c9,#f7c8d8 55%,#8f7bd8)}
+.ima-avatar-hero .ima-avatar-face{object-position:50% 14%}
+.ima-avatar-depth{transform:translateZ(28px)}
+.ima-avatar-hairlight{transform:translateZ(40px)}
+.ima-avatar-shadow{transform:translateZ(-30px)}
+@media(max-width:640px){.presence-first .entry .ima-avatar-hero .ima-avatar-face{width:min(230px,64vw);height:min(230px,64vw)}}
