@@ -4,69 +4,156 @@
 <style>body{margin:0;font-family:system-ui;background:#0b1026;color:#fff;text-align:center}
 h1{font-size:1.3rem;margin:.6rem}canvas{width:min(96vw,560px);height:min(62vh,560px);border-radius:20px;background:#000;touch-action:none}
 button,label{margin:.25rem;padding:.65rem 1rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font-size:1rem}
-button.on{background:#f5c542;color:#111}p{opacity:.85;padding:0 1rem}#status{font-weight:700;color:#ffe9b0;min-height:1.4em}details{padding:0 1rem 1rem;opacity:.9}.row{display:flex;flex-wrap:wrap;justify-content:center}</style></head>
+button.on{background:#f5c542;color:#111}button:disabled{opacity:.45}p{opacity:.85;padding:0 1rem}
+#status{font-weight:700;color:#ffe9b0;min-height:1.4em}#diag{font-size:.8rem;opacity:.65;direction:ltr}
+details{padding:0 1rem 1rem;opacity:.9}.row{display:flex;flex-wrap:wrap;justify-content:center}</style></head>
 <body><h1 id="t">תמונה שטוחה → חיה, תלת־ממדית</h1><p><b>1</b> בוחרים תמונה · <b>2</b> גוררים אצבע או מטים טלפון · <b>3</b> התמונה מקבלת עומק</p>
 <canvas id="c" width="720" height="720" aria-label="living photo"></canvas>
 <div class="row"><label><span id="up">בחרו תמונה</span><input id="f" type="file" accept="image/*" hidden></label>
-<button data-m="parallax" class="on">עומק רגיל</button><button data-m="holo">כמו הולוגרמה</button>
-<button data-m="anaglyph">עם משקפי אדום־כחול</button><button data-m="sbs">עם משקפי קרטון</button>
-<button id="gyro">הפעלת הטיית טלפון</button><button id="xr" hidden>WebXR (מציאות מדומה בדפדפן)</button></div>
-<p id="status" aria-live="polite">גררו אצבע על התמונה — זה תמיד עובד. או לחצו "הפעלת הטיית טלפון" ואשרו, ואז הטו את הטלפון.</p>
-<p id="note">התמונה נשארת בטלפון שלכם, לא נשלחת לשום מקום. גררו אצבע על התמונה או הטו את הטלפון אחרי הפעלת ההטייה.</p><details><summary>איך זה עובד? ומה זה WebXR והמשקפיים?</summary><p><b>בפשטות:</b> כמו בנסיעה ברכבת — עץ קרוב לחלון עובר מהר, הר רחוק כמעט לא זז. המחשב מנחש מה בתמונה קרוב ומה רחוק, חותך אותה לשכבות כמו דפי שקף, וכשמטים את הטלפון השכבות הקרובות זזות יותר מהרחוקות. העין קוראת את זה כעומק. בעולם מוסיפים לפעמים מודל תלת־ממדי מלא או מסך הולוגרפי מיוחד ששולח תמונה שונה לכל כיוון — כאן, בטלפון רגיל, זו אשליית עומק.</p><p>WebXR הוא מצב מציאות מדומה/רבודה בתוך הדפדפן — רק אם הטלפון והדפדפן תומכים. משקפי VR קרטון או משקפיים חכמים הם תוספת אפשרית בלבד, לא חובה. בלי שום מכשור: גרירת אצבע או הטיית טלפון נותנות את העומק.</p></details><p hidden> הולוגרמה אמיתית צריכה מסך מיוחד; כאן זו אשליית עומק משכנעת מסמארטפון רגיל.</p>
+<button data-m="parallax" class="on">עומק רגיל</button><button data-m="holo">כמו הולוגרמה (צפה וזוהרת)</button>
+<button data-m="anaglyph">משקפי נייר אדום־כחול</button><button data-m="sbs">משקפי קרטון VR (שתי תמונות)</button>
+<button id="gyro">הפעלת הטיית טלפון</button><button id="xr" disabled>מצב VR בדפדפן: בודק תמיכה…</button></div>
+<p id="status" aria-live="polite">התמונה זזה לבד להדגמה, כדי שתראו את העומק. גררו אצבע עליה, או לחצו "הפעלת הטיית טלפון".</p>
+<p id="diag"></p>
+<p id="note">התמונה נשארת בטלפון שלכם, לא נשלחת לשום מקום.</p>
+<details><summary>הסבר פשוט: הטייה, אדום־כחול, VR, הולוגרמה, מצב דפדפן</summary>
+<p><b>איך העומק עובד?</b> כמו בנסיעה ברכבת — עץ קרוב לחלון עובר מהר, הר רחוק כמעט לא זז. המחשב מנחש מה בתמונה קרוב ומה רחוק, חותך אותה לשכבות כמו דפי שקף, והשכבות הקרובות זזות יותר מהרחוקות. העין קוראת את זה כעומק.</p>
+<p><b>הטיית טלפון:</b> חיישן בתוך הטלפון מרגיש לאיזה כיוון הטיתם. לפעמים הדפדפן או האפליקציה שבה פתחתם את העמוד חוסמים את החיישן — אז כתוב מתחת לתמונה מה קרה, וגרירת אצבע תמיד עובדת במקום.</p>
+<p><b>משקפי אדום־כחול:</b> משקפי נייר זולים, עדשה אחת אדומה ואחת כחולה־טורקיז. אנחנו מציירים את התמונה פעמיים בהיסט קטן: פעם רק באדום ופעם רק בכחול. כל עין רואה תמונה אחרת, והמוח מחבר אותן לעומק. בלי המשקפיים זה נראה כמו צל אדום־כחול — זה תקין.</p>
+<p><b>למה ב־VR הדמות מתפצלת לשניים?</b> בכוונה: תמונה אחת לעין ימין ואחת לעין שמאל, בהיסט קטן. משקפי קרטון שמים כל תמונה מול עין אחרת והמוח מחבר לעומק. בלי משקפי קרטון זה נראה כפול — לא להשתמש במצב הזה בלי המשקפיים.</p>
+<p><b>מה ההבדל בין "כמו הולוגרמה" לעומק רגיל?</b> לא רק צבע הרקע: הדמות קטנה יותר וצפה באוויר, עולה ויורדת, חצי־שקופה וזוהרת, עם קווי סריקה ובסיס אור מתחתיה, והעומק חזק יותר. הולוגרמה אמיתית עדיין צריכה מסך מיוחד; כאן זו הדמיה משכנעת מטלפון רגיל.</p>
+<p><b>מצב VR בדפדפן (WebXR):</b> הדפדפן עצמו נכנס למצב מציאות מדומה — רק אם הטלפון והדפדפן תומכים. אם לא נתמך, הכפתור כבוי וכתוב עליו למה. לא צריך אותו: גרירה או הטייה נותנות את העומק.</p></details>
 <script>
 // Future-tech adapter: any display (holographic, light-field, XR, unknown)
 // plugs in here: {id, supported():Promise<bool>, present(frame)}
 const adapters=[{id:'parallax'},{id:'holo'},{id:'anaglyph'},{id:'sbs'},
- {id:'webxr',supported:async()=>!!(navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr').catch(()=>false))}];
-const c=document.getElementById('c'),x=c.getContext('2d');let img=new Image(),mode='parallax',tx=0,ty=0,px=0,py=0,ready=false;
-// Default living subject: drawn gradient orb until user picks a photo.
-function draw(t){requestAnimationFrame(draw);px+=(tx-px)*.06;py+=(ty-py)*.06;
+ {id:'webxr',supported:async()=>!!(navigator.xr&&(await navigator.xr.isSessionSupported('immersive-vr').catch(()=>false)||await navigator.xr.isSessionSupported('immersive-ar').catch(()=>false)))}];
+const c=document.getElementById('c'),x=c.getContext('2d');
+const offL=document.createElement('canvas'),offR=document.createElement('canvas');
+offL.width=offR.width=offL.height=offR.height=720;
+let img=new Image(),mode='parallax',tx=0,ty=0,px=0,py=0,ready=false;
+let userInputAt=0,dragging=false,gyroOn=false,gyroEvents=0;
+const status=document.getElementById('status'),diag=document.getElementById('diag');
+function drawScene(g,v,t){ // v: -1 left eye, +1 right eye, 0 single view
  const breathe=1+Math.sin(t/900)*.012,sway=Math.sin(t/1400)*6;
- x.fillStyle=mode==='holo'?'#02060d':'#101736';x.fillRect(0,0,720,720);
- const views=mode==='sbs'?[-1,1]:mode==='anaglyph'?[-1,1]:[0];
- for(const v of views){x.save();if(mode==='sbs'){x.beginPath();x.rect(v<0?0:360,0,360,720);x.clip();x.translate(v<0?-180:180,0)}
-  if(mode==='anaglyph'){x.globalCompositeOperation=v<0?'lighter':'lighter';x.globalAlpha=.75}
-  const N=28;for(let i=0;i<N;i++){const d=i/N,off=(d-.5)*(px*72+v*14),offY=(d-.5)*py*46;
-   x.save();x.translate(360+off+sway*d,360+offY);x.scale(breathe,breathe);
-   x.beginPath();x.rect(-330,-330+i*(660/N)-1,660,660/N+2);x.clip();
-   if(ready){const s=Math.max(660/img.width,660/img.height);x.drawImage(img,-img.width*s/2,-img.height*s/2,img.width*s,img.height*s)}
-   else{const g=x.createRadialGradient(-80,-100,40,0,0,340);g.addColorStop(0,'#ffe9b0');g.addColorStop(.6,'#e88ca0');g.addColorStop(1,'#334');x.fillStyle=g;x.beginPath();x.arc(0,0,300,0,7);x.fill();
-    x.fillStyle='#221';const blink=(t%3400)<130?3:16;x.beginPath();x.ellipse(-90,-40,22,blink,0,0,7);x.ellipse(90,-40,22,blink,0,0,7);x.fill();
-    x.strokeStyle='#221';x.lineWidth=10;x.beginPath();x.arc(0,40,90,.15*Math.PI,.85*Math.PI);x.stroke()}
-   x.restore()}
-  x.restore()}
- if(mode==='holo'){x.fillStyle='rgba(120,220,255,.08)';for(let y=0;y<720;y+=6)x.fillRect(0,y,720,2);
-  x.strokeStyle='rgba(120,220,255,.5)';x.strokeRect(14,14,692,692)}}
+ const holo=mode==='holo',bob=holo?Math.sin(t/1100)*16:0,zoom=holo?.84:1;
+ const depth=holo?1.7:1;
+ g.fillStyle=holo?'#02060d':'#101736';g.fillRect(0,0,720,720);
+ if(holo){const eg=g.createRadialGradient(360,648,10,360,648,230);
+  eg.addColorStop(0,'rgba(120,220,255,.55)');eg.addColorStop(1,'rgba(120,220,255,0)');
+  g.fillStyle=eg;g.beginPath();g.ellipse(360,648,230,42,0,0,7);g.fill()}
+ const N=28;for(let i=0;i<N;i++){const d=i/N,off=(d-.5)*(px*130*depth+v*22),offY=(d-.5)*py*80*depth;
+  g.save();g.translate(360+off+sway*d,360+offY+bob);g.scale(breathe*zoom,breathe*zoom);
+  if(holo){g.globalAlpha=.93;g.shadowColor='rgba(120,220,255,.9)';g.shadowBlur=26}
+  g.beginPath();g.rect(-330,-330+i*(660/N)-1,660,660/N+2);g.clip();
+  if(ready){const s=Math.max(660/img.width,660/img.height);g.drawImage(img,-img.width*s/2,-img.height*s/2,img.width*s,img.height*s)}
+  else{const gr=g.createRadialGradient(-80,-100,40,0,0,340);gr.addColorStop(0,'#ffe9b0');gr.addColorStop(.6,'#e88ca0');gr.addColorStop(1,'#334');g.fillStyle=gr;g.beginPath();g.arc(0,0,300,0,7);g.fill();
+   g.fillStyle='#221';const blink=(t%3400)<130?3:16;g.beginPath();g.ellipse(-90,-40,22,blink,0,0,7);g.ellipse(90,-40,22,blink,0,0,7);g.fill();
+   g.strokeStyle='#221';g.lineWidth=10;g.beginPath();g.arc(0,40,90,.15*Math.PI,.85*Math.PI);g.stroke()}
+  g.restore()}
+ if(holo){g.fillStyle='rgba(120,220,255,.10)';for(let y=0;y<720;y+=6)g.fillRect(0,y,720,2);
+  if(Math.random()<.06){g.fillStyle='rgba(120,220,255,.06)';g.fillRect(0,Math.random()*720,720,26)}
+  g.strokeStyle='rgba(120,220,255,.55)';g.lineWidth=2;g.strokeRect(14,14,692,692)}}
+function tint(off,color){const g=off.getContext('2d');g.globalCompositeOperation='multiply';
+ g.fillStyle=color;g.fillRect(0,0,720,720);g.globalCompositeOperation='source-over'}
+function draw(t){requestAnimationFrame(draw);
+ // Auto-motion demo: effect stays visible with no sensor and no touch.
+ if(!dragging&&!gyroOn&&t-userInputAt>4000){tx=Math.sin(t/1500)*.65;ty=Math.cos(t/1900)*.4}
+ px+=(tx-px)*.12;py+=(ty-py)*.12;
+ if(mode==='anaglyph'){ // real red/cyan channel separation
+  drawScene(offL.getContext('2d'),-1,t);tint(offL,'#ff0000');
+  drawScene(offR.getContext('2d'),1,t);tint(offR,'#00ffff');
+  x.fillStyle='#000';x.fillRect(0,0,720,720);x.globalCompositeOperation='lighter';
+  x.drawImage(offL,0,0);x.drawImage(offR,0,0);x.globalCompositeOperation='source-over'}
+ else if(mode==='sbs'){ // one image per eye, for cardboard VR only
+  for(const v of[-1,1]){x.save();x.beginPath();x.rect(v<0?0:360,0,360,720);x.clip();
+   x.translate(v<0?-180:180,0);drawScene(x,v,t);x.restore()}
+  x.fillStyle='#000';x.fillRect(356,0,8,720)}
+ else drawScene(x,0,t)}
 requestAnimationFrame(draw);
 document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;
- img.onload=()=>ready=true;img.src=URL.createObjectURL(f)}; // local only, never uploaded
-const status=document.getElementById('status');let dragging=false;
-function setFromPointer(e){const r=c.getBoundingClientRect();tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));ty=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2))}
-c.onpointerdown=e=>{dragging=true;c.setPointerCapture?.(e.pointerId);setFromPointer(e);status.textContent='גרירה פעילה — הזיזו את האצבע והתמונה תזוז בעומק.'};
+ img.onload=()=>{ready=true;status.textContent='התמונה בפנים. גררו אצבע עליה או הטו את הטלפון.'};
+ img.src=URL.createObjectURL(f)}; // local only, never uploaded
+function setFromPointer(e){const r=c.getBoundingClientRect();
+ tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
+ ty=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));userInputAt=performance.now()}
+c.onpointerdown=e=>{dragging=true;c.setPointerCapture?.(e.pointerId);setFromPointer(e);
+ status.textContent='גרירה פעילה — הזיזו את האצבע והתמונה תזוז בעומק.'};
 c.onpointermove=e=>{if(dragging||e.pointerType==='mouse')setFromPointer(e)};
-c.onpointerup=c.onpointercancel=()=>{dragging=false};
+c.onpointerup=c.onpointercancel=()=>{dragging=false;userInputAt=performance.now()};
+const modeMsg={parallax:'עומק רגיל: גררו אצבע או הטו את הטלפון.',
+ holo:'כמו הולוגרמה: הדמות צפה, זוהרת, חצי־שקופה, עם קווי סריקה ובסיס אור. גררו או הטו — העומק חזק יותר.',
+ anaglyph:'משקפי נייר אדום־כחול: שימו משקפיים עם עדשה אדומה וכחולה. בלי משקפיים רואים צל אדום־כחול, וזה תקין.',
+ sbs:'משקפי קרטון VR: הדמות מתפצלת לשניים בכוונה — תמונה לכל עין. רק עם משקפי קרטון; בלי משקפיים זה נראה כפול.'};
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;
- document.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('on',o===b))});
-let gyroOn=false,gyroSeen=false,baseG=null,baseB=null,gyroTimer=null;
-function onOrient(e){if(e.gamma==null&&e.beta==null)return;gyroSeen=true;clearTimeout(gyroTimer);
- if(baseG==null){baseG=e.gamma||0;baseB=e.beta||0;status.textContent='הטיית הטלפון פועלת — הטו את הטלפון ימינה־שמאלה וקדימה־אחורה.'}
- tx=Math.max(-1,Math.min(1,((e.gamma||0)-baseG)/22));ty=Math.max(-1,Math.min(1,((e.beta||0)-baseB)/22))}
-document.getElementById('gyro').onclick=async ev=>{const b=ev.currentTarget;
- if(gyroOn){gyroOn=false;removeEventListener('deviceorientation',onOrient);b.classList.remove('on');b.textContent='הפעלת הטיית טלפון';status.textContent='ההטייה כובתה. גרירת אצבע על התמונה עדיין עובדת.';return}
- if(!window.DeviceOrientationEvent){status.textContent='הדפדפן הזה לא חושף חיישן הטייה. גררו אצבע על התמונה — זה עובד תמיד.';return}
- try{if(typeof DeviceOrientationEvent.requestPermission==='function'){
-   const r=await DeviceOrientationEvent.requestPermission();
-   if(r!=='granted'){status.textContent='ההרשאה להטייה נדחתה. אפשר לאשר בהגדרות הדפדפן, או פשוט לגרור אצבע על התמונה.';return}}}catch(_){
-   status.textContent='לא הצלחנו לבקש הרשאת הטייה. גררו אצבע על התמונה — זה עובד תמיד.';return}
- gyroOn=true;gyroSeen=false;baseG=baseB=null;b.classList.add('on');b.textContent='הטייה פעילה — לחצו לכיבוי';
+ document.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('on',o===b));
+ status.textContent=modeMsg[mode]});
+// --- Tilt: orientation + motion fallback, visible diagnostics, never silent ---
+let baseG=null,baseB=null,baseAx=null,baseAy=null,gyroTimer=null,lastDiag=0;
+function gyroAlive(kind,a,b){gyroEvents++;clearTimeout(gyroTimer);userInputAt=performance.now();
+ if(gyroEvents===1)status.textContent='הטיית הטלפון פועלת — הטו ימינה־שמאלה וקדימה־אחורה.';
+ const now=performance.now();if(now-lastDiag>400){lastDiag=now;
+  diag.textContent='tilt: '+kind+' events='+gyroEvents+' x='+a.toFixed(1)+' y='+b.toFixed(1)+' secure='+window.isSecureContext}}
+function onOrient(e){if(e.gamma==null&&e.beta==null)return;
+ if(baseG==null){baseG=e.gamma||0;baseB=e.beta||0}
+ tx=Math.max(-1,Math.min(1,((e.gamma||0)-baseG)/16));
+ ty=Math.max(-1,Math.min(1,((e.beta||0)-baseB)/16));
+ gyroAlive('orientation',e.gamma||0,e.beta||0)}
+function onMotion(e){const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+ if(baseAx==null){baseAx=a.x;baseAy=a.y}
+ if(gyroEvents>0&&baseG!=null)return; // orientation already driving
+ tx=Math.max(-1,Math.min(1,-(a.x-baseAx)/4.5));
+ ty=Math.max(-1,Math.min(1,(a.y-baseAy)/4.5));
+ gyroAlive('motion',a.x,a.y)}
+const gyroBtn=document.getElementById('gyro');
+gyroBtn.onclick=async()=>{if(gyroOn){gyroOn=false;
+  removeEventListener('deviceorientation',onOrient);removeEventListener('deviceorientationabsolute',onOrient);
+  removeEventListener('devicemotion',onMotion);gyroBtn.classList.remove('on');
+  gyroBtn.textContent='הפעלת הטיית טלפון';diag.textContent='';
+  status.textContent='ההטייה כובתה. גרירת אצבע על התמונה עדיין עובדת.';return}
+ if(!window.isSecureContext){status.textContent='הטייה עובדת רק בעמוד מאובטח (https). גררו אצבע על התמונה — זה עובד תמיד.';return}
+ if(!window.DeviceOrientationEvent&&!window.DeviceMotionEvent){
+  status.textContent='הדפדפן הזה לא חושף חיישן הטייה. גררו אצבע על התמונה — זה עובד תמיד.';return}
+ for(const Ev of[window.DeviceOrientationEvent,window.DeviceMotionEvent]){
+  if(Ev&&typeof Ev.requestPermission==='function'){try{const r=await Ev.requestPermission();
+   if(r!=='granted'){status.textContent='ההרשאה להטייה נדחתה. אפשר לאשר בהגדרות הדפדפן, או פשוט לגרור אצבע על התמונה.';return}}
+   catch(_){status.textContent='לא הצלחנו לבקש הרשאת הטייה. גררו אצבע על התמונה — זה עובד תמיד.';return}}}
+ gyroOn=true;gyroEvents=0;baseG=baseB=baseAx=baseAy=null;
+ gyroBtn.classList.add('on');gyroBtn.textContent='הטייה פעילה — לחצו לכיבוי';
  status.textContent='ממתין לחיישן… הטו את הטלפון.';
+ diag.textContent='tilt: waiting… secure='+window.isSecureContext;
  addEventListener('deviceorientation',onOrient);
- clearTimeout(gyroTimer);gyroTimer=setTimeout(()=>{if(!gyroSeen)status.textContent='לא מגיע מידע מהחיישן במכשיר/דפדפן הזה. גררו אצבע על התמונה — זה עובד תמיד.'},2500)};
-adapters[4].supported().then(ok=>{if(ok)document.getElementById('xr').hidden=false});
-document.getElementById('xr').onclick=async()=>{try{await navigator.xr.requestSession('immersive-vr');
- status.textContent='WebXR הופעל.'}catch(_){status.textContent='WebXR לא זמין כאן כרגע. לא צריך אותו — גרירה או הטייה מספיקות.'}};
+ addEventListener('deviceorientationabsolute',onOrient);
+ addEventListener('devicemotion',onMotion);
+ clearTimeout(gyroTimer);gyroTimer=setTimeout(()=>{if(gyroOn&&gyroEvents===0){
+  diag.textContent='tilt: 0 events — sensor blocked by browser/app';
+  status.textContent='החיישן חסום בדפדפן או באפליקציה שבה פתחתם את העמוד. נסו לפתוח את העמוד ישירות ב־Chrome, או גררו אצבע על התמונה — זה עובד תמיד.'}},3000)};
+// --- WebXR: disabled with reason when unsupported; real session when supported ---
+const xrBtn=document.getElementById('xr');
+adapters[4].supported().then(ok=>{if(ok){xrBtn.disabled=false;xrBtn.textContent='מצב VR בדפדפן (WebXR)'}
+ else xrBtn.textContent='מצב VR בדפדפן לא נתמך בטלפון הזה (לא צריך אותו)'});
+xrBtn.onclick=async()=>{try{
+  const type=await navigator.xr.isSessionSupported('immersive-vr').catch(()=>false)?'immersive-vr':'immersive-ar';
+  const session=await navigator.xr.requestSession(type,{optionalFeatures:['local-floor']});
+  const glc=document.createElement('canvas'),gl=glc.getContext('webgl',{xrCompatible:true});
+  await gl.makeXRCompatible?.();
+  session.updateRenderState({baseLayer:new XRWebGLLayer(session,gl)});
+  const ref=await session.requestReferenceSpace('local').catch(()=>session.requestReferenceSpace('viewer'));
+  status.textContent='מצב VR בדפדפן פועל. לצאת: כפתור החזרה של הטלפון.';
+  session.addEventListener('end',()=>status.textContent='יצאתם ממצב VR. גרירה או הטייה ממשיכות לעבוד כאן.');
+  const frame=(t,fr)=>{session.requestAnimationFrame(frame);
+   const layer=session.renderState.baseLayer,pose=fr.getViewerPose(ref);if(!pose)return;
+   gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
+   gl.clearColor(.05,.1,.25+Math.sin(t/700)*.1,1);gl.clear(gl.COLOR_BUFFER_BIT);
+   for(const view of pose.views){const vp=layer.getViewport(view);
+    gl.viewport(vp.x,vp.y,vp.width,vp.height);
+    gl.clearColor(.1,.2,.4+Math.sin(t/700)*.15,1);gl.clear(gl.COLOR_BUFFER_BIT)}};
+  session.requestAnimationFrame(frame)}
+ catch(_){xrBtn.disabled=true;xrBtn.textContent='מצב VR בדפדפן לא זמין כאן (לא צריך אותו)';
+  status.textContent='מצב VR בדפדפן לא נפתח במכשיר הזה. לא צריך אותו — גרירה או הטייה מספיקות.'}};
 const L={en:['Flat photo → alive, in 3D','Choose a photo'],ar:['صورة مسطحة → حية ثلاثية الأبعاد','اختر صورة'],
  es:['Foto plana → viva, en 3D','Elige una foto']};const l=L[(navigator.language||'he').slice(0,2)];
-if(l){document.documentElement.lang=navigator.language.slice(0,2);document.documentElement.dir=l&&navigator.language.startsWith('ar')?'rtl':'ltr';
+if(l){document.documentElement.lang=navigator.language.slice(0,2);
+ document.documentElement.dir=navigator.language.startsWith('ar')?'rtl':'ltr';
  document.getElementById('t').textContent=l[0];document.getElementById('up').textContent=l[1]}
 </script></body></html>
