@@ -174,3 +174,11 @@ html,body{overflow-x:clip;max-width:100%}
 .photo-banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:16px 0}
 @media(max-width:900px){.ima-tabs .tab{padding:10px 8px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Clear install button on entry screen (Ori deleted app, 2026-12-29) */
+.install-app{flex-direction:column;gap:10px;width:min(92vw,420px)}
+.install-app-button{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-height:56px;padding:14px 22px;border-radius:999px;background:linear-gradient(135deg,#14532d,#16a34a 55%,#2fb9c9);color:#fff;border:2px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(22,101,52,.45);font-weight:900;font-size:19px;cursor:pointer}
+.install-app-button small{font-weight:600;font-size:14px;opacity:.95}
+.install-app-button:focus-visible{outline:3px solid #111;outline-offset:3px}
+.install-help{background:rgba(255,255,255,.94);color:#1c1430;border-radius:16px;padding:12px 16px;font-size:16px;line-height:1.55;text-align:start;width:100%;box-sizing:border-box}
+.install-help p{margin:4px 0}
