@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+const css=readFileSync(new URL('../src/presence.css',import.meta.url),'utf8');
+const app=readFileSync(new URL('../src/PublicApp.jsx',import.meta.url),'utf8');
+const builder=readFileSync(new URL('../public/app-builder.html',import.meta.url),'utf8');
+let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+ok('chat card centered bounded',css.includes('width:min(760px,calc(100vw - 16px))')&&css.includes('max-height:calc(100dvh - 300px)'));
+ok('messages scroll inside',/\.ima-chat-standard \.messages\{[^}]*overflow-y:auto/.test(css)&&css.includes('overscroll-behavior:contain'));
+ok('composer inside card',/\.ima-chat-standard \.composer\{[^}]*position:static/.test(css));
+ok('tabs scroll sideways',/\.ima-tabs\.presence-dock\{[^}]*overflow-x:auto/.test(css)&&css.includes('scroll-snap-type:x proximity'));
+ok('tabs never cut',/\.ima-tabs\.presence-dock \.tab\{flex:0 0 auto!important;min-width:78px/.test(css));
+ok('app builder tab',app.includes('app-tab')&&app.includes('בונה אפליקציות')&&app.includes('APP_BUILDER_URL'));
+ok('builder downloads app',builder.includes('ima-app.html')&&builder.includes('הורידו את האפליקציה'));
+console.log(pass+'/'+(pass+fail));process.exit(fail?1:0);
