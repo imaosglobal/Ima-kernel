@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://imaosglobal.github.io/Ima-kernel/living-photo.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"עורך תמונות עתידני","url":"https://imaosglobal.github.io/Ima-kernel/living-photo.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"creator":{"@type":"Person","name":"Ori Cohen"},"description":"Turn any flat photo into a living 3D-depth image, auto-adapted to the device. Private: the photo never leaves the device."}</script>
 <style>body{margin:0;font-family:system-ui;background:#0b1026;color:#fff;text-align:center}
-h1{font-size:1.25rem;margin:.45rem}canvas{width:min(96vw,520px);height:min(46vh,520px);border-radius:20px;background:#000;touch-action:none}
+h1{font-size:1.25rem;margin:.45rem}canvas{-webkit-tap-highlight-color:transparent;width:min(96vw,520px);height:min(46vh,520px);border-radius:20px;background:#000;touch-action:none}
 button,label{margin:.25rem;padding:.7rem 1rem;min-height:52px;font-size:1.05rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font-size:1rem;cursor:pointer}
 button.on{background:#f5c542;color:#111}button:disabled{opacity:.45}p{opacity:.85;padding:0 1rem}
 #status{font-weight:700;color:#ffe9b0;min-height:1.4em}#diag{font-size:.8rem;opacity:.65;direction:ltr}
@@ -172,7 +172,7 @@ function depthAt(u,v){ // smooth rounded depth: a ball stays a ball, never a con
   d=d*.6+imgD*.4}
  const taper=Math.min(1,Math.min(u,1-u,v,1-v)/.07); // edges return to flat: silhouette preserved
  return d*taper*taper*(3-2*taper)}
-function buildDepth(){depthCanvas=document.createElement('canvas');depthCanvas.width=depthCanvas.height=64;
+function buildDepth(){scheduleAngleSet();depthCanvas=document.createElement('canvas');depthCanvas.width=depthCanvas.height=64;
  const g=depthCanvas.getContext('2d');const sc=Math.max(64/img.width,64/img.height);
  g.drawImage(img,(64-img.width*sc)/2,(64-img.height*sc)/2,img.width*sc,img.height*sc);
  try{depthData=g.getImageData(0,0,64,64);
@@ -184,6 +184,74 @@ function buildDepth(){depthCanvas=document.createElement('canvas');depthCanvas.w
      if(xx>=0&&xx<64&&yy>=0&&yy<64){sum+=src[yy*64+xx];n++}}
     grid[y*64+x]=sum/n}}
   depthGrid=grid}catch(_){depthData=null;depthGrid=null}}
+
+// --- Angle-set full parallax (Ori 2026-12-29) ---
+// On EVERY image load (upload, tab, restore, her own image) a set of
+// angle views is generated automatically in the background, chunked so
+// the editor never freezes. Full parallax then crossfades the glued
+// views by viewing angle: stable, seamless, no pupil, no white flash.
+// Honest: views approximated from one image (depth-warped strips).
+let angleSet=null,angleSetFor=null,angleSetGen=0;
+const ANGLE_YAWS=[-60,-30,0,30,60],ANGLE_PITCHES=[-40,-20,0,20,40];
+function warpAngleFrame(yawDeg,pitchDeg){
+ const S=D.lowPower?288:384,cv=document.createElement('canvas');cv.width=cv.height=S;
+ const g=cv.getContext('2d');g.fillStyle='#101736';g.fillRect(0,0,S,S);
+ const src=ready?img:ballCanvas(),sw=src.width,sh=src.height;
+ const sy=Math.sin(yawDeg*Math.PI/180),sp=Math.sin(pitchDeg*Math.PI/180);
+ const scale=Math.max(S/sw,S/sh)*1.22, dw=sw*scale, dh=sh*scale;
+ const N=36; // strips glued: each strip shifted by its depth
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+  const u=(i+.5)/N,v=(j+.5)/N,d=depthAt(u,v);
+  const ox=-sy*(14+46*d), oy=-sp*(10+34*d);
+  const fx=1-Math.abs(sy)*.18*d, fy=1-Math.abs(sp)*.14*d;
+  const w=S/N+1.5,h=S/N+1.5;
+  g.drawImage(src, u*sw-sw/(2*N), v*sh-sh/(2*N), sw/N, sh/N,
+   S/2+(u-.5)*dw*fx+ox-w/2, S/2+(v-.5)*dh*fy+oy-h/2, w, h);
+ }
+ // side shading, never white
+ const gr=g.createLinearGradient(0,0,S,S);
+ gr.addColorStop(0,'rgba(255,235,200,'+(.10*(1-Math.abs(sy)))+')');
+ gr.addColorStop(1,'rgba(5,5,35,'+(.16+.22*Math.abs(sy))+')');
+ g.fillStyle=gr;g.fillRect(0,0,S,S);
+ return cv;
+}
+function scheduleAngleSet(){
+ const gen=++angleSetGen, key=ready?(img.src||'').slice(0,120)+img.width+'x'+img.height:'default';
+ if(angleSetFor===key&&angleSet&&angleSet.done)return;
+ angleSet={frames:new Map(),done:false};angleSetFor=key;
+ const jobs=[];for(const p of ANGLE_PITCHES)for(const y of ANGLE_YAWS)jobs.push([y,p]);
+ let idx=0;
+ const step=()=>{ if(gen!==angleSetGen)return; // newer image: restart clean
+  const t0=performance.now();
+  while(idx<jobs.length&&performance.now()-t0<24){const[y,p]=jobs[idx++];
+   angleSet.frames.set(y+','+p,warpAngleFrame(y,p));}
+  diag.dataset.angleSet=idx+'/'+jobs.length;
+  if(idx<jobs.length){(window.requestIdleCallback||requestAnimationFrame)(step)}
+  else{angleSet.done=true;diag.dataset.angleSet='ready-25-views';
+   status.textContent='סט הזוויות מוכן: פרלקסה מלאה יציבה מכל צד.'}};
+ (window.requestIdleCallback||requestAnimationFrame)(step);
+}
+function axisW(v,stops){v=Math.max(stops[0],Math.min(stops[stops.length-1],v));
+ for(let i=0;i<stops.length-1;i++)if(v<=stops[i+1]){const f=(v-stops[i])/(stops[i+1]-stops[i]);
+  return[[stops[i],1-f],[stops[i+1],f]]}return[[stops[stops.length-1],1]]}
+function drawAngleSet(yawRad,pitchRad){
+ if(!angleSet||!angleSet.frames.size)return false;
+ const yawDeg=60*Math.tanh(yawRad*180/Math.PI/60),pitchDeg=40*Math.tanh(pitchRad*180/Math.PI/40);
+ x.fillStyle='#0a0f24';x.fillRect(0,0,720,720);
+ const R=330*zoomF;
+ // base view always fully there first: never blank, never white
+ const base=angleSet.frames.get('0,0');
+ x.save();x.beginPath();x.arc(360+panX,360+panY,R,0,7);x.clip();
+ if(base)x.drawImage(base,360+panX-R,360+panY-R,2*R,2*R);
+ for(const[fy,wy]of axisW(yawDeg,ANGLE_YAWS))for(const[fp,wp]of axisW(pitchDeg,ANGLE_PITCHES)){
+  const fr=angleSet.frames.get(fy+','+fp);if(!fr)continue;
+  x.globalAlpha=wy*wp;x.drawImage(fr,360+panX-R,360+panY-R,2*R,2*R);}
+ x.globalAlpha=1;x.restore();
+ x.fillStyle='rgba(255,255,255,.9)';x.font='26px system-ui';x.textAlign='center';
+ x.fillText('פרלקסה מלאה: סט זוויות מודבק, יציב מכל צד',360,690);
+ return true;
+}
+
 let ballCv=null;
 function ballCanvas(){if(ballCv)return ballCv;ballCv=document.createElement('canvas');ballCv.width=ballCv.height=720;const g=ballCv.getContext('2d');
  const gr=g.createRadialGradient(280,260,40,360,360,380);gr.addColorStop(0,'#ffe9b0');gr.addColorStop(.6,'#e88ca0');gr.addColorStop(1,'#334');
@@ -260,9 +328,9 @@ function draw(t){requestAnimationFrame(draw);
   drawScene(offR.getContext('2d'),1,t);tint(offR,'#00ffff');
   x.fillStyle='#000';x.fillRect(0,0,720,720);x.globalCompositeOperation='lighter';
   x.drawImage(offL,0,0);x.drawImage(offR,0,0);x.globalCompositeOperation='source-over'}
- else if(mode==='fullparallax'){const keepYaw=yaw,keepPitch=pitch;if(!dragging){yaw=px*.72;pitch=py*.55}drawOrbit(t);yaw=keepYaw;pitch=keepPitch;x.save();
-  for(let i=0;i<720;i+=6){x.fillStyle=`rgba(255,255,255,${0.04+0.09*Math.abs(Math.sin((i+px*140)/24))})`;x.fillRect(i,0,2,720)}
-  for(let j=0;j<720;j+=6){x.fillStyle=`rgba(255,255,255,${0.03+0.07*Math.abs(Math.sin((j+py*140)/24))})`;x.fillRect(0,j,720,2)}
+ else if(mode==='fullparallax'){const ay=dragging?yaw:px*.72,ap=dragging?pitch:py*.55;if(!drawAngleSet(ay,ap)){const keepYaw=yaw,keepPitch=pitch;yaw=ay;pitch=ap;drawOrbit(t);yaw=keepYaw;pitch=keepPitch}x.save();
+  
+  
   x.restore();x.fillStyle='#fff';x.font='bold 25px system-ui';x.textAlign='center';
   x.fillText('פרלקסה מלאה כדורית: הטו או גררו לכל כיוון, בלי משקפיים',360,690)}
  else if(mode==='lenticular'){drawScene(x,Math.sin(yaw)*1.4,t);x.save();for(let i=0;i<720;i+=6){x.fillStyle=`rgba(255,255,255,${0.05+0.10*Math.abs(Math.sin((i+yaw*90)/24))})`;x.fillRect(i,0,2,720)}x.restore();x.fillStyle='#fff';x.font='bold 26px system-ui';x.textAlign='center';x.fillText('הטו או גררו — אותה תמונה, זווית אחרת',360,690)} else if(mode==='orbit')drawOrbit(t);

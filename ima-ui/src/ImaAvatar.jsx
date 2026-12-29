@@ -12,7 +12,7 @@ import { bestTier, detectCapabilities } from './imaCharacterTech';
 import { captionFor, orbitLabel, parseCharacterCommand, resolveLivingScene, wardrobeFor, FULL_BODY_STATES } from './imaFullBody';
 import { IMA_CANONICAL_IMAGE, personalSceneAllowed } from './imaCanonicalPresence';
 import { IMA_BODY_ASSETS } from './imaBodyAssets';
-import { mountDepthMesh } from './imaDepthMesh';
+import { angleFrames, applyAngleSet, frameStyle } from './imaAngleSet';
 import { expressionFor, gazeOffset, isAwake, motionBudget, nextBlinkMs, proactiveBubble, reactionFor, sceneFor, seasonalAdornment } from './imaAvatarAlive';
 
 // IMA interactive character (Ori, 2026-12-22): she is a living character,
@@ -36,9 +36,6 @@ export function openImaChat() {
 export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, size = 'hero', activity, manipulable, mood, scene, season, seasonOptIn = false, reminderDue = false, improvedToday = false, achievement = false, distress = false, welcomeBack = false }) {
   const t = translator(lang);
   const ref = useRef(null);
-  const depthCanvasRef = useRef(null);
-  const depthMeshRef = useRef(null);
-  const [depthReady, setDepthReady] = useState(false);
   const canMove = manipulable ?? (size === 'hero' || size === 'bar');
   const [placement, setPlacement] = useState(() => (canMove ? loadPlacement(window.localStorage) : AVATAR_DEFAULT_PLACEMENT));
   // Her face, with honest failure: one cache-bust retry, then a maternal
@@ -119,22 +116,11 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   // such as "מתחברת לחללית" when she is simply here with you.
   const caption = activity || captionFor(living.actionState || (IMA_AVATAR_STATES.includes(state) ? state : 'idle'), lang);
   const fullBody = size === 'hero' || size === 'bar';
-  // Depth mesh (Ori 2026-12-23): mount the WebGL relief of her own image
-  // in the hero so drag truly turns her in 3D; photo stays as fallback
-  // until the texture is ready, and forever if WebGL/texture fails.
-  useEffect(() => {
-    if (size !== 'hero' || !depthCanvasRef.current) return undefined;
-    const mesh = mountDepthMesh(depthCanvasRef.current, bodySrc, {
-      hologram: scene2.mode === 'hologram', onReady: ok => setDepthReady(!!ok),
-    });
-    if (!mesh.ok) { setDepthReady(false); return undefined; }
-    depthMeshRef.current = mesh;
-    return () => { mesh.destroy(); depthMeshRef.current = null; setDepthReady(false); };
-  }, [size, bodySrc]);
-  useEffect(() => { // drag yaw/pitch drives the mesh itself, not just CSS
-    depthMeshRef.current?.setYawPitch((placement.yaw ?? 0) * Math.PI / 180, Math.max(-1.25,Math.min(1.25,-(placement.pitch ?? 0) * Math.PI / 180))); // whole ball turns, all directions
-  }, [placement.yaw, placement.pitch, depthReady]);
-  useEffect(() => { depthMeshRef.current?.setHologram(scene2.mode === 'hologram'); }, [scene2.mode, depthReady]);
+  // Angle-set full parallax (Ori 2026-12-29): glued angle views of her
+  // own image crossfade by drag/tilt angle. No WebGL canvas: nothing can
+  // clear into a white circle, no pupil-like spherical cap.
+  useEffect(() => { applyAngleSet(ref.current, placement.yaw ?? 0, placement.pitch ?? 0); },
+    [placement.yaw, placement.pitch, bodySrc]);
   const expr = expressionFor(safeState, mood);
   const stateLabel = {
     idle: t('stateIdle'), listening: t('stateListening'), thinking: t('thinking'),
@@ -157,7 +143,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     el.style.setProperty('--ima-parallax-x', `${(cx * -16).toFixed(1)}px`);
     el.style.setProperty('--ima-parallax-y', `${(cy * -16).toFixed(1)}px`);
     el.dataset.fullParallax = `${cx.toFixed(2)},${cy.toFixed(2)}`;
-    if (!gesture.current) depthMeshRef.current?.setYawPitch(cx * 1.15, cy * 0.85);
+    if (!gesture.current) applyAngleSet(el, cx * 60, cy * 40);
   }
   function parallax(e) {
     const el = ref.current;
@@ -248,7 +234,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         data-avatar-renderer="interactive-shell-awaiting-rigged-3d"
         data-avatar-state={safeState} data-avatar-mood={expr.mood} data-avatar-scene={sceneName}
         data-avatar-placement={canMove ? `${Math.round(placement.x)},${Math.round(placement.y)},${placement.scale.toFixed(2)},yaw${Math.round(placement.yaw ?? 0)},pitch${Math.round(placement.pitch ?? 0)}` : undefined}
-        data-avatar-3d="depth-mesh-2.5d" data-lenticular="angle-views" data-full-parallax="sides-above-below-no-glasses" data-angle-view={Math.round((((placement.yaw??0)%360)+360)%360/45)%8} data-view={Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) > 135 && Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) < 225 ? 'back' : (Math.abs(placement.yaw ?? 0) > 45 ? 'side' : 'front')} data-mode={scene2.mode||'real'} data-doodle-date={doodle.date} data-doodle-space={doodle.space} data-doodle-accent={doodle.accent} data-tech-tier={techTier} data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
+        data-avatar-3d="angle-set-full-parallax" data-angle-set="glued-25-views" data-lenticular="angle-views" data-full-parallax="sides-above-below-no-glasses" data-angle-view={Math.round((((placement.yaw??0)%360)+360)%360/45)%8} data-view={Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) > 135 && Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) < 225 ? 'back' : (Math.abs(placement.yaw ?? 0) > 45 ? 'side' : 'front')} data-mode={scene2.mode||'real'} data-doodle-date={doodle.date} data-doodle-space={doodle.space} data-doodle-accent={doodle.accent} data-tech-tier={techTier} data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
         aria-label={`${customName || t('name')} — ${stateLabel}. ${t('talkToIma')}${canMove ? `. ${t('avatarMoveHint')}` : ''}`}
         title={t('talkToIma')}
         onClick={talk}
@@ -258,12 +244,16 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         onKeyDown={onKeyDown}
         onPointerLeave={() => { ref.current?.style.setProperty('--ima-tilt-x', '0deg'); ref.current?.style.setProperty('--ima-tilt-y', '0deg'); }}
       >
-        <span className="ima-lenticular-strips" aria-hidden="true" style={{backgroundPositionX:`${((placement.yaw??0)%360)}px`,backgroundPositionY:`${((placement.pitch??0)%360)}px`}} /><span className="ima-avatar-aura" aria-hidden="true" /><span className="ima-avatar-shadow" aria-hidden="true" /><span className="ima-avatar-depth" aria-hidden="true" /><span className="ima-avatar-hairlight" aria-hidden="true" />
+        <span className="ima-avatar-aura" aria-hidden="true" /><span className="ima-avatar-shadow" aria-hidden="true" /><span className="ima-avatar-depth" aria-hidden="true" /><span className="ima-avatar-hairlight" aria-hidden="true" />
         {fullBody ? (
           <span className={`ima-fullbody${scene2.headphones ? ' has-headphones' : ''}${scene2.laptop ? ' has-laptop' : ''}${scene2.typing ? ' is-typing' : ''}${scene2.nod ? ' is-nodding' : ''}${scene2.stretch ? ' is-stretching' : ''}${scene2.asleep ? ' is-asleep' : ''}`} aria-hidden="true">
             <span className={`ima-space-backdrop space-${scene2.space} wardrobe-${scene2.wardrobe}`} aria-hidden="true" />
-            <canvas ref={depthCanvasRef} className={`ima-depth-canvas${depthReady ? ' is-ready' : ''}`} width="600" height="600" aria-hidden="true" />
-            <img className={`ima-body-photo${depthReady ? ' depth-covered' : ''}`} src={bodySrc} fetchPriority="high" loading="eager" decoding="async" data-body-asset={personal ? scene2.asset : 'canonical-outside-app'} data-canonical-image={personal ? 'personal-after-google-chat' : 'outside-app'} data-space={scene2.space} data-wardrobe={scene2.wardrobe} alt="" draggable="false" />
+            <img className="ima-body-photo ima-angle-base" src={bodySrc} fetchPriority="high" loading="eager" decoding="async" data-body-asset={personal ? scene2.asset : 'canonical-outside-app'} data-canonical-image={personal ? 'personal-after-google-chat' : 'outside-app'} data-space={scene2.space} data-wardrobe={scene2.wardrobe} alt="" draggable="false" />
+            {angleFrames().map(f => (
+              <img key={`${f.yaw},${f.pitch}`} className="ima-angle-frame" src={bodySrc} loading="eager" decoding="async"
+                data-angle-yaw={f.yaw} data-angle-pitch={f.pitch} style={{ ...frameStyle(f), opacity: f.yaw === 0 && f.pitch === 0 ? 1 : 0 }}
+                alt="" draggable="false" aria-hidden="true" />
+            ))}
             {scene2.orbit.map((item,i)=>(<span key={item} className={`ima-orbit ima-orbit-${i}`} data-connecting={item} aria-hidden="true">{orbitLabel(item,lang)}</span>))}
             {scene2.asleep ? <span className="ima-zzz" aria-hidden="true">z z</span> : null}
           </span>
