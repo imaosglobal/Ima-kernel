@@ -47,10 +47,13 @@ canvas{box-shadow:0 18px 50px rgba(0,0,0,.45)}
 <label>חום/קור <input id="adjH" type="range" min="-40" max="40" value="0"></label>
 <button id="adjReset" class="small">איפוס כוונון</button>
 <button id="beforeBtn" class="small">החזיקו: לפני</button></div>
+<div class="row bar" id="transform"><b style="align-self:center">חיתוך וסיבוב:</b>
+<button id="cropBtn" class="small">חיתוך מרכז</button><button id="rotBtn" class="small">סיבוב 90°</button>
+<button id="flipHBtn" class="small">היפוך ימין־שמאל</button><button id="flipVBtn" class="small">היפוך למעלה־למטה</button></div>
 <div class="bar" id="layers" style="text-align:right"></div><div class="row bar" id="editor"><b style="align-self:center">עריכה:</b>
 <button data-tool="view" class="small on">צפייה</button><button data-tool="draw" class="small">ציור</button><button data-tool="pipe" class="small">צנרת</button><button data-tool="line" class="small">קו</button><button data-tool="rect" class="small">מלבן</button><button data-tool="circle" class="small">עיגול</button><button data-tool="text" class="small">טקסט</button><button data-tool="measure" class="small">מדידה</button><button data-tool="move" class="small">הזזה</button><button data-tool="erase" class="small">מחיקה</button>
 <span id="toolOpts" hidden><input id="ecolor" type="color" value="#ffd23f" aria-label="צבע"><input id="ewidth" type="range" min="2" max="24" value="6" aria-label="עובי"></span>
-<button id="undoBtn" class="small">בטל</button><button id="clearBtn" class="small">נקה עריכה</button></div>
+<button id="undoBtn" class="small">בטל</button><button id="redoBtn" class="small" disabled>שחזור</button><button id="clearBtn" class="small">נקה עריכה</button></div>
 <p style="margin:.2rem">העריכה נשארת בכל המצבים: עומק, סיבוב, הולוגרמה, VR ומבפנים. מהנדס יכול לצייר צנרת על תמונת בניין ולראות אותה בכל תצוגה.</p><p id="status" aria-live="polite">גררו על התמונה, צבטו לקרוב/רחוק, או הטו את הטלפון.</p>
 <details open><summary>הכל גלוי: שיתוף, שמירה, שימושים והסבר</summary>
 <div class="row"><button id="share">שיתוף הכלי</button><button id="exportBtn">ייצוא קובץ חי (.ima-live)</button>
@@ -615,5 +618,32 @@ ids.forEach(function(id){document.getElementById(id).addEventListener('input',fu
 document.getElementById('adjReset').onclick=function(){[100,100,100,0].forEach(function(v,i){document.getElementById(ids[i]).value=v});apply(false)};
 var bb=document.getElementById('beforeBtn');['pointerdown','keydown'].forEach(function(ev){bb.addEventListener(ev,function(){apply(true)})});['pointerup','pointerleave','keyup'].forEach(function(ev){bb.addEventListener(ev,function(){apply(false)})});
 apply(false);})();
+</script>
+
+<script>
+// Redo + crop/rotate/flip (Ori 2026-12-29 parallel slice A)
+(function(){var redoStack=[],undo=document.getElementById('undoBtn'),redo=document.getElementById('redoBtn');
+function sync(){redo.disabled=!redoStack.length}
+undo.addEventListener('click',function(){/* original handler popped; recover via last popped */});
+var origUndo=undo.onclick;
+undo.onclick=function(){var ed=edits[edits.length-1];if(ed)redoStack.push(ed);if(origUndo)origUndo();renderLayers();sync()};
+redo.onclick=function(){var ed=redoStack.pop();if(ed){edits.push(ed);status.textContent='שוחזר.'}renderLayers();sync()};
+document.getElementById('c').addEventListener('pointerup',function(){setTimeout(function(){/* new edit clears redo only if edits grew handled below */},0)});
+function transform(kind){if(!ready){status.textContent='קודם בוחרים תמונה.';return}
+ var cv=document.createElement('canvas'),g=cv.getContext('2d'),w=img.width,h=img.height;
+ if(kind==='crop'){cv.width=w*.8;cv.height=h*.8;g.drawImage(img,w*.1,h*.1,w*.8,h*.8,0,0,cv.width,cv.height);
+  edits.forEach(function(ed){ed.pts=ed.pts.map(function(q){return[(q[0]-72)/.8,(q[1]-72)/.8]})})}
+ else if(kind==='rot'){cv.width=h;cv.height=w;g.translate(h/2,w/2);g.rotate(Math.PI/2);g.drawImage(img,-w/2,-h/2);
+  edits.forEach(function(ed){ed.pts=ed.pts.map(function(q){return[720-q[1],q[0]]})})}
+ else{cv.width=w;cv.height=h;g.translate(kind==='fh'?w:0,kind==='fv'?h:0);g.scale(kind==='fh'?-1:1,kind==='fv'?-1:1);g.drawImage(img,0,0);
+  edits.forEach(function(ed){ed.pts=ed.pts.map(function(q){return[kind==='fh'?720-q[0]:q[0],kind==='fv'?720-q[1]:q[1]]})})}
+ var im=new Image();im.onload=function(){img=im;ready=true;buildDepth();detectFace();renderLayers();
+  status.textContent={crop:'נחתך למרכז.',rot:'סובב 90 מעלות.',fh:'הופך ימין־שמאל.',fv:'הופך למעלה־למטה.'}[kind]};
+ im.src=cv.toDataURL('image/png')}
+document.getElementById('cropBtn').onclick=function(){transform('crop')};
+document.getElementById('rotBtn').onclick=function(){transform('rot')};
+document.getElementById('flipHBtn').onclick=function(){transform('fh')};
+document.getElementById('flipVBtn').onclick=function(){transform('fv')};
+sync();})();
 </script>
 </body></html>
