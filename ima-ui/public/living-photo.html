@@ -9,33 +9,30 @@
 <link rel="canonical" href="https://imaosglobal.github.io/Ima-kernel/living-photo.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IMA Living Photo — תמונה חיה","url":"https://imaosglobal.github.io/Ima-kernel/living-photo.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"creator":{"@type":"Person","name":"Ori Cohen"},"description":"Turn any flat photo into a living 3D-depth image, auto-adapted to the device. Private: the photo never leaves the device."}</script>
 <style>body{margin:0;font-family:system-ui;background:#0b1026;color:#fff;text-align:center}
-h1{font-size:1.3rem;margin:.6rem}canvas{width:min(96vw,560px);height:min(62vh,560px);border-radius:20px;background:#000;touch-action:none}
-button,label{margin:.25rem;padding:.65rem 1rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font-size:1rem;cursor:pointer}
+h1{font-size:1.25rem;margin:.45rem}canvas{width:min(96vw,520px);height:min(46vh,520px);border-radius:20px;background:#000;touch-action:none}
+button,label{margin:.18rem;padding:.5rem .8rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font-size:1rem;cursor:pointer}
 button.on{background:#f5c542;color:#111}button:disabled{opacity:.45}p{opacity:.85;padding:0 1rem}
 #status{font-weight:700;color:#ffe9b0;min-height:1.4em}#diag{font-size:.8rem;opacity:.65;direction:ltr}
 #auto{background:#ffffff14;border:1px solid #ffffff33;border-radius:16px;margin:.4rem auto;padding:.5rem .8rem;max-width:560px}
 details{padding:0 1rem 1rem;opacity:.95}.row{display:flex;flex-wrap:wrap;justify-content:center}
-a{color:#ffe9b0}.uses a{margin:.15rem .35rem;display:inline-block}</style></head>
+#pick{background:#f5c542;color:#111;font-weight:800}.bar{max-width:620px;margin:0 auto}.small{font-size:.92rem;padding:.45rem .7rem}a{color:#ffe9b0}.uses a{margin:.15rem .35rem;display:inline-block}</style></head>
 <body><h1 id="t">תמונה שטוחה → חיה, תלת־ממדית</h1>
-<p><b>1</b> בוחרים תמונה · <b>2</b> זהו. אמא מזהה את המכשיר ובוחרת בשבילכם</p>
-<p id="auto" aria-live="polite">מזהה את המכשיר שלכם…</p>
+<p id="auto" aria-live="polite">אמא מזהה את המכשיר ובוחרת בשבילכם…</p>
 <canvas id="c" width="720" height="720" aria-label="living photo"></canvas>
-<div class="row"><label><span id="up">בחרו תמונה</span><input id="f" type="file" accept="image/*" hidden></label>
-<button id="share">שיתוף הכלי</button><button id="exportBtn">ייצוא קובץ חי (.ima-live)</button>
+<div class="row bar"><label id="pick"><span id="up">בחירת תמונה</span><input id="f" type="file" accept="image/*" hidden></label><button id="gyro" class="small">הטיית טלפון</button></div>
+<p style="margin:.25rem"><b>מצב:</b> אמא בחרה, אפשר לשנות בלחיצה</p>
+<div class="row bar">
+<button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="holo" class="small">הולוגרמה</button><button data-m="pyramid" class="small">הולוגרמה באוויר</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR קרטון</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
+<div class="row" id="vrctl" hidden><label>מרחק בין העיניים <input id="ipd" type="range" min="0" max="40" value="18"></label><button id="fs">מסך מלא לרוחב</button></div>
+<p id="status" aria-live="polite">גררו על התמונה, צבטו לקרוב/רחוק, או הטו את הטלפון.</p>
+<details><summary>עוד: שיתוף, קובץ חי, שימושים והסבר</summary>
+<div class="row"><button id="share">שיתוף הכלי</button><button id="exportBtn">ייצוא קובץ חי (.ima-live)</button>
 <label>ייבוא קובץ חי<input id="importF" type="file" accept=".json,.ima-live,application/json" hidden></label>
 <button id="embedBtn">הטמעה באתר שלי</button><button id="wmBtn">סימן מים: כבוי</button></div>
-<p id="status" aria-live="polite">התמונה זזה לבד להדגמה. גררו אצבע או עכבר עליה, או הטו את הטלפון.</p>
 <p id="diag"></p>
 <p id="note">התמונה נשארת במכשיר שלכם, לא נשלחת לשום מקום. הולוגרמה אמיתית צריכה מסך מיוחד; כאן זו אשליית עומק משכנעת מכל מכשיר רגיל.</p>
 <p class="uses">למה זה טוב? <a href="?use=product">מוצר ועסק</a><a href="?use=vehicle">רכב ותחבורה</a><a href="?use=building">בניין ואדריכלות</a><a href="?use=realestate">נדל״ן</a><a href="?use=fashion">אופנה</a><a href="?use=education">חינוך</a><a href="?use=hobby">תחביב ואמנות</a><a href="?use=medical">המחשה רפואית</a></p>
-<p><b>מצבים:</b> אמא בחרה בשבילכם, אפשר גם ללחוץ — תלת־ממד תמיד כאן. צביטה מקרבת ומרחיקה.</p>
-<div class="row">
-<button data-m="parallax">עומק רגיל</button><button data-m="holo">כמו הולוגרמה (צפה וזוהרת)</button>
-<button data-m="orbit">סיבוב תלת־ממדי (גררו לסובב)</button><button data-m="anaglyph">משקפי נייר אדום־כחול</button>
-<button data-m="sbs">משקפי קרטון VR (תמונה אחת לשתי העיניים)</button><button data-m="pyramid">הולוגרמה באוויר (פירמידה שקופה)</button>
-<button id="gyro">הפעלת הטיית טלפון</button><button id="xr" disabled>מצב VR בדפדפן: בודק תמיכה…</button></div>
-<div class="row" id="vrctl" hidden><label>מרחק בין העיניים <input id="ipd" type="range" min="0" max="40" value="18"></label><button id="fs">מסך מלא לרוחב</button></div>
-<details><summary>הסבר פשוט: איך זה עובד, ולמה מתאים לכל דבר</summary>
+
 <p><b>איך העומק עובד?</b> כמו בנסיעה ברכבת — עץ קרוב לחלון עובר מהר, הר רחוק כמעט לא זז. המחשב מנחש מה בתמונה קרוב ומה רחוק, חותך אותה לשכבות כמו דפי שקף, והשכבות הקרובות זזות יותר מהרחוקות. העין קוראת את זה כעומק.</p>
 <p><b>אמא בוחרת בשבילכם:</b> העמוד מזהה טלפון, טאבלט, מחשב, מסך גדול, חיישן הטייה, מגע או עכבר, ותמיכה ב־VR בדפדפן — ובוחר את המצב, העומק והתנועה שמתאימים למכשיר. הוא גם לומד מהמכשיר הזה בלבד (נשמר מקומית, לא נשלח): אם שיניתם ידנית או שההטייה עבדה, בפעם הבאה הוא יזכור.</p>
 <p><b>לכל שימוש:</b> להציג מוצר בחנות, לתכנן ולהציג כלי רכב ותחבורה, להמחיש בניין ואדריכלות לפני בנייה, להציג דירה, בגד, שיעור, יצירת אמנות או תחביב. המחשה רפואית היא להמחשה בלבד — לא אבחון ולא טיפול.</p>
@@ -97,7 +94,7 @@ function applyAuto(){
  if(D.reduced)motionMul*=.35;
  autoEl.textContent='זיהינו: '+D.kind+(D.touch?' עם מגע':' עם עכבר')+(D.gyro?' וחיישן הטייה':'')+
   '. בחרנו בשבילכם: '+modeMsgShort[mode]+' — '+a.why+'.'+(preset?' '+preset.tip:'')+
-  ' לא צריך ללחוץ על שום כפתור מצב.';
+  ' אפשר לשנות מצב בלחיצה מתחת לתמונה.';
  diag.textContent='device='+D.kind+' '+D.w+'x'+D.h+' dpr='+D.dpr+' touch='+D.touch+' gyro='+D.gyro+' mode='+mode;
  // Auto-tilt when no permission gate (Android Chrome etc.); iOS asks on first touch.
  if(D.gyro&&!D.gyroPerm&&D.touch)startGyro(true);
