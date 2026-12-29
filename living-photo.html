@@ -646,4 +646,145 @@ document.getElementById('flipHBtn').onclick=function(){transform('fh')};
 document.getElementById('flipVBtn').onclick=function(){transform('fv')};
 sync();})();
 </script>
+<!-- Slice B (Ori 2026-12-29): keyboard shortcuts + local autosave. Private: project stays on this device. -->
+<div class="row bar" id="autosaveBar" aria-live="polite">
+<b style="align-self:center">פרויקט:</b>
+<span id="autosaveStatus" style="align-self:center">שמירה אוטומטית במכשיר הזה: פועלת</span>
+<button id="autosaveRestore" class="small" hidden>שחזור פרויקט שמור</button>
+<button id="autosaveClear" class="small">מחיקת שמור</button>
+<button id="keysBtn" class="small" aria-expanded="false">קיצורי מקלדת (?)</button>
+</div>
+<div class="bar" id="keysHelp" hidden style="text-align:right;max-width:620px;margin:0 auto">
+<p style="margin:.3rem"><b>קיצורי מקלדת</b> — עובדים כשלא כותבים טקסט:
+Ctrl/⌘+Z בטל · Ctrl/⌘+Shift+Z או Ctrl+Y שחזור · Ctrl/⌘+S הורדת PNG ·
+Ctrl/⌘+Shift+S קובץ חי · Ctrl/⌘+O בחירת תמונה · Ctrl/⌘+Shift+O לשונית חדשה ·
+1–6 מצבי תצוגה · V צפייה · B ציור · P צנרת · L קו · R מלבן · O עיגול ·
+T טקסט · M מדידה · H הזזה · E מחיקה · חצים הזזה/סיבוב · +/− קרוב/רחוק ·
+0 גודל רגיל · [ ] לשונית קודמת/באה · ? עזרה זו · Esc צפייה.</p>
+<p style="margin:.3rem">הפרויקט נשמר לבד במכשיר הזה בלבד (תמונות, עריכה, מצב וכוונון) ומשוחזר בכניסה הבאה. שום דבר לא נשלח לשום מקום.</p>
+</div>
+<script>
+(function(){
+'use strict';
+var KEY='ima-editor-project-v1';
+var statusEl=document.getElementById('status');
+var saveEl=document.getElementById('autosaveStatus');
+var restoreBtn=document.getElementById('autosaveRestore');
+var redoStack=[],lastEditsLen=0,lastSig='',timer=null,restored=false;
+function say(m){if(statusEl)statusEl.textContent=m}
+function adjVals(){return['adjB','adjC','adjS','adjH'].map(function(id){var e=document.getElementById(id);return e?e.value:null})}
+function snapshot(withImages){
+ try{saveCurTab()}catch(e){}
+ var doc={format:'ima-editor-project',version:1,savedAt:new Date().toISOString(),
+  mode:(typeof mode!=='undefined'?mode:'parallax'),
+  tool:(typeof tool!=='undefined'?tool:'view'),
+  curTab:(typeof curTab!=='undefined'?curTab:-1),
+  watermark:!!(typeof watermark!=='undefined'&&watermark),
+  adjust:adjVals(),
+  edits:(typeof edits!=='undefined'?edits:[]),
+  tabs:(typeof tabs!=='undefined'?tabs:[]).map(function(t){return{name:t.name,mode:t.mode||'parallax',
+    edits:t.edits||[],image:withImages?(t.image||null):null}})};
+ if(!doc.tabs.length&&typeof ready!=='undefined'&&ready){
+   doc.tabs=[{name:'תמונה',mode:doc.mode,edits:doc.edits,
+     image:withImages?(function(){try{return imgDataURL()}catch(e){return null}})():null}];
+   doc.curTab=0}
+ return doc}
+function sigOf(doc){try{return JSON.stringify([doc.mode,doc.tool,doc.curTab,doc.watermark,doc.adjust,doc.edits,
+ doc.tabs.map(function(t){return[t.name,t.mode,t.edits,!!t.image]})])}catch(e){return ''}}
+function autosave(force){
+ var doc=snapshot(true),sig=sigOf(doc);
+ if(!force&&sig===lastSig)return;
+ if(!doc.tabs.length&&!(doc.edits||[]).length)return;
+ try{localStorage.setItem(KEY,JSON.stringify(doc));lastSig=sig;
+  if(saveEl)saveEl.textContent='נשמר אוטומטית במכשיר הזה · '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  if(restoreBtn)restoreBtn.hidden=true}
+ catch(e){ // quota: keep the work, drop the heavy images, say so honestly
+  try{var lite=snapshot(false);localStorage.setItem(KEY,JSON.stringify(lite));lastSig=sig;
+   if(saveEl)saveEl.textContent='נשמר אוטומטית בלי התמונות (אין מקום במכשיר) — העריכה נשמרה'}
+  catch(e2){if(saveEl)saveEl.textContent='שמירה אוטומטית נכשלה במכשיר הזה'}}}
+function schedule(){clearTimeout(timer);timer=setTimeout(function(){autosave(false)},700)}
+function readSaved(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');
+ return(d&&d.format==='ima-editor-project')?d:null}catch(e){return null}}
+function restore(doc){
+ doc=doc||readSaved();if(!doc)return false;
+ try{
+  if(Array.isArray(doc.tabs)&&doc.tabs.length){
+   tabs=doc.tabs.map(function(t){return{name:t.name||'תמונה',mode:t.mode||'parallax',
+     edits:Array.isArray(t.edits)?t.edits:[],image:t.image||null}});
+   curTab=Math.min(Math.max(0,doc.curTab||0),tabs.length-1);
+   renderTabs();loadTab(curTab)}
+  else if(Array.isArray(doc.edits)){edits=doc.edits;renderLayers()}
+  if(doc.mode&&typeof setMode==='function')setMode(doc.mode,false);
+  if(Array.isArray(doc.adjust))['adjB','adjC','adjS','adjH'].forEach(function(id,i){
+   var e=document.getElementById(id);if(e&&doc.adjust[i]!=null){e.value=doc.adjust[i];
+    e.dispatchEvent(new Event('input',{bubbles:true}))}});
+  if(typeof watermark!=='undefined'&&!!doc.watermark!==watermark){
+   var wm=document.getElementById('wmBtn');if(wm)wm.click()}
+  restored=true;lastSig=sigOf(snapshot(true));
+  say('הפרויקט השמור שוחזר מהמכשיר הזה. אפשר להמשיך בדיוק מאיפה שעצרתם.');
+  if(saveEl)saveEl.textContent='פרויקט שוחזר · שמירה אוטומטית פועלת';
+  if(restoreBtn)restoreBtn.hidden=true;
+  return true}catch(e){say('לא הצלחנו לשחזר את הפרויקט השמור.');return false}}
+if(restoreBtn)restoreBtn.onclick=function(){restore()};
+var clearBtn=document.getElementById('autosaveClear');
+if(clearBtn)clearBtn.onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}
+ lastSig='';if(saveEl)saveEl.textContent='השמור נמחק מהמכשיר. שמירה אוטומטית תתחיל שוב עם העריכה הבאה.';
+ say('הפרויקט השמור נמחק מהמכשיר הזה.')};
+var keysBtn=document.getElementById('keysBtn'),keysHelp=document.getElementById('keysHelp');
+function toggleKeys(force){if(!keysHelp)return;
+ var show=typeof force==='boolean'?force:keysHelp.hidden;
+ keysHelp.hidden=!show;if(keysBtn)keysBtn.setAttribute('aria-expanded',String(show))}
+if(keysBtn)keysBtn.onclick=function(){toggleKeys()};
+// Restore on entry (only a real saved project), else offer it.
+var saved=readSaved();
+if(saved&&(saved.tabs&&saved.tabs.length||saved.edits&&saved.edits.length)){
+ if(!restore(saved)&&restoreBtn)restoreBtn.hidden=false}
+// Autosave on any real change; cheap signature check, image capture only then.
+['click','input','change','pointerup','keyup'].forEach(function(ev){
+ document.addEventListener(ev,function(){schedule();
+  if(typeof edits!=='undefined'&&edits.length>lastEditsLen)redoStack=[];
+  if(typeof edits!=='undefined')lastEditsLen=edits.length},true)});
+setInterval(function(){autosave(false)},5000);
+addEventListener('beforeunload',function(){autosave(true)});
+document.addEventListener('visibilitychange',function(){if(document.hidden)autosave(true)});
+// --- Keyboard shortcuts ---
+function clickId(id){var e=document.getElementById(id);if(e)e.click()}
+function setTool(name){var b=document.querySelector('[data-tool="'+name+'"]');if(b)b.click()}
+function undo(){clickId('undoBtn');schedule()} // reuse slice-A undo/redo stack, no duplicate
+function redo(){var b=document.getElementById('redoBtn');
+ if(b&&!b.disabled){b.click();schedule()}else say('אין עריכה לשחזר.')}
+var modeKeys=['parallax','orbit','holo','pyramid','anaglyph','sbs'];
+var toolKeys={v:'view',b:'draw',p:'pipe',l:'line',r:'rect',o:'circle',t:'text',m:'measure',h:'move',e:'erase'};
+document.addEventListener('keydown',function(ev){
+ var t=ev.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
+ var mod=ev.ctrlKey||ev.metaKey,k=(ev.key||'').toLowerCase();
+ if(mod&&k==='z'){ev.preventDefault();ev.shiftKey?redo():undo();return}
+ if(mod&&k==='y'){ev.preventDefault();redo();return}
+ if(mod&&k==='s'){ev.preventDefault();clickId(ev.shiftKey?'saveLive':'savePng');return}
+ if(mod&&k==='o'){ev.preventDefault();clickId(ev.shiftKey?'f2':'f');return}
+ if(typing||mod||ev.altKey)return;
+ if(ev.key==='?'){ev.preventDefault();toggleKeys();return}
+ if(ev.key==='Escape'){toggleKeys(false);setTool('view');return}
+ if(k>='1'&&k<='6'){if(typeof setMode==='function')setMode(modeKeys[+k-1],true);schedule();return}
+ if(toolKeys[k]){setTool(toolKeys[k]);return}
+ if(ev.key==='+'||ev.key==='='){if(typeof zoomF!=='undefined')zoomF=Math.min(3,zoomF*1.12);
+  say('קרוב יותר ×'+zoomF.toFixed(2));userInputAt=performance.now();return}
+ if(ev.key==='-'||ev.key==='_'){if(typeof zoomF!=='undefined')zoomF=Math.max(.5,zoomF*.89);
+  say('רחוק יותר ×'+zoomF.toFixed(2));userInputAt=performance.now();return}
+ if(ev.key==='0'){zoomF=1;panX=panY=0;say('חזרנו לגודל רגיל.');return}
+ if(ev.key==='['||ev.key===']'){if(typeof tabs!=='undefined'&&tabs.length>1){
+   var n=(curTab+(ev.key===']'?1:-1)+tabs.length)%tabs.length;
+   if(typeof switchTab==='function')switchTab(n);schedule()}return}
+ if(ev.key.indexOf('Arrow')===0){ev.preventDefault();var s=ev.shiftKey?60:20;
+  if(typeof mode!=='undefined'&&(mode==='orbit'||mode==='pyramid')){
+   if(ev.key==='ArrowLeft')yaw-=.12;if(ev.key==='ArrowRight')yaw+=.12;
+   if(ev.key==='ArrowUp')pitch=Math.max(-1.2,pitch-.1);
+   if(ev.key==='ArrowDown')pitch=Math.min(1.2,pitch+.1)}
+  else{if(ev.key==='ArrowLeft')panX-=s;if(ev.key==='ArrowRight')panX+=s;
+   if(ev.key==='ArrowUp')panY-=s;if(ev.key==='ArrowDown')panY+=s;
+   panX=Math.max(-260,Math.min(260,panX));panY=Math.max(-260,Math.min(260,panY))}
+  userInputAt=performance.now()}});
+window.__imaEditorSliceB={autosave:autosave,restore:restore,undo:undo,redo:redo,toggleKeys:toggleKeys};
+})();
+</script>
 </body></html>
