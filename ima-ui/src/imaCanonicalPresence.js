@@ -28,6 +28,11 @@ function applyCanonical(root = document) {
     if (!personal && !img.src.endsWith(IMA_CANONICAL_IMAGE)) img.src = IMA_CANONICAL_IMAGE;
     img.dataset.canonicalImage = personal ? 'personal-after-google-chat' : 'outside-app';
   });
+  // Caption truth guard: a stored scene label ("מתחברת לחללית") is
+  // not her live state. Public caption says only what she does now.
+  if (!personal) root.querySelectorAll('.ima-live-caption').forEach(el => {
+    if (/מתחברת ל|Connecting to/.test(el.textContent || '')) el.textContent = (document.documentElement.lang || '').startsWith('he') ? 'כאן איתך' : 'Here with you';
+  });
   root.querySelectorAll('.ima-avatar-brand .ima-avatar-face,.ima-avatar-chat .ima-avatar-face').forEach(img => {
     if (!img.src.endsWith(IMA_CANONICAL_IMAGE)) { img.removeAttribute('srcset'); img.src = IMA_CANONICAL_IMAGE; }
     img.dataset.canonicalImage = 'outside-app';
