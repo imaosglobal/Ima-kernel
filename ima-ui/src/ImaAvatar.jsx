@@ -148,13 +148,34 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     return { left: r.left - placement.x, right: r.right - placement.x, top: r.top - placement.y, bottom: r.bottom - placement.y };
   }
   const viewport = () => ({ width: window.innerWidth, height: window.innerHeight });
+  function fullParallax(nx, ny) { // Full Parallax (Ori 2026-12-29): every angle — sides, above, below — no glasses
+    const el = ref.current;
+    if (!el || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const cx = Math.max(-1, Math.min(1, nx)), cy = Math.max(-1, Math.min(1, ny));
+    el.style.setProperty('--ima-tilt-x', `${(cy * -10).toFixed(2)}deg`);
+    el.style.setProperty('--ima-tilt-y', `${(cx * 12).toFixed(2)}deg`);
+    el.style.setProperty('--ima-parallax-x', `${(cx * -16).toFixed(1)}px`);
+    el.style.setProperty('--ima-parallax-y', `${(cy * -16).toFixed(1)}px`);
+    el.dataset.fullParallax = `${cx.toFixed(2)},${cy.toFixed(2)}`;
+    if (!gesture.current) depthMeshRef.current?.setYawPitch(cx * 0.66, cy * 0.45);
+  }
   function parallax(e) {
     const el = ref.current;
-    if (!el || gesture.current || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (!el || gesture.current) return;
     const r = el.getBoundingClientRect();
-    el.style.setProperty('--ima-tilt-x', `${(((e.clientY - r.top) / r.height - 0.5) * -8).toFixed(2)}deg`);
-    el.style.setProperty('--ima-tilt-y', `${(((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(2)}deg`);
+    fullParallax((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
   }
+  useEffect(() => { // phone tilt drives full parallax on both axes
+    if (size !== 'hero') return undefined;
+    let baseG = null, baseB = null;
+    const onOrient = e => {
+      if (e.gamma == null && e.beta == null) return;
+      if (baseG == null) { baseG = e.gamma || 0; baseB = e.beta || 0; }
+      fullParallax(((e.gamma || 0) - baseG) / 18, ((e.beta || 0) - baseB) / 18);
+    };
+    window.addEventListener('deviceorientation', onOrient);
+    return () => window.removeEventListener('deviceorientation', onOrient);
+  }, [size]);
   function talk() {
     if (suppressClick.current) { suppressClick.current = false; return; }
     setReaction(reactionFor('tap')); setTimeout(() => setReaction(null), 900);
@@ -222,12 +243,12 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
       <button
         ref={ref} type="button"
         className={`ima-avatar ima-avatar-${size} state-${safeState} mood-${expr.mood} scene-${sceneName}${adornment !== 'none' ? ` adorn-${adornment}` : ''}${blinking ? ' is-blinking' : ''}${awake ? ' is-awake' : ''}${shownReaction ? ` react-${shownReaction}` : ''}${expr.comfortGlow ? ' comfort-glow' : ''}${canMove ? ' ima-avatar-movable' : ''}${scene2.mode==='hologram' ? ' mode-hologram' : ''}`}
-        style={{ '--ima-aura-a': expr.aura[0], '--ima-aura-b': expr.aura[1], '--ima-glow': expr.glow, '--ima-particle': expr.particle, ...(canMove ? { transform: `scale(${placement.scale})`, '--ima-yaw': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * 38}deg`, '--ima-pitch': `${placement.pitch ?? 0}deg`, '--ima-parallax': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * -14}px` } : {}) }}
+        style={{ '--ima-aura-a': expr.aura[0], '--ima-aura-b': expr.aura[1], '--ima-glow': expr.glow, '--ima-particle': expr.particle, ...(canMove ? { transform: `scale(${placement.scale})`, '--ima-yaw': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * 38}deg`, '--ima-pitch': `${placement.pitch ?? 0}deg`, '--ima-parallax': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * -14}px`, '--ima-parallax-x': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * -16}px`, '--ima-parallax-y': `${Math.sin((placement.pitch ?? 0) * Math.PI / 180) * -16}px` } : {}) }}
         data-character-id="ima-canonical"
         data-avatar-renderer="interactive-shell-awaiting-rigged-3d"
         data-avatar-state={safeState} data-avatar-mood={expr.mood} data-avatar-scene={sceneName}
         data-avatar-placement={canMove ? `${Math.round(placement.x)},${Math.round(placement.y)},${placement.scale.toFixed(2)},yaw${Math.round(placement.yaw ?? 0)},pitch${Math.round(placement.pitch ?? 0)}` : undefined}
-        data-avatar-3d="depth-mesh-2.5d" data-lenticular="angle-views" data-angle-view={Math.round((((placement.yaw??0)%360)+360)%360/45)%8} data-view={Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) > 135 && Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) < 225 ? 'back' : (Math.abs(placement.yaw ?? 0) > 45 ? 'side' : 'front')} data-mode={scene2.mode||'real'} data-doodle-date={doodle.date} data-doodle-space={doodle.space} data-doodle-accent={doodle.accent} data-tech-tier={techTier} data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
+        data-avatar-3d="depth-mesh-2.5d" data-lenticular="angle-views" data-full-parallax="sides-above-below-no-glasses" data-angle-view={Math.round((((placement.yaw??0)%360)+360)%360/45)%8} data-view={Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) > 135 && Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) < 225 ? 'back' : (Math.abs(placement.yaw ?? 0) > 45 ? 'side' : 'front')} data-mode={scene2.mode||'real'} data-doodle-date={doodle.date} data-doodle-space={doodle.space} data-doodle-accent={doodle.accent} data-tech-tier={techTier} data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
         aria-label={`${customName || t('name')} — ${stateLabel}. ${t('talkToIma')}${canMove ? `. ${t('avatarMoveHint')}` : ''}`}
         title={t('talkToIma')}
         onClick={talk}
@@ -237,7 +258,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         onKeyDown={onKeyDown}
         onPointerLeave={() => { ref.current?.style.setProperty('--ima-tilt-x', '0deg'); ref.current?.style.setProperty('--ima-tilt-y', '0deg'); }}
       >
-        <span className="ima-lenticular-strips" aria-hidden="true" style={{backgroundPositionX:`${((placement.yaw??0)%360)}px`}} /><span className="ima-avatar-aura" aria-hidden="true" /><span className="ima-avatar-shadow" aria-hidden="true" /><span className="ima-avatar-depth" aria-hidden="true" /><span className="ima-avatar-hairlight" aria-hidden="true" />
+        <span className="ima-lenticular-strips" aria-hidden="true" style={{backgroundPositionX:`${((placement.yaw??0)%360)}px`,backgroundPositionY:`${((placement.pitch??0)%360)}px`}} /><span className="ima-avatar-aura" aria-hidden="true" /><span className="ima-avatar-shadow" aria-hidden="true" /><span className="ima-avatar-depth" aria-hidden="true" /><span className="ima-avatar-hairlight" aria-hidden="true" />
         {fullBody ? (
           <span className={`ima-fullbody${scene2.headphones ? ' has-headphones' : ''}${scene2.laptop ? ' has-laptop' : ''}${scene2.typing ? ' is-typing' : ''}${scene2.nod ? ' is-nodding' : ''}${scene2.stretch ? ' is-stretching' : ''}${scene2.asleep ? ' is-asleep' : ''}`} aria-hidden="true">
             <span className={`ima-space-backdrop space-${scene2.space} wardrobe-${scene2.wardrobe}`} aria-hidden="true" />
