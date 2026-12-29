@@ -1,88 +1,150 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>אמא · תמונה חיה תלת־ממדית</title>
+<title>אמא · תמונה חיה — כל תמונה שטוחה מקבלת עומק וחיים, אוטומטית</title>
+<meta name="description" content="כלי חינמי של אמא IMA: בוחרים תמונה שטוחה והיא מקבלת עומק תלת־ממדי וחיים, מותאם אוטומטית למכשיר שלכם. למוצרים ועסקים, כלי רכב ותחבורה, אדריכלות ובנייה, נדל״ן, אופנה, חינוך, תחביב ואמנות. התמונה נשארת במכשיר, לא נשלחת לשום מקום.">
+<meta property="og:title" content="אמא · תמונה חיה תלת־ממדית">
+<meta property="og:description" content="כל תמונה שטוחה מקבלת עומק וחיים, אוטומטית לפי המכשיר. חינם, פרטי, בלי מכשור מיוחד.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imaosglobal.github.io/Ima-kernel/living-photo.html">
+<link rel="canonical" href="https://imaosglobal.github.io/Ima-kernel/living-photo.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IMA Living Photo — תמונה חיה","url":"https://imaosglobal.github.io/Ima-kernel/living-photo.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"creator":{"@type":"Person","name":"Ori Cohen"},"description":"Turn any flat photo into a living 3D-depth image, auto-adapted to the device. Private: the photo never leaves the device."}</script>
 <style>body{margin:0;font-family:system-ui;background:#0b1026;color:#fff;text-align:center}
 h1{font-size:1.3rem;margin:.6rem}canvas{width:min(96vw,560px);height:min(62vh,560px);border-radius:20px;background:#000;touch-action:none}
-button,label{margin:.25rem;padding:.65rem 1rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font-size:1rem}
+button,label{margin:.25rem;padding:.65rem 1rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font-size:1rem;cursor:pointer}
 button.on{background:#f5c542;color:#111}button:disabled{opacity:.45}p{opacity:.85;padding:0 1rem}
 #status{font-weight:700;color:#ffe9b0;min-height:1.4em}#diag{font-size:.8rem;opacity:.65;direction:ltr}
-details{padding:0 1rem 1rem;opacity:.9}.row{display:flex;flex-wrap:wrap;justify-content:center}</style></head>
-<body><h1 id="t">תמונה שטוחה → חיה, תלת־ממדית</h1><p><b>1</b> בוחרים תמונה · <b>2</b> גוררים אצבע או מטים טלפון · <b>3</b> התמונה מקבלת עומק</p>
+#auto{background:#ffffff14;border:1px solid #ffffff33;border-radius:16px;margin:.4rem auto;padding:.5rem .8rem;max-width:560px}
+details{padding:0 1rem 1rem;opacity:.95}.row{display:flex;flex-wrap:wrap;justify-content:center}
+a{color:#ffe9b0}.uses a{margin:.15rem .35rem;display:inline-block}</style></head>
+<body><h1 id="t">תמונה שטוחה → חיה, תלת־ממדית</h1>
+<p><b>1</b> בוחרים תמונה · <b>2</b> זהו. אמא מזהה את המכשיר ובוחרת בשבילכם</p>
+<p id="auto" aria-live="polite">מזהה את המכשיר שלכם…</p>
 <canvas id="c" width="720" height="720" aria-label="living photo"></canvas>
 <div class="row"><label><span id="up">בחרו תמונה</span><input id="f" type="file" accept="image/*" hidden></label>
-<button data-m="parallax" class="on">עומק רגיל</button><button data-m="holo">כמו הולוגרמה (צפה וזוהרת)</button>
-<button data-m="orbit">סיבוב תלת־ממדי (גררו לסובב)</button><button data-m="anaglyph">משקפי נייר אדום־כחול</button><button data-m="sbs">משקפי קרטון VR (תמונה אחת לשתי העיניים)</button><button data-m="pyramid">הולוגרמה באוויר (פירמידה שקופה)</button>
+<button id="share">שיתוף הכלי</button></div>
+<p id="status" aria-live="polite">התמונה זזה לבד להדגמה. גררו אצבע או עכבר עליה, או הטו את הטלפון.</p>
+<p id="diag"></p>
+<p id="note">התמונה נשארת במכשיר שלכם, לא נשלחת לשום מקום. הולוגרמה אמיתית צריכה מסך מיוחד; כאן זו אשליית עומק משכנעת מכל מכשיר רגיל.</p>
+<p class="uses">למה זה טוב? <a href="?use=product">מוצר ועסק</a><a href="?use=vehicle">רכב ותחבורה</a><a href="?use=building">בניין ואדריכלות</a><a href="?use=realestate">נדל״ן</a><a href="?use=fashion">אופנה</a><a href="?use=education">חינוך</a><a href="?use=hobby">תחביב ואמנות</a><a href="?use=medical">המחשה רפואית</a></p>
+<p><b>מצבים:</b> אמא בחרה בשבילכם, אפשר גם ללחוץ — תלת־ממד תמיד כאן. צביטה מקרבת ומרחיקה.</p>
+<div class="row">
+<button data-m="parallax">עומק רגיל</button><button data-m="holo">כמו הולוגרמה (צפה וזוהרת)</button>
+<button data-m="orbit">סיבוב תלת־ממדי (גררו לסובב)</button><button data-m="anaglyph">משקפי נייר אדום־כחול</button>
+<button data-m="sbs">משקפי קרטון VR (תמונה אחת לשתי העיניים)</button><button data-m="pyramid">הולוגרמה באוויר (פירמידה שקופה)</button>
 <button id="gyro">הפעלת הטיית טלפון</button><button id="xr" disabled>מצב VR בדפדפן: בודק תמיכה…</button></div>
 <div class="row" id="vrctl" hidden><label>מרחק בין העיניים <input id="ipd" type="range" min="0" max="40" value="18"></label><button id="fs">מסך מלא לרוחב</button></div>
-<p id="status" aria-live="polite">התמונה זזה לבד להדגמה, כדי שתראו את העומק. גררו אצבע עליה, או לחצו "הפעלת הטיית טלפון".</p>
-<p id="diag"></p>
-<p id="note">התמונה נשארת בטלפון שלכם, לא נשלחת לשום מקום.</p>
-<details><summary>הסבר פשוט: הטייה, אדום־כחול, VR, הולוגרמה, מצב דפדפן</summary>
+<details><summary>הסבר פשוט: איך זה עובד, ולמה מתאים לכל דבר</summary>
 <p><b>איך העומק עובד?</b> כמו בנסיעה ברכבת — עץ קרוב לחלון עובר מהר, הר רחוק כמעט לא זז. המחשב מנחש מה בתמונה קרוב ומה רחוק, חותך אותה לשכבות כמו דפי שקף, והשכבות הקרובות זזות יותר מהרחוקות. העין קוראת את זה כעומק.</p>
-<p><b>הטיית טלפון:</b> חיישן בתוך הטלפון מרגיש לאיזה כיוון הטיתם. לפעמים הדפדפן או האפליקציה שבה פתחתם את העמוד חוסמים את החיישן — אז כתוב מתחת לתמונה מה קרה, וגרירת אצבע תמיד עובדת במקום.</p>
-<p><b>משקפי אדום־כחול:</b> משקפי נייר זולים, עדשה אחת אדומה ואחת כחולה־טורקיז. אנחנו מציירים את התמונה פעמיים בהיסט קטן: פעם רק באדום ופעם רק בכחול. כל עין רואה תמונה אחרת, והמוח מחבר אותן לעומק. בלי המשקפיים זה נראה כמו צל אדום־כחול — זה תקין.</p>
-<p><b>למה ב־VR הדמות מתפצלת לשניים?</b> בכוונה: תמונה אחת לעין ימין ואחת לעין שמאל, בהיסט קטן. משקפי קרטון שמים כל תמונה מול עין אחרת והמוח מחבר לעומק. בלי משקפי קרטון זה נראה כפול — לא להשתמש במצב הזה בלי המשקפיים.</p>
-<p><b>מה ההבדל בין "כמו הולוגרמה" לעומק רגיל?</b> לא רק צבע הרקע: הדמות קטנה יותר וצפה באוויר, עולה ויורדת, חצי־שקופה וזוהרת, עם קווי סריקה ובסיס אור מתחתיה, והעומק חזק יותר. הולוגרמה אמיתית עדיין צריכה מסך מיוחד; כאן זו הדמיה משכנעת מטלפון רגיל.</p>
-<p><b>מצב VR בדפדפן (WebXR):</b> הדפדפן עצמו נכנס למצב מציאות מדומה — רק אם הטלפון והדפדפן תומכים. אם לא נתמך, הכפתור כבוי וכתוב עליו למה. לא צריך אותו: גרירה או הטייה נותנות את העומק.</p><p><b>סיבוב תלת־ממדי:</b> גררו כדי לסובב את הדמות ימינה־שמאלה ולמעלה־למטה. המחשב בונה רשת תלת־ממדית מהתמונה (מנחש עומק) ומסובב אותה באמת. הצד האחורי והצדדים מומצאים בקירוב מהתמונה — תמונה אחת לא יודעת מה מאחור. לכל הזוויות באמת צריך מודל תלת־ממדי מלא (צילום מכמה כיוונים או יצירת מודל ב־AI).</p>
-<p><b>VR — תמונה אחת שלמה:</b> שתי התמונות כמעט זהות, בהיסט קטן שמתאים למרחק בין העיניים. במשקפי קרטון כל עין רואה את שלה והמוח מחבר לתמונה אחת שלמה עם עומק. כוונו את המחוון עד שהתמונה מתאחדת, סובבו טלפון לרוחב ולחצו מסך מלא.</p>
-<p><b>הולוגרמה באוויר:</b> מטלפון שטוח אי אפשר לשדר תלת־ממד לאוויר בלי אופטיקה. הדרך הביתית: פירמידה שקופה קטנה (פלסטיק שקוף מקופל) מונחת על המסך בחדר חשוך — ארבע התמונות משתקפות בפאות ויוצרות דמות צפה באמצע הפירמידה, כמו באוויר. זה נקרא Pepper's Ghost. הוראות: חתכו 4 טרפזים מפלסטיק שקוף, הדביקו לפירמידה קטועה, הניחו על המסך במצב הזה, כבו אור.</p>
+<p><b>אמא בוחרת בשבילכם:</b> העמוד מזהה טלפון, טאבלט, מחשב, מסך גדול, חיישן הטייה, מגע או עכבר, ותמיכה ב־VR בדפדפן — ובוחר את המצב, העומק והתנועה שמתאימים למכשיר. הוא גם לומד מהמכשיר הזה בלבד (נשמר מקומית, לא נשלח): אם שיניתם ידנית או שההטייה עבדה, בפעם הבאה הוא יזכור.</p>
+<p><b>לכל שימוש:</b> להציג מוצר בחנות, לתכנן ולהציג כלי רכב ותחבורה, להמחיש בניין ואדריכלות לפני בנייה, להציג דירה, בגד, שיעור, יצירת אמנות או תחביב. המחשה רפואית היא להמחשה בלבד — לא אבחון ולא טיפול.</p>
+<p><b>גבולות כנים:</b> תמונה אחת לא יודעת מה מאחור — הצדדים והאחור מומצאים בקירוב. הולוגרמה באוויר מטלפון שטוח צריכה פירמידה שקופה קטנה על המסך בחדר חשוך. לכל הזוויות באמת צריך מודל תלת־ממדי מלא.</p>
 </details>
 <script>
+// IMA Living Photo — auto device adaptation. Ori Cohen, 2026-12-29.
 // Future-tech adapter: any display (holographic, light-field, XR, unknown)
 // plugs in here: {id, supported():Promise<bool>, present(frame)}
-const adapters=[{id:'parallax'},{id:'holo'},{id:'anaglyph'},{id:'sbs'},
+const adapters=[{id:'parallax'},{id:'holo'},{id:'orbit'},{id:'anaglyph'},{id:'sbs'},{id:'pyramid'},
  {id:'webxr',supported:async()=>!!(navigator.xr&&(await navigator.xr.isSessionSupported('immersive-vr').catch(()=>false)||await navigator.xr.isSessionSupported('immersive-ar').catch(()=>false)))}];
+const PRESETS={ // use-case presets: depth/motion/default mode + plain tip
+ product:{he:'מוצר ועסק',depth:1.15,motion:.7,mode:'orbit',tip:'סובבו את המוצר ושתפו את הקישור עם לקוחות.'},
+ vehicle:{he:'רכב ותחבורה',depth:1.25,motion:.6,mode:'orbit',tip:'הציגו ותכננו רכב מכל כיוון; האחור מומצא בקירוב.'},
+ building:{he:'בניין ואדריכלות',depth:1.1,motion:.5,mode:'orbit',tip:'המחישו בניין לפני בנייה; זה לא תחליף לתוכנית הנדסית.'},
+ realestate:{he:'נדל״ן',depth:1.2,motion:.8,mode:'parallax',tip:'דירה שמרגישים את העומק שלה מהטלפון.'},
+ fashion:{he:'אופנה',depth:1,motion:1,mode:'holo',tip:'הבגד צף וזוהר כמו בחלון ראווה.'},
+ education:{he:'חינוך',depth:1,motion:.8,mode:'parallax',tip:'תמונה בשיעור שמקבלת חיים בלחיצה אחת.'},
+ hobby:{he:'תחביב ואמנות',depth:1.1,motion:1.1,mode:'holo',tip:'יצירה חיה לשיתוף עם חברים.'},
+ medical:{he:'המחשה רפואית',depth:.9,motion:.4,mode:'orbit',tip:'להמחשה בלבד — לא אבחון ולא טיפול.'}};
+const q=new URLSearchParams(location.search);
+const preset=PRESETS[q.get('use')]||null;
 const c=document.getElementById('c'),x=c.getContext('2d');
 const offL=document.createElement('canvas'),offR=document.createElement('canvas');
 offL.width=offR.width=offL.height=offR.height=720;
 let img=new Image(),mode='parallax',tx=0,ty=0,px=0,py=0,ready=false;
 let userInputAt=0,dragging=false,gyroOn=false,gyroEvents=0,yaw=0,pitch=0,lastPX=0,lastPY=0;
-const status=document.getElementById('status'),diag=document.getElementById('diag');
-function drawScene(g,v,t){ // v: -1 left eye, +1 right eye, 0 single view
- const breathe=1+Math.sin(t/900)*.012,sway=Math.sin(t/1400)*6;
- const holo=mode==='holo',bob=holo?Math.sin(t/1100)*16:0,zoom=holo?.84:1;
- const depth=holo?1.7:1;
+let zoomF=1,pinchD=0,panX=0,panY=0;const pointers=new Map();
+let layers=28,depthMul=preset?preset.depth:1,motionMul=preset?preset.motion:1;
+const status=document.getElementById('status'),diag=document.getElementById('diag'),autoEl=document.getElementById('auto');
+// --- Device detection + local learning (privacy: localStorage only) ---
+const D={ua:navigator.userAgent,touch:navigator.maxTouchPoints>0,
+ coarse:matchMedia('(pointer:coarse)').matches,fine:matchMedia('(pointer:fine)').matches,
+ w:screen.width,h:screen.height,dpr:devicePixelRatio||1,
+ reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,
+ saveData:!!navigator.connection?.saveData,mem:navigator.deviceMemory||0,
+ cores:navigator.hardwareConcurrency||0,
+ gyro:!!(window.DeviceOrientationEvent||window.DeviceMotionEvent),
+ gyroPerm:!!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'),
+ platform:navigator.userAgentData?.platform||navigator.platform||'',
+ lang:(navigator.language||'he').slice(0,2),xr:false};
+D.kind=/Mobi|Android|iPhone/.test(D.ua)?'טלפון':/iPad|Tablet/.test(D.ua)||(D.touch&&Math.min(D.w,D.h)>=600)?'טאבלט':
+ Math.max(D.w,D.h)>=1600?'מסך גדול':'מחשב';
+D.lowPower=D.saveData||(D.mem&&D.mem<=2)||(D.cores&&D.cores<=2);
+const sig=[D.kind,D.w+'x'+D.h,D.touch?'touch':'mouse',D.platform].join('|');
+let profile={};try{profile=JSON.parse(localStorage.getItem('ima-living-photo-v1')||'{}')}catch(_){}
+if(profile.sig!==sig)profile={sig};
+function learn(patch){Object.assign(profile,patch);try{localStorage.setItem('ima-living-photo-v1',JSON.stringify(profile))}catch(_){}}
+function autoChoose(){
+ if(profile.mode)return{mode:profile.mode,why:'זכרנו מה בחרתם במכשיר הזה'};
+ if(preset)return{mode:preset.mode,why:'התאמנו ל'+preset.he};
+ if(D.reduced)return{mode:'parallax',why:'תנועה עדינה לפי הגדרת המכשיר'};
+ if(D.kind==='מחשב'||D.kind==='מסך גדול')return{mode:'orbit',why:'במחשב הכי כיף לסובב בעכבר'};
+ return{mode:'parallax',why:'בטלפון העומק עובד מהטייה ומגע'};
+}
+function applyAuto(){
+ const a=autoChoose();setMode(a.mode,false);
+ if(D.lowPower){layers=14;motionMul*=.6}
+ if(D.reduced)motionMul*=.35;
+ autoEl.textContent='זיהינו: '+D.kind+(D.touch?' עם מגע':' עם עכבר')+(D.gyro?' וחיישן הטייה':'')+
+  '. בחרנו בשבילכם: '+modeMsgShort[mode]+' — '+a.why+'.'+(preset?' '+preset.tip:'')+
+  ' לא צריך ללחוץ על שום כפתור מצב.';
+ diag.textContent='device='+D.kind+' '+D.w+'x'+D.h+' dpr='+D.dpr+' touch='+D.touch+' gyro='+D.gyro+' mode='+mode;
+ // Auto-tilt when no permission gate (Android Chrome etc.); iOS asks on first touch.
+ if(D.gyro&&!D.gyroPerm&&D.touch)startGyro(true);
+ else if(D.gyro&&D.gyroPerm)c.addEventListener('pointerdown',()=>{if(!gyroOn)startGyro(true)},{once:true});
+ adapters[6].supported().then(ok=>{D.xr=ok;const b=document.getElementById('xr');
+  if(ok){b.disabled=false;b.textContent='מצב VR בדפדפן (WebXR) — המכשיר תומך';
+   autoEl.textContent+=' המכשיר גם תומך ב־VR בדפדפן (בשינוי ידני).'}
+  else b.textContent='מצב VR בדפדפן לא נתמך במכשיר הזה (לא צריך אותו)'});
+}
+const modeMsgShort={parallax:'עומק רגיל',holo:'כמו הולוגרמה',orbit:'סיבוב תלת־ממדי',
+ anaglyph:'משקפי אדום־כחול',sbs:'משקפי קרטון VR',pyramid:'הולוגרמה בפירמידה'};
+function drawScene(g,v,t){
+ const breathe=1+Math.sin(t/900)*.012*motionMul,sway=Math.sin(t/1400)*6*motionMul;
+ const holo=mode==='holo',bob=holo?Math.sin(t/1100)*16*motionMul:0,zoom=(holo?.84:1)*zoomF;
+ const depth=(holo?1.7:1)*depthMul;
  g.fillStyle=holo?'#02060d':'#101736';g.fillRect(0,0,720,720);
  if(holo){const eg=g.createRadialGradient(360,648,10,360,648,230);
   eg.addColorStop(0,'rgba(120,220,255,.55)');eg.addColorStop(1,'rgba(120,220,255,0)');
   g.fillStyle=eg;g.beginPath();g.ellipse(360,648,230,42,0,0,7);g.fill()}
- const N=28;for(let i=0;i<N;i++){const d=i/N,off=(d-.5)*(px*130*depth+v*22),offY=(d-.5)*py*80*depth;
-  g.save();g.translate(360+off+sway*d,360+offY+bob);g.scale(breathe*zoom,breathe*zoom);
+ const N=layers;for(let i=0;i<N;i++){const d=i/N,off=(d-.5)*(px*130*depth+v*22),offY=(d-.5)*py*80*depth;
+  g.save();g.translate(360+panX+off+sway*d,360+panY+offY+bob);g.scale(breathe*zoom,breathe*zoom);
   if(holo){g.globalAlpha=.93;g.shadowColor='rgba(120,220,255,.9)';g.shadowBlur=26}
-  g.beginPath();g.rect(-330,-330+i*(660/N)-1,660,660/N+2);g.clip();
+  g.beginPath();g.rect(-340,-340+i*(680/N)-3,680,680/N+6);g.clip();
   if(ready){const s=Math.max(660/img.width,660/img.height);g.drawImage(img,-img.width*s/2,-img.height*s/2,img.width*s,img.height*s)}
   else{const gr=g.createRadialGradient(-80,-100,40,0,0,340);gr.addColorStop(0,'#ffe9b0');gr.addColorStop(.6,'#e88ca0');gr.addColorStop(1,'#334');g.fillStyle=gr;g.beginPath();g.arc(0,0,300,0,7);g.fill();
    g.fillStyle='#221';const blink=(t%3400)<130?3:16;g.beginPath();g.ellipse(-90,-40,22,blink,0,0,7);g.ellipse(90,-40,22,blink,0,0,7);g.fill();
    g.strokeStyle='#221';g.lineWidth=10;g.beginPath();g.arc(0,40,90,.15*Math.PI,.85*Math.PI);g.stroke()}
   g.restore()}
- if(holo){g.fillStyle='rgba(120,220,255,.10)';for(let y=0;y<720;y+=6)g.fillRect(0,y,720,2);
-  if(Math.random()<.06){g.fillStyle='rgba(120,220,255,.06)';g.fillRect(0,Math.random()*720,720,26)}
+ if(holo){g.fillStyle='rgba(120,220,255,.10)';const step=Math.max(4,6*zoomF);for(let y=0;y<720;y+=step)g.fillRect(0,y,720,Math.max(1,2*zoomF));
   g.strokeStyle='rgba(120,220,255,.55)';g.lineWidth=2;g.strokeRect(14,14,692,692)}}
-
-function depthAt(u,v){ // pseudo-depth: center nearer + luminance when image ready
- let d=1-Math.min(1,Math.hypot(u-.5,v-.5)*1.6);
- if(ready&&depthCanvas){const px=depthData.data;const i=((v*63|0)*64+(u*63|0))*4;
-  d=d*.55+((px[i]+px[i+1]+px[i+2])/765)*.45}
- return d}
 let depthCanvas=null,depthData=null;
+function depthAt(u,v){let d=1-Math.min(1,Math.hypot(u-.5,v-.5)*1.6);
+ if(ready&&depthData){const p=depthData.data;const i=((v*63|0)*64+(u*63|0))*4;
+  d=d*.55+((p[i]+p[i+1]+p[i+2])/765)*.45}return d}
 function buildDepth(){depthCanvas=document.createElement('canvas');depthCanvas.width=depthCanvas.height=64;
  const g=depthCanvas.getContext('2d');const sc=Math.max(64/img.width,64/img.height);
  g.drawImage(img,(64-img.width*sc)/2,(64-img.height*sc)/2,img.width*sc,img.height*sc);
  try{depthData=g.getImageData(0,0,64,64)}catch(_){depthData=null}}
-function drawOrbit(t){ // real rotating depth-mesh; backside approximated (mirrored)
- x.fillStyle='#0a0f24';x.fillRect(0,0,720,720);
- const auto=(t-userInputAt>5000&&!dragging)?Math.sin(t/2200)*.9:0;
+function drawOrbit(t){x.fillStyle='#0a0f24';x.fillRect(0,0,720,720);
+ const auto=(t-userInputAt>5000&&!dragging&&!D.reduced)?Math.sin(t/2200)*.9*motionMul:0;
  const Y=yaw+auto,P=pitch,cy=Math.cos(Y),sy=Math.sin(Y),cp=Math.cos(P),sp=Math.sin(P);
- const G=26,S=560,proj=[];
+ const G=D.lowPower?18:26,S=560*zoomF,proj=[];
  for(let j=0;j<=G;j++){proj[j]=[];for(let i=0;i<=G;i++){const u=i/G,v=j/G;
-  let X=(u-.5)*S,Yy=(v-.5)*S,Z=(depthAt(u,v)-.45)*190;
+  let X=(u-.5)*S,Yy=(v-.5)*S,Z=(depthAt(u,v)-.45)*190*depthMul;
   let x1=X*cy+Z*sy,z1=-X*sy+Z*cy,y1=Yy*cp-z1*sp,z2=Yy*sp+z1*cp;
-  const f=900/(900+z2);proj[j][i]=[360+x1*f,360+y1*f,z2]}}
- const cells=[];
- for(let j=0;j<G;j++)for(let i=0;i<G;i++)cells.push([i,j,(proj[j][i][2]+proj[j+1][i+1][2])/2]);
- cells.sort((a,b)=>b[2]-a[2]); // painter: far first
+  const f=900/(900+z2);proj[j][i]=[360+panX+x1*f,360+panY+y1*f,z2]}}
+ const cells=[];for(let j=0;j<G;j++)for(let i=0;i<G;i++)cells.push([i,j,(proj[j][i][2]+proj[j+1][i+1][2])/2]);
+ cells.sort((a,b)=>b[2]-a[2]);
  for(const[i,j]of cells){const a=proj[j][i],b=proj[j][i+1],cc=proj[j+1][i];
-  // affine texture map of this cell from source image
   x.save();x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);
   x.lineTo(proj[j+1][i+1][0],proj[j+1][i+1][1]);x.lineTo(cc[0],cc[1]);x.closePath();x.clip();
   const u0=i/G,v0=j/G,du=1/G,dv=1/G;
@@ -97,105 +159,122 @@ function drawOrbit(t){ // real rotating depth-mesh; backside approximated (mirro
   x.restore()}
  x.fillStyle='rgba(255,255,255,.75)';x.font='26px system-ui';x.textAlign='center';
  x.fillText('גררו לסיבוב · הצד האחורי מומצא בקירוב',360,690)}
-function drawPyramid(t){ // Pepper's Ghost 4-view cross for DIY transparent pyramid
- x.fillStyle='#000';x.fillRect(0,0,720,720);
+function drawPyramid(t){x.fillStyle='#000';x.fillRect(0,0,720,720);
  const views=[[360,150,Math.PI],[360,570,0],[150,360,Math.PI/2],[570,360,-Math.PI/2]];
- for(const[cx,cy,rot]of views){x.save();x.translate(cx,cy);x.rotate(rot);x.scale(.42,.42);
+ for(const[cx,cy,rot]of views){x.save();x.translate(cx,cy);x.rotate(rot);x.scale(.42*zoomF,.42*zoomF);
   x.translate(-360,-360);const keep=mode;mode='holo';drawScene(x,0,t);mode=keep;x.restore()}
  x.fillStyle='rgba(255,255,255,.8)';x.font='24px system-ui';x.textAlign='center';
  x.fillText('הניחו פירמידה שקופה במרכז · חדר חשוך',360,700)}
 function tint(off,color){const g=off.getContext('2d');g.globalCompositeOperation='multiply';
  g.fillStyle=color;g.fillRect(0,0,720,720);g.globalCompositeOperation='source-over'}
+let lastT=0,fpsBad=0;
 function draw(t){requestAnimationFrame(draw);
- // Auto-motion demo: effect stays visible with no sensor and no touch.
- if(!dragging&&!gyroOn&&t-userInputAt>4000){tx=Math.sin(t/1500)*.65;ty=Math.cos(t/1900)*.4}
+ // Adaptive quality: if frames are slow, fewer layers (learned per device).
+ if(lastT&&t-lastT>34){if(++fpsBad>40&&layers>12){layers-=4;fpsBad=0;learn({layers})}}else fpsBad=0;
+ lastT=t;
+ if(!dragging&&!gyroOn&&t-userInputAt>4000&&!D.reduced){tx=Math.sin(t/1500)*.65*motionMul;ty=Math.cos(t/1900)*.4*motionMul}
  px+=(tx-px)*.12;py+=(ty-py)*.12;
- if(mode==='anaglyph'){ // real red/cyan channel separation
-  drawScene(offL.getContext('2d'),-1,t);tint(offL,'#ff0000');
+ if(mode==='anaglyph'){drawScene(offL.getContext('2d'),-1,t);tint(offL,'#ff0000');
   drawScene(offR.getContext('2d'),1,t);tint(offR,'#00ffff');
   x.fillStyle='#000';x.fillRect(0,0,720,720);x.globalCompositeOperation='lighter';
   x.drawImage(offL,0,0);x.drawImage(offR,0,0);x.globalCompositeOperation='source-over'}
  else if(mode==='orbit')drawOrbit(t);
  else if(mode==='pyramid')drawPyramid(t);
- else if(mode==='sbs'){ // stereo pair: converges to ONE whole image in cardboard
-  const ipd=+document.getElementById('ipd').value;
+ else if(mode==='sbs'){const ipd=+document.getElementById('ipd').value;
   for(const v of[-1,1]){x.save();x.beginPath();x.rect(v<0?0:360,0,360,720);x.clip();
-   x.translate((v<0?-180:180)-v*ipd,0);x.scale(.92,.92);x.translate(31,31);drawScene(x,v,t);x.restore();
-   x.strokeStyle='rgba(255,255,255,.35)';x.beginPath();
-   x.moveTo(v<0?180:540,330);x.lineTo(v<0?180:540,390);
-   x.moveTo((v<0?180:540)-30,360);x.lineTo((v<0?180:540)+30,360);x.stroke()}
+   x.translate((v<0?-180:180)-v*ipd,0);x.scale(.92,.92);x.translate(31,31);drawScene(x,v,t);x.restore()}
   x.fillStyle='#000';x.fillRect(356,0,8,720)}
  else drawScene(x,0,t)}
 requestAnimationFrame(draw);
 document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;
- img.onload=()=>{ready=true;buildDepth();status.textContent='התמונה בפנים. גררו אצבע עליה או הטו את הטלפון.'};
- img.src=URL.createObjectURL(f)}; // local only, never uploaded
+ const url=URL.createObjectURL(f);const probe=new Image();
+ probe.onload=()=>{ // adapt: downscale huge photos for this device, locally
+  const max=D.lowPower?900:1600;
+  if(Math.max(probe.width,probe.height)>max){const s=max/Math.max(probe.width,probe.height);
+   const cv=document.createElement('canvas');cv.width=probe.width*s;cv.height=probe.height*s;
+   cv.getContext('2d').drawImage(probe,0,0,cv.width,cv.height);
+   img.onload=()=>{ready=true;buildDepth()};img.src=cv.toDataURL('image/jpeg',.92)}
+  else{img=probe;ready=true;buildDepth()}
+  status.textContent='התמונה בפנים, מותאמת למכשיר. '+(mode==='orbit'?'גררו לסובב.':'גררו או הטו — העומק כבר עובד.')};
+ probe.src=url}; // local only, never uploaded
 function setFromPointer(e){const r=c.getBoundingClientRect();
  tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
  ty=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));userInputAt=performance.now()}
-c.onpointerdown=e=>{dragging=true;lastPX=e.clientX;lastPY=e.clientY;c.setPointerCapture?.(e.pointerId);setFromPointer(e);
- status.textContent='גרירה פעילה — הזיזו את האצבע והתמונה תזוז בעומק.'};
-c.onpointermove=e=>{if(dragging&&(mode==='orbit'||mode==='pyramid')){
+c.onpointerdown=e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);dragging=true;
+ lastPX=e.clientX;lastPY=e.clientY;c.setPointerCapture?.(e.pointerId);
+ if(pointers.size===2){const a=[...pointers.values()];pinchD=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}
+ else setFromPointer(e)};
+c.onpointermove=e=>{if(pointers.has(e.pointerId))pointers.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pointers.size===2){const a=[...pointers.values()];
+  const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);
+  if(pinchD>0){zoomF=Math.max(.5,Math.min(3,zoomF*d/pinchD)); // pinch: near/far, whole image scales
+   status.textContent='צביטה: '+(zoomF>1.05?'קרוב יותר':zoomF<.95?'רחוק יותר':'גודל רגיל')+' ×'+zoomF.toFixed(2)}
+  pinchD=d;panX+=(e.movementX||0)/2;panY+=(e.movementY||0)/2;
+  panX=Math.max(-260,Math.min(260,panX));panY=Math.max(-260,Math.min(260,panY));
+  userInputAt=performance.now();return}
+ if(dragging&&(mode==='orbit'||mode==='pyramid')){
   yaw+=(e.clientX-lastPX)*.012;pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-lastPY)*.01));
   lastPX=e.clientX;lastPY=e.clientY;userInputAt=performance.now();return}
  if(dragging||e.pointerType==='mouse')setFromPointer(e)};
-c.onpointerup=c.onpointercancel=()=>{dragging=false;userInputAt=performance.now()};
-const modeMsg={parallax:'עומק רגיל: גררו אצבע או הטו את הטלפון.',
- holo:'כמו הולוגרמה: הדמות צפה, זוהרת, חצי־שקופה, עם קווי סריקה ובסיס אור. גררו או הטו — העומק חזק יותר.',
- anaglyph:'משקפי נייר אדום־כחול: שימו משקפיים עם עדשה אדומה וכחולה. בלי משקפיים רואים צל אדום־כחול, וזה תקין.',
- sbs:'משקפי קרטון VR: שתי תמונות כמעט זהות שמתאחדות במוח לתמונה אחת שלמה. סובבו לרוחב, מסך מלא, כוונו מרחק עיניים עד לאיחוד.',
- orbit:'סיבוב תלת־ממדי: גררו ימינה־שמאלה ולמעלה־למטה. הצדדים והאחור מומצאים בקירוב — לכל הזוויות באמת צריך מודל מלא.',
- pyramid:'הולוגרמה באוויר: הניחו פירמידה שקופה קטנה במרכז המסך בחדר חשוך — הדמות תצוף בתוכה. בלי פירמידה רואים 4 תמונות.'};
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;
- document.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('on',o===b));
- status.textContent=modeMsg[mode];document.getElementById('vrctl').hidden=mode!=='sbs'});
+const endP=e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinchD=0;
+ if(pointers.size===0)dragging=false;userInputAt=performance.now()};
+c.onpointerup=endP;c.onpointercancel=endP;
+c.onwheel=e=>{e.preventDefault();zoomF=Math.max(.5,Math.min(3,zoomF*(e.deltaY<0?1.08:.93)));
+ status.textContent='גלגלת: ×'+zoomF.toFixed(2);userInputAt=performance.now()};
+c.ondblclick=()=>{zoomF=1;panX=panY=0;status.textContent='חזרנו לגודל רגיל.'};
+document.addEventListener('gesturestart',e=>e.preventDefault()); // no page zoom tearing the image
+const modeMsg={parallax:'עומק רגיל: גררו או הטו את המכשיר.',
+ holo:'כמו הולוגרמה: הדמות צפה, זוהרת, חצי־שקופה, עם קווי סריקה ובסיס אור.',
+ anaglyph:'משקפי נייר אדום־כחול: בלי משקפיים רואים צל אדום־כחול, וזה תקין.',
+ sbs:'משקפי קרטון VR: שתי תמונות כמעט זהות שמתאחדות במוח לתמונה אחת שלמה.',
+ orbit:'סיבוב תלת־ממדי: גררו לכל הכיוונים. האחור מומצא בקירוב.',
+ pyramid:'הולוגרמה באוויר: פירמידה שקופה קטנה במרכז המסך, חדר חשוך.'};
+function setMode(m,manual){mode=m;
+ document.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('on',o.dataset.m===m));
+ document.getElementById('vrctl').hidden=m!=='sbs';
+ if(manual){learn({mode:m});status.textContent=modeMsg[m]+' (נזכור את הבחירה במכשיר הזה)'}}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m,true));
 document.getElementById('fs').onclick=async()=>{try{await document.documentElement.requestFullscreen();
- await screen.orientation?.lock?.('landscape')}catch(_){}
- status.textContent='מסך מלא לרוחב. שימו במשקפי קרטון וכוונו מרחק עיניים עד שהתמונה מתאחדת לאחת.'};
-// --- Tilt: orientation + motion fallback, visible diagnostics, never silent ---
-let baseG=null,baseB=null,baseAx=null,baseAy=null,gyroTimer=null,lastDiag=0;
-function gyroAlive(kind,a,b){gyroEvents++;clearTimeout(gyroTimer);userInputAt=performance.now();
- if(gyroEvents===1)status.textContent='הטיית הטלפון פועלת — הטו ימינה־שמאלה וקדימה־אחורה.';
- const now=performance.now();if(now-lastDiag>400){lastDiag=now;
-  diag.textContent='tilt: '+kind+' events='+gyroEvents+' x='+a.toFixed(1)+' y='+b.toFixed(1)+' secure='+window.isSecureContext}}
+ await screen.orientation?.lock?.('landscape')}catch(_){}};
+document.getElementById('share').onclick=async()=>{
+ const url=location.href.split('?')[0]+(q.get('use')?'?use='+q.get('use'):'');
+ const data={title:'אמא · תמונה חיה',text:'כל תמונה שטוחה מקבלת עומק וחיים, אוטומטית לפי המכשיר. חינם ופרטי.',url};
+ try{if(navigator.share)await navigator.share(data);
+  else{await navigator.clipboard.writeText(url);status.textContent='הקישור הועתק — אפשר לשלוח לכל אחד.'}}
+ catch(_){}};
+let baseG=null,baseB=null,baseAx=null,baseAy=null,gyroTimer=null;
+function gyroAlive(){gyroEvents++;clearTimeout(gyroTimer);userInputAt=performance.now();
+ if(gyroEvents===1){learn({gyroWorks:true});status.textContent='הטיית המכשיר פועלת אוטומטית — הטו ימינה־שמאלה.'}}
 function onOrient(e){if(e.gamma==null&&e.beta==null)return;
  if(baseG==null){baseG=e.gamma||0;baseB=e.beta||0}
  tx=Math.max(-1,Math.min(1,((e.gamma||0)-baseG)/16));
- ty=Math.max(-1,Math.min(1,((e.beta||0)-baseB)/16));
- gyroAlive('orientation',e.gamma||0,e.beta||0)}
+ ty=Math.max(-1,Math.min(1,((e.beta||0)-baseB)/16));gyroAlive()}
 function onMotion(e){const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
  if(baseAx==null){baseAx=a.x;baseAy=a.y}
- if(gyroEvents>0&&baseG!=null)return; // orientation already driving
+ if(gyroEvents>0&&baseG!=null)return;
  tx=Math.max(-1,Math.min(1,-(a.x-baseAx)/4.5));
- ty=Math.max(-1,Math.min(1,(a.y-baseAy)/4.5));
- gyroAlive('motion',a.x,a.y)}
+ ty=Math.max(-1,Math.min(1,(a.y-baseAy)/4.5));gyroAlive()}
 const gyroBtn=document.getElementById('gyro');
-gyroBtn.onclick=async()=>{if(gyroOn){gyroOn=false;
-  removeEventListener('deviceorientation',onOrient);removeEventListener('deviceorientationabsolute',onOrient);
-  removeEventListener('devicemotion',onMotion);gyroBtn.classList.remove('on');
-  gyroBtn.textContent='הפעלת הטיית טלפון';diag.textContent='';
-  status.textContent='ההטייה כובתה. גרירת אצבע על התמונה עדיין עובדת.';return}
- if(!window.isSecureContext){status.textContent='הטייה עובדת רק בעמוד מאובטח (https). גררו אצבע על התמונה — זה עובד תמיד.';return}
- if(!window.DeviceOrientationEvent&&!window.DeviceMotionEvent){
-  status.textContent='הדפדפן הזה לא חושף חיישן הטייה. גררו אצבע על התמונה — זה עובד תמיד.';return}
+async function startGyro(auto){if(gyroOn)return;
+ if(!window.isSecureContext||!D.gyro){if(!auto)status.textContent='אין חיישן הטייה זמין כאן. גרירה עובדת תמיד.';return}
  for(const Ev of[window.DeviceOrientationEvent,window.DeviceMotionEvent]){
   if(Ev&&typeof Ev.requestPermission==='function'){try{const r=await Ev.requestPermission();
-   if(r!=='granted'){status.textContent='ההרשאה להטייה נדחתה. אפשר לאשר בהגדרות הדפדפן, או פשוט לגרור אצבע על התמונה.';return}}
-   catch(_){status.textContent='לא הצלחנו לבקש הרשאת הטייה. גררו אצבע על התמונה — זה עובד תמיד.';return}}}
+   if(r!=='granted'){if(!auto)status.textContent='ההרשאה להטייה נדחתה. גרירה עובדת תמיד.';return}}
+   catch(_){return}}}
  gyroOn=true;gyroEvents=0;baseG=baseB=baseAx=baseAy=null;
  gyroBtn.classList.add('on');gyroBtn.textContent='הטייה פעילה — לחצו לכיבוי';
- status.textContent='ממתין לחיישן… הטו את הטלפון.';
- diag.textContent='tilt: waiting… secure='+window.isSecureContext;
  addEventListener('deviceorientation',onOrient);
  addEventListener('deviceorientationabsolute',onOrient);
  addEventListener('devicemotion',onMotion);
  clearTimeout(gyroTimer);gyroTimer=setTimeout(()=>{if(gyroOn&&gyroEvents===0){
-  diag.textContent='tilt: 0 events — sensor blocked by browser/app';
-  status.textContent='החיישן חסום בדפדפן או באפליקציה שבה פתחתם את העמוד. נסו לפתוח את העמוד ישירות ב־Chrome, או גררו אצבע על התמונה — זה עובד תמיד.'}},3000)};
-// --- WebXR: disabled with reason when unsupported; real session when supported ---
+  learn({gyroWorks:false});
+  status.textContent='החיישן חסום בדפדפן או באפליקציה. גרירה עובדת תמיד, ובפעם הבאה לא ננסה הטייה במכשיר הזה.'}},3000)}
+gyroBtn.onclick=()=>{if(gyroOn){gyroOn=false;
+  removeEventListener('deviceorientation',onOrient);removeEventListener('deviceorientationabsolute',onOrient);
+  removeEventListener('devicemotion',onMotion);gyroBtn.classList.remove('on');
+  gyroBtn.textContent='הפעלת הטיית טלפון';status.textContent='ההטייה כובתה. גרירה עדיין עובדת.'}
+ else startGyro(false)};
 const xrBtn=document.getElementById('xr');
-adapters[4].supported().then(ok=>{if(ok){xrBtn.disabled=false;xrBtn.textContent='מצב VR בדפדפן (WebXR)'}
- else xrBtn.textContent='מצב VR בדפדפן לא נתמך בטלפון הזה (לא צריך אותו)'});
 xrBtn.onclick=async()=>{try{
   const type=await navigator.xr.isSessionSupported('immersive-vr').catch(()=>false)?'immersive-vr':'immersive-ar';
   const session=await navigator.xr.requestSession(type,{optionalFeatures:['local-floor']});
@@ -203,21 +282,22 @@ xrBtn.onclick=async()=>{try{
   await gl.makeXRCompatible?.();
   session.updateRenderState({baseLayer:new XRWebGLLayer(session,gl)});
   const ref=await session.requestReferenceSpace('local').catch(()=>session.requestReferenceSpace('viewer'));
-  status.textContent='מצב VR בדפדפן פועל. לצאת: כפתור החזרה של הטלפון.';
-  session.addEventListener('end',()=>status.textContent='יצאתם ממצב VR. גרירה או הטייה ממשיכות לעבוד כאן.');
+  status.textContent='מצב VR בדפדפן פועל. לצאת: כפתור החזרה.';
+  session.addEventListener('end',()=>status.textContent='יצאתם מ־VR. העומק ממשיך כאן.');
   const frame=(t,fr)=>{session.requestAnimationFrame(frame);
    const layer=session.renderState.baseLayer,pose=fr.getViewerPose(ref);if(!pose)return;
    gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
-   gl.clearColor(.05,.1,.25+Math.sin(t/700)*.1,1);gl.clear(gl.COLOR_BUFFER_BIT);
    for(const view of pose.views){const vp=layer.getViewport(view);
     gl.viewport(vp.x,vp.y,vp.width,vp.height);
     gl.clearColor(.1,.2,.4+Math.sin(t/700)*.15,1);gl.clear(gl.COLOR_BUFFER_BIT)}};
   session.requestAnimationFrame(frame)}
- catch(_){xrBtn.disabled=true;xrBtn.textContent='מצב VR בדפדפן לא זמין כאן (לא צריך אותו)';
-  status.textContent='מצב VR בדפדפן לא נפתח במכשיר הזה. לא צריך אותו — גרירה או הטייה מספיקות.'}};
+ catch(_){xrBtn.disabled=true;xrBtn.textContent='מצב VR בדפדפן לא זמין כאן (לא צריך אותו)'}};
+if(profile.layers)layers=profile.layers;
+if(profile.gyroWorks===false)D.gyro=false;
+applyAuto();
 const L={en:['Flat photo → alive, in 3D','Choose a photo'],ar:['صورة مسطحة → حية ثلاثية الأبعاد','اختر صورة'],
- es:['Foto plana → viva, en 3D','Elige una foto']};const l=L[(navigator.language||'he').slice(0,2)];
-if(l){document.documentElement.lang=navigator.language.slice(0,2);
- document.documentElement.dir=navigator.language.startsWith('ar')?'rtl':'ltr';
+ es:['Foto plana → viva, en 3D','Elige una foto']};const l=L[D.lang];
+if(l){document.documentElement.lang=D.lang;
+ document.documentElement.dir=D.lang==='ar'?'rtl':'ltr';
  document.getElementById('t').textContent=l[0];document.getElementById('up').textContent=l[1]}
 </script></body></html>
