@@ -117,7 +117,7 @@ function applyAuto(){
   else b.textContent='מצב VR בדפדפן לא נתמך במכשיר הזה (לא צריך אותו)'});
 }
 const modeMsgShort={parallax:'עומק רגיל',holo:'כמו הולוגרמה',orbit:'סיבוב תלת־ממדי',
- anaglyph:'משקפי אדום־כחול',sbs:'משקפי קרטון VR',pyramid:'הולוגרמה צפה באוויר',inside:'מוצר מבפנים'};
+ anaglyph:'משקפי אדום־כחול',sbs:'משקפי קרטון VR',pyramid:'הולוגרמה צפה באוויר'};
 function drawScene(g,v,t){
  const breathe=1+Math.sin(t/900)*.012*motionMul,sway=Math.sin(t/1400)*6*motionMul;
  const holo=mode==='holo',bob=holo?Math.sin(t/1100)*16*motionMul:0,zoom=(holo?.84:1)*zoomF;
@@ -276,8 +276,7 @@ const modeMsg={parallax:'עומק רגיל: גררו או הטו את המכשי
  anaglyph:'משקפי נייר אדום־כחול: בלי משקפיים רואים צל אדום־כחול, וזה תקין.',
  sbs:'VR: על המסך רואים תמונה אחת שלמה עם עומק. רק במסך מלא עם משקפי קרטון היא מתפצלת לשתי עיניים ומתאחדת במוח.',
  orbit:'סיבוב תלת־ממדי: גררו לכל הכיוונים. האחור מומצא בקירוב.',
- pyramid:'הולוגרמה צפה באוויר: הדמות נראית מרחפת מעל המסך בתוך פירמידה שקופה. בטלפון רגיל זו הדמיה; במכשיר ההולוגרמה של אמא היא באמת תצוף באוויר.',
- inside:'מבפנים: קוצץ הציפורניים פתוח, כל הרכיבים גלויים ומתויגים. הזיזו את מחוון הפתיחה, וערכו עליו בכל כלי.'};
+ pyramid:'הולוגרמה צפה באוויר: הדמות נראית מרחפת מעל המסך בתוך פירמידה שקופה. בטלפון רגיל זו הדמיה; במכשיר ההולוגרמה של אמא היא באמת תצוף באוויר.',};
 function setMode(m,manual){mode=m;
  document.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('on',o.dataset.m===m));
  document.getElementById('vrctl').hidden=m!=='sbs';
