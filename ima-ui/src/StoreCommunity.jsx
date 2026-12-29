@@ -89,7 +89,7 @@ export function StoreTab({ lang, user, onAsk }) {
   }
   return <section className="tab-panel store-panel" role="tabpanel" aria-label={t('storeTitle')}>
     <div className="message-row ima"><ImaAvatar lang={lang} state="idle" size="chat" /><div className="message ima">{t('storeSub')}{onAsk && <div className="chat-card-actions"><button type="button" onClick={() => onAsk(lang === 'he' ? 'החנות' : 'shop')}>{t('storeTitle')}</button></div>}</div></div>
-    <label className="currency-picker">{t('currency')}
+    <p className="photo-banner"><a className="primary link-button" href={(location.pathname.includes('/Ima-kernel/')?'/Ima-kernel/living-photo.html':'./living-photo.html')+'?lang='+lang+'&use=product'}>◉ {t('tabPhoto')}</a> {t('photoSub')}</p><label className="currency-picker">{t('currency')}
       <select value={currencyChoice} onChange={e => chooseCurrency(e.target.value)} aria-label={t('currency')}>
         <option value="auto">{t('currencyAuto')} ({currency})</option>
         {CURRENCY_CHOICES.map(code => <option key={code} value={code}>{code}</option>)}
@@ -156,7 +156,7 @@ export function CommunityTab({ lang, user, onShare, onAsk }) {
   }
   return <section className="tab-panel community-panel" role="tabpanel" aria-label={t('communityTitle')}>
     <div className="message-row ima"><ImaAvatar lang={lang} state="idle" size="chat" /><div className="message ima">{t('communitySub')}{onAsk && <div className="chat-card-actions"><button type="button" onClick={() => onAsk(lang === 'he' ? 'הקהילה' : 'community')}>{t('communityTitle')}</button></div>}</div></div>
-    <p className="community-rules">{t('rules')}</p>
+    <p className="photo-banner"><a className="primary link-button" href={(location.pathname.includes('/Ima-kernel/')?'/Ima-kernel/living-photo.html':'./living-photo.html')+'?lang='+lang}>◉ {t('tabPhoto')}</a> {t('photoSub')}</p><p className="community-rules">{t('rules')}</p>
     <div className="community-links">
       <a className="primary link-button" href={YOUTUBE_URL} target="_blank" rel="noreferrer">{t('youtube')} ↗</a>
       <a className="secondary link-button" href={GITHUB_URL} target="_blank" rel="noreferrer">{t('github')} ↗</a>

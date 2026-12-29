@@ -166,3 +166,11 @@ html,body{overflow-x:clip;max-width:100%}
 .invention-design{border-top:1px solid var(--line);padding-top:10px}
 .invention-design h4{margin:0 0 6px;font-size:16px}
 .invention-visual svg{max-width:100%}
+
+.photo-entry{display:flex;flex-direction:column;gap:2px;align-items:center;margin:14px auto 0;padding:14px 22px;min-height:52px;border-radius:999px;background:#f5c542;color:#111;font-weight:900;font-size:18px;text-decoration:none;max-width:min(92vw,420px)}
+.photo-entry small{font-weight:600;font-size:14px}
+.photo-entry:focus-visible,.ima-tabs a.tab:focus-visible{outline:3px solid #111;outline-offset:3px}
+.ima-tabs a.tab{display:inline-flex;align-items:center;gap:6px;text-decoration:none;justify-content:center}
+.photo-banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:16px 0}
+@media(max-width:900px){.ima-tabs .tab{padding:10px 8px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
