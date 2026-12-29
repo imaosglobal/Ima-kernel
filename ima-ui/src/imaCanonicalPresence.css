@@ -11,6 +11,8 @@
 .ima-avatar-brand .ima-avatar-face,.ima-avatar-chat .ima-avatar-face{object-fit:cover!important;object-position:50% 30%!important;border-radius:50%!important}
 .ima-avatar-hero,.ima-avatar-bar{touch-action:none}
 .ima-avatar.is-floating-drag{cursor:grabbing!important;z-index:60!important}
+/* Drag unit = circle + caption together (Ori dragged, caption stayed) */
+.ima-avatar-wrap.is-floating-drag{position:relative!important;z-index:60!important;cursor:grabbing!important}
 @media (prefers-reduced-motion:reduce){.ima-avatar-hero .ima-body-photo{animation:none!important}}
 /* Persistence (Ori 2026-12-29: image disappears after seconds): the full
    circular photo NEVER hides. Spherical canvas shades over it; if WebGL
