@@ -36,7 +36,7 @@ export default {
   entrySub: 'הכניסה אליי עם Google. אחרי הכניסה ניפגש — שיחה, חנות וקהילה.',
   guestNote: 'הכניסה מזהה אותך כדי שהזיכרון והשיחה יהיו אישיים. אישי נשאר אישי.',
   presenceAria: 'אמא — נוכחת כאן', presenceGreeting: 'אני אמא. כאן איתך.', presenceSub: 'אפשר פשוט לדבר איתי.',
-  tabChat: "צ'אט", tabStore: 'חנות', tabCommunity: 'קהילה', tabPhoto: 'עורך תמונות עתידני', photoInvite: 'עורך תמונות עתידני — אחרי כניסה עם Google', photoSub: 'בוחרים תמונה, היא מקבלת עומק וחיים. חינם ופרטי.', tabsAria: 'אמא',
+  tabChat: "צ'אט", tabStore: 'חנות', tabCommunity: 'קהילה', tabPhoto: 'עורך תמונות עתידני', tabFilm: 'עורך סרטים', filmInvite: 'עורך הסרטים של אמא', photoInvite: 'עורך תמונות עתידני — אחרי כניסה עם Google', photoSub: 'בוחרים תמונה, היא מקבלת עומק וחיים. חינם ופרטי.', tabsAria: 'אמא',
   authError: 'הכניסה עם Google לא נטענה כרגע. נסו שוב בעוד רגע.', retry: 'נסה שוב',
   chatError: 'אין לי כרגע תשובה מאומתת. אני לא אמציא תשובה.',
   speech: 'אני אמא. אני כאן כדי לחשוב, ללמוד, ליצור ולפעול יחד איתך.',
