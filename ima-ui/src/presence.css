@@ -638,3 +638,36 @@
 .film-entry{margin-top:10px}
 .back-to-chat{margin-top:14px}
 @media(max-width:430px){.entry-home{padding:8px 10px;font-size:14px}.ima-public.presence-first .ima-tabs.presence-dock .tab{font-size:12px!important}}
+
+/* NO OVERLAP EVER (Ori 2026-12-29): no element may sit on another.
+   Header is ONE row: small character, Google, guest-exit, language —
+   language never drops to a second row; everything shrinks/truncates
+   inside the bar instead of overflowing it. Google error is in flow
+   (readable cream, grows the bar, never covers her or any text) and
+   disappears by itself once Google works. Bottom dock: five equal
+   tabs (chat/store/community/photo/film), truly centered, community
+   never cut. Dock is fixed, so page reserves space under it. */
+.ima-public.presence-first .site-header.presence-header{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:8px!important;width:min(1240px,calc(100% - 12px))!important;max-width:calc(100vw - 12px)!important;margin:6px auto 0!important;padding:6px 10px!important;box-sizing:border-box!important;overflow:visible!important}
+.ima-public.presence-first .site-header .brand{display:flex!important;align-items:center!important;gap:6px!important;min-width:0!important;flex:0 1 auto!important}
+.ima-public.presence-first .site-header .brand b{white-space:nowrap!important}
+.ima-public.presence-first .header-right{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;min-width:0!important}
+.ima-public.presence-first .header-right select{flex:0 0 auto!important;width:auto!important;max-width:104px!important;height:44px!important;min-height:44px!important}
+.ima-public.presence-first .header-right .login-wrap{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;flex:0 1 auto!important;min-width:0!important;max-width:210px!important}
+.ima-public.presence-first .header-right .google-fallback{display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:44px!important;max-width:100%!important;padding:8px 10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.ima-public.presence-first .header-right .login-wrap iframe{max-width:100%!important}
+.ima-public.presence-first .header-right .auth-error{position:static!important;width:auto!important;max-width:210px!important;background:#fff3d6!important;color:#5b2d00!important;border:2px solid #f5c86b!important;font-size:13px!important;line-height:1.35!important}
+.ima-public.presence-first .guest-exit{display:inline-flex!important;align-items:center!important;flex:0 1 auto!important;min-width:0!important;max-width:38vw!important;min-height:44px!important;padding:8px 10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.ima-public.presence-first .ima-tabs.presence-dock{position:fixed!important;left:50%!important;right:auto!important;translate:-50% 0!important;transform:none!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;top:auto!important;z-index:60!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;width:min(680px,calc(100vw - 12px))!important;max-width:calc(100vw - 12px)!important;margin:0!important;padding:6px!important;box-sizing:border-box!important}
+.ima-public.presence-first .ima-tabs.presence-dock .tab{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:0!important;max-width:none!important;min-height:52px!important;padding:6px 2px!important;font-size:13px!important;line-height:1.2!important;text-align:center!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}
+.ima-public.presence-first .ima-tabs.presence-dock .tab::before{display:none!important;content:none!important}
+.ima-public.presence-first .ima-tabs.presence-dock .tab span{display:block!important;margin:0 auto!important;text-align:center!important;font-size:17px!important;line-height:1!important}
+.ima-public.presence-first .presence-main{padding-bottom:104px!important}
+.ima-public.presence-first .presence-footer{margin-bottom:96px!important}
+@media(max-width:640px){
+ .ima-public.presence-first .site-header .brand>span{display:none!important}
+ .ima-public.presence-first .header-right select{max-width:92px!important;padding-inline:6px!important}
+ .ima-public.presence-first .header-right .login-wrap{max-width:34vw!important}
+ .ima-public.presence-first .header-right .auth-error{max-width:34vw!important}
+ .ima-public.presence-first .guest-exit{max-width:32vw!important;font-size:13px!important;padding:8px 8px!important}
+ .ima-public.presence-first .ima-tabs.presence-dock .tab{font-size:12px!important}
+}
