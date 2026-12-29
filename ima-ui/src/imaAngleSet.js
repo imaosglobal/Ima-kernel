@@ -1,6 +1,6 @@
 // Angle-set full parallax (Ori 2026-12-29): one image becomes a SET of
 // angle views glued seamlessly on top of each other. Drag/tilt angle
-// crossfades between the nearest views (bilinear weights), so she truly
+// shows ONE sharp view at a time (nearest view, full opacity), so she truly
 // changes with viewing angle — stable, no WebGL canvas to clear into a
 // white circle, no spherical-cap "pupil". Automatic for the existing
 // canonical image, every future image, and every editor upload
@@ -26,30 +26,18 @@ export function displayAngle(yawDeg = 0, pitchDeg = 0) {
   };
 }
 
-function axisWeights(value, stops) {
+function nearestStop(value, stops) {
   const v = clamp(value, stops[0], stops[stops.length - 1]);
-  for (let i = 0; i < stops.length - 1; i++) {
-    if (v <= stops[i + 1]) {
-      const f = (v - stops[i]) / (stops[i + 1] - stops[i]);
-      return [[stops[i], 1 - f], [stops[i + 1], f]];
-    }
-  }
-  return [[stops[stops.length - 1], 1]];
+  return stops.reduce((best, stop) => Math.abs(stop - v) < Math.abs(best - v) ? stop : best, stops[0]);
 }
 
-// Bilinear blend: at most 4 neighbouring views, weights sum to 1,
-// so the glued set is seamless at every angle between views.
+// Sharp single view (Ori 2026-12-29): crossfading several shifted views
+// made her blurred with ghosts of the other angles. Exactly ONE view is
+// shown, at full opacity; smoothness comes from moving that one view's
+// transform continuously to the exact angle (see applyAngleSet).
 export function blendWeights(yawDeg = 0, pitchDeg = 0) {
   const { yaw, pitch } = displayAngle(yawDeg, pitchDeg);
-  const out = [];
-  for (const [fy, wy] of axisWeights(yaw, ANGLE_YAWS)) {
-    for (const [fp, wp] of axisWeights(pitch, ANGLE_PITCHES)) {
-      const w = wy * wp;
-      if (w > 0.001) out.push({ yaw: fy, pitch: fp, weight: w });
-    }
-  }
-  const total = out.reduce((a, w) => a + w.weight, 0) || 1;
-  return out.map(w => ({ ...w, weight: w.weight / total }));
+  return [{ yaw: nearestStop(yaw, ANGLE_YAWS), pitch: nearestStop(pitch, ANGLE_PITCHES), weight: 1 }];
 }
 
 // One glued view: turned toward its angle, subject shifted opposite
@@ -64,15 +52,22 @@ export function frameStyle({ yaw, pitch }) {
   };
 }
 
-// Apply the glued set to DOM layers (data-angle-yaw/pitch). Base photo
-// underneath always stays fully visible: even mid-blend she is there.
+// Apply the set to DOM layers (data-angle-yaw/pitch): one sharp view,
+// full opacity, moved continuously. Base photo underneath is only a
+// never-blank fallback behind the opaque active view.
 export function applyAngleSet(root, yawDeg = 0, pitchDeg = 0) {
   if (!root) return;
-  const weights = new Map(blendWeights(yawDeg, pitchDeg).map(w => [`${w.yaw},${w.pitch}`, w.weight]));
+  const [only] = blendWeights(yawDeg, pitchDeg);
+  const exact = displayAngle(yawDeg, pitchDeg);
   root.querySelectorAll('.ima-angle-frame').forEach(el => {
-    const w = weights.get(`${el.dataset.angleYaw},${el.dataset.anglePitch}`) || 0;
-    el.style.opacity = w.toFixed(3);
-    el.style.visibility = w > 0.001 ? 'visible' : 'hidden';
+    const active = Number(el.dataset.angleYaw) === only.yaw && Number(el.dataset.anglePitch) === only.pitch;
+    el.style.opacity = active ? '1' : '0';
+    el.style.visibility = active ? 'visible' : 'hidden';
+    if (active) {
+      const st = frameStyle(exact);
+      el.style.transform = st.transform;
+      el.style.filter = st.filter;
+    }
   });
-  root.dataset.angleSet = 'glued-25-views';
+  root.dataset.angleSet = 'sharp-single-view';
 }
