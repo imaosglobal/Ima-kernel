@@ -21,22 +21,21 @@ details{padding:0 1rem 1rem;opacity:.95}.row{display:flex;flex-wrap:wrap;justify
 </style></head>
 <body><a class="home-link" href="./?tab=chat">⌂ חזרה לאמא</a><h1 id="t">תמונה חיה 🙂 בוחרים תמונה, היא מקבלת עומק וחיים</h1>
 <p id="auto" aria-live="polite">אמא מזהה את המכשיר ובוחרת בשבילכם…</p>
+<div class="row bar" id="tabs"><b style="align-self:center">תמונות:</b><span id="tablist"></span>
+<label class="small" style="border:1px solid #ffffff55;border-radius:999px;padding:.45rem .7rem">+ תמונה בלשונית חדשה<input id="f2" type="file" accept="image/*" multiple hidden></label></div>
 <canvas id="c" width="720" height="720" role="img" aria-label="תמונה חיה: סמיילי מחייך כברירת מחדל. בחרו תמונה משלכם כדי להחליף אותו"></canvas>
 <div class="row bar"><label id="pick"><span id="up">בחירת תמונה</span><input id="f" type="file" accept="image/*" hidden></label><button id="gyro" class="small">הטיית טלפון</button></div>
 <p style="margin:.25rem"><b>מצב:</b> אמא בחרה, אפשר לשנות בלחיצה</p>
 <div class="row bar">
-<button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="holo" class="small">הולוגרמה רגילה (על המסך)</button><button data-m="pyramid" class="small">הולוגרמה צפה באוויר</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR (תמונה אחת)</button><button data-m="inside" class="small">מבפנים: קוצץ הציפורניים</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
+<button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="holo" class="small">הולוגרמה רגילה (על המסך)</button><button data-m="pyramid" class="small">הולוגרמה צפה באוויר</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR (תמונה אחת)</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
 <div class="row" id="vrctl" hidden><label>מרחק בין העיניים <input id="ipd" type="range" min="0" max="40" value="18"></label><button id="fs">מסך מלא לרוחב</button></div>
-<div class="row bar" id="tabs"><b style="align-self:center">תמונות:</b><span id="tablist"></span>
-<label class="small" style="border:1px solid #ffffff55;border-radius:999px;padding:.45rem .7rem">+ תמונה בלשונית חדשה<input id="f2" type="file" accept="image/*" multiple hidden></label></div>
 <div class="row bar"><b style="align-self:center">שמירה:</b>
 <button id="savePng" class="small">הורדת PNG</button><button id="saveJpg" class="small">הורדת JPG</button>
 <button id="saveLive" class="small">הורדת קובץ חי</button><button id="saveView" class="small">הורדת מה שרואים עכשיו</button></div>
 <div class="bar" id="layers" style="text-align:right"></div><div class="row bar" id="editor"><b style="align-self:center">עריכה:</b>
 <button data-tool="view" class="small on">צפייה</button><button data-tool="draw" class="small">ציור</button><button data-tool="pipe" class="small">צנרת</button><button data-tool="line" class="small">קו</button><button data-tool="rect" class="small">מלבן</button><button data-tool="circle" class="small">עיגול</button><button data-tool="text" class="small">טקסט</button><button data-tool="measure" class="small">מדידה</button><button data-tool="move" class="small">הזזה</button><button data-tool="erase" class="small">מחיקה</button>
 <input id="ecolor" type="color" value="#ffd23f" aria-label="צבע"><input id="ewidth" type="range" min="2" max="24" value="6" aria-label="עובי">
-<button id="undoBtn" class="small">בטל</button><button id="clearBtn" class="small">נקה עריכה</button><button id="demoBtn" class="small">דוגמה: מוצר מבפנים</button></div>
-<div class="row" id="cutrow" hidden><label>פתיחה מבפנים <input id="cut" type="range" min="0" max="100" value="55"></label></div>
+<button id="undoBtn" class="small">בטל</button><button id="clearBtn" class="small">נקה עריכה</button></div>
 <p style="margin:.2rem">העריכה נשארת בכל המצבים: עומק, סיבוב, הולוגרמה, VR ומבפנים. מהנדס יכול לצייר צנרת על תמונת בניין ולראות אותה בכל תצוגה.</p><p id="status" aria-live="polite">גררו על התמונה, צבטו לקרוב/רחוק, או הטו את הטלפון.</p>
 <details open><summary>הכל גלוי: שיתוף, שמירה, שימושים והסבר</summary>
 <div class="row"><button id="share">שיתוף הכלי</button><button id="exportBtn">ייצוא קובץ חי (.ima-live)</button>
@@ -223,7 +222,7 @@ function draw(t){requestAnimationFrame(draw);
   x.drawImage(offL,0,0);x.drawImage(offR,0,0);x.globalCompositeOperation='source-over'}
  else if(mode==='orbit')drawOrbit(t);
  else if(mode==='pyramid')drawPyramid(t);
- else if(mode==='inside')drawInside(t);
+ 
  else if(mode==='sbs'){const ipd=+document.getElementById('ipd').value;
   if(!document.fullscreenElement){drawScene(x,0,t);
    x.fillStyle='rgba(0,0,0,.55)';x.fillRect(40,636,640,56);
@@ -281,7 +280,7 @@ const modeMsg={parallax:'עומק רגיל: גררו או הטו את המכשי
  inside:'מבפנים: קוצץ הציפורניים פתוח, כל הרכיבים גלויים ומתויגים. הזיזו את מחוון הפתיחה, וערכו עליו בכל כלי.'};
 function setMode(m,manual){mode=m;
  document.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('on',o.dataset.m===m));
- document.getElementById('vrctl').hidden=m!=='sbs';document.getElementById('cutrow').hidden=m!=='inside';
+ document.getElementById('vrctl').hidden=m!=='sbs';
  if(manual){learn({mode:m});status.textContent=modeMsg[m]+' (נזכור את הבחירה במכשיר הזה)'}}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m,true));
 document.getElementById('fs').onclick=async()=>{try{await document.documentElement.requestFullscreen();
@@ -353,7 +352,6 @@ document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.datase
  document.querySelectorAll('[data-tool]').forEach(o=>o.classList.toggle('on',o===b));status.textContent=toolMsg[tool]});
 document.getElementById('undoBtn').onclick=()=>{edits.pop();status.textContent='העריכה האחרונה בוטלה.'};
 document.getElementById('clearBtn').onclick=()=>{edits=[];status.textContent='כל העריכה נוקתה. התמונה המקורית לא נפגעה.'};
-document.getElementById('demoBtn').onclick=()=>setMode('inside',true);
 function editPt(e){const r=c.getBoundingClientRect();
  return[((e.clientX-r.left)/r.width)*720,((e.clientY-r.top)/r.height)*720]}
 function drawOneEdit(g,ed){g.save();g.strokeStyle=ed.color;g.fillStyle=ed.color;
@@ -433,7 +431,7 @@ function renderTabs(){const el=document.getElementById('tablist');el.innerHTML='
 function saveCurTab(){if(curTab>=0&&tabs[curTab]){tabs[curTab].edits=edits;
  tabs[curTab].image=imgDataURL();tabs[curTab].mode=mode}}
 function loadTab(i){const tb=tabs[i];edits=tb.edits||[];setMode(tb.mode||'parallax',false);
- if(tb.image){img=new Image();img.onload=()=>{ready=true;buildDepth()};img.src=tb.image}
+ ready=false;if(tb.image){const im=new Image();im.onload=()=>{if(curTab===i){img=im;ready=true;buildDepth()}};im.src=tb.image}
  renderLayers();status.textContent='לשונית: '+tb.name}
 function switchTab(i){saveCurTab();curTab=i;loadTab(i);renderTabs()}
 document.getElementById('f2').onchange=e=>{[...e.target.files].forEach((f,k)=>{
