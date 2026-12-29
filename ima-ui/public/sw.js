@@ -1,16 +1,16 @@
-const CACHE = 'ima-shell-v15';
+const CACHE = 'ima-shell-v16';
 const SHELL = [
   '/Ima-kernel/',
   '/Ima-kernel/index.html',
-  '/Ima-kernel/manifest.json?v=20261227-character',
-  '/Ima-kernel/manifest.webmanifest?v=20261227-character',
+  '/Ima-kernel/manifest.json?v=20261229-character',
+  '/Ima-kernel/manifest.webmanifest?v=20261229-character',
   '/Ima-kernel/ota/manifest.json',
   '/Ima-kernel/partners.html',
   '/Ima-kernel/living-photo.html',
   '/Ima-kernel/llms.txt',
-  '/Ima-kernel/icons/ima-character-20261227-192.png',
-  '/Ima-kernel/icons/ima-character-20261227-512.png',
-  '/Ima-kernel/icons/ima-character-20261227-maskable-512.png',
+  '/Ima-kernel/icons/ima-character-20261229-192.png',
+  '/Ima-kernel/icons/ima-character-20261229-512.png',
+  '/Ima-kernel/icons/ima-character-20261229-maskable-512.png',
   '/Ima-kernel/apple-touch-icon.png',
   '/Ima-kernel/favicon-64.png'
 ];
