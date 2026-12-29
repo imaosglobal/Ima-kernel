@@ -35,7 +35,7 @@ canvas{box-shadow:0 18px 50px rgba(0,0,0,.45)}
 <div class="row bar"><label id="pick"><span id="up">בחירת תמונה</span><input id="f" type="file" accept="image/*" hidden></label><button id="gyro" class="small">הטיית טלפון</button><button id="selfEdit" class="small">אמא עורכת את עצמה</button></div>
 <p style="margin:.25rem"><b>מצב:</b> אמא בחרה, אפשר לשנות בלחיצה</p>
 <div class="row bar">
-<button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="holo" class="small">הולוגרמה רגילה (על המסך)</button><button data-m="pyramid" class="small">הולוגרמה צפה באוויר</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR (תמונה אחת)</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
+<button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="holo" class="small">הולוגרמה רגילה (על המסך)</button><button data-m="pyramid" class="small">הולוגרמה צפה באוויר</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR קרטון (טלפון בתוך משקפי קרטון)</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
 <p id="ctxHint" aria-live="polite"></p><div class="row" id="vrctl" hidden><label id="ipdWrap" hidden>מרחק בין העיניים <input id="ipd" type="range" min="0" max="40" value="18"></label><button id="fs">מסך מלא לרוחב</button></div>
 <div class="row bar"><b style="align-self:center">שמירה:</b>
 <button id="savePng" class="small">הורדת PNG</button><button id="saveJpg" class="small">הורדת JPG</button>
@@ -102,6 +102,7 @@ let profile={};try{profile=JSON.parse(localStorage.getItem('ima-living-photo-v1'
 if(profile.sig!==sig)profile={sig};
 function learn(patch){Object.assign(profile,patch);try{localStorage.setItem('ima-living-photo-v1',JSON.stringify(profile))}catch(_){}}
 function autoChoose(){
+ if(profile.mode==='sbs'){delete profile.mode;learn({mode:null})} // cardboard VR is never auto/remembered on a phone
  if(profile.mode)return{mode:profile.mode,why:'זכרנו מה בחרתם במכשיר הזה'};
  if(preset)return{mode:preset.mode,why:'התאמנו ל'+preset.he};
  if(D.reduced)return{mode:'parallax',why:'תנועה עדינה לפי הגדרת המכשיר'};
@@ -282,7 +283,7 @@ document.addEventListener('gesturestart',e=>e.preventDefault()); // no page zoom
 const modeMsg={parallax:'עומק רגיל: גררו או הטו את המכשיר.',
  holo:'הולוגרמה רגילה: התמונה זוהרת וצפה על המסך עצמו, כמו רוח אור. היא לא יוצאת מהמסך.',
  anaglyph:'משקפי נייר אדום־כחול: בלי משקפיים רואים צל אדום־כחול, וזה תקין.',
- sbs:'VR: על המסך רואים תמונה אחת שלמה עם עומק. רק במסך מלא עם משקפי קרטון היא מתפצלת לשתי עיניים ומתאחדת במוח.',
+ sbs:'VR קרטון זה רק כששמים את הטלפון בתוך משקפי קרטון ולוחצים מסך מלא. בלי משקפיים, עומק רגיל עם הטייה הוא הבחירה הנכונה בטלפון.',
  orbit:'סיבוב תלת־ממדי: גררו לכל הכיוונים. האחור מומצא בקירוב.',
  pyramid:'הולוגרמה צפה באוויר: הדמות נראית מרחפת מעל המסך בתוך פירמידה שקופה. בטלפון רגיל זו הדמיה; במכשיר ההולוגרמה של אמא היא באמת תצוף באוויר.',};
 let faceInImage=true; // default smiley has a face
@@ -308,7 +309,7 @@ function refreshContext(){ // smart controls: only what fits this image+mode
 function setMode(m,manual){mode=m;
  document.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('on',o.dataset.m===m));
  refreshContext();
- if(manual){learn({mode:m});status.textContent=modeMsg[m]+' (נזכור את הבחירה במכשיר הזה)'}}
+ if(manual){if(m!=='sbs')learn({mode:m});status.textContent=modeMsg[m]+(m==='sbs'?'':' (נזכור את הבחירה במכשיר הזה)')}}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m,true));
 document.getElementById('fs').onclick=async()=>{try{await document.documentElement.requestFullscreen();
  await screen.orientation?.lock?.('landscape')}catch(_){}};
