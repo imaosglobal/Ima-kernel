@@ -225,7 +225,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     }
   }
   return (
-    <span className="ima-avatar-wrap" data-caption-attached="below-circle" data-avatar-size={size} style={canMove ? { transform: `translate(${placement.x}px, ${placement.y}px) scale(${Math.min(1.2, Math.max(0.5, placement.scale))})`, transformOrigin: '50% 0', '--ima-scale': Math.min(1.2, Math.max(0.5, placement.scale)) } : undefined}>
+    <span className="ima-avatar-wrap" data-caption-attached="below-circle" data-avatar-size={size} style={canMove ? { transform: `translate(${placement.x}px, ${placement.y}px) scale(${Math.min(1.2, Math.max(0.5, placement.scale))})`, transformOrigin: '50% 0', '--ima-scale': Math.min(1.2, Math.max(0.5, placement.scale)), marginBottom: `${Math.max(0, (Math.min(1.2, Math.max(0.5, placement.scale)) - 1) * 420)}px` } : undefined}>
       <button
         ref={ref} type="button"
         className={`ima-avatar ima-avatar-${size} state-${safeState} mood-${expr.mood} scene-${sceneName}${adornment !== 'none' ? ` adorn-${adornment}` : ''}${blinking ? ' is-blinking' : ''}${awake ? ' is-awake' : ''}${shownReaction ? ` react-${shownReaction}` : ''}${expr.comfortGlow ? ' comfort-glow' : ''}${canMove ? ' ima-avatar-movable' : ''}${scene2.mode==='hologram' ? ' mode-hologram' : ''}`}
