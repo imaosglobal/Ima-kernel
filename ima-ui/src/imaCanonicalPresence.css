@@ -6,14 +6,15 @@
 .ima-avatar-hero .ima-body-photo,.ima-avatar-bar .ima-body-photo,
 .ima-avatar-hero .ima-depth-canvas,.ima-avatar-bar .ima-depth-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 34%!important;border-radius:50%!important}
 .ima-avatar-hero .ima-space-backdrop,.ima-avatar-bar .ima-space-backdrop{inset:0!important;border-radius:50%!important}
-/* No text inside her circle, ever. Orbit/activity/doodle labels are
-   removed from inside; the live caption already sits below, outside. */
 .ima-avatar .ima-orbit,.ima-avatar .ima-avatar-activity,.ima-avatar .ima-doodle-badge,.ima-avatar .ima-zzz{display:none!important}
 .ima-caption-below{position:static!important;transform:none!important}
-/* Same canonical image, aligned to its place: small surfaces crop to
-   her face from the same outside-app image. */
 .ima-avatar-brand .ima-avatar-face,.ima-avatar-chat .ima-avatar-face{object-fit:cover!important;object-position:50% 30%!important;border-radius:50%!important}
-/* Floating: edge-drag moves the whole circle anywhere on screen. */
 .ima-avatar-hero,.ima-avatar-bar{touch-action:none}
 .ima-avatar.is-floating-drag{cursor:grabbing!important;z-index:60!important}
 @media (prefers-reduced-motion:reduce){.ima-avatar-hero .ima-body-photo{animation:none!important}}
+/* Persistence (Ori 2026-12-29: image disappears after seconds): the full
+   circular photo NEVER hides. Spherical canvas shades over it; if WebGL
+   buffer clears/context is lost, she is still fully there, full circle. */
+.ima-body-photo.depth-covered{opacity:1!important;visibility:visible!important}
+.ima-depth-canvas{opacity:.96}
+.ima-avatar-hero .ima-body-photo,.ima-avatar-bar .ima-body-photo{object-position:50% 50%!important}
