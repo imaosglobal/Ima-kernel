@@ -3,12 +3,12 @@ import { readFileSync } from 'node:fs';
 const { angleFrames, blendWeights, displayAngle, frameStyle } = await import('../src/imaAngleSet.js');
 let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok', name); };
 t('25 glued views', () => assert.equal(angleFrames().length, 25));
-t('weights sum to 1 everywhere', () => {
+t('exactly one sharp view, weight 1, everywhere', () => {
   for (const yaw of [-200, -60, -45, -7, 0, 13, 30, 59, 200])
     for (const pitch of [-90, -40, -11, 0, 25, 90]) {
       const sum = blendWeights(yaw, pitch).reduce((a, w) => a + w.weight, 0);
       assert.ok(Math.abs(sum - 1) < 1e-9, `${yaw},${pitch} sum=${sum}`);
-      assert.ok(blendWeights(yaw, pitch).length <= 4);
+      assert.equal(blendWeights(yaw, pitch).length, 1); assert.equal(blendWeights(yaw, pitch)[0].weight, 1);
     }
 });
 t('center is the true image', () => {
@@ -16,7 +16,7 @@ t('center is the true image', () => {
   assert.equal(w.length, 1); assert.equal(w[0].yaw, 0); assert.equal(w[0].pitch, 0);
 });
 t('angle changes view', () => {
-  assert.ok(blendWeights(60, 0).some(w => w.yaw === 60 && w.weight > .5));
+  assert.equal(blendWeights(60, 0)[0].yaw, 60); assert.equal(blendWeights(44, 0)[0].yaw, 30); assert.equal(blendWeights(90, 0)[0].yaw, 60);
   assert.ok(blendWeights(-600, 400).some(w => w.yaw === -60 && w.pitch === 40));
 });
 t('never flips, eases to edge', () => {

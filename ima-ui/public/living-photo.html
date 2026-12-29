@@ -189,7 +189,7 @@ function buildDepth(){scheduleAngleSet();depthCanvas=document.createElement('can
 // On EVERY image load (upload, tab, restore, her own image) a set of
 // angle views is generated automatically in the background, chunked so
 // the editor never freezes. Full parallax then crossfades the glued
-// views by viewing angle: stable, seamless, no pupil, no white flash.
+// ONE sharp view at a time by viewing angle: no crossfade blur/ghosts.
 // Honest: views approximated from one image (depth-warped strips).
 let angleSet=null,angleSetFor=null,angleSetGen=0;
 const ANGLE_YAWS=[-60,-30,0,30,60],ANGLE_PITCHES=[-40,-20,0,20,40];
@@ -231,24 +231,25 @@ function scheduleAngleSet(){
    status.textContent='סט הזוויות מוכן: פרלקסה מלאה יציבה מכל צד.'}};
  (window.requestIdleCallback||requestAnimationFrame)(step);
 }
-function axisW(v,stops){v=Math.max(stops[0],Math.min(stops[stops.length-1],v));
- for(let i=0;i<stops.length-1;i++)if(v<=stops[i+1]){const f=(v-stops[i])/(stops[i+1]-stops[i]);
-  return[[stops[i],1-f],[stops[i+1],f]]}return[[stops[stops.length-1],1]]}
+function nearestStop(v,stops){v=Math.max(stops[0],Math.min(stops[stops.length-1],v));
+ return stops.reduce((b,st)=>Math.abs(st-v)<Math.abs(b-v)?st:b,stops[0])}
 function drawAngleSet(yawRad,pitchRad){
  if(!angleSet||!angleSet.frames.size)return false;
  const yawDeg=60*Math.tanh(yawRad*180/Math.PI/60),pitchDeg=40*Math.tanh(pitchRad*180/Math.PI/40);
  x.fillStyle='#0a0f24';x.fillRect(0,0,720,720);
  const R=330*zoomF;
- // base view always fully there first: never blank, never white
- const base=angleSet.frames.get('0,0');
+ // Sharp single view (Ori 2026-12-29): nearest angle view only, alpha 1.
+ // Crossfading shifted views blurred her and showed ghost angles.
+ // Residual angle shifts the one view slightly, so motion stays smooth.
+ const fy=nearestStop(yawDeg,ANGLE_YAWS),fp=nearestStop(pitchDeg,ANGLE_PITCHES);
+ const fr=angleSet.frames.get(fy+','+fp)||angleSet.frames.get('0,0');
+ if(!fr)return false;
+ const ox=(yawDeg-fy)*1.1,oy=(pitchDeg-fp)*0.9;
  x.save();x.beginPath();x.arc(360+panX,360+panY,R,0,7);x.clip();
- if(base)x.drawImage(base,360+panX-R,360+panY-R,2*R,2*R);
- for(const[fy,wy]of axisW(yawDeg,ANGLE_YAWS))for(const[fp,wp]of axisW(pitchDeg,ANGLE_PITCHES)){
-  const fr=angleSet.frames.get(fy+','+fp);if(!fr)continue;
-  x.globalAlpha=wy*wp;x.drawImage(fr,360+panX-R,360+panY-R,2*R,2*R);}
- x.globalAlpha=1;x.restore();
+ x.globalAlpha=1;x.drawImage(fr,360+panX-R+ox,360+panY-R+oy,2*R,2*R);
+ x.restore();
  x.fillStyle='rgba(255,255,255,.9)';x.font='26px system-ui';x.textAlign='center';
- x.fillText('פרלקסה מלאה: סט זוויות מודבק, יציב מכל צד',360,690);
+ x.fillText('פרלקסה מלאה: זווית אחת חדה ויציבה מכל צד',360,690);
  return true;
 }
 
