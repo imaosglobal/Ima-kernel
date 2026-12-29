@@ -629,3 +629,12 @@
 .ima-public.presence-first .ima-tabs.presence-dock{left:auto!important;right:auto!important;translate:none!important;transform:none!important;margin-inline:auto!important;width:min(460px,calc(100% - 16px))!important;max-width:calc(100vw - 16px)!important;justify-content:center!important;align-items:stretch!important;box-sizing:border-box!important}
 .ima-public.presence-first .ima-tabs.presence-dock .tab{flex:1 1 0!important;min-width:0!important;max-width:none!important;text-align:center!important;align-items:center!important;justify-content:center!important;padding:7px 2px!important;font-size:14px!important;line-height:1.2!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}
 .ima-public.presence-first .ima-tabs.presence-dock .tab span{display:block!important;margin-inline:auto!important;text-align:center!important}
+
+/* Editor tabs + entry restore (Ori 2026-12-29): five centered tabs, readable on phone */
+.ima-public.presence-first .ima-tabs.presence-dock{width:min(680px,calc(100% - 12px))!important}
+.ima-public.presence-first .ima-tabs.presence-dock .tab{font-size:13px!important;padding:7px 1px!important}
+.entry-home{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.92);color:#3d2c52;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+.entry-home:focus-visible,.back-to-chat:focus-visible{outline:3px solid #111;outline-offset:3px}
+.film-entry{margin-top:10px}
+.back-to-chat{margin-top:14px}
+@media(max-width:430px){.entry-home{padding:8px 10px;font-size:14px}.ima-public.presence-first .ima-tabs.presence-dock .tab{font-size:12px!important}}
