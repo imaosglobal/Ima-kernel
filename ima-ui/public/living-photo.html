@@ -25,23 +25,10 @@ button{transition:transform .15s,background .15s}button:active{transform:scale(.
 canvas{box-shadow:0 18px 50px rgba(0,0,0,.45)}
 #ctxHint{font-size:.95rem;opacity:.9;min-height:1.3em;margin:.2rem}
 [hidden]{display:none!important}
-#deviceBox{max-width:860px;margin:.5rem auto;padding:.6rem;background:#ffffff10;border:1px solid #ffffff2e;border-radius:18px;text-align:right}
-#deviceBox h2{font-size:1.05rem;margin:.2rem .4rem}#deviceEvidence{margin:.2rem .4rem;font-size:.92rem}
-#deviceTableWrap{overflow-x:auto}table#deviceTable{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
-#deviceTable th,#deviceTable td{padding:.45rem .5rem;border-top:1px solid #ffffff24;text-align:right;vertical-align:top}
-#deviceTable tr.current{background:linear-gradient(120deg,#7b5cff55,#e86aa855,#3ec6c655);font-weight:700}
-#deviceTable tr.current td:first-child::after{content:' ← אתם כאן';color:#ffe9b0}
-body[data-device="watch"] canvas{width:92vw;height:52vh}body[data-device="tv"] canvas,body[data-device="large"] canvas{width:min(72vw,760px);height:min(58vh,760px)}
-body[data-device="tablet"] canvas{width:min(82vw,640px);height:min(52vh,640px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><script>try{if(!localStorage.getItem('ima-google-user')){document.body.innerHTML='<main style="padding:2rem"><h1>עורך תמונות עתידני</h1><p>העורך נפתח אחרי כניסה תקינה עם Google לאמא.</p><p><a href="./?tab=chat" style="color:#ffe9b0;font-size:1.2rem">כניסה לאמא עם Google</a></p><p>בכנות: שרת הכניסה מושעה עד ינואר, לכן הכניסה עצמה תחזור כשהוא יחזור.</p></main>';throw new Error('sign-in required')}}catch(e){if(e.message!=='sign-in required')console.warn(e)}</script><a class="home-link" href="./?tab=chat">⌂ חזרה לאמא</a><h1 id="t">עורך תמונות עתידני 🙂</h1><p style="font-size:1.15rem;margin:.2rem 0 1rem">עריכת תמונות כמו שלא נעשתה מעולם — ומשאירה אותך עם וואו. המצאה של אורי כהן.</p>
 <p id="auto" aria-live="polite">אמא מזהה את המכשיר ובוחרת בשבילכם…</p>
-<section id="deviceBox" aria-label="טבלת התאמה למכשיר"><h2>מאיזה מכשיר נכנסתם? אמא מתאימה את עצמה לבד</h2>
-<p id="deviceEvidence">בודקת את המכשיר האמיתי…</p><div id="deviceTableWrap"><table id="deviceTable">
-<thead><tr><th>מכשיר</th><th>איך מזהים</th><th>מה אמא בוחרת לבד</th><th>איך שולטים</th></tr></thead>
-<tbody id="deviceRows"></tbody></table></div>
-<p style="margin:.35rem .4rem;font-size:.88rem">משקפי קרטון אינם מכשיר: זה טלפון בתוך קרטון, לכן הם נבחרים רק ידנית. הבחירה הידנית תמיד גוברת.</p></section>
 <div class="row bar" id="tabs"><b style="align-self:center">תמונות:</b><span id="tablist"></span>
 <label class="small" style="border:1px solid #ffffff55;border-radius:999px;padding:.45rem .7rem">+ תמונה בלשונית חדשה<input id="f2" type="file" accept="image/*" multiple hidden></label></div>
 <canvas id="c" width="720" height="720" role="img" aria-label="עורך תמונות עתידני: סמיילי מחייך כברירת מחדל. בחרו תמונה משלכם כדי להחליף אותו"></canvas>
@@ -53,6 +40,13 @@ body[data-device="tablet"] canvas{width:min(82vw,640px);height:min(52vh,640px)}
 <div class="row bar"><b style="align-self:center">שמירה:</b>
 <button id="savePng" class="small">הורדת PNG</button><button id="saveJpg" class="small">הורדת JPG</button>
 <button id="saveLive" class="small">הורדת קובץ חי</button><button id="saveView" class="small">הורדת מה שרואים עכשיו</button></div>
+<div class="row bar" id="adjust"><b style="align-self:center">כוונון:</b>
+<label>בהירות <input id="adjB" type="range" min="50" max="150" value="100"></label>
+<label>ניגודיות <input id="adjC" type="range" min="50" max="150" value="100"></label>
+<label>צבע <input id="adjS" type="range" min="0" max="200" value="100"></label>
+<label>חום/קור <input id="adjH" type="range" min="-40" max="40" value="0"></label>
+<button id="adjReset" class="small">איפוס כוונון</button>
+<button id="beforeBtn" class="small">החזיקו: לפני</button></div>
 <div class="bar" id="layers" style="text-align:right"></div><div class="row bar" id="editor"><b style="align-self:center">עריכה:</b>
 <button data-tool="view" class="small on">צפייה</button><button data-tool="draw" class="small">ציור</button><button data-tool="pipe" class="small">צנרת</button><button data-tool="line" class="small">קו</button><button data-tool="rect" class="small">מלבן</button><button data-tool="circle" class="small">עיגול</button><button data-tool="text" class="small">טקסט</button><button data-tool="measure" class="small">מדידה</button><button data-tool="move" class="small">הזזה</button><button data-tool="erase" class="small">מחיקה</button>
 <span id="toolOpts" hidden><input id="ecolor" type="color" value="#ffd23f" aria-label="צבע"><input id="ewidth" type="range" min="2" max="24" value="6" aria-label="עובי"></span>
@@ -96,83 +90,44 @@ let userInputAt=0,dragging=false,gyroOn=false,gyroEvents=0,yaw=0,pitch=0,lastPX=
 let zoomF=1,pinchD=0,panX=0,panY=0;const pointers=new Map();
 let layers=28,depthMul=preset?preset.depth:1,motionMul=preset?preset.motion:1;
 const status=document.getElementById('status'),diag=document.getElementById('diag'),autoEl=document.getElementById('auto');
-// --- Device table: one source of truth, rendered inside the editor ---
-// DEVICE_TABLE_START
-const DEVICE_TABLE=[
- {id:'phone',he:'טלפון',detect:'מסך קטן, מגע, לרוב חיישן הטייה',mode:'parallax',modeHe:'עומק רגיל',control:'הטייה, גרירה וצביטה',layers:28,motion:1},
- {id:'foldable',he:'טלפון מתקפל',detect:'מסך מתקפל או שני חלקי מסך',mode:'parallax',modeHe:'עומק רגיל',control:'הטייה, גרירה וצביטה',layers:28,motion:1},
- {id:'tablet',he:'טאבלט',detect:'מסך מגע בינוני או גדול',mode:'parallax',modeHe:'עומק רגיל',control:'גרירה, צביטה ועט אם יש',layers:32,motion:.9},
- {id:'computer',he:'מחשב / לפטופ',detect:'עכבר או משטח מגע ומסך רגיל',mode:'orbit',modeHe:'סיבוב תלת־ממדי',control:'עכבר וגלגלת',layers:36,motion:.8},
- {id:'large',he:'מסך גדול',detect:'מסך רחב מאוד עם עכבר',mode:'orbit',modeHe:'סיבוב תלת־ממדי',control:'עכבר וגלגלת, תמונה גדולה',layers:40,motion:.7},
- {id:'tv',he:'טלוויזיה חכמה',detect:'דפדפן טלוויזיה, בלי מגע, מסך רחוק',mode:'parallax',modeHe:'עומק רגיל בתנועה עדינה',control:'שלט וחצים, בלי צורך לגעת',layers:24,motion:.55},
- {id:'xr',he:'משקפי VR / AR',detect:'משקפיים או דפדפן שתומך ב־VR',mode:'parallax',modeHe:'עומק, ו־VR רק בלחיצה',control:'מבט, יד או שלט המשקפיים',layers:24,motion:.7},
- {id:'watch',he:'שעון / מסך קטנטן',detect:'מסך קטן מאוד',mode:'parallax',modeHe:'עומק פשוט ועדין',control:'מגע פשוט, כפתורים גדולים',layers:12,motion:.45},
- {id:'unknown',he:'מכשיר חדש / לא מוכר',detect:'לא התאים לשורה אחרת',mode:'parallax',modeHe:'עומק בטוח שעובד בכל מקום',control:'גרירה תמיד עובדת',layers:20,motion:.7}];
-function classifyDevice(g){
- const ua=g.ua||'';
- if(/OculusBrowser|Quest|Vision|Pico|VR|XR/i.test(ua)&&!/Mobile/i.test(ua))return'xr';
- if(/SmartTV|SMART-TV|Tizen|Web0S|webOS|Android TV|GoogleTV|AppleTV|HbbTV|NetCast|BRAVIA/i.test(ua))return'tv';
- if(Math.max(g.w,g.h)<=300)return'watch';
- if(g.fold||g.segments>1)return'foldable';
- if(g.mobile||/iPhone|iPod|Windows Phone/i.test(ua)||(/Android/i.test(ua)&&/Mobile/i.test(ua)))return'phone';
- if(/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua))||
-    (g.platform==='MacIntel'&&g.touch)||(g.touch&&g.coarse&&Math.min(g.w,g.h)>=600&&!g.fine))return'tablet';
- if(g.fine&&Math.max(g.w,g.h)>=1600)return'large';
- if(g.fine||g.hover)return'computer';
- if(g.touch&&Math.min(g.w,g.h)<600)return'phone';
- return'unknown'}
-function deviceRow(id){return DEVICE_TABLE.find(r=>r.id===id)||DEVICE_TABLE.at(-1)}
-// DEVICE_TABLE_END
+// --- Device detection + local learning (privacy: localStorage only) ---
 const D={ua:navigator.userAgent,touch:navigator.maxTouchPoints>0,
  coarse:matchMedia('(pointer:coarse)').matches,fine:matchMedia('(pointer:fine)').matches,
- hover:matchMedia('(hover:hover)').matches,
- w:innerWidth,h:innerHeight,dpr:devicePixelRatio||1,
+ w:screen.width,h:screen.height,dpr:devicePixelRatio||1,
  reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,
  saveData:!!navigator.connection?.saveData,mem:navigator.deviceMemory||0,
  cores:navigator.hardwareConcurrency||0,
  gyro:!!(window.DeviceOrientationEvent||window.DeviceMotionEvent),
  gyroPerm:!!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'),
  platform:navigator.userAgentData?.platform||navigator.platform||'',
- mobile:!!navigator.userAgentData?.mobile,
- fold:matchMedia('(screen-fold-posture: folded)').matches||matchMedia('(screen-fold-posture: continuous)').matches,
- segments:window.visualViewport?.segments?.length||1,
  lang:(navigator.language||'he').slice(0,2),xr:false};
-D.id=classifyDevice(D);D.kind=deviceRow(D.id).he;
+D.kind=/Mobi|Android|iPhone/.test(D.ua)?'טלפון':/iPad|Tablet/.test(D.ua)||(D.touch&&Math.min(D.w,D.h)>=600)?'טאבלט':
+ Math.max(D.w,D.h)>=1600?'מסך גדול':'מחשב';
 D.lowPower=D.saveData||(D.mem&&D.mem<=2)||(D.cores&&D.cores<=2);
-const sig=[D.id,D.touch?'touch':'mouse',D.platform].join('|');
+const sig=[D.kind,D.w+'x'+D.h,D.touch?'touch':'mouse',D.platform].join('|');
 let profile={};try{profile=JSON.parse(localStorage.getItem('ima-living-photo-v1')||'{}')}catch(_){}
 if(profile.sig!==sig)profile={sig};
 function learn(patch){Object.assign(profile,patch);try{localStorage.setItem('ima-living-photo-v1',JSON.stringify(profile))}catch(_){}}
-function renderDeviceTable(){
- document.body.dataset.device=D.id;
- const tb=document.getElementById('deviceRows');tb.innerHTML='';
- for(const r of DEVICE_TABLE){const tr=document.createElement('tr');
-  if(r.id===D.id)tr.className='current';
-  for(const txt of[r.he,r.detect,r.modeHe,r.control]){const td=document.createElement('td');td.textContent=txt;tr.appendChild(td)}
-  tb.appendChild(tr)}
- const bits=[D.w+'×'+D.h,D.touch?'מגע':'בלי מגע',D.fine?'עכבר מדויק':'',D.gyro&&D.touch?'חיישן הטייה':'',D.xr?'VR בדפדפן':''].filter(Boolean);
- document.getElementById('deviceEvidence').textContent='זיהינו באמת: '+D.kind+' ('+bits.join(', ')+'). השורה המודגשת היא אתם.';
-}
 function autoChoose(){
  if(profile.mode==='sbs'){delete profile.mode;learn({mode:null})} // cardboard VR is never auto/remembered on a phone
  if(profile.mode)return{mode:profile.mode,why:'זכרנו מה בחרתם במכשיר הזה'};
  if(preset)return{mode:preset.mode,why:'התאמנו ל'+preset.he};
  if(D.reduced)return{mode:'parallax',why:'תנועה עדינה לפי הגדרת המכשיר'};
- const row=deviceRow(D.id);return{mode:row.mode,why:'זו הבחירה המתאימה ל'+row.he+' בטבלה'};
+ if(D.kind==='מחשב'||D.kind==='מסך גדול')return{mode:'orbit',why:'במחשב הכי כיף לסובב בעכבר'};
+ return{mode:'parallax',why:'בטלפון העומק עובד מהטייה ומגע'};
 }
 function applyAuto(){
- const a=autoChoose(),row=deviceRow(D.id);setMode(a.mode,false);
- layers=profile.layers||row.layers;if(D.lowPower)layers=Math.min(layers,14);
- motionMul=(preset?preset.motion:1)*row.motion*(D.lowPower?.6:1)*(D.reduced?.35:1);
- renderDeviceTable();
- autoEl.textContent='זיהינו: '+D.kind+(D.touch?' עם מגע':D.fine?' עם עכבר':'')+(D.gyro&&D.touch?' וחיישן הטייה':'')+
+ const a=autoChoose();setMode(a.mode,false);
+ if(D.lowPower){layers=14;motionMul*=.6}
+ if(D.reduced)motionMul*=.35;
+ autoEl.textContent='זיהינו: '+D.kind+(D.touch?' עם מגע':' עם עכבר')+(D.gyro?' וחיישן הטייה':'')+
   '. בחרנו בשבילכם: '+modeMsgShort[mode]+' — '+a.why+'.'+(preset?' '+preset.tip:'')+
   ' אפשר לשנות מצב בלחיצה מתחת לתמונה.';
- diag.textContent='device='+D.id+' '+D.w+'x'+D.h+' dpr='+D.dpr+' touch='+D.touch+' fine='+D.fine+' gyro='+D.gyro+' layers='+layers+' mode='+mode;
+ diag.textContent='device='+D.kind+' '+D.w+'x'+D.h+' dpr='+D.dpr+' touch='+D.touch+' gyro='+D.gyro+' mode='+mode;
  // Auto-tilt when no permission gate (Android Chrome etc.); iOS asks on first touch.
  if(D.gyro&&!D.gyroPerm&&D.touch)startGyro(true);
  else if(D.gyro&&D.gyroPerm)c.addEventListener('pointerdown',()=>{if(!gyroOn)startGyro(true)},{once:true});
- adapters[6].supported().then(ok=>{D.xr=ok;renderDeviceTable();const b=document.getElementById('xr');
+ adapters[6].supported().then(ok=>{D.xr=ok;const b=document.getElementById('xr');
   if(ok){b.disabled=false;b.textContent='מצב VR בדפדפן (WebXR) — המכשיר תומך';
    autoEl.textContent+=' המכשיר גם תומך ב־VR בדפדפן (בשינוי ידני).'}
   else b.textContent='מצב VR בדפדפן לא נתמך במכשיר הזה (לא צריך אותו)'});
@@ -552,14 +507,9 @@ document.getElementById('embedBtn').onclick=async()=>{
  try{await navigator.clipboard.writeText(code);status.textContent='קוד ההטמעה הועתק. הדביקו בכל אתר, חנות או בלוג — חינם.'}
  catch(_){status.textContent=code}};
 
+if(profile.layers)layers=profile.layers;
 if(profile.gyroWorks===false)D.gyro=false;
 applyAuto();
-let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{
- D.w=innerWidth;D.h=innerHeight;const id=classifyDevice(D);
- if(id!==D.id){D.id=id;D.kind=deviceRow(id).he;applyAuto()}else renderDeviceTable()},250)});
-navigator.userAgentData?.getHighEntropyValues?.(['mobile','platform','model']).then(v=>{
- if(typeof v.mobile==='boolean')D.mobile=v.mobile;if(v.platform)D.platform=v.platform;
- const id=classifyDevice(D);if(id!==D.id){D.id=id;D.kind=deviceRow(id).he;applyAuto()}else renderDeviceTable()}).catch(()=>{});
 const L={en:['Flat photo → alive, in 3D','Choose a photo'],ar:['صورة مسطحة → حية ثلاثية الأبعاد','اختر صورة'],
  es:['Foto plana → viva, en 3D','Elige una foto']};const l=L[D.lang];
 if(l){document.documentElement.lang=D.lang;
@@ -656,4 +606,14 @@ status.textContent='דוגמת קוצץ טעונה. אפשר להחליף בתמ
 render();
 })();
 </script>
-<footer style="padding:1rem;opacity:.9">עורך תמונות עתידני — המצאה של <b>אורי כהן</b>, יוצרה של אמא IMA © 2026</footer></body></html>
+<footer style="padding:1rem;opacity:.9">עורך תמונות עתידני — המצאה של <b>אורי כהן</b>, יוצרה של אמא IMA © 2026</footer>
+<script>
+// Honest upgrade loop (Ori 2026-12-29): always ask what else can be upgraded, answer honestly, upgrade honestly.
+(function(){var cv=document.getElementById('c');if(!cv)return;var ids=['adjB','adjC','adjS','adjH'];function apply(off){var v=ids.map(function(i){return document.getElementById(i).value});cv.style.filter=off?'none':'brightness('+v[0]+'%) contrast('+v[1]+'%) saturate('+v[2]+'%) hue-rotate('+v[3]+'deg)';try{localStorage.setItem('ima-editor-adjust',JSON.stringify(v))}catch(e){}}
+try{var old=JSON.parse(localStorage.getItem('ima-editor-adjust')||'null');if(old)ids.forEach(function(id,i){document.getElementById(id).value=old[i]})}catch(e){}
+ids.forEach(function(id){document.getElementById(id).addEventListener('input',function(){apply(false)})});
+document.getElementById('adjReset').onclick=function(){[100,100,100,0].forEach(function(v,i){document.getElementById(ids[i]).value=v});apply(false)};
+var bb=document.getElementById('beforeBtn');['pointerdown','keydown'].forEach(function(ev){bb.addEventListener(ev,function(){apply(true)})});['pointerup','pointerleave','keyup'].forEach(function(ev){bb.addEventListener(ev,function(){apply(false)})});
+apply(false);})();
+</script>
+</body></html>

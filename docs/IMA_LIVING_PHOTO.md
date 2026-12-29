@@ -45,23 +45,6 @@ and distribution — measured, one visible improvement at a time, no regression.
 Future displays plug in via the adapter interface in the page
 (`{id, supported(), present(frame)}`): holographic, light-field, XR, unknown.
 
-## Device table (single source of truth, rendered inside the editor)
-The editor shows this table under the auto banner, highlights the real current
-device ("אתם כאן") with the evidence signals, and applies that row's mode,
-layers and motion automatically. Detection re-runs on resize/orientation and
-after UA Client Hints arrive. Manual choice always wins; cardboard VR is an
-accessory (phone in cardboard), never a device row and never auto-selected.
-
-| Device | Detected by | Auto choice | Control |
-|---|---|---|---|
-| Phone | small screen, touch, tilt sensor | depth | tilt, drag, pinch |
-| Foldable phone | fold posture / screen segments | depth | tilt, drag, pinch |
-| Tablet | medium/large touch screen | depth | drag, pinch, pen |
-| Computer / laptop | mouse/trackpad, normal screen | 3D orbit | mouse, wheel |
-| Large screen | very wide screen with mouse | 3D orbit, bigger image | mouse, wheel |
-| Smart TV | TV browser, no touch, far screen | gentle depth | remote/arrows |
-| VR / AR glasses | headset UA / WebXR | depth; VR only on tap | gaze, hand, controller |
-| Watch / tiny screen | very small screen | simple gentle depth | simple touch |
-| New / unknown | matches no row | safe depth everywhere | drag always works |
-
-Verified by `ima-ui/scripts/test-device-table.mjs` (11/11 classification cases).
+## Always-ask upgrade loop (Ori, 2026-12-29)
+Every day ask honestly: what else can be upgraded in the editor, IMA, and Muse? Answer honestly (done / not yet / blocked and why), then ship the top honest upgrade. Never claim an upgrade that was not verified.
+Editor gaps audited 2026-12-29: added brightness/contrast/color/warmth adjustment, reset, hold-for-before comparison, remembered locally on device. Not yet: redo, crop, rotate/flip image, true background removal, true 3D model from one photo, autosave of full project, keyboard shortcuts. Each is a future daily slice, honestly labelled until shipped.
