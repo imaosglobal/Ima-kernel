@@ -9,10 +9,16 @@ function reloadToVersion(version) {
   if (!version || !currentVersion() || version === currentVersion()) return false;
   const target = ROOT + '?v=' + encodeURIComponent(version);
   if (location.href === target) return false;
-  // One-shot guard prevents a bad release from causing an infinite reload loop.
+  // Guard prevents a reload loop, but only briefly: if the CDN had not
+  // served the new index yet (Ori 2026-12-29, fix merged but his phone
+  // kept the old bundle), retry after a minute instead of giving up
+  // for the whole session.
   const key = 'ima-last-auto-update';
-  if (sessionStorage.getItem(key) === version) return false;
-  sessionStorage.setItem(key, version);
+  try {
+    const prev = JSON.parse(sessionStorage.getItem(key) || 'null');
+    if (prev?.version === version && Date.now() - (prev.at || 0) < 60000) return false;
+    sessionStorage.setItem(key, JSON.stringify({ version, at: Date.now() }));
+  } catch { /* storage unavailable: still update */ }
   location.replace(target);
   return true;
 }
