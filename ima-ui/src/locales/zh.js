@@ -3,7 +3,7 @@ export default {
   loginHint: '登录以开启您与 IMA 的个人对话。',
   title: 'IMA — 面向每个人的以人为本的智能',
   sub: '以人为本的智能，帮助您思考、学习、创造和行动——按您自己的方式。',
-  speak: '聆听 IMA', stop: '停止', afterLogin: '登录后，IMA 会在这里打开，供您进行个人对话。',
+  speak: '观看 IMA', stop: '停止', afterLogin: '登录后，IMA 会在这里打开，供您进行个人对话。',
   why: '为什么选择 IMA？',
   why1t: '以人为先', why1: 'IMA 围绕人、人的选择以及人行动的能力而构建。',
   why2t: '与人一起学习', why2: '真实的使用和反馈可以成为学习与改进——并经过验证。',

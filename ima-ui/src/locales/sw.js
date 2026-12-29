@@ -3,7 +3,7 @@ export default {
   loginHint: 'Ingia kufungua mazungumzo yako binafsi na IMA.',
   title: 'IMA — akili inayomweka binadamu katikati kwa kila mtu',
   sub: 'Akili inayomweka binadamu katikati, iliyojengwa kukusaidia kufikiri, kujifunza, kubuni na kutenda — kwa njia yako.',
-  speak: 'Msikilize IMA', stop: 'Simamisha', afterLogin: 'Baada ya kuingia, IMA hufunguka hapa kwa mazungumzo yako binafsi.',
+  speak: 'Mtazame IMA', stop: 'Simamisha', afterLogin: 'Baada ya kuingia, IMA hufunguka hapa kwa mazungumzo yako binafsi.',
   why: 'Kwa nini IMA?',
   why1t: 'Binadamu kwanza', why1: 'IMA imejengwa ikimzunguka mtu, chaguo zake na uwezo wake wa kutenda.',
   why2t: 'Hujifunza na watu', why2: 'Matumizi halisi na maoni yanaweza kuwa kujifunza na kuboresha — kwa uhakiki.',

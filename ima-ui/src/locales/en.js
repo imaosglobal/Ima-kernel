@@ -3,7 +3,7 @@ export default {
   loginHint: 'Sign in to open your personal conversation with IMA.',
   title: 'IMA — human-centered intelligence for everyone',
   sub: 'Human-centered intelligence built to help you think, learn, create and act — your way.',
-  speak: 'Hear IMA', stop: 'Stop', afterLogin: 'After sign-in, IMA opens here for your personal conversation.',
+  speak: 'Watch IMA', stop: 'Stop', afterLogin: 'After sign-in, IMA opens here for your personal conversation.',
   why: 'Why IMA?',
   why1t: 'Human first', why1: 'IMA is built around the person, their choices and their ability to act.',
   why2t: 'Learns with people', why2: 'Real use and feedback can become learning and improvement — with verification.',

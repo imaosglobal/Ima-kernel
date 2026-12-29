@@ -3,7 +3,7 @@ export default {
   loginHint: 'Melde dich an, um dein persönliches Gespräch mit IMA zu öffnen.',
   title: 'IMA — Intelligenz mit dem Menschen im Mittelpunkt für alle',
   sub: 'Intelligenz mit dem Menschen im Mittelpunkt, die dir hilft zu denken, zu lernen, zu schaffen und zu handeln — auf deine Weise.',
-  speak: 'IMA hören', stop: 'Stopp', afterLogin: 'Nach der Anmeldung öffnet sich IMA hier für dein persönliches Gespräch.',
+  speak: 'IMA ansehen', stop: 'Stopp', afterLogin: 'Nach der Anmeldung öffnet sich IMA hier für dein persönliches Gespräch.',
   why: 'Warum IMA?',
   why1t: 'Der Mensch zuerst', why1: 'IMA ist rund um den Menschen, seine Entscheidungen und seine Fähigkeit zu handeln aufgebaut.',
   why2t: 'Lernt mit Menschen', why2: 'Echte Nutzung und Rückmeldungen können zu Lernen und Verbesserung werden — mit Überprüfung.',

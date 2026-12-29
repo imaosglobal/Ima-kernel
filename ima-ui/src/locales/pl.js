@@ -3,7 +3,7 @@ export default {
   loginHint: 'Zaloguj się, aby otworzyć osobistą rozmowę z IMA.',
   title: 'IMA — inteligencja skoncentrowana na człowieku dla każdego',
   sub: 'Inteligencja skoncentrowana na człowieku, stworzona, by pomagać Ci myśleć, uczyć się, tworzyć i działać — po Twojemu.',
-  speak: 'Posłuchaj IMA', stop: 'Zatrzymaj', afterLogin: 'Po zalogowaniu IMA otworzy się tutaj do Twojej osobistej rozmowy.',
+  speak: 'Obejrzyj IMA', stop: 'Zatrzymaj', afterLogin: 'Po zalogowaniu IMA otworzy się tutaj do Twojej osobistej rozmowy.',
   why: 'Dlaczego IMA?',
   why1t: 'Człowiek przede wszystkim', why1: 'IMA jest zbudowana wokół człowieka, jego wyborów i zdolności do działania.',
   why2t: 'Uczy się z ludźmi', why2: 'Prawdziwe użycie i opinie mogą stać się nauką i ulepszeniem — z weryfikacją.',

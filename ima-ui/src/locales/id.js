@@ -3,7 +3,7 @@ export default {
   loginHint: 'Masuk untuk membuka percakapan pribadi Anda dengan IMA.',
   title: 'IMA — kecerdasan yang berpusat pada manusia untuk semua orang',
   sub: 'Kecerdasan yang berpusat pada manusia, dibuat untuk membantu Anda berpikir, belajar, berkarya, dan bertindak — dengan cara Anda sendiri.',
-  speak: 'Dengarkan IMA', stop: 'Berhenti', afterLogin: 'Setelah masuk, IMA akan terbuka di sini untuk percakapan pribadi Anda.',
+  speak: 'Tonton IMA', stop: 'Berhenti', afterLogin: 'Setelah masuk, IMA akan terbuka di sini untuk percakapan pribadi Anda.',
   why: 'Mengapa IMA?',
   why1t: 'Manusia yang utama', why1: 'IMA dibangun berpusat pada pribadi, pilihan mereka, dan kemampuan mereka untuk bertindak.',
   why2t: 'Belajar bersama manusia', why2: 'Penggunaan nyata dan masukan dapat menjadi pembelajaran dan perbaikan — dengan verifikasi.',
