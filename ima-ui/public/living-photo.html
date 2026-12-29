@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://imaosglobal.github.io/Ima-kernel/living-photo.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"עורך תמונות עתידני","url":"https://imaosglobal.github.io/Ima-kernel/living-photo.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"creator":{"@type":"Person","name":"Ori Cohen"},"description":"Turn any flat photo into a living 3D-depth image, auto-adapted to the device. Private: the photo never leaves the device."}</script>
 <style>body{margin:0;font-family:system-ui;background:#0b1026;color:#fff;text-align:center}
-h1{font-size:1.25rem;margin:.45rem}canvas{-webkit-tap-highlight-color:transparent;width:min(96vw,520px);height:min(46vh,520px);border-radius:20px;background:#000;touch-action:none}
+h1{font-size:1.25rem;margin:.45rem}canvas{-webkit-tap-highlight-color:transparent;width:min(96vw,520px,62vh);aspect-ratio:1/1;height:auto;border-radius:20px;background:#000;touch-action:none}
 button,label{margin:.25rem;padding:.7rem 1rem;min-height:52px;font-size:1.05rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font-size:1rem;cursor:pointer}
 button.on{background:#f5c542;color:#111}button:disabled{opacity:.45}p{opacity:.85;padding:0 1rem}
 #status{font-weight:700;color:#ffe9b0;min-height:1.4em}#diag{font-size:.8rem;opacity:.65;direction:ltr}
@@ -85,7 +85,7 @@ const PRESETS={ // use-case presets: depth/motion/default mode + plain tip
  medical:{he:'המחשה רפואית',depth:.9,motion:.4,mode:'orbit',tip:'להמחשה בלבד — לא אבחון ולא טיפול.'}};
 const q=new URLSearchParams(location.search);
 const preset=PRESETS[q.get('use')]||null;
-const c=document.getElementById('c'),x=c.getContext('2d');
+const c=document.getElementById('c'),x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
 const offL=document.createElement('canvas'),offR=document.createElement('canvas');
 offL.width=offR.width=offL.height=offR.height=720;
 let img=new Image(),mode='fullparallax',tx=0,ty=0,px=0,py=0,ready=false;
@@ -194,17 +194,18 @@ function buildDepth(){scheduleAngleSet();depthCanvas=document.createElement('can
 let angleSet=null,angleSetFor=null,angleSetGen=0;
 const ANGLE_YAWS=[-60,-30,0,30,60],ANGLE_PITCHES=[-40,-20,0,20,40];
 function warpAngleFrame(yawDeg,pitchDeg){
- const S=D.lowPower?288:384,cv=document.createElement('canvas');cv.width=cv.height=S;
- const g=cv.getContext('2d');g.fillStyle='#101736';g.fillRect(0,0,S,S);
+ const S=D.lowPower?512:720,cv=document.createElement('canvas');cv.width=cv.height=S;
+ const g=cv.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.fillStyle='#101736';g.fillRect(0,0,S,S);
  const src=ready?img:ballCanvas(),sw=src.width,sh=src.height;
  const sy=Math.sin(yawDeg*Math.PI/180),sp=Math.sin(pitchDeg*Math.PI/180);
  const scale=Math.max(S/sw,S/sh)*1.22, dw=sw*scale, dh=sh*scale;
- const N=36; // strips glued: each strip shifted by its depth
+ g.drawImage(src,S/2-dw/2,S/2-dh/2,dw,dh); // sharp base, strips only shift depth
+ const N=72; // strips glued: each strip shifted by its depth
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
   const u=(i+.5)/N,v=(j+.5)/N,d=depthAt(u,v);
   const ox=-sy*(14+46*d), oy=-sp*(10+34*d);
   const fx=1-Math.abs(sy)*.18*d, fy=1-Math.abs(sp)*.14*d;
-  const w=S/N+1.5,h=S/N+1.5;
+  const w=S/N+.6,h=S/N+.6;
   g.drawImage(src, u*sw-sw/(2*N), v*sh-sh/(2*N), sw/N, sh/N,
    S/2+(u-.5)*dw*fx+ox-w/2, S/2+(v-.5)*dh*fy+oy-h/2, w, h);
  }
@@ -285,7 +286,7 @@ function drawOrbit(t){x.fillStyle='#0a0f24';x.fillRect(0,0,720,720);
  cells.sort((a,b)=>a.Z-b.Z);
  const cell=2*R/N;
  for(const c of cells){
-  const px2=360+panX+c.X*R,py2=360+panY-c.Y*R;
+  const px2=360+panX+c.X*R,py2=360+panY+c.Y*R; // +Y: image top stays top (was flipped)
   const w=cell*1.45,h=cell*1.45;
   x.save();x.globalAlpha=1;
   x.drawImage(src,c.i*sw/N,c.j*sh/N,sw/N+1,sh/N+1,px2-w/2,py2-h/2,w,h);
@@ -547,9 +548,9 @@ function renderTabs(){const el=document.getElementById('tablist');el.innerHTML='
     status.textContent='התמונה הוסרה. בחרו תמונה חדשה.'}
    renderTabs()};pill.appendChild(x2);el.appendChild(pill)})}
 function saveCurTab(){if(curTab>=0&&tabs[curTab]){tabs[curTab].edits=edits;
- tabs[curTab].image=imgDataURL();tabs[curTab].mode=mode}}
+ tabs[curTab].image=tabs[curTab].canonical?null:imgDataURL();tabs[curTab].mode=mode}}
 function loadTab(i){const tb=tabs[i];edits=tb.edits||[];setMode(tb.mode||'parallax',false);
- ready=false;if(tb.image){const im=new Image();im.onload=()=>{if(curTab===i){img=im;ready=true;buildDepth();detectFace()}};im.src=tb.image}
+ ready=false;const src=tb.canonical?'icons/ima-character-20261229-512.png':tb.image;if(src){const im=new Image();im.onload=()=>{if(curTab===i){img=im;ready=true;buildDepth();detectFace()}};im.src=src}
  renderLayers();status.textContent='לשונית: '+tb.name}
 function switchTab(i){saveCurTab();curTab=i;loadTab(i);renderTabs()}
 document.getElementById('f2').onchange=e=>{[...e.target.files].forEach((f,k)=>{
@@ -585,7 +586,7 @@ const wmBtn=document.getElementById('wmBtn');
 wmBtn.onclick=()=>{watermark=!watermark;wmBtn.textContent='סימן מים: '+(watermark?'דלוק':'כבוי');wmBtn.classList.toggle('on',watermark)};
 const _drawScene=drawScene;
 drawScene=function(g,v,t){_drawScene(g,v,t);if(watermark){g.save();g.fillStyle='rgba(255,255,255,.85)';g.font='700 24px system-ui';g.textAlign='right';g.fillText('עורך תמונות עתידני',700,700);g.restore()}};
-function imgDataURL(){if(!ready)return null;const cv=document.createElement('canvas');const sc=Math.min(1,1024/Math.max(img.width,img.height));cv.width=img.width*sc;cv.height=img.height*sc;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',.88)}
+function imgDataURL(){if(!ready)return null;const cv=document.createElement('canvas');const sc=Math.min(1,1600/Math.max(img.width,img.height));cv.width=img.width*sc;cv.height=img.height*sc;const g2=cv.getContext('2d');g2.imageSmoothingQuality='high';g2.drawImage(img,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',.94)}
 document.getElementById('exportBtn').onclick=()=>{
  const doc={format:'ima-live',version:1,created:new Date().toISOString(),creator:'Ori Cohen · IMA',
   mode,use:q.get('use')||null,depth:depthMul,motion:motionMul,watermark,edits,
@@ -778,7 +779,7 @@ function snapshot(withImages){
   adjust:adjVals(),
   edits:(typeof edits!=='undefined'?edits:[]),
   tabs:(typeof tabs!=='undefined'?tabs:[]).map(function(t){return{name:t.name,mode:t.mode||'parallax',
-    edits:t.edits||[],image:withImages?(t.image||null):null}})};
+    edits:t.edits||[],canonical:!!t.canonical,image:withImages&&!t.canonical?(t.image||null):null}})};
  if(!doc.tabs.length&&typeof ready!=='undefined'&&ready){
    doc.tabs=[{name:'תמונה',mode:doc.mode,edits:doc.edits,
      image:withImages?(function(){try{return imgDataURL()}catch(e){return null}})():null}];
@@ -804,8 +805,8 @@ function restore(doc){
  doc=doc||readSaved();if(!doc)return false;
  try{
   if(Array.isArray(doc.tabs)&&doc.tabs.length){
-   tabs=doc.tabs.map(function(t){return{name:t.name||'תמונה',mode:t.mode||'parallax',
-     edits:Array.isArray(t.edits)?t.edits:[],image:t.image||null}});
+   tabs=doc.tabs.map(function(t){var canon=!!t.canonical||(t.name==='אמא'&&!(t.edits&&t.edits.length));return{name:t.name||'תמונה',mode:t.mode||'parallax',canonical:canon,
+     edits:Array.isArray(t.edits)?t.edits:[],image:canon?null:(t.image||null)}});
    curTab=Math.min(Math.max(0,doc.curTab||0),tabs.length-1);
    renderTabs();loadTab(curTab)}
   else if(Array.isArray(doc.edits)){edits=doc.edits;renderLayers()}
@@ -896,7 +897,7 @@ window.__imaEditorSliceB={autosave:autosave,restore:restore,undo:undo,redo:redo,
   im.onload=function(){
    if((typeof tabs!=='undefined'&&tabs.length)||(typeof ready!=='undefined'&&ready))return;
    img=im;ready=true;edits=[];
-   tabs=[{name:'אמא',mode:(typeof mode!=='undefined'?mode:'parallax'),edits:[],image:null}];
+   tabs=[{name:'אמא',canonical:true,mode:(typeof mode!=='undefined'?mode:'parallax'),edits:[],image:null}];
    curTab=0;buildDepth();detectFace();renderTabs();renderLayers();
    var c=document.getElementById('c');
    if(c)c.setAttribute('aria-label','אמא בעורך, חיה בעומק. בחרו תמונה משלכם כדי להחליף אותה');
