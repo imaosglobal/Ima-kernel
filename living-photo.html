@@ -472,4 +472,95 @@ const L={en:['Flat photo → alive, in 3D','Choose a photo'],ar:['صورة مس�
 if(l){document.documentElement.lang=D.lang;
  document.documentElement.dir=D.lang==='ar'?'rtl':'ltr';
  document.getElementById('t').textContent=l[0];document.getElementById('up').textContent=l[1]}
-</script></body></html>
+</script><section id="sim" style="max-width:900px;margin:24px auto;padding:16px;font-family:inherit">
+<h2 style="font-size:28px">🧩 סימולטור חלקים — מבחוץ ומבפנים</h2>
+<p style="font-size:18px;line-height:1.6">מעלים תמונת חוץ ותמונות של חלקים פנימיים. נותנים שם לכל חלק, גוררים, מסובבים, מגדילים, מסתירים, מפרקים וחותכים — בכל מצב תצוגה. מתאים לקוצץ, טלפון, כל מכשיר, חדר או בניין שרוצים לתכנן מחדש מכל הזוויות.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
+<button id="simUpBtn" style="font-size:18px;padding:14px 20px;border-radius:14px;background:#ffd23f;border:0;font-weight:700">➕ הוספת תמונות חלקים</button>
+<input id="simUp" type="file" accept="image/*" multiple hidden>
+<button data-tpl="clipper" style="font-size:17px;padding:12px;border-radius:12px">דוגמה: קוצץ ציפורניים</button>
+<button data-tpl="phone" style="font-size:17px;padding:12px;border-radius:12px">דוגמה: טלפון מבפנים</button>
+<button data-tpl="room" style="font-size:17px;padding:12px;border-radius:12px">דוגמה: חדר</button>
+</div>
+<div id="simModes" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div>
+<div id="simStageWrap" style="position:relative;background:radial-gradient(circle at 50% 35%,#2a2f5a,#0b0e24);border-radius:20px;min-height:420px;overflow:hidden;touch-action:none">
+<div id="simStage" style="position:absolute;inset:0;transform-style:preserve-3d"></div>
+<div id="simPyramid" hidden style="position:absolute;inset:8% 18%;border:3px solid rgba(140,220,255,.8);clip-path:polygon(50% 0,100% 100%,0 100%);pointer-events:none"></div>
+</div>
+<div style="display:grid;gap:10px;margin:14px 0;font-size:17px">
+<label>🔓 פירוק חלקים <input id="simExplode" type="range" min="0" max="100" value="0" style="width:60%"></label>
+<label>✂️ חתך מבפנים <input id="simCut" type="range" min="0" max="100" value="100" style="width:60%"></label>
+<label>🔄 סיבוב החלק הנבחר <input id="simRot" type="range" min="-180" max="180" value="0" style="width:60%"></label>
+<label>🔍 גודל החלק הנבחר <input id="simScale" type="range" min="30" max="220" value="100" style="width:60%"></label>
+</div>
+<div id="simParts" style="display:grid;gap:8px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0">
+<button id="simSave" style="font-size:17px;padding:12px;border-radius:12px">💾 שמירת תמונה</button>
+<button id="simShare" style="font-size:17px;padding:12px;border-radius:12px">📤 שיתוף</button>
+<button id="simExport" style="font-size:17px;padding:12px;border-radius:12px">⬇️ הורדת קובץ חי</button>
+</div>
+<p id="simStatus" role="status" style="font-size:16px"></p>
+</section>
+<script>
+(function(){
+const stage=document.getElementById('simStage'),wrap=document.getElementById('simStageWrap'),partsEl=document.getElementById('simParts'),status=document.getElementById('simStatus');
+let parts=[],sel=null,mode='רגיל',uid=0;
+const modes=['רגיל','עומק','סיבוב תלת־ממדי','הולוגרמה','הולוגרמה צפה','VR'];
+const modesEl=document.getElementById('simModes');
+modes.forEach(m=>{const b=document.createElement('button');b.textContent=m;b.style.cssText='font-size:17px;padding:12px;border-radius:12px';b.onclick=()=>{mode=m;render()};modesEl.appendChild(b)});
+function svgPart(label,emoji,color){return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220"><rect x="15" y="15" width="270" height="190" rx="36" fill="${color}" stroke="white" stroke-width="5"/><text x="150" y="105" font-size="64" text-anchor="middle">${emoji}</text><text x="150" y="165" font-size="30" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#111">${label}</text></svg>`)}
+const TPL={
+clipper:[['מעטפת חיצונית','✋','#ffe3ec'],['חמש תעלות אצבע','🖐️','#d8f3dc'],['חיישנים ומצלמה','📷','#caf0f8'],['להב סגור','✂️','#e0e1dd'],['מנוע וסוללה','🔋','#fff3b0'],['תא גזירים','🗑️','#f1fa8c'],['מוח ובקרה','🧠','#e7c6ff']],
+phone:[['מסך','📱','#caf0f8'],['סוללה','🔋','#fff3b0'],['לוח אם','🧩','#d8f3dc'],['מצלמות','📷','#ffe3ec'],['רמקול','🔊','#e7c6ff'],['גב חיצוני','🪟','#e0e1dd']],
+room:[['קירות','🧱','#f1fa8c'],['חלון','🪟','#caf0f8'],['דלת','🚪','#ffe3ec'],['צנרת','🚿','#a2d2ff'],['חשמל','💡','#fff3b0'],['ריהוט','🛋️','#d8f3dc']]};
+function addPart(name,src){const p={id:++uid,name,src,x:8+(parts.length%3)*30,y:8+Math.floor(parts.length/3)*34,rot:0,scale:1,hide:false};parts.push(p);sel=p;render()}
+document.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{parts=[];TPL[b.dataset.tpl].forEach(([n,e,c])=>addPart(n,svgPart(n,e,c)));status.textContent='נטענה דוגמה. גררו חלקים, פרקו במחוון, חתכו לראות מבפנים.'});
+document.getElementById('simUpBtn').onclick=()=>document.getElementById('simUp').click();
+document.getElementById('simUp').onchange=e=>{[...e.target.files].forEach(f=>{const r=new FileReader();r.onload=()=>addPart(f.name.replace(/\.[^.]+$/,''),r.result);r.readAsDataURL(f)});status.textContent='החלקים נוספו. תנו שם, גררו ושחקו.'};
+function render(){
+ const ex=+document.getElementById('simExplode').value,cut=+document.getElementById('simCut').value;
+ stage.innerHTML='';stage.style.clipPath=`inset(0 ${100-cut}% 0 0)`;
+ stage.style.transform=mode==='סיבוב תלת־ממדי'?'rotateY(-18deg) rotateX(8deg)':mode==='עומק'?'perspective(700px) rotateY(-10deg)':'none';
+ stage.style.filter=mode.startsWith('הולוגרמה')?'drop-shadow(0 0 18px #6ee7ff) brightness(1.15)':'none';
+ document.getElementById('simPyramid').hidden=mode!=='הולוגרמה צפה';
+ wrap.style.background=mode.startsWith('הולוגרמה')?'radial-gradient(circle at 50% 60%,#123,#000)':'radial-gradient(circle at 50% 35%,#2a2f5a,#0b0e24)';
+ const draw=(parent,offset)=>parts.forEach((p,i)=>{if(p.hide)return;const d=document.createElement('div');
+  const cx=p.x-38,cy=p.y-30;d.style.cssText=`position:absolute;width:30%;left:${p.x+offset+cx*ex/60}%;top:${p.y+cy*ex/60}%;transform:rotate(${p.rot}deg) scale(${p.scale});cursor:grab;touch-action:none;text-align:center`;
+  d.innerHTML=`<img src="${p.src}" alt="${p.name}" style="width:100%;border-radius:16px;${sel===p?'outline:4px solid #ffd23f;':''}"><div style="color:white;font-weight:700;text-shadow:0 1px 4px #000">${p.name}</div>`;
+  d.onpointerdown=ev=>{sel=p;const sx=ev.clientX,sy=ev.clientY,ox=p.x,oy=p.y;d.setPointerCapture(ev.pointerId);
+   d.onpointermove=m=>{p.x=Math.max(0,Math.min(70,ox+(m.clientX-sx)/wrap.clientWidth*100));p.y=Math.max(0,Math.min(75,oy+(m.clientY-sy)/wrap.clientHeight*100));render()};
+   d.onpointerup=()=>{d.onpointermove=null}};parent.appendChild(d)});
+ if(mode==='VR'){const l=document.createElement('div'),r=document.createElement('div');
+  [l,r].forEach((h,i)=>{h.style.cssText=`position:absolute;top:0;bottom:0;width:50%;left:${i*50}%;overflow:hidden`;stage.appendChild(h);draw(h,i?2:-2)});
+  status.textContent='VR: שתי תמונות כמעט זהות, אחת לכל עין. במשקפי קרטון המוח מאחד לתמונה אחת עם עומק.'}
+ else draw(stage,0);
+ partsEl.innerHTML='';
+ parts.forEach(p=>{const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+  row.innerHTML=`<input value="${p.name}" aria-label="שם חלק" style="font-size:17px;padding:10px;border-radius:10px;flex:1;min-width:140px">
+  <button style="font-size:16px;padding:10px;border-radius:10px">${p.hide?'הצג':'הסתר'}</button>
+  <button style="font-size:16px;padding:10px;border-radius:10px">בחר</button>
+  <button style="font-size:16px;padding:10px;border-radius:10px">מחק</button>`;
+  const [inp,hide,choose,del]=row.children;
+  inp.oninput=()=>{p.name=inp.value;render()};hide.onclick=()=>{p.hide=!p.hide;render()};
+  choose.onclick=()=>{sel=p;document.getElementById('simRot').value=p.rot;document.getElementById('simScale').value=p.scale*100;render()};
+  del.onclick=()=>{parts=parts.filter(x=>x!==p);render()};partsEl.appendChild(row)});
+}
+['simExplode','simCut'].forEach(id=>document.getElementById(id).oninput=render);
+document.getElementById('simRot').oninput=e=>{if(sel){sel.rot=+e.target.value;render()}};
+document.getElementById('simScale').oninput=e=>{if(sel){sel.scale=+e.target.value/100;render()}};
+async function snapshot(){const c=document.createElement('canvas');c.width=1200;c.height=900;const x=c.getContext('2d');
+ x.fillStyle='#141838';x.fillRect(0,0,1200,900);
+ for(const p of parts){if(p.hide)continue;await new Promise(res=>{const im=new Image();im.onload=()=>{x.save();x.translate(p.x/100*1200+180,p.y/100*900+110);x.rotate(p.rot*Math.PI/180);x.scale(p.scale,p.scale);x.drawImage(im,-180,-110,360,220);x.fillStyle='white';x.font='bold 28px sans-serif';x.textAlign='center';x.fillText(p.name,0,150);x.restore();res()};im.src=p.src})}
+ return c}
+document.getElementById('simSave').onclick=async()=>{const c=await snapshot();const a=document.createElement('a');a.download='ima-parts-simulator.png';a.href=c.toDataURL('image/png');a.click()};
+document.getElementById('simShare').onclick=async()=>{const c=await snapshot();c.toBlob(async b=>{const f=new File([b],'ima-parts.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'סימולטור חלקים של אמא'});
+ else{await navigator.clipboard?.writeText(location.href);status.textContent='הקישור הועתק. שלחו אותו לחבר.'}})};
+document.getElementById('simExport').onclick=()=>{const blob=new Blob([JSON.stringify({format:'ima-live-parts',version:1,mode,parts},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.download='parts.ima-live';a.href=URL.createObjectURL(blob);a.click()};
+TPL.clipper.forEach(([n,e,c])=>addPart(n,svgPart(n,e,c)));
+status.textContent='דוגמת קוצץ טעונה. אפשר להחליף בתמונות שלכם.';
+render();
+})();
+</script>
+</body></html>
