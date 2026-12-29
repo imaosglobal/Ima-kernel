@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קולנוע חי — אמא</title>
+<meta name="description" content="סרט חי שמשתנה לפי הצופה, הזווית והמכשיר, בלי משקפיים. המצאה של אורי כהן.">
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:#1b1035;color:#fff}
+  header{padding:16px;text-align:center} h1{margin:0 0 6px;font-size:28px} p{margin:4px 0;line-height:1.5}
+  .stage{position:relative;height:62vh;margin:8px;border-radius:18px;overflow:hidden;background:linear-gradient(#2b1a5e,#7b2d8b 55%,#f2a65a);touch-action:none}
+  .layer{position:absolute;inset:-6%;will-change:transform;pointer-events:none}
+  .stars{background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(2px 2px at 45% 55%,#ffe9b0,transparent),radial-gradient(2px 2px at 85% 45%,#fff,transparent)}
+  .sun{position:absolute;left:50%;top:52%;width:120px;height:120px;margin:-60px;border-radius:50%;background:radial-gradient(circle,#fff3c4,#f7b733 70%,transparent 72%)}
+  .hills{background:radial-gradient(120% 60% at 50% 115%,#241047 60%,transparent 61%)}
+  .caption{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-weight:700;text-shadow:0 2px 8px #000}
+  .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px}
+  button{font-size:17px;padding:12px 18px;border-radius:999px;border:0;background:#f7b733;color:#241047;font-weight:700}
+  .calm .layer{transition:transform .6s}
+  footer{padding:14px;text-align:center;opacity:.9}
+</style>
+</head>
+<body>
+<header>
+  <h1>קולנוע חי</h1>
+  <p>סרט אחד שמשתנה לפי הצופה והזווית. גררו באצבע או הטו את הטלפון — בלי משקפיים.</p>
+</header>
+<div class="stage" id="stage" aria-label="דמו קולנוע חי: שכבות עומק זזות לפי האצבע">
+  <div class="layer stars" data-depth="6"></div>
+  <div class="layer" data-depth="14"><div class="sun"></div></div>
+  <div class="layer hills" data-depth="26"></div>
+  <div class="caption">אמא, מכל זווית — כאן איתך</div>
+</div>
+<div class="row">
+  <button id="tilt" type="button">הפעלת הטיה</button>
+  <button id="calm" type="button">מצב רגוע</button>
+</div>
+<footer>המצאה של אורי כהן, יוצרה של אמא · <a href="./" style="color:#ffd98a">חזרה לאמא</a></footer>
+<script>
+(function(){
+  var stage=document.getElementById('stage'),layers=[].slice.call(stage.querySelectorAll('.layer')),calm=false;
+  function move(x,y){layers.forEach(function(l){var d=+l.dataset.depth*(calm?0.25:1);l.style.transform='translate('+(-x*d)+'px,'+(-y*d)+'px)';});}
+  stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect();move((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5);});
+  document.getElementById('calm').addEventListener('click',function(){calm=!calm;document.body.classList.toggle('calm',calm);this.textContent=calm?'מצב מלא':'מצב רגוע';move(0,0);});
+  document.getElementById('tilt').addEventListener('click',function(){
+    function on(e){if(e.gamma==null)return;move(Math.max(-.5,Math.min(.5,e.gamma/60)),Math.max(-.5,Math.min(.5,(e.beta-45)/60)));}
+    if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(function(s){if(s==='granted')window.addEventListener('deviceorientation',on);});}
+    else window.addEventListener('deviceorientation',on);
+  });
+})();
+</script>
+</body>
+</html>

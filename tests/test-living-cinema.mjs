@@ -1,0 +1,16 @@
+import { readFileSync } from 'node:fs';
+const doc = readFileSync(new URL('../docs/IMA_LIVING_CINEMA.md', import.meta.url), 'utf8');
+const page = readFileSync(new URL('../ima-ui/public/cinema.html', import.meta.url), 'utf8');
+let pass = 0, fail = 0;
+const t = (name, ok) => { ok ? pass++ : fail++; console.log((ok ? 'PASS' : 'FAIL') + ' ' + name); };
+t('creator credited', doc.includes('אורי כהן') && page.includes('אורי כהן'));
+t('future hall described', doc.includes('מסך עוטף') && doc.includes('עומק לכל מושב'));
+t('no glasses required', doc.includes('בלי משקפיים'));
+t('hall layers 0-2', doc.includes('שכבה 0') && doc.includes('שכבה 2'));
+t('cooperation order, no sending without approval', doc.includes('אולם אחד קרוב קודם') && doc.includes('שום שליחה בלי אישור'));
+t('honest limits', doc.includes('אין עדיין אולם שותף'));
+t('demo parallax layers', (page.match(/data-depth/g) || []).length >= 3);
+t('demo tilt + calm mode', page.includes('deviceorientation') && page.includes('מצב רגוע'));
+t('demo phone viewport', page.includes('width=device-width'));
+console.log(pass + '/' + (pass + fail));
+process.exit(fail ? 1 : 0);
