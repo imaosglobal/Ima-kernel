@@ -22,7 +22,7 @@ details{padding:0 1rem 1rem;opacity:.95}.row{display:flex;flex-wrap:wrap;justify
 <div class="row bar"><label id="pick"><span id="up">בחירת תמונה</span><input id="f" type="file" accept="image/*" hidden></label><button id="gyro" class="small">הטיית טלפון</button></div>
 <p style="margin:.25rem"><b>מצב:</b> אמא בחרה, אפשר לשנות בלחיצה</p>
 <div class="row bar">
-<button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="holo" class="small">הולוגרמה צפה על המסך</button><button data-m="pyramid" class="small">הולוגרמה באוויר (פירמידה)</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR קרטון</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
+<button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="holo" class="small">הולוגרמה צפה על המסך</button><button data-m="pyramid" class="small">הולוגרמה באוויר (פירמידה)</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR (תמונה אחת)</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
 <div class="row" id="vrctl" hidden><label>מרחק בין העיניים <input id="ipd" type="range" min="0" max="40" value="18"></label><button id="fs">מסך מלא לרוחב</button></div>
 <p id="status" aria-live="polite">גררו על התמונה, צבטו לקרוב/רחוק, או הטו את הטלפון.</p>
 <details><summary>עוד: שיתוף, קובץ חי, שימושים והסבר</summary>
@@ -179,11 +179,21 @@ function drawOrbit(t){x.fillStyle='#0a0f24';x.fillRect(0,0,720,720);
  x.fillStyle='rgba(255,255,255,.75)';x.font='26px system-ui';x.textAlign='center';
  x.fillText('גררו לסיבוב · הצד האחורי מומצא בקירוב',360,690)}
 function drawPyramid(t){x.fillStyle='#000';x.fillRect(0,0,720,720);
- const views=[[360,150,Math.PI],[360,570,0],[150,360,Math.PI/2],[570,360,-Math.PI/2]];
- for(const[cx,cy,rot]of views){x.save();x.translate(cx,cy);x.rotate(rot);x.scale(.42*zoomF,.42*zoomF);
-  x.translate(-360,-360);const keep=mode;mode='holo';drawScene(x,0,t);mode=keep;x.restore()}
- x.fillStyle='rgba(255,255,255,.8)';x.font='24px system-ui';x.textAlign='center';
- x.fillText('הניחו פירמידה שקופה במרכז · חדר חשוך',360,700)}
+ const bob=Math.sin(t/1100)*10*motionMul;
+ x.save();x.beginPath();x.moveTo(360,70);x.lineTo(620,600);x.lineTo(100,600);x.closePath();x.clip();
+ x.save();x.translate(360,360+bob);x.scale(.62*zoomF,.62*zoomF);x.translate(-360,-360);
+ const keep=mode;mode='holo';drawScene(x,0,t);mode=keep;x.restore();x.restore();
+ x.fillStyle='rgba(150,220,255,.07)';x.beginPath();x.moveTo(360,70);x.lineTo(620,600);x.lineTo(360,600);x.closePath();x.fill();
+ x.fillStyle='rgba(150,220,255,.13)';x.beginPath();x.moveTo(360,70);x.lineTo(100,600);x.lineTo(360,600);x.closePath();x.fill();
+ x.strokeStyle='rgba(170,230,255,.85)';x.lineWidth=3;x.shadowColor='rgba(120,220,255,.8)';x.shadowBlur=14;
+ x.beginPath();x.moveTo(360,70);x.lineTo(100,600);x.lineTo(620,600);x.closePath();x.stroke();
+ x.beginPath();x.moveTo(360,70);x.lineTo(360,600);x.stroke();x.shadowBlur=0;
+ x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=7;x.beginPath();x.moveTo(330,150);x.lineTo(205,520);x.stroke();
+ const eg=x.createRadialGradient(360,612,10,360,612,260);
+ eg.addColorStop(0,'rgba(120,220,255,.5)');eg.addColorStop(1,'rgba(120,220,255,0)');
+ x.fillStyle=eg;x.beginPath();x.ellipse(360,612,260,34,0,0,7);x.fill();
+ x.fillStyle='rgba(255,255,255,.9)';x.font='25px system-ui';x.textAlign='center';
+ x.fillText('הולוגרמה אחת בתוך פירמידה שקופה — כאילו היא כבר כאן',360,688)}
 function tint(off,color){const g=off.getContext('2d');g.globalCompositeOperation='multiply';
  g.fillStyle=color;g.fillRect(0,0,720,720);g.globalCompositeOperation='source-over'}
 let lastT=0,fpsBad=0;
@@ -200,9 +210,13 @@ function draw(t){requestAnimationFrame(draw);
  else if(mode==='orbit')drawOrbit(t);
  else if(mode==='pyramid')drawPyramid(t);
  else if(mode==='sbs'){const ipd=+document.getElementById('ipd').value;
-  for(const v of[-1,1]){x.save();x.beginPath();x.rect(v<0?0:360,0,360,720);x.clip();
+  if(!document.fullscreenElement){drawScene(x,0,t);
+   x.fillStyle='rgba(0,0,0,.55)';x.fillRect(40,636,640,56);
+   x.fillStyle='#fff';x.font='24px system-ui';x.textAlign='center';
+   x.fillText('תמונה אחת עם עומק · למשקפי קרטון לחצו מסך מלא לרוחב',360,672)}
+  else{for(const v of[-1,1]){x.save();x.beginPath();x.rect(v<0?0:360,0,360,720);x.clip();
    x.translate((v<0?-180:180)-v*ipd,0);x.scale(.92,.92);x.translate(31,31);drawScene(x,v,t);x.restore()}
-  x.fillStyle='#000';x.fillRect(356,0,8,720)}
+   x.fillStyle='#000';x.fillRect(356,0,8,720)}}
  else drawScene(x,0,t)}
 requestAnimationFrame(draw);
 document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;
@@ -245,9 +259,9 @@ document.addEventListener('gesturestart',e=>e.preventDefault()); // no page zoom
 const modeMsg={parallax:'עומק רגיל: גררו או הטו את המכשיר.',
  holo:'הולוגרמה על המסך: עותק צף וזוהר של התמונה, כמו רוח אור מעל בסיס. זו לא הולוגרמה אמיתית באוויר — לזה יש מצב פירמידה.',
  anaglyph:'משקפי נייר אדום־כחול: בלי משקפיים רואים צל אדום־כחול, וזה תקין.',
- sbs:'משקפי קרטון VR: שתי תמונות כמעט זהות שמתאחדות במוח לתמונה אחת שלמה.',
+ sbs:'VR: על המסך רואים תמונה אחת שלמה עם עומק. רק במסך מלא עם משקפי קרטון היא מתפצלת לשתי עיניים ומתאחדת במוח.',
  orbit:'סיבוב תלת־ממדי: גררו לכל הכיוונים. האחור מומצא בקירוב.',
- pyramid:'הולוגרמה באוויר: פירמידה שקופה קטנה במרכז המסך, חדר חשוך.'};
+ pyramid:'הולוגרמה באוויר: כאילו הפירמידה השקופה כבר על המסך, והדמות צפה בתוכה כהולוגרמה אחת.'};
 function setMode(m,manual){mode=m;
  document.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('on',o.dataset.m===m));
  document.getElementById('vrctl').hidden=m!=='sbs';
