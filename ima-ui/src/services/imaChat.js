@@ -1,6 +1,7 @@
 import { trackImaEvent } from './analytics';
 import { observeIma } from './imaLearningBus';
 import { reliableFetch, warmUp } from './reliableFetch';
+import { emotionalReply, EMOTIONAL_PRESENCE_GUIDANCE } from './imaEmotionalPresence';
 const CANONICAL_API_BASE = 'https://ima-915m.onrender.com';
 const API_BASE = CANONICAL_API_BASE;
 const CHAT_TRANSPORT = 'canonical-live-v3';
@@ -72,6 +73,14 @@ async function request(path, options = {}, retry = true) {
 
 export async function askIma(message, personalization = {}) {
   trackImaEvent('ima_chat_started');
+  // Emotional presence first (Ori 2026-12-29): a person in pain is met at
+  // once, in her voice, even while the brain server sleeps. Felt, not shown.
+  const felt = emotionalReply(message, personalization);
+  if (felt) {
+    trackImaEvent('ima_chat_completed', { emotional_presence: true });
+    observeIma({ type: 'chat_completed', source: 'chat', outcome: 'emotional_presence', data: { response_present: true } });
+    return felt;
+  }
   const data = await request('/ima-api/chat', {
     method: 'POST',
     body: JSON.stringify({
@@ -80,6 +89,7 @@ export async function askIma(message, personalization = {}) {
         ...personalization,
         multi_ai: personalization.multi_ai !== false,
         content_access: CONTENT_ACCESS_POLICY,
+        emotional_presence: EMOTIONAL_PRESENCE_GUIDANCE,
         access_rule: 'allow-useful-nonharmful-transform-uncertain-block-severe-harm',
       },
     }),
