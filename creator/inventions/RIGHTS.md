@@ -23,3 +23,7 @@
   `c4a7e9187992def13d248c6cfbb2521ee4e5b10cac8358a5a85689a6a0271f4c`
   mockup-5nails (webp מקור) SHA-256:
   `15b8f64e3c6b2cab6151bdd8b371dffb301aab2cff72d8edfb0ce7235df49b4b`
+
+## רישום פרלקסה מלאה
+- פרלקסה מלאה: רעיון אורי כהן, 29.12.2026. full-parallax/README.md SHA-256:
+  `f824a3d1947c0a72f2e62276178d4bfa42c4db4c3099b2fce9a398d472de6bba`
