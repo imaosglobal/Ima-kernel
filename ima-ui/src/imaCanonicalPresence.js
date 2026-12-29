@@ -47,9 +47,15 @@ function applyCanonical(root = document) {
 }
 
 function loadFloat() { try { return JSON.parse(localStorage.getItem(FLOAT_KEY) || 'null'); } catch { return null; } }
+// The drag unit is the WRAP (circle + caption under it), never the
+// circle alone — moving only the button left the caption behind
+// (Ori dragged it himself, 2026-12-29: "גררתי זה לא קורה").
+function dragUnit(el) { return el?.closest?.('.ima-avatar-wrap') || el; }
 function applyFloat(el) {
-  const f = loadFloat(); if (!f || !el) return;
-  el.style.translate = `${f.x}px ${f.y}px`;
+  const unit = dragUnit(el); if (!unit) return;
+  if (el !== unit) el.style.translate = ''; // heal old circle-only offset
+  const f = loadFloat(); if (!f) return;
+  unit.style.translate = `${f.x}px ${f.y}px`;
 }
 
 export function startCanonicalPresence() {
@@ -68,19 +74,21 @@ export function startCanonicalPresence() {
     const dist = Math.hypot(dx, dy), radius = Math.min(r.width, r.height) / 2;
     if (dist < radius * 0.72) return; // center: turn her
     e.preventDefault(); e.stopPropagation();
+    const unit = dragUnit(el);
+    const ur = unit.getBoundingClientRect(); // circle + caption together
     const start = { x: e.clientX, y: e.clientY, ...(loadFloat() || { x: 0, y: 0 }) };
-    el.classList.add('is-floating-drag');
-    const home = { left: r.left - start.x, right: r.right - start.x, top: r.top - start.y, bottom: r.bottom - start.y };
+    el.classList.add('is-floating-drag'); unit.classList.add('is-floating-drag');
+    const home = { left: ur.left - start.x, right: ur.right - start.x, top: ur.top - start.y, bottom: ur.bottom - start.y };
     const move = ev => {
       const nx = Math.max(-home.left, Math.min(window.innerWidth - home.right, start.x + ev.clientX - e.clientX));
       const ny = Math.max(-home.top, Math.min(window.innerHeight - home.bottom, start.y + ev.clientY - e.clientY));
-      el.style.translate = `${nx}px ${ny}px`;
-      el.dataset.floatX = nx; el.dataset.floatY = ny;
+      unit.style.translate = `${nx}px ${ny}px`;
+      unit.dataset.floatX = nx; unit.dataset.floatY = ny;
     };
     const up = () => {
       document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up);
-      el.classList.remove('is-floating-drag');
-      try { localStorage.setItem(FLOAT_KEY, JSON.stringify({ x: Number(el.dataset.floatX || 0), y: Number(el.dataset.floatY || 0) })); } catch {}
+      el.classList.remove('is-floating-drag'); unit.classList.remove('is-floating-drag');
+      try { localStorage.setItem(FLOAT_KEY, JSON.stringify({ x: Number(unit.dataset.floatX || 0), y: Number(unit.dataset.floatY || 0) })); } catch {}
     };
     document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
   }, true);
