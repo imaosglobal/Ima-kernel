@@ -534,3 +534,12 @@
 .ima-avatar-wrap>.ima-caption-below .ima-avatar-bubble-x{pointer-events:auto}
 /* Lenticular (Ori 2026-12-29): childhood angle picture — same character/scene, view changes with drag/tilt angle */
 .ima-lenticular-strips{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 2px,transparent 2px 7px);mix-blend-mode:overlay;z-index:3}
+
+/* Ori 2026-12-29 screenshot: one caption only, attached under circle,
+   in flow with clear space before her name; image fills whole circle. */
+.ima-avatar-wrap{display:grid;justify-items:center;gap:8px}
+.ima-avatar-wrap>.ima-caption-below{position:static!important;inset:auto!important;bottom:auto!important;transform:none!important;translate:none!important;margin:2px auto 0}
+.holo-label{margin-top:10px!important}
+.holo-state{display:none!important}
+.ima-fullbody{border-radius:50%;overflow:hidden}
+.ima-body-photo,.ima-depth-canvas{inset:0!important;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 18%;border-radius:50%}

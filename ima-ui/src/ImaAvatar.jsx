@@ -241,7 +241,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         {fullBody ? (
           <span className={`ima-fullbody${scene2.headphones ? ' has-headphones' : ''}${scene2.laptop ? ' has-laptop' : ''}${scene2.typing ? ' is-typing' : ''}${scene2.nod ? ' is-nodding' : ''}${scene2.stretch ? ' is-stretching' : ''}${scene2.asleep ? ' is-asleep' : ''}`} aria-hidden="true">
             <span className={`ima-space-backdrop space-${scene2.space} wardrobe-${scene2.wardrobe}`} aria-hidden="true" />
-            <canvas ref={depthCanvasRef} className={`ima-depth-canvas${depthReady ? ' is-ready' : ''}`} width="480" height="600" aria-hidden="true" />
+            <canvas ref={depthCanvasRef} className={`ima-depth-canvas${depthReady ? ' is-ready' : ''}`} width="600" height="600" aria-hidden="true" />
             <img className={`ima-body-photo${depthReady ? ' depth-covered' : ''}`} src={bodySrc} fetchPriority="high" loading="eager" decoding="async" data-body-asset={personal ? scene2.asset : 'canonical-outside-app'} data-canonical-image={personal ? 'personal-after-google-chat' : 'outside-app'} data-space={scene2.space} data-wardrobe={scene2.wardrobe} alt="" draggable="false" />
             {scene2.orbit.map((item,i)=>(<span key={item} className={`ima-orbit ima-orbit-${i}`} data-connecting={item} aria-hidden="true">{orbitLabel(item,lang)}</span>))}
             {scene2.asleep ? <span className="ima-zzz" aria-hidden="true">z z</span> : null}

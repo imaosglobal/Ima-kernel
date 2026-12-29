@@ -17,7 +17,7 @@ export function mountDepthMesh(canvas,imgSrc,{yaw=0,pitch=0,hologram=false,onRea
   void main(){v=uv;vec3 q=vec3(p.x-.5,p.y-.5,p.z*.28);
   float cy=cos(yaw),sy=sin(yaw),cx=cos(pitch),sx=sin(pitch);
   q=vec3(q.x*cy+q.z*sy,q.y,-q.x*sy+q.z*cy);q=vec3(q.x,q.y*cx-q.z*sx,q.y*sx+q.z*cx);
-  gl_Position=vec4(q.x*1.7,q.y*1.7,q.z*.5,1.);}`;
+  gl_Position=vec4(q.x*2.04,q.y*2.04,q.z*.5,1.);}`;
   const fs=`precision mediump float;varying vec2 v;uniform sampler2D t;uniform float holo;
   void main(){vec4 c=texture2D(t,v);if(holo>0.5){float s=.92+.08*sin(v.y*420.);
   c=vec4(mix(c.rgb,vec3(.45,.85,1.),.45)*s,c.a*.82);}gl_FragColor=c;}`;
