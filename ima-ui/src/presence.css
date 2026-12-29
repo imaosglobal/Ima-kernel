@@ -543,3 +543,13 @@
 .holo-state{display:none!important}
 .ima-fullbody{border-radius:50%;overflow:hidden}
 .ima-body-photo,.ima-depth-canvas{inset:0!important;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 18%;border-radius:50%}
+
+/* Ori 2026-12-29 still happens: root layout. Stage is one flow column
+   (circle, caption, name, speak) with auto height in EVERY context,
+   so caption can never overlap her name; depth canvas clipped round. */
+.holo-stage{height:auto!important;display:flex!important;flex-direction:column;align-items:center;gap:10px}
+.holo-label{position:static!important;margin:2px auto 0!important;text-align:center}
+.holo-speak{position:static!important}
+.ima-avatar-wrap{display:grid;justify-items:center;gap:8px;max-width:100%}
+.ima-avatar-wrap>.ima-caption-below{position:static!important;inset:auto!important;bottom:auto!important;transform:none!important;translate:none!important;margin:2px auto 0}
+.ima-depth-canvas{border-radius:50%!important}

@@ -20,7 +20,13 @@ export function mountDepthMesh(canvas,imgSrc,{yaw=0,pitch=0,hologram=false,onRea
   gl_Position=vec4(q.x*2.04,q.y*2.04,q.z*.5,1.);}`;
   const fs=`precision mediump float;varying vec2 v;uniform sampler2D t;uniform float holo;
   void main(){vec4 c=texture2D(t,v);if(holo>0.5){float s=.92+.08*sin(v.y*420.);
-  c=vec4(mix(c.rgb,vec3(.45,.85,1.),.45)*s,c.a*.82);}gl_FragColor=c;}`;
+  c=vec4(mix(c.rgb,vec3(.45,.85,1.),.45)*s,c.a*.82);}
+  /* Ori 2026-12-29: rotating the plane shrinks it and exposed a sharp
+     square inside her circle. Fade mesh edges into the same photo
+     underneath so no square edge can ever show. */
+  float d=distance(v,vec2(.5,.5));
+  c.a*=1.-smoothstep(.34,.5,d);
+  gl_FragColor=c;}`;
   const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return o;};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
   const n=48,pts=meshGrid(n),idx=[];
@@ -37,7 +43,7 @@ export function mountDepthMesh(canvas,imgSrc,{yaw=0,pitch=0,hologram=false,onRea
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
   const img=new Image();let ready=false;img.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);ready=true;draw();onReady?.(true);};img.onerror=()=>onReady?.(false);img.src=imgSrc;
   const U=n=>gl.getUniformLocation(pr,n);let Y=yaw,P=pitch,H=hologram?1:0;
-  function draw(){if(!ready)return;gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  function draw(){if(!ready)return;gl.viewport(0,0,canvas.width,canvas.height);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(U('yaw'),Y);gl.uniform1f(U('pitch'),P);gl.uniform1f(U('holo'),H);
     gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);}
   return {ok:true,tier:'depth-mesh-2.5d',draw,setYawPitch(y,p){Y=y;P=p;draw();},
