@@ -17,6 +17,14 @@ button.on{background:#f5c542;color:#111}button:disabled{opacity:.45}p{opacity:.8
 details{padding:0 1rem 1rem;opacity:.95}.row{display:flex;flex-wrap:wrap;justify-content:center}
 #pick{background:#f5c542;color:#111;font-weight:800}.bar{max-width:620px;margin:0 auto}.small{font-size:.92rem;padding:.45rem .7rem}a{color:#ffe9b0}.uses a{margin:.15rem .35rem;display:inline-block}:focus-visible{outline:3px solid #f5c542;outline-offset:3px}
 .home-link{display:inline-flex;align-items:center;min-height:52px;padding:.6rem 1.1rem;border-radius:999px;background:#fff;color:#111;font-weight:800;text-decoration:none;margin:.4rem}
+.tabpill{display:inline-flex;align-items:center;gap:.35rem;margin:.2rem;padding:.35rem .35rem .35rem .8rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22}
+.tabpill.on{background:linear-gradient(120deg,#7b5cff,#e86aa8,#3ec6c6);color:#fff;font-weight:800}
+.tabpill .tabname{background:none;border:0;color:inherit;padding:.2rem .3rem;min-height:36px;margin:0}
+.tabpill .tabx{background:rgba(0,0,0,.35);color:#fff;border:0;width:34px;height:34px;min-height:34px;padding:0;margin:0;border-radius:50%;font-size:1.1rem;line-height:1}
+button{transition:transform .15s,background .15s}button:active{transform:scale(.96)}
+canvas{box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#ctxHint{font-size:.95rem;opacity:.9;min-height:1.3em;margin:.2rem}
+[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><script>try{if(!localStorage.getItem('ima-google-user')){document.body.innerHTML='<main style="padding:2rem"><h1>עורך תמונות עתידני</h1><p>העורך נפתח אחרי כניסה תקינה עם Google לאמא.</p><p><a href="./?tab=chat" style="color:#ffe9b0;font-size:1.2rem">כניסה לאמא עם Google</a></p><p>בכנות: שרת הכניסה מושעה עד ינואר, לכן הכניסה עצמה תחזור כשהוא יחזור.</p></main>';throw new Error('sign-in required')}}catch(e){if(e.message!=='sign-in required')console.warn(e)}</script><a class="home-link" href="./?tab=chat">⌂ חזרה לאמא</a><h1 id="t">עורך תמונות עתידני 🙂</h1><p style="font-size:1.15rem;margin:.2rem 0 1rem">עריכת תמונות כמו שלא נעשתה מעולם — ומשאירה אותך עם וואו. המצאה של אורי כהן.</p>
@@ -28,13 +36,13 @@ details{padding:0 1rem 1rem;opacity:.95}.row{display:flex;flex-wrap:wrap;justify
 <p style="margin:.25rem"><b>מצב:</b> אמא בחרה, אפשר לשנות בלחיצה</p>
 <div class="row bar">
 <button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="holo" class="small">הולוגרמה רגילה (על המסך)</button><button data-m="pyramid" class="small">הולוגרמה צפה באוויר</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR (תמונה אחת)</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
-<div class="row" id="vrctl" hidden><label>מרחק בין העיניים <input id="ipd" type="range" min="0" max="40" value="18"></label><button id="fs">מסך מלא לרוחב</button></div>
+<p id="ctxHint" aria-live="polite"></p><div class="row" id="vrctl" hidden><label id="ipdWrap" hidden>מרחק בין העיניים <input id="ipd" type="range" min="0" max="40" value="18"></label><button id="fs">מסך מלא לרוחב</button></div>
 <div class="row bar"><b style="align-self:center">שמירה:</b>
 <button id="savePng" class="small">הורדת PNG</button><button id="saveJpg" class="small">הורדת JPG</button>
 <button id="saveLive" class="small">הורדת קובץ חי</button><button id="saveView" class="small">הורדת מה שרואים עכשיו</button></div>
 <div class="bar" id="layers" style="text-align:right"></div><div class="row bar" id="editor"><b style="align-self:center">עריכה:</b>
 <button data-tool="view" class="small on">צפייה</button><button data-tool="draw" class="small">ציור</button><button data-tool="pipe" class="small">צנרת</button><button data-tool="line" class="small">קו</button><button data-tool="rect" class="small">מלבן</button><button data-tool="circle" class="small">עיגול</button><button data-tool="text" class="small">טקסט</button><button data-tool="measure" class="small">מדידה</button><button data-tool="move" class="small">הזזה</button><button data-tool="erase" class="small">מחיקה</button>
-<input id="ecolor" type="color" value="#ffd23f" aria-label="צבע"><input id="ewidth" type="range" min="2" max="24" value="6" aria-label="עובי">
+<span id="toolOpts" hidden><input id="ecolor" type="color" value="#ffd23f" aria-label="צבע"><input id="ewidth" type="range" min="2" max="24" value="6" aria-label="עובי"></span>
 <button id="undoBtn" class="small">בטל</button><button id="clearBtn" class="small">נקה עריכה</button></div>
 <p style="margin:.2rem">העריכה נשארת בכל המצבים: עומק, סיבוב, הולוגרמה, VR ומבפנים. מהנדס יכול לצייר צנרת על תמונת בניין ולראות אותה בכל תצוגה.</p><p id="status" aria-live="polite">גררו על התמונה, צבטו לקרוב/רחוק, או הטו את הטלפון.</p>
 <details open><summary>הכל גלוי: שיתוף, שמירה, שימושים והסבר</summary>
@@ -241,8 +249,8 @@ document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return
   if(Math.max(probe.width,probe.height)>max){const s=max/Math.max(probe.width,probe.height);
    const cv=document.createElement('canvas');cv.width=probe.width*s;cv.height=probe.height*s;
    cv.getContext('2d').drawImage(probe,0,0,cv.width,cv.height);
-   img.onload=()=>{ready=true;buildDepth()};img.src=cv.toDataURL('image/jpeg',.92)}
-  else{img=probe;ready=true;buildDepth()}
+   img.onload=()=>{ready=true;buildDepth();detectFace()};img.src=cv.toDataURL('image/jpeg',.92)}
+  else{img=probe;ready=true;buildDepth();detectFace()}
   status.textContent='התמונה בפנים, מותאמת למכשיר. '+(mode==='orbit'?'גררו לסובב.':'גררו או הטו — העומק כבר עובד.')};
  probe.src=url}; // local only, never uploaded
 function setFromPointer(e){const r=c.getBoundingClientRect();
@@ -277,9 +285,29 @@ const modeMsg={parallax:'עומק רגיל: גררו או הטו את המכשי
  sbs:'VR: על המסך רואים תמונה אחת שלמה עם עומק. רק במסך מלא עם משקפי קרטון היא מתפצלת לשתי עיניים ומתאחדת במוח.',
  orbit:'סיבוב תלת־ממדי: גררו לכל הכיוונים. האחור מומצא בקירוב.',
  pyramid:'הולוגרמה צפה באוויר: הדמות נראית מרחפת מעל המסך בתוך פירמידה שקופה. בטלפון רגיל זו הדמיה; במכשיר ההולוגרמה של אמא היא באמת תצוף באוויר.',};
+let faceInImage=true; // default smiley has a face
+async function detectFace(){ // local/private only, image never leaves device
+ if(!ready){faceInImage=true;refreshContext();return}
+ try{if('FaceDetector' in window){const fd=new FaceDetector({fastMode:true});
+   const faces=await fd.detect(img);faceInImage=faces.length>0}
+  else{ // gentle local heuristic: skin-like pixels clustered in upper-center
+   const cv=document.createElement('canvas');cv.width=cv.height=48;const g=cv.getContext('2d');
+   g.drawImage(img,0,0,48,48);const d=g.getImageData(0,0,48,48).data;let skin=0,tot=0;
+   for(let y=4;y<30;y++)for(let xx=10;xx<38;xx++){const i=(y*48+xx)*4,r=d[i],gg=d[i+1],b=d[i+2];tot++;
+    if(r>90&&gg>40&&b>20&&r>gg&&r>b&&Math.abs(r-gg)>12)skin++}
+   faceInImage=skin/tot>.10}}
+ catch(_){faceInImage=false}
+ refreshContext()}
+function refreshContext(){ // smart controls: only what fits this image+mode
+ document.getElementById('vrctl').hidden=mode!=='sbs';
+ document.getElementById('ipdWrap').hidden=!(mode==='sbs'&&faceInImage);
+ document.getElementById('gyro').hidden=!D.gyro;
+ const hint=document.getElementById('ctxHint');
+ hint.textContent=mode==='sbs'?(faceInImage?'זיהינו פנים בתמונה — אפשר לכוון מרחק בין העיניים.':'לא זיהינו פנים, לכן כפתור מרחק העיניים מוסתר. למסך מלא עם משקפי קרטון לחצו למטה.'):'';
+}
 function setMode(m,manual){mode=m;
  document.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('on',o.dataset.m===m));
- document.getElementById('vrctl').hidden=m!=='sbs';
+ refreshContext();
  if(manual){learn({mode:m});status.textContent=modeMsg[m]+' (נזכור את הבחירה במכשיר הזה)'}}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m,true));
 document.getElementById('fs').onclick=async()=>{try{await document.documentElement.requestFullscreen();
@@ -347,7 +375,7 @@ let tool='view',edits=[],curEdit=null,moveTarget=null,lastEditPt=null;
 const toolMsg={view:'צפייה: גררו, הטו, צבטו.',draw:'ציור חופשי על התמונה.',pipe:'צנרת: גררו קו עבה עם מחברים, כמו צינור על תוכנית בניין.',
  line:'קו ישר.',rect:'מלבן.',circle:'עיגול.',text:'לחצו על התמונה וכתבו הערה.',measure:'מדידה: גררו בין שתי נקודות.',
  move:'הזזה: גררו עריכה קיימת למקום חדש.',erase:'מחיקה: לחצו על עריכה כדי למחוק אותה.'};
-document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.getElementById('toolOpts').hidden=['view','move','erase'].includes(tool);
  document.querySelectorAll('[data-tool]').forEach(o=>o.classList.toggle('on',o===b));status.textContent=toolMsg[tool]});
 document.getElementById('undoBtn').onclick=()=>{edits.pop();status.textContent='העריכה האחרונה בוטלה.'};
 document.getElementById('clearBtn').onclick=()=>{edits=[];status.textContent='כל העריכה נוקתה. התמונה המקורית לא נפגעה.'};
@@ -400,21 +428,28 @@ function editUp(){if(curEdit){if(curEdit.pts.length>1||curEdit.tool==='draw')edi
 // tabs per drawing, layers, measure, annotate, export. Here: one tap each.
 let tabs=[],curTab=-1;
 function renderTabs(){const el=document.getElementById('tablist');el.innerHTML='';
- tabs.forEach((tb,i)=>{const b=document.createElement('button');b.className='small'+(i===curTab?' on':'');
-  b.textContent=tb.name;b.onclick=()=>switchTab(i);el.appendChild(b);
-  const x2=document.createElement('button');x2.className='small';x2.textContent='×';
-  x2.title='סגירת לשונית';x2.onclick=()=>{tabs.splice(i,1);if(curTab>=tabs.length)curTab=tabs.length-1;
-   if(curTab>=0)loadTab(curTab);renderTabs()};el.appendChild(x2)})}
+ tabs.forEach((tb,i)=>{const pill=document.createElement('span');
+  pill.className='tabpill'+(i===curTab?' on':'');
+  const b=document.createElement('button');b.className='tabname';
+  b.textContent=tb.name;b.onclick=()=>switchTab(i);pill.appendChild(b);
+  const x2=document.createElement('button');x2.className='tabx';x2.textContent='×';
+  x2.title='הסרת התמונה';x2.setAttribute('aria-label','הסרת התמונה '+tb.name);
+  x2.onclick=ev=>{ev.stopPropagation();const wasCur=i===curTab;tabs.splice(i,1);
+   if(curTab>i)curTab--;if(curTab>=tabs.length)curTab=tabs.length-1;
+   if(wasCur&&curTab>=0)loadTab(curTab);
+   if(!tabs.length){ready=false;edits=[];faceInImage=true;refreshContext();renderLayers();
+    status.textContent='התמונה הוסרה. בחרו תמונה חדשה.'}
+   renderTabs()};pill.appendChild(x2);el.appendChild(pill)})}
 function saveCurTab(){if(curTab>=0&&tabs[curTab]){tabs[curTab].edits=edits;
  tabs[curTab].image=imgDataURL();tabs[curTab].mode=mode}}
 function loadTab(i){const tb=tabs[i];edits=tb.edits||[];setMode(tb.mode||'parallax',false);
- ready=false;if(tb.image){const im=new Image();im.onload=()=>{if(curTab===i){img=im;ready=true;buildDepth()}};im.src=tb.image}
+ ready=false;if(tb.image){const im=new Image();im.onload=()=>{if(curTab===i){img=im;ready=true;buildDepth();detectFace()}};im.src=tb.image}
  renderLayers();status.textContent='לשונית: '+tb.name}
 function switchTab(i){saveCurTab();curTab=i;loadTab(i);renderTabs()}
 document.getElementById('f2').onchange=e=>{[...e.target.files].forEach((f,k)=>{
  const url=URL.createObjectURL(f);const probe=new Image();
  probe.onload=()=>{saveCurTab();tabs.push({name:f.name.slice(0,18)||('תמונה '+(tabs.length+1)),
-   edits:[],mode,image:null});curTab=tabs.length-1;img=probe;ready=true;buildDepth();edits=[];
+   edits:[],mode,image:null});curTab=tabs.length-1;img=probe;ready=true;buildDepth();detectFace();edits=[];
   saveCurTab();renderTabs();renderLayers();
   status.textContent='נפתחה לשונית חדשה: '+f.name};probe.src=url})};
 function renderLayers(){const el=document.getElementById('layers');
@@ -455,7 +490,7 @@ document.getElementById('importF').onchange=e=>{const f=e.target.files[0];if(!f)
  f.text().then(txt=>{try{const doc=JSON.parse(txt);
   if(doc.format!=='ima-live')throw 0;
   if(doc.mode)setMode(doc.mode,false);if(Array.isArray(doc.edits))edits=doc.edits;watermark=!!doc.watermark;wmBtn.textContent='סימן מים: '+(watermark?'דלוק':'כבוי');
-  if(doc.image){img=new Image();img.onload=()=>{ready=true;buildDepth()};img.src=doc.image}
+  if(doc.image){img=new Image();img.onload=()=>{ready=true;buildDepth();detectFace()};img.src=doc.image}
   status.textContent='קובץ חי נטען. זה הכוח של פורמט פתוח — כמו ZIP ו־PDF.'}
   catch(_){status.textContent='זה לא קובץ ima-live תקין.'}})};
 document.getElementById('embedBtn').onclick=async()=>{
