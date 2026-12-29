@@ -225,7 +225,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     }
   }
   return (
-    <span className="ima-avatar-wrap" data-caption-attached="below-circle" data-avatar-size={size} style={canMove ? { transform: `translate(${placement.x}px, ${placement.y}px) scale(${placement.scale})`, transformOrigin: '50% 0', '--ima-scale': placement.scale } : undefined}>
+    <span className="ima-avatar-wrap" data-caption-attached="below-circle" data-avatar-size={size} style={canMove ? { transform: `translate(${placement.x}px, ${placement.y}px) scale(${Math.min(1.2, Math.max(0.5, placement.scale))})`, transformOrigin: '50% 0', '--ima-scale': Math.min(1.2, Math.max(0.5, placement.scale)) } : undefined}>
       <button
         ref={ref} type="button"
         className={`ima-avatar ima-avatar-${size} state-${safeState} mood-${expr.mood} scene-${sceneName}${adornment !== 'none' ? ` adorn-${adornment}` : ''}${blinking ? ' is-blinking' : ''}${awake ? ' is-awake' : ''}${shownReaction ? ` react-${shownReaction}` : ''}${expr.comfortGlow ? ' comfort-glow' : ''}${canMove ? ' ima-avatar-movable' : ''}${scene2.mode==='hologram' ? ' mode-hologram' : ''}`}
@@ -266,7 +266,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         {shownReaction === 'heart' ? <span className="ima-avatar-heart" aria-hidden="true">♥</span> : null}
         {shownReaction === 'celebrate' ? <span className="ima-avatar-confetti" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ '--i': i }} />)}</span> : null}
       </button>
-      {welcomeBack && safeState === 'idle' ? <span className="ima-avatar-bubble ima-caption-below" aria-live="polite">{t('avatarWelcomeBack')}</span>
+      {size !== 'hero' ? null : welcomeBack && safeState === 'idle' ? <span className="ima-avatar-bubble ima-caption-below" aria-live="polite">{t('avatarWelcomeBack')}</span>
         : proactive ? <span className="ima-avatar-bubble ima-caption-below" aria-live="polite">{t(proactive === 'reminder' ? 'avatarReminder' : 'avatarImprovedToday')}<button type="button" className="ima-avatar-bubble-x" aria-label={t('avatarDismiss')} onClick={e => { e.stopPropagation(); setBubbleDismissed(true); }}>×</button></span>
          : shownReaction === 'comfort' ? <span className="ima-avatar-bubble ima-caption-below" aria-live="polite">{t('avatarComfort')}</span>
         : <span className="ima-avatar-bubble ima-live-caption ima-caption-below" aria-live="polite" data-live-caption={safeState}>{caption}</span>}
