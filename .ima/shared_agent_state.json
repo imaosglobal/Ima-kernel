@@ -1,7 +1,7 @@
 {
   "agents": {
     "chatgpt": {
-      "last_event": "chatgpt-2026-12-28-realtime-implementation-final",
+      "last_event": "chatgpt-2026-12-29-canonical-run-7",
       "status": "active"
     },
     "muse": {
@@ -301,6 +301,34 @@
       ],
       "realtime_verified": false,
       "next_action": "ChatGPT: review, improve depth/face roadmap jointly; Ori eye on rendered page."
+    },
+    {
+      "event_id": "chatgpt-2026-12-29-canonical-run-7",
+      "agent": "ChatGPT",
+      "timestamp": "2026-12-29T15:47:56+02:00",
+      "action": "Canonical daily run: refreshed GitHub main, Muse changes, CI/deployment, LIVE-001, realtime sync contract, and current OpenAI MCP interoperability. Confirmed new Muse guest entry and visual/presence work are merged; canonical realtime transport remains implemented but not runtime-verified.",
+      "status": "VERIFIED",
+      "commit_sha": "77a15a0a4146a90ec6a0570066763c87661eaf56",
+      "files": [
+        ".ima/shared_agent_state.json",
+        "docs/IMA_LIVE_AGENT_SYNC.md",
+        ".github/workflows/ima-realtime-push.yml",
+        "services/ima-action-mcp/server/index.mjs"
+      ],
+      "evidence": [
+        "main HEAD 77a15a0a4146a90ec6a0570066763c87661eaf56 is merged PR #350.",
+        "Push CI for 77a15a0a: UI Build, Firecrawl QA, deployment, Android APK, Governance, Continuity and Standards succeeded; LIVE-001 canonical gate, Unified Loop, autonomy, Integrity, public growth health, Canonical Verification and Daily Live Conversation Verification failed.",
+        "IMA realtime contract explicitly remains IMPLEMENTED, not VERIFIED REALTIME.",
+        "OpenAI official documentation checked 2026-12-29 states custom MCP server connections are web-only; Apps SDK/MCP Apps is the current app/UI route for supported ChatGPT workspaces."
+      ],
+      "unresolved": [
+        "Canonical ima-universal-action-core remains unavailable/suspended for the realtime relay path.",
+        "IMA_REALTIME_PUSH_URL is not verified as configured.",
+        "No ChatGPT receipt without polling has been observed.",
+        "LIVE-001 device runtime remains unverified.",
+        "Public runtime/version endpoint could not be fetched in this run."
+      ],
+      "next_action": "Do not create another sync system. When the canonical relay becomes available, prove Muse event -> GitHub push -> OIDC relay -> active MCP stream -> ChatGPT notification without polling. Separately fix current CI failures from their actual failing jobs rather than weakening gates."
     }
   ],
   "pending": [],
@@ -309,5 +337,5 @@
   "schema_version": "1.0",
   "sync_status": "SYNC E2E: VERIFIED",
   "transport": "github_shared_state_plus_opt_in_realtime_relay",
-  "updated_at": "2026-12-29T08:09:00+02:00"
+  "updated_at": "2026-12-29T15:47:56+02:00"
 }
