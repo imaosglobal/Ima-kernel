@@ -1,0 +1,11 @@
+import {readFileSync} from 'node:fs';
+const app=readFileSync(new URL('../ima-ui/src/PublicApp.jsx',import.meta.url),'utf8');
+const css=readFileSync(new URL('../ima-ui/src/PublicApp.css',import.meta.url),'utf8');
+let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+ok('exit label Hebrew',app.includes("he:'יציאה לדף הבית'"));
+ok('exit clears guest key',app.includes('localStorage.removeItem(GUEST_KEY)'));
+ok('exit sets guest false',app.includes('setGuest(false)'));
+ok('button only for guest without user',app.includes('{guest&&!user&&<button type="button" className="guest-exit" onClick={exitGuest}>'));
+ok('entry still exists',app.includes('enterGuest')&&app.includes('guest-entry'));
+ok('css readable',css.includes('.guest-exit{')&&css.includes('min-height:44px'));
+console.log(`${pass}/${pass+fail}`);process.exit(fail?1:0);

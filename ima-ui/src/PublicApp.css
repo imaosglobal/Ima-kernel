@@ -222,3 +222,6 @@ html,body{overflow-x:clip;max-width:100%}
  .header-right .login-wrap{order:0;flex-basis:auto!important}
  .header-right select{order:1}
 }
+
+/* Guest exit home (Ori 2026-12-29): always a way back to the entry/home page. */
+.guest-exit{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #f5c86b;background:#fff3d6;color:#5b2d00;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}.guest-exit:focus-visible{outline:3px solid #fff;outline-offset:3px}
