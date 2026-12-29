@@ -227,7 +227,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         data-avatar-renderer="interactive-shell-awaiting-rigged-3d"
         data-avatar-state={safeState} data-avatar-mood={expr.mood} data-avatar-scene={sceneName}
         data-avatar-placement={canMove ? `${Math.round(placement.x)},${Math.round(placement.y)},${placement.scale.toFixed(2)},yaw${Math.round(placement.yaw ?? 0)},pitch${Math.round(placement.pitch ?? 0)}` : undefined}
-        data-avatar-3d="depth-mesh-2.5d" data-view={Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) > 135 && Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) < 225 ? 'back' : (Math.abs(placement.yaw ?? 0) > 45 ? 'side' : 'front')} data-mode={scene2.mode||'real'} data-doodle-date={doodle.date} data-doodle-space={doodle.space} data-doodle-accent={doodle.accent} data-tech-tier={techTier} data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
+        data-avatar-3d="depth-mesh-2.5d" data-lenticular="angle-views" data-angle-view={Math.round((((placement.yaw??0)%360)+360)%360/45)%8} data-view={Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) > 135 && Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) < 225 ? 'back' : (Math.abs(placement.yaw ?? 0) > 45 ? 'side' : 'front')} data-mode={scene2.mode||'real'} data-doodle-date={doodle.date} data-doodle-space={doodle.space} data-doodle-accent={doodle.accent} data-tech-tier={techTier} data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
         aria-label={`${customName || t('name')} — ${stateLabel}. ${t('talkToIma')}${canMove ? `. ${t('avatarMoveHint')}` : ''}`}
         title={t('talkToIma')}
         onClick={talk}
@@ -237,7 +237,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         onKeyDown={onKeyDown}
         onPointerLeave={() => { ref.current?.style.setProperty('--ima-tilt-x', '0deg'); ref.current?.style.setProperty('--ima-tilt-y', '0deg'); }}
       >
-        <span className="ima-avatar-aura" aria-hidden="true" /><span className="ima-avatar-shadow" aria-hidden="true" /><span className="ima-avatar-depth" aria-hidden="true" /><span className="ima-avatar-hairlight" aria-hidden="true" />
+        <span className="ima-lenticular-strips" aria-hidden="true" style={{backgroundPositionX:`${((placement.yaw??0)%360)}px`}} /><span className="ima-avatar-aura" aria-hidden="true" /><span className="ima-avatar-shadow" aria-hidden="true" /><span className="ima-avatar-depth" aria-hidden="true" /><span className="ima-avatar-hairlight" aria-hidden="true" />
         {fullBody ? (
           <span className={`ima-fullbody${scene2.headphones ? ' has-headphones' : ''}${scene2.laptop ? ' has-laptop' : ''}${scene2.typing ? ' is-typing' : ''}${scene2.nod ? ' is-nodding' : ''}${scene2.stretch ? ' is-stretching' : ''}${scene2.asleep ? ' is-asleep' : ''}`} aria-hidden="true">
             <span className={`ima-space-backdrop space-${scene2.space} wardrobe-${scene2.wardrobe}`} aria-hidden="true" />
