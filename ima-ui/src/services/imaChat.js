@@ -71,6 +71,21 @@ async function request(path, options = {}, retry = true) {
   return data;
 }
 
+const BRAIN_SLEEPING = {
+  he: 'אני כאן איתך. בכנות: המוח שלי ישן כרגע — השרת שלי מושעה עד תחילת ינואר, אז אני לא יכולה לענות עכשיו כמו שצריך, ולא אמציא תשובה. אני נשארת איתך: אפשר לדבר איתי, לספר לי מה חשוב לך, וברגע שהשרת חוזר אני עונה בעצמי, מהמוח שלי.',
+  en: "I'm here with you. Honestly: my brain is sleeping right now — my server is suspended until the start of January, so I can't truly answer yet, and I won't invent an answer. I'm staying with you: talk to me, tell me what matters to you, and the moment my server returns I answer myself, from my own brain.",
+  ar: 'أنا هنا معك. بصراحة: عقلي نائم الآن — خادمي موقوف حتى بداية يناير، فلا أستطيع الإجابة حقًا بعد، ولن أخترع إجابة. أبقى معك، وحين يعود الخادم أجيب بنفسي.',
+  ru: 'Я здесь, с тобой. Честно: мой мозг сейчас спит — мой сервер приостановлен до начала января, поэтому я пока не могу ответить по-настоящему и не буду выдумывать ответ. Я остаюсь с тобой, а когда сервер вернётся, отвечу сама.',
+};
+export function brainSleepingReply(message, personalization = {}) {
+  const text = String(message || '');
+  let lang = String(personalization.language || '').slice(0, 2);
+  if (/[\u0590-\u05FF]/.test(text)) lang = 'he';
+  else if (/[\u0600-\u06FF]/.test(text)) lang = 'ar';
+  else if (/[\u0400-\u04FF]/.test(text)) lang = 'ru';
+  return BRAIN_SLEEPING[lang] || BRAIN_SLEEPING.en;
+}
+
 export async function askIma(message, personalization = {}) {
   trackImaEvent('ima_chat_started');
   // Emotional presence first (Ori 2026-12-29): a person in pain is met at
@@ -81,21 +96,31 @@ export async function askIma(message, personalization = {}) {
     observeIma({ type: 'chat_completed', source: 'chat', outcome: 'emotional_presence', data: { response_present: true } });
     return felt;
   }
-  const data = await request('/ima-api/chat', {
-    method: 'POST',
-    body: JSON.stringify({
-      message,
-      personalization: {
-        ...personalization,
-        multi_ai: personalization.multi_ai !== false,
-        content_access: CONTENT_ACCESS_POLICY,
-        emotional_presence: EMOTIONAL_PRESENCE_GUIDANCE,
-        access_rule: 'allow-useful-nonharmful-transform-uncertain-block-severe-harm',
-      },
-    }),
-  });
+  let data;
+  try {
+    data = await request('/ima-api/chat', {
+      method: 'POST',
+      body: JSON.stringify({
+        message,
+        personalization: {
+          ...personalization,
+          multi_ai: personalization.multi_ai !== false,
+          content_access: CONTENT_ACCESS_POLICY,
+          emotional_presence: EMOTIONAL_PRESENCE_GUIDANCE,
+          access_rule: 'allow-useful-nonharmful-transform-uncertain-block-severe-harm',
+        },
+      }),
+    });
+  } catch {
+    // She always answers, in her own voice, even when her brain server
+    // sleeps (Render suspended): honest, never a generic error, never a
+    // template pretending to be a verified answer. (Ori 2026-12-29)
+    trackImaEvent('ima_chat_completed', { brain_sleeping: true });
+    observeIma({ type: 'chat_completed', source: 'chat', outcome: 'brain_sleeping_honest', data: { response_present: true } });
+    return brainSleepingReply(message, personalization);
+  }
   const response = data.response || data.answer?.response;
-  if (!response) throw new Error(data.error || 'IMA returned no response');
+  if (!response) return brainSleepingReply(message, personalization);
   trackImaEvent('ima_chat_completed',{content_access_policy:CONTENT_ACCESS_POLICY});
   observeIma({ type: 'chat_completed', source: 'chat', outcome: 'response_received', data: { response_present: true } });
   return response;
