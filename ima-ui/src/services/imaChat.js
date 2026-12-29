@@ -2,8 +2,8 @@ import { trackImaEvent } from './analytics';
 import { observeIma } from './imaLearningBus';
 import { reliableFetch, warmUp } from './reliableFetch';
 import { emotionalReply, EMOTIONAL_PRESENCE_GUIDANCE } from './imaEmotionalPresence';
-const CANONICAL_API_BASE = 'https://ima-915m.onrender.com';
-const API_BASE = CANONICAL_API_BASE;
+import { localBrainReply } from './imaLocalBrain';
+import { apiBases, CANONICAL_API_BASE } from './imaEndpoints';
 const CHAT_TRANSPORT = 'canonical-live-v3';
 const CONTENT_ACCESS_POLICY = 'ima-open-safe-v1';
 const LIVE_SESSION_KEY = 'ima-live-001-session-v1';
@@ -20,15 +20,15 @@ function setCookie(name,value,maxAge=31536000){try{document.cookie=`${name}=${en
 function getCookie(name){try{const row=document.cookie.split('; ').find(x=>x.startsWith(name+'='));return row?decodeURIComponent(row.slice(name.length+1)):null}catch{ return null }}
 function clearCookie(name){try{document.cookie=`${name}=; Max-Age=0; Path=/; SameSite=Lax`;}catch{ /* cookie clear failure is non-fatal */ }}
 
-export async function getSessionToken(forceRefresh = false) {
-  const key = 'ima-public-session-token';
+export async function getSessionToken(forceRefresh = false, base = CANONICAL_API_BASE) {
+  const key = 'ima-public-session-token:' + base;
   const googleToken = localStorage.getItem('ima-google-session-token') || getCookie(GOOGLE_TOKEN_COOKIE);
   const googleUser = localStorage.getItem('ima-google-user') || getCookie(GOOGLE_USER_COOKIE);
   if (googleToken && googleUser && !forceRefresh) return googleToken;
   const cached = localStorage.getItem(key);
   if (cached && !forceRefresh) return cached;
   if (forceRefresh) localStorage.removeItem(key);
-  const response = await reliableFetch(CANONICAL_API_BASE + '/ima-api/session', { cache: 'no-store', headers: { 'X-IMA-Transport': CHAT_TRANSPORT }, attempts: 4, timeoutMs: 60000 });
+  const response = await reliableFetch(base + '/ima-api/session', { cache: 'no-store', headers: { 'X-IMA-Transport': CHAT_TRANSPORT }, attempts: 2, timeoutMs: 20000 });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.token) throw new Error('IMA session unavailable');
   localStorage.setItem(key, data.token);
@@ -39,13 +39,13 @@ function _idempotencyKey() {
   try { return crypto.randomUUID(); } catch { return String(Date.now()) + '-' + Math.random().toString(36).slice(2); }
 }
 
-async function request(path, options = {}, retry = true) {
-  const url = API_BASE ? API_BASE + path : path;
-  const token = await getSessionToken(retry === false);
+async function requestOnBase(base, path, options = {}, retry = true) {
+  const url = base + path;
+  const token = await getSessionToken(retry === false, base);
   const method = String(options.method || 'GET').toUpperCase();
   const response = await reliableFetch(url, {
-    attempts: 3,
-    timeoutMs: 60000,
+    attempts: 2,
+    timeoutMs: 30000,
     // One key per logical call, reused verbatim across transport retries
     // so a dropped connection cannot double-post chat/feedback/memory.
     idempotencyKey: method === 'GET' ? null : _idempotencyKey(),
@@ -62,13 +62,24 @@ async function request(path, options = {}, retry = true) {
   });
   const data = await response.json().catch(() => ({}));
   if (response.status === 401 && retry) {
-    localStorage.removeItem('ima-public-session-token');
-    return request(path, options, false);
+    localStorage.removeItem('ima-public-session-token:' + base);
+    return requestOnBase(base, path, options, false);
   }
   if (!response.ok) {
     throw new Error(data.error || `IMA HTTP ${response.status}`);
   }
   return data;
+}
+
+// Failover (Ori 2026-12-29): try each configured server in order; one
+// suspended host never silences her. See imaEndpoints.js.
+async function request(path, options = {}) {
+  let lastError = null;
+  for (const base of apiBases()) {
+    try { return await requestOnBase(base, path, options); }
+    catch (error) { lastError = error; }
+  }
+  throw lastError || new Error('IMA servers unavailable');
 }
 
 const BRAIN_SLEEPING = {
@@ -115,12 +126,12 @@ export async function askIma(message, personalization = {}) {
     // She always answers, in her own voice, even when her brain server
     // sleeps (Render suspended): honest, never a generic error, never a
     // template pretending to be a verified answer. (Ori 2026-12-29)
-    trackImaEvent('ima_chat_completed', { brain_sleeping: true });
-    observeIma({ type: 'chat_completed', source: 'chat', outcome: 'brain_sleeping_honest', data: { response_present: true } });
-    return brainSleepingReply(message, personalization);
+    trackImaEvent('ima_chat_completed', { local_brain_fallback: true });
+    observeIma({ type: 'chat_completed', source: 'chat', outcome: 'local_brain_fallback', data: { response_present: true } });
+    return localBrainReply(message, personalization);
   }
   const response = data.response || data.answer?.response;
-  if (!response) return brainSleepingReply(message, personalization);
+  if (!response) return localBrainReply(message, personalization);
   trackImaEvent('ima_chat_completed',{content_access_policy:CONTENT_ACCESS_POLICY});
   observeIma({ type: 'chat_completed', source: 'chat', outcome: 'response_received', data: { response_present: true } });
   return response;
@@ -287,4 +298,4 @@ export async function recordLiveWindowEvent(event_type, details = {}) {
 // Call when she appears (entry / chat open): wakes a sleeping instance
 // while the person reads her greeting. Deduped, fire-and-forget, no
 // interval pinging, no tracking. See reliableFetch.js.
-export function warmUpIma() { return warmUp(CANONICAL_API_BASE); }
+export function warmUpIma() { return Promise.allSettled(apiBases().map((base) => warmUp(base))); }
