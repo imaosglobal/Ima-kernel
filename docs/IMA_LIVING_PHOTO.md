@@ -1,4 +1,4 @@
-# IMA Living Photo — תמונה חיה
+# IMA Futuristic Photo Editor — עורך תמונות עתידני
 
 Live: https://imaosglobal.github.io/Ima-kernel/living-photo.html
 Creator: Ori Cohen. Free, private (photo never leaves the device), no special equipment.
