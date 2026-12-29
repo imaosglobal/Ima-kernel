@@ -21,7 +21,9 @@ a{color:#ffe9b0}.uses a{margin:.15rem .35rem;display:inline-block}</style></head
 <p id="auto" aria-live="polite">מזהה את המכשיר שלכם…</p>
 <canvas id="c" width="720" height="720" aria-label="living photo"></canvas>
 <div class="row"><label><span id="up">בחרו תמונה</span><input id="f" type="file" accept="image/*" hidden></label>
-<button id="share">שיתוף הכלי</button></div>
+<button id="share">שיתוף הכלי</button><button id="exportBtn">ייצוא קובץ חי (.ima-live)</button>
+<label>ייבוא קובץ חי<input id="importF" type="file" accept=".json,.ima-live,application/json" hidden></label>
+<button id="embedBtn">הטמעה באתר שלי</button><button id="wmBtn">סימן מים: כבוי</button></div>
 <p id="status" aria-live="polite">התמונה זזה לבד להדגמה. גררו אצבע או עכבר עליה, או הטו את הטלפון.</p>
 <p id="diag"></p>
 <p id="note">התמונה נשארת במכשיר שלכם, לא נשלחת לשום מקום. הולוגרמה אמיתית צריכה מסך מיוחד; כאן זו אשליית עומק משכנעת מכל מכשיר רגיל.</p>
@@ -292,6 +294,33 @@ xrBtn.onclick=async()=>{try{
     gl.clearColor(.1,.2,.4+Math.sin(t/700)*.15,1);gl.clear(gl.COLOR_BUFFER_BIT)}};
   session.requestAnimationFrame(frame)}
  catch(_){xrBtn.disabled=true;xrBtn.textContent='מצב VR בדפדפן לא זמין כאן (לא צריך אותו)'}};
+
+// --- Open format .ima-live v1 + embed + watermark (lessons: ZIP/PDF/HTML open spec wins) ---
+let watermark=false;
+const wmBtn=document.getElementById('wmBtn');
+wmBtn.onclick=()=>{watermark=!watermark;wmBtn.textContent='סימן מים: '+(watermark?'דלוק':'כבוי');wmBtn.classList.toggle('on',watermark)};
+const _drawScene=drawScene;
+drawScene=function(g,v,t){_drawScene(g,v,t);if(watermark){g.save();g.fillStyle='rgba(255,255,255,.85)';g.font='700 24px system-ui';g.textAlign='right';g.fillText('IMA · תמונה חיה',700,700);g.restore()}};
+function imgDataURL(){if(!ready)return null;const cv=document.createElement('canvas');const sc=Math.min(1,1024/Math.max(img.width,img.height));cv.width=img.width*sc;cv.height=img.height*sc;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',.88)}
+document.getElementById('exportBtn').onclick=()=>{
+ const doc={format:'ima-live',version:1,created:new Date().toISOString(),creator:'Ori Cohen · IMA',
+  mode,use:q.get('use')||null,depth:depthMul,motion:motionMul,watermark,
+  image:imgDataURL(),note:'Open format: any app may read/write ima-live v1. Image stays yours.'};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(doc)],{type:'application/json'}));
+ a.download='photo.ima-live.json';a.click();status.textContent='הקובץ החי יוצא. שלחו אותו לכל אחד — הוא נפתח כאן ובכל תוכנה שתתמוך בפורמט הפתוח.'};
+document.getElementById('importF').onchange=e=>{const f=e.target.files[0];if(!f)return;
+ f.text().then(txt=>{try{const doc=JSON.parse(txt);
+  if(doc.format!=='ima-live')throw 0;
+  if(doc.mode)setMode(doc.mode,false);watermark=!!doc.watermark;wmBtn.textContent='סימן מים: '+(watermark?'דלוק':'כבוי');
+  if(doc.image){img=new Image();img.onload=()=>{ready=true;buildDepth()};img.src=doc.image}
+  status.textContent='קובץ חי נטען. זה הכוח של פורמט פתוח — כמו ZIP ו־PDF.'}
+  catch(_){status.textContent='זה לא קובץ ima-live תקין.'}})};
+document.getElementById('embedBtn').onclick=async()=>{
+ const url=location.href.split('?')[0]+(q.get('use')?'?use='+q.get('use'):'');
+ const code='<iframe src="'+url+'" width="560" height="760" style="border:0;border-radius:20px" loading="lazy" title="IMA Living Photo"></iframe>';
+ try{await navigator.clipboard.writeText(code);status.textContent='קוד ההטמעה הועתק. הדביקו בכל אתר, חנות או בלוג — חינם.'}
+ catch(_){status.textContent=code}};
+
 if(profile.layers)layers=profile.layers;
 if(profile.gyroWorks===false)D.gyro=false;
 applyAuto();
