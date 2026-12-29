@@ -11,6 +11,13 @@
 
 export const CANONICAL_API_BASE = 'https://ima-915m.onrender.com';
 
+// Ori's free Cloudflare Worker (account imaosglobal, created 2026-12-29).
+// No instance hours, no sleep: it answers when Render rests. Its code is
+// fallback/cloudflare-worker/worker.js in this repo; until that code is
+// deployed over the Hello World template, /ima-api/session returns no
+// token, the attempt fails fast, and the local brain answers instead.
+export const FALLBACK_API_BASE = 'https://cool-voice-bee7.imaosglobal.workers.dev';
+
 export function normalizeBase(raw) {
   try {
     const url = new URL(String(raw || '').trim());
@@ -47,7 +54,7 @@ export function apiBases(env = {}) {
   const configured = [...parseBases(fromWindow), ...parseBases(fromStorage)];
   const seen = new Set();
   const out = [];
-  for (const base of [CANONICAL_API_BASE, ...configured]) {
+  for (const base of [CANONICAL_API_BASE, FALLBACK_API_BASE, ...configured]) {
     if (!seen.has(base)) { seen.add(base); out.push(base); }
   }
   return out;
