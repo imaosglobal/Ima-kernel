@@ -184,3 +184,20 @@ html,body{overflow-x:clip;max-width:100%}
 .install-help p{margin:4px 0}
 
 .guest-entry{display:block;margin:14px auto 6px;padding:14px 26px;border-radius:999px;border:2px solid #f5c86b;background:linear-gradient(135deg,#7b2ff7,#f107a3,#00c2ff);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;min-height:52px}.guest-entry:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* Top alignment, no text overlap (Ori screenshot 2026-12-29): header
+   Google button + error used to overflow the sticky header and sit on
+   the background words; red error was unreadable on purple. */
+.site-header{z-index:60;background:rgba(24,16,48,.92);backdrop-filter:blur(18px)}
+.header-right{flex-wrap:wrap;min-width:0}
+.header-right .login-wrap{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;max-width:min(320px,72vw)}
+.header-right .google-fallback{white-space:normal;line-height:1.25;text-align:center}
+.auth-error{display:block;position:static;margin:0;padding:8px 12px;border-radius:12px;background:#fff3d6;color:#5b2d00;font-size:14px;font-weight:700;line-height:1.45;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.entry .auth-error,.login-wrap .auth-error{max-width:min(92vw,420px)}
+.ima-bg-words{clear:both}
+@media(max-width:900px){
+ .site-header{grid-template-columns:auto 1fr;align-items:start;row-gap:8px}
+ .header-right{justify-content:flex-end}
+ .header-right .login-wrap{order:2;flex-basis:100%;align-items:center}
+ .header-right select{order:1}
+}
