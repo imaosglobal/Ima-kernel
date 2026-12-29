@@ -532,3 +532,5 @@
 .ima-avatar-wrap{will-change:transform}
 .ima-avatar-wrap>.ima-caption-below{position:static!important;transform:none!important;translate:none!important;pointer-events:none;margin:8px auto 0;text-align:center;max-width:min(92vw,340px);white-space:normal}
 .ima-avatar-wrap>.ima-caption-below .ima-avatar-bubble-x{pointer-events:auto}
+/* Lenticular (Ori 2026-12-29): childhood angle picture — same character/scene, view changes with drag/tilt angle */
+.ima-lenticular-strips{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 2px,transparent 2px 7px);mix-blend-mode:overlay;z-index:3}
