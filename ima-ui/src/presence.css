@@ -702,3 +702,15 @@
 .ima-public.presence-first .ima-tabs.presence-dock{display:flex!important;flex-wrap:nowrap!important;justify-content:safe center!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;scroll-snap-type:x proximity!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
 .ima-public.presence-first .ima-tabs.presence-dock::-webkit-scrollbar{display:none!important}
 .ima-public.presence-first .ima-tabs.presence-dock .tab{flex:0 0 auto!important;min-width:78px!important;scroll-snap-align:center!important;white-space:normal!important}
+
+/* Ori 2026-12-29: Google button/message ONLY on entry screen. Inside,
+   exit is a plain home link above the small-circle row; language sits
+   beside the small circle and can never exceed its own bounds. */
+.ima-public.presence-first .presence-header .login-wrap,
+.ima-public.presence-first .presence-header .auth-error{display:none!important}
+.ima-public.presence-first .site-header.presence-header{display:grid!important;grid-template-areas:"exit exit" "brand language"!important;grid-template-columns:minmax(0,1fr) minmax(0,auto)!important;grid-template-rows:auto auto!important;align-items:center!important;column-gap:8px!important;row-gap:4px!important;overflow:hidden!important;box-sizing:border-box!important}
+.ima-public.presence-first .site-header .brand{grid-area:brand!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}
+.ima-public.presence-first .site-header .brand b{display:block!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.ima-public.presence-first .header-right{display:contents!important}
+.ima-public.presence-first .guest-exit{grid-area:exit!important;justify-self:start!important;display:inline-flex!important;align-items:center!important;width:fit-content!important;max-width:100%!important;min-width:0!important;min-height:44px!important;padding:8px 10px!important;box-sizing:border-box!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.ima-public.presence-first .header-right .language-select{grid-area:language!important;justify-self:end!important;width:min(132px,38vw)!important;max-width:38vw!important;min-width:0!important;height:44px!important;min-height:44px!important;padding:8px 6px!important;box-sizing:border-box!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
