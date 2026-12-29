@@ -19,7 +19,20 @@ Render החינמי משעה את כל השירותים כשנגמרות 750 ה�
 3. **ה־Worker הזה** — שרת גיבוי אמיתי בענן, בלי סודות, בלי אחסון,
    בלי נתונים אישיים, CORS רק לאתר של אמא, הגבלת קצב.
 
-## הפעלה (פעם אחת, חשבון Cloudflare חינמי של אורי)
+## הפעלה
+
+החשבון החינמי של אורי נפתח ב־29.12.2026 (Google, imaosglobal),
+וה־Worker החי הוא `cool-voice-bee7` בכתובת
+https://cool-voice-bee7.imaosglobal.workers.dev/
+
+האתר כבר מחובר אליו קבוע בקוד
+(`FALLBACK_API_BASE` ב־`ima-ui/src/services/imaEndpoints.js`),
+אחרי השרת הראשי ולפני כל הגדרה מקומית.
+
+נשאר צעד אחד: להחליף את תבנית Hello World בקוד של אמא.
+או בדשבורד: Workers & Pages ← cool-voice-bee7 ← Edit code ←
+להדביק את `worker.js` מהתיקייה הזו ← Deploy.
+או מהמחשב:
 
 ```bash
 cd fallback/cloudflare-worker
@@ -27,14 +40,10 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-מתקבלת כתובת כמו `https://ima-fallback.<account>.workers.dev`.
-אז מוסיפים אותה לרשימת השרתים של האתר — בקונסולת הדפדפן:
-
-```js
-localStorage.setItem('ima-api-bases', JSON.stringify(['https://ima-fallback.<account>.workers.dev']))
-```
-
-או קבוע בקוד: `window.__IMA_API_BASES__ = ['https://...']` לפני טעינת האפליקציה.
+עד שהקוד מוחלף, הכתובת מחזירה Hello World, הצ'אט לא מקבל טוקן,
+והמוח המקומי עונה — היא לא שותקת ולא ממציאה.
+אימות אחרי פריסה: `GET /health` מחזיר
+`{"ok":true,"service":"ima-fallback","brain":"fallback"}`.
 
 ## בטיחות
 

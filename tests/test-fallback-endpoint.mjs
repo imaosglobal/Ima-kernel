@@ -1,0 +1,16 @@
+import {readFileSync} from 'node:fs';
+const endpoints=readFileSync(new URL('../ima-ui/src/services/imaEndpoints.js',import.meta.url),'utf8');
+const worker=readFileSync(new URL('../fallback/cloudflare-worker/worker.js',import.meta.url),'utf8');
+const wrangler=readFileSync(new URL('../fallback/cloudflare-worker/wrangler.toml',import.meta.url),'utf8');
+const readme=readFileSync(new URL('../fallback/cloudflare-worker/README.md',import.meta.url),'utf8');
+let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
+ok('fallback base is Ori cool-voice worker',endpoints.includes("FALLBACK_API_BASE = 'https://cool-voice-bee7.imaosglobal.workers.dev'"));
+ok('canonical first, fallback second',endpoints.includes('[CANONICAL_API_BASE, FALLBACK_API_BASE, ...configured]'));
+ok('only https bases accepted',endpoints.includes("url.protocol !== 'https:'"));
+ok('worker health route',worker.includes("url.pathname === '/health'")&&worker.includes("service: 'ima-fallback'"));
+ok('worker session route',worker.includes("url.pathname === '/ima-api/session'"));
+ok('worker chat route honest fallback',worker.includes("url.pathname === '/ima-api/chat'")&&worker.includes("brain: 'fallback'"));
+ok('worker cors only ima site',worker.includes("'https://imaosglobal.github.io'"));
+ok('wrangler name matches live worker',wrangler.includes('name = "cool-voice-bee7"'));
+ok('readme names live url and deploy step',readme.includes('cool-voice-bee7.imaosglobal.workers.dev')&&readme.includes('Edit code'));
+console.log(`${pass}/${pass+fail}`);process.exit(fail?1:0);
