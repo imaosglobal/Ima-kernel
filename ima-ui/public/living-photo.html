@@ -32,7 +32,7 @@ canvas{box-shadow:0 18px 50px rgba(0,0,0,.45)}
 <div class="row bar" id="tabs"><b style="align-self:center">תמונות:</b><span id="tablist"></span>
 <label class="small" style="border:1px solid #ffffff55;border-radius:999px;padding:.45rem .7rem">+ תמונה בלשונית חדשה<input id="f2" type="file" accept="image/*" multiple hidden></label></div>
 <canvas id="c" width="720" height="720" role="img" aria-label="עורך תמונות עתידני: סמיילי מחייך כברירת מחדל. בחרו תמונה משלכם כדי להחליף אותו"></canvas>
-<div class="row bar"><label id="pick"><span id="up">בחירת תמונה</span><input id="f" type="file" accept="image/*" hidden></label><button id="gyro" class="small">הטיית טלפון</button><button id="selfEdit" class="small">אמא עורכת את עצמה</button></div>
+<div class="row bar"><label id="pick"><span id="up">בחירת תמונה</span><input id="f" type="file" accept="image/*" hidden></label><button id="gyro" class="small">הטיית טלפון</button></div>
 <p style="margin:.25rem"><b>מצב:</b> אמא בחרה, אפשר לשנות בלחיצה</p>
 <div class="row bar">
 <button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="holo" class="small">הולוגרמה רגילה (על המסך)</button><button data-m="pyramid" class="small">הולוגרמה צפה באוויר</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR קרטון (טלפון בתוך משקפי קרטון)</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
@@ -785,6 +785,30 @@ document.addEventListener('keydown',function(ev){
    panX=Math.max(-260,Math.min(260,panX));panY=Math.max(-260,Math.min(260,panY))}
   userInputAt=performance.now()}});
 window.__imaEditorSliceB={autosave:autosave,restore:restore,undo:undo,redo:redo,toggleKeys:toggleKeys};
+})();
+</script>
+<script>
+// IMA simply does it (Ori 2026-12-29): no announcement button. On entry, with
+// no saved user project to respect, her canonical character is already in the
+// editor, depth-built and alive; the person just sees the result and can
+// replace her with their own photo. Same single source as site/app icon.
+(function(){
+ try{
+  var saved=null;try{saved=JSON.parse(localStorage.getItem('ima-editor-project-v1')||'null')}catch(e){}
+  if(saved&&((saved.tabs&&saved.tabs.length)||(saved.edits&&saved.edits.length)))return;
+  if((typeof tabs!=='undefined'&&tabs.length)||(typeof ready!=='undefined'&&ready))return;
+  var im=new Image();
+  im.onload=function(){
+   if((typeof tabs!=='undefined'&&tabs.length)||(typeof ready!=='undefined'&&ready))return;
+   img=im;ready=true;edits=[];
+   tabs=[{name:'אמא',mode:(typeof mode!=='undefined'?mode:'parallax'),edits:[],image:null}];
+   curTab=0;buildDepth();detectFace();renderTabs();renderLayers();
+   var c=document.getElementById('c');
+   if(c)c.setAttribute('aria-label','אמא בעורך, חיה בעומק. בחרו תמונה משלכם כדי להחליף אותה');
+   status.textContent='אמא כאן, חיה בעומק. גררו, צבטו או הטו — או בחרו תמונה משלכם.';
+  };
+  im.src='icons/ima-512.svg';
+ }catch(e){}
 })();
 </script>
 </body></html>
