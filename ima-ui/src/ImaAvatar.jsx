@@ -9,7 +9,8 @@ import {
 } from './imaAvatarManipulation';
 import { doodleFor, applyDailyFavicon } from './imaDoodle';
 import { bestTier, detectCapabilities } from './imaCharacterTech';
-import { captionFor, livingCaption, orbitLabel, parseCharacterCommand, resolveLivingScene, wardrobeFor, FULL_BODY_STATES } from './imaFullBody';
+import { captionFor, orbitLabel, parseCharacterCommand, resolveLivingScene, wardrobeFor, FULL_BODY_STATES } from './imaFullBody';
+import { IMA_CANONICAL_IMAGE, personalSceneAllowed } from './imaCanonicalPresence';
 import { IMA_BODY_ASSETS } from './imaBodyAssets';
 import { mountDepthMesh } from './imaDepthMesh';
 import { expressionFor, gazeOffset, isAwake, motionBudget, nextBlinkMs, proactiveBubble, reactionFor, sceneFor, seasonalAdornment } from './imaAvatarAlive';
@@ -91,30 +92,45 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   const lastTapAt = useRef(0);
   const suppressClick = useRef(false);
   const safeState = wakePhase || (IMA_AVATAR_STATES.includes(state) ? state : 'idle');
-  const [living, setLiving] = useState(() => { try { return JSON.parse(window.localStorage.getItem('ima-living-character-v1')||'{}'); } catch { return {}; } });
+  // No flash (Ori 2026-12-29 screenshot): a stored personal scene
+  // (space/spacecraft) must never paint on the public entry and then
+  // swap to canonical seconds later. First paint is canonical unless
+  // a valid Google sign-in AND a chat-made personal scene both exist.
+  const [living, setLiving] = useState(() => { try { const raw = JSON.parse(window.localStorage.getItem('ima-living-character-v1')||'{}');
+    return personalSceneAllowed(window.localStorage) ? raw : { actionState: raw.actionState }; } catch { return {}; } });
   useEffect(() => { // chat commands change her visibly (Ori 11:05)
-    const onCmd = e => { const patch = e.detail?.patch || parseCharacterCommand(e.detail?.text || '');
-      if (patch) setLiving(prev => { const next = { ...prev, ...patch, props: { ...(prev.props||{}), ...(patch.props||{}) } };
+    const onCmd = e => { const rawPatch = e.detail?.patch || parseCharacterCommand(e.detail?.text || '');
+      if (!rawPatch) return;
+      // Personal scene only after Google sign-in; before that a chat
+      // command may change her state, never her public image/space.
+      let signedIn = false; try { signedIn = Boolean(window.localStorage.getItem('ima-google-user')); } catch {}
+      const patch = signedIn ? rawPatch : { actionState: rawPatch.actionState };
+      setLiving(prev => { const next = { ...prev, ...patch, props: { ...(prev.props||{}), ...(patch.props||{}) } };
         try { window.localStorage.setItem('ima-living-character-v1', JSON.stringify(next)); } catch {} return next; }); };
     window.addEventListener('ima-character-command', onCmd);
     return () => window.removeEventListener('ima-character-command', onCmd);
   }, []);
   const effectiveState = living.actionState || safeState;
-  const scene2 = resolveLivingScene(effectiveState, { wardrobe: wardrobeFor(), ...living });
-  const caption = activity || livingCaption(living, lang) || (effectiveState==='idle' ? doodle.greeting : captionFor(effectiveState, lang));
+  const personal = personalSceneAllowed(window.localStorage) && Boolean(living.space || living.wardrobe || living.device || living.software || living.props);
+  const scene2 = resolveLivingScene(effectiveState, personal ? { wardrobe: wardrobeFor(), ...living } : {});
+  const bodySrc = personal ? IMA_BODY_ASSETS[scene2.asset] : IMA_CANONICAL_IMAGE;
+  // Caption = what she is truly doing now, like Muse's live state
+  // (listening/thinking/working/idle) — never a stored scene label
+  // such as "מתחברת לחללית" when she is simply here with you.
+  const caption = activity || captionFor(living.actionState || (IMA_AVATAR_STATES.includes(state) ? state : 'idle'), lang);
   const fullBody = size === 'hero' || size === 'bar';
   // Depth mesh (Ori 2026-12-23): mount the WebGL relief of her own image
   // in the hero so drag truly turns her in 3D; photo stays as fallback
   // until the texture is ready, and forever if WebGL/texture fails.
   useEffect(() => {
     if (size !== 'hero' || !depthCanvasRef.current) return undefined;
-    const mesh = mountDepthMesh(depthCanvasRef.current, IMA_BODY_ASSETS[scene2.asset], {
+    const mesh = mountDepthMesh(depthCanvasRef.current, bodySrc, {
       hologram: scene2.mode === 'hologram', onReady: ok => setDepthReady(!!ok),
     });
     if (!mesh.ok) { setDepthReady(false); return undefined; }
     depthMeshRef.current = mesh;
     return () => { mesh.destroy(); depthMeshRef.current = null; setDepthReady(false); };
-  }, [size, scene2.asset]);
+  }, [size, bodySrc]);
   useEffect(() => { // drag yaw/pitch drives the mesh itself, not just CSS
     depthMeshRef.current?.setYawPitch(Math.sin((placement.yaw ?? 0) * Math.PI / 180) * 0.66, -(placement.pitch ?? 0) * Math.PI / 180 * 0.35);
   }, [placement.yaw, placement.pitch, depthReady]);
@@ -226,7 +242,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
           <span className={`ima-fullbody${scene2.headphones ? ' has-headphones' : ''}${scene2.laptop ? ' has-laptop' : ''}${scene2.typing ? ' is-typing' : ''}${scene2.nod ? ' is-nodding' : ''}${scene2.stretch ? ' is-stretching' : ''}${scene2.asleep ? ' is-asleep' : ''}`} aria-hidden="true">
             <span className={`ima-space-backdrop space-${scene2.space} wardrobe-${scene2.wardrobe}`} aria-hidden="true" />
             <canvas ref={depthCanvasRef} className={`ima-depth-canvas${depthReady ? ' is-ready' : ''}`} width="480" height="600" aria-hidden="true" />
-            <img className={`ima-body-photo${depthReady ? ' depth-covered' : ''}`} src={IMA_BODY_ASSETS[scene2.asset]} data-body-asset={scene2.asset} data-space={scene2.space} data-wardrobe={scene2.wardrobe} alt="" draggable="false" />
+            <img className={`ima-body-photo${depthReady ? ' depth-covered' : ''}`} src={bodySrc} fetchPriority="high" loading="eager" decoding="async" data-body-asset={personal ? scene2.asset : 'canonical-outside-app'} data-canonical-image={personal ? 'personal-after-google-chat' : 'outside-app'} data-space={scene2.space} data-wardrobe={scene2.wardrobe} alt="" draggable="false" />
             {scene2.orbit.map((item,i)=>(<span key={item} className={`ima-orbit ima-orbit-${i}`} data-connecting={item} aria-hidden="true">{orbitLabel(item,lang)}</span>))}
             {scene2.asleep ? <span className="ima-zzz" aria-hidden="true">z z</span> : null}
           </span>
