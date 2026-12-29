@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בונה אפליקציות של אמא — IMA App Builder</title>
+<meta name="description" content="בונים אפליקציה פשוטה עם אמא, בלי קוד, ומורידים אותה כקובץ שעובד בכל טלפון ומחשב.">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(160deg,#2e1a52,#7b3f8c 55%,#e8a13a);color:#fff;min-height:100dvh}
+main{max-width:640px;margin:0 auto;padding:20px 16px 96px;box-sizing:border-box}
+h1{font-size:28px;margin:8px 0} p{line-height:1.6}
+.card{background:rgba(255,255,255,.96);color:#2e1a52;border-radius:20px;padding:16px;margin:14px 0}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,textarea,select{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:2px solid #cdbce8;font-size:16px}
+button{background:#2e1a52;color:#fff;border:0;border-radius:14px;padding:14px 18px;font-size:17px;font-weight:700;cursor:pointer;margin:8px 4px 0 0}
+#preview{border-radius:24px;padding:22px;text-align:center;min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+#preview b{font-size:26px}
+a.back{color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./?tab=chat">← חזרה לאמא</a>
+<h1>🧩 בונה אפליקציות של אמא</h1>
+<p>כותבים שם ורעיון, בוחרים צבע — ואמא בונה אפליקציה פשוטה שאפשר להוריד ולפתוח בכל טלפון ומחשב. הכול נשאר במכשיר שלכם.</p>
+<div class="card">
+<label for="name">שם האפליקציה</label>
+<input id="name" value="האפליקציה שלי" maxlength="60">
+<label for="idea">מה היא עושה?</label>
+<textarea id="idea" rows="3" maxlength="300">עוזרת לי כל יום במשהו קטן וטוב.</textarea>
+<label for="color">צבע</label>
+<select id="color">
+<option value="#7b3f8c">סגול של אמא</option>
+<option value="#e8a13a">זהב שחר</option>
+<option value="#1f7a6d">ירוק רגוע</option>
+<option value="#2456a6">כחול שמיים</option>
+<option value="#c2437b">ורוד חם</option>
+</select>
+</div>
+<div class="card"><div id="preview"><b id="pname"></b><span id="pidea"></span><small>נבנה עם אמא · Ori Cohen</small></div></div>
+<button id="download" type="button">⬇ הורידו את האפליקציה</button>
+<button id="share" type="button">שתפו</button>
+<p id="note" role="status"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){$('pname').textContent=$('name').value||'האפליקציה שלי';$('pidea').textContent=$('idea').value;$('preview').style.background=$('color').value;$('preview').style.color='#fff'}
+['name','idea','color'].forEach(id=>$(id).addEventListener('input',render));render();
+function appHtml(){const n=esc($('name').value||'האפליקציה שלי'),i=esc($('idea').value),c=$('color').value;
+return '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+n+'</title><style>body{margin:0;font-family:system-ui,sans-serif;background:'+c+';color:#fff;min-height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;box-sizing:border-box}h1{font-size:34px}p{font-size:19px;line-height:1.6}</style></head><body><main><h1>'+n+'</h1><p>'+i+'</p><small>נבנה עם אמא · Ori Cohen</small></main></body></html>'}
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([appHtml()],{type:'text/html'}));a.download='ima-app.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('note').textContent='האפליקציה ירדה. פתחו את הקובץ בכל טלפון או מחשב.'};
+$('share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:$('name').value,text:$('idea').value});else{$('note').textContent='הורידו את הקובץ ושלחו אותו למי שתרצו.'}}catch{}};
+</script>
+</body>
+</html>
