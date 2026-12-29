@@ -671,3 +671,17 @@
  .ima-public.presence-first .guest-exit{max-width:32vw!important;font-size:13px!important;padding:8px 8px!important}
  .ima-public.presence-first .ima-tabs.presence-dock .tab{font-size:12px!important}
 }
+
+/* Guest exit actually works + zero overlap (Ori 2026-12-29, second fix):
+   exit button never shrinks to a sliver, Google error pill can never
+   swallow taps, header sits above her layers, dock centered by
+   left/right auto (no translate, RTL-safe), five equal tabs. */
+.ima-public.presence-first .site-header.presence-header{position:sticky!important;top:6px!important;z-index:90!important;border-radius:20px!important}
+.ima-public.presence-first .header-right .auth-error{pointer-events:none!important}
+.ima-public.presence-first .guest-exit{position:relative!important;z-index:2!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important;flex:0 0 auto!important}
+.ima-public.presence-first .ima-tabs.presence-dock{left:0!important;right:0!important;translate:none!important;transform:none!important;margin-inline:auto!important}
+@media(max-width:640px){
+ .ima-public.presence-first .header-right .login-wrap{flex:0 1 30vw!important;max-width:30vw!important}
+ .ima-public.presence-first .guest-exit{max-width:none!important;font-size:12px!important;padding:8px 6px!important}
+ .ima-public.presence-first .header-right select{max-width:76px!important}
+}
