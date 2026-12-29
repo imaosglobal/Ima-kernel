@@ -620,3 +620,12 @@
    its own clear space below the caption, never on top of it. */
 .entry .presence-greeting,.presence .presence-greeting{position:relative;z-index:5;margin-top:20px!important;clear:both}
 .holo-stage{margin-bottom:8px}
+
+/* Tabs centered everywhere, always (Ori 2026-12-29): community tab was
+   cut off unreadable. Root: world.css fixed dock left:50%+translate
+   survived after dock became sticky, shifting whole dock sideways;
+   long editor label also forced tabs wider than phone. Dock now truly
+   centered, every tab equal share, label centered and readable. */
+.ima-public.presence-first .ima-tabs.presence-dock{left:auto!important;right:auto!important;translate:none!important;transform:none!important;margin-inline:auto!important;width:min(460px,calc(100% - 16px))!important;max-width:calc(100vw - 16px)!important;justify-content:center!important;align-items:stretch!important;box-sizing:border-box!important}
+.ima-public.presence-first .ima-tabs.presence-dock .tab{flex:1 1 0!important;min-width:0!important;max-width:none!important;text-align:center!important;align-items:center!important;justify-content:center!important;padding:7px 2px!important;font-size:14px!important;line-height:1.2!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}
+.ima-public.presence-first .ima-tabs.presence-dock .tab span{display:block!important;margin-inline:auto!important;text-align:center!important}
