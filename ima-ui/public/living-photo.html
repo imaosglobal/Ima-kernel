@@ -1,13 +1,13 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>אמא חיה · IMA Live — תמונה חיה — כל תמונה שטוחה מקבלת עומק וחיים, אוטומטית</title>
+<title>עורך תמונות עתידני — עורך תמונות עתידני — כל תמונה שטוחה מקבלת עומק וחיים, אוטומטית</title>
 <meta name="description" content="כלי חינמי של אמא IMA: בוחרים תמונה שטוחה והיא מקבלת עומק תלת־ממדי וחיים, מותאם אוטומטית למכשיר שלכם. למוצרים ועסקים, כלי רכב ותחבורה, אדריכלות ובנייה, נדל״ן, אופנה, חינוך, תחביב ואמנות. התמונה נשארת במכשיר, לא נשלחת לשום מקום.">
-<meta property="og:title" content="אמא · תמונה חיה תלת־ממדית">
+<meta property="og:title" content="עורך תמונות עתידני תלת־ממדית">
 <meta property="og:description" content="כל תמונה שטוחה מקבלת עומק וחיים, אוטומטית לפי המכשיר. חינם, פרטי, בלי מכשור מיוחד.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://imaosglobal.github.io/Ima-kernel/living-photo.html">
 <link rel="canonical" href="https://imaosglobal.github.io/Ima-kernel/living-photo.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"אמא חיה · IMA Live","url":"https://imaosglobal.github.io/Ima-kernel/living-photo.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"creator":{"@type":"Person","name":"Ori Cohen"},"description":"Turn any flat photo into a living 3D-depth image, auto-adapted to the device. Private: the photo never leaves the device."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"עורך תמונות עתידני","url":"https://imaosglobal.github.io/Ima-kernel/living-photo.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"creator":{"@type":"Person","name":"Ori Cohen"},"description":"Turn any flat photo into a living 3D-depth image, auto-adapted to the device. Private: the photo never leaves the device."}</script>
 <style>body{margin:0;font-family:system-ui;background:#0b1026;color:#fff;text-align:center}
 h1{font-size:1.25rem;margin:.45rem}canvas{width:min(96vw,520px);height:min(46vh,520px);border-radius:20px;background:#000;touch-action:none}
 button,label{margin:.25rem;padding:.7rem 1rem;min-height:52px;font-size:1.05rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font-size:1rem;cursor:pointer}
@@ -19,11 +19,11 @@ details{padding:0 1rem 1rem;opacity:.95}.row{display:flex;flex-wrap:wrap;justify
 .home-link{display:inline-flex;align-items:center;min-height:52px;padding:.6rem 1.1rem;border-radius:999px;background:#fff;color:#111;font-weight:800;text-decoration:none;margin:.4rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
-<body><a class="home-link" href="./?tab=chat">⌂ חזרה לאמא</a><h1 id="t">אמא חיה 🙂 בוחרים תמונה, היא מקבלת עומק וחיים</h1>
+<body><a class="home-link" href="./?tab=chat">⌂ חזרה לאמא</a><h1 id="t">עורך תמונות עתידני 🙂</h1><p style="font-size:1.15rem;margin:.2rem 0 1rem">עריכת תמונות כמו שלא נעשתה מעולם — ומשאירה אותך עם וואו. המצאה של אורי כהן.</p>
 <p id="auto" aria-live="polite">אמא מזהה את המכשיר ובוחרת בשבילכם…</p>
 <div class="row bar" id="tabs"><b style="align-self:center">תמונות:</b><span id="tablist"></span>
 <label class="small" style="border:1px solid #ffffff55;border-radius:999px;padding:.45rem .7rem">+ תמונה בלשונית חדשה<input id="f2" type="file" accept="image/*" multiple hidden></label></div>
-<canvas id="c" width="720" height="720" role="img" aria-label="תמונה חיה: סמיילי מחייך כברירת מחדל. בחרו תמונה משלכם כדי להחליף אותו"></canvas>
+<canvas id="c" width="720" height="720" role="img" aria-label="עורך תמונות עתידני: סמיילי מחייך כברירת מחדל. בחרו תמונה משלכם כדי להחליף אותו"></canvas>
 <div class="row bar"><label id="pick"><span id="up">בחירת תמונה</span><input id="f" type="file" accept="image/*" hidden></label><button id="gyro" class="small">הטיית טלפון</button></div>
 <p style="margin:.25rem"><b>מצב:</b> אמא בחרה, אפשר לשנות בלחיצה</p>
 <div class="row bar">
@@ -51,7 +51,7 @@ details{padding:0 1rem 1rem;opacity:.95}.row{display:flex;flex-wrap:wrap;justify
 <p><b>גבולות כנים:</b> תמונה אחת לא יודעת מה מאחור — הצדדים והאחור מומצאים בקירוב. הולוגרמה באוויר מטלפון שטוח צריכה פירמידה שקופה קטנה על המסך בחדר חשוך. לכל הזוויות באמת צריך מודל תלת־ממדי מלא.</p>
 </details>
 <script>
-// IMA Living Photo — auto device adaptation. Ori Cohen, 2026-12-29.
+// IMA Futuristic Photo Editor — auto device adaptation. Ori Cohen, 2026-12-29.
 // Future-tech adapter: any display (holographic, light-field, XR, unknown)
 // plugs in here: {id, supported():Promise<bool>, present(frame)}
 const adapters=[{id:'parallax'},{id:'holo'},{id:'orbit'},{id:'anaglyph'},{id:'sbs'},{id:'pyramid'},
@@ -286,7 +286,7 @@ document.getElementById('fs').onclick=async()=>{try{await document.documentEleme
  await screen.orientation?.lock?.('landscape')}catch(_){}};
 document.getElementById('share').onclick=async()=>{
  const url=location.href.split('?')[0]+(q.get('use')?'?use='+q.get('use'):'');
- const data={title:'אמא · תמונה חיה',text:'כל תמונה שטוחה מקבלת עומק וחיים, אוטומטית לפי המכשיר. חינם ופרטי.',url};
+ const data={title:'עורך תמונות עתידני',text:'כל תמונה שטוחה מקבלת עומק וחיים, אוטומטית לפי המכשיר. חינם ופרטי.',url};
  try{if(navigator.share)await navigator.share(data);
   else{await navigator.clipboard.writeText(url);status.textContent='הקישור הועתק — אפשר לשלוח לכל אחד.'}}
  catch(_){}};
@@ -443,7 +443,7 @@ let watermark=false;
 const wmBtn=document.getElementById('wmBtn');
 wmBtn.onclick=()=>{watermark=!watermark;wmBtn.textContent='סימן מים: '+(watermark?'דלוק':'כבוי');wmBtn.classList.toggle('on',watermark)};
 const _drawScene=drawScene;
-drawScene=function(g,v,t){_drawScene(g,v,t);if(watermark){g.save();g.fillStyle='rgba(255,255,255,.85)';g.font='700 24px system-ui';g.textAlign='right';g.fillText('IMA · תמונה חיה',700,700);g.restore()}};
+drawScene=function(g,v,t){_drawScene(g,v,t);if(watermark){g.save();g.fillStyle='rgba(255,255,255,.85)';g.font='700 24px system-ui';g.textAlign='right';g.fillText('עורך תמונות עתידני',700,700);g.restore()}};
 function imgDataURL(){if(!ready)return null;const cv=document.createElement('canvas');const sc=Math.min(1,1024/Math.max(img.width,img.height));cv.width=img.width*sc;cv.height=img.height*sc;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',.88)}
 document.getElementById('exportBtn').onclick=()=>{
  const doc={format:'ima-live',version:1,created:new Date().toISOString(),creator:'Ori Cohen · IMA',
@@ -460,7 +460,7 @@ document.getElementById('importF').onchange=e=>{const f=e.target.files[0];if(!f)
   catch(_){status.textContent='זה לא קובץ ima-live תקין.'}})};
 document.getElementById('embedBtn').onclick=async()=>{
  const url=location.href.split('?')[0]+(q.get('use')?'?use='+q.get('use'):'');
- const code='<iframe src="'+url+'" width="560" height="760" style="border:0;border-radius:20px" loading="lazy" title="IMA Living Photo"></iframe>';
+ const code='<iframe src="'+url+'" width="560" height="760" style="border:0;border-radius:20px" loading="lazy" title="IMA Futuristic Photo Editor"></iframe>';
  try{await navigator.clipboard.writeText(code);status.textContent='קוד ההטמעה הועתק. הדביקו בכל אתר, חנות או בלוג — חינם.'}
  catch(_){status.textContent=code}};
 
@@ -563,4 +563,4 @@ status.textContent='דוגמת קוצץ טעונה. אפשר להחליף בתמ
 render();
 })();
 </script>
-<footer style="padding:1rem;opacity:.9">אמא חיה · IMA Live — המצאה של <b>אורי כהן</b>, יוצרה של אמא IMA © 2026</footer></body></html>
+<footer style="padding:1rem;opacity:.9">עורך תמונות עתידני — המצאה של <b>אורי כהן</b>, יוצרה של אמא IMA © 2026</footer></body></html>
