@@ -526,3 +526,9 @@
 .ima-avatar-hairlight{transform:translateZ(40px)}
 .ima-avatar-shadow{transform:translateZ(-30px)}
 @media(max-width:640px){.presence-first .entry .ima-avatar-hero .ima-avatar-face{width:min(230px,64vw);height:min(230px,64vw)}}
+
+/* Ori 2026-12-29: live caption always attached under her circle,
+   moves with her on screen, never over/disturbing the image. */
+.ima-avatar-wrap{will-change:transform}
+.ima-avatar-wrap>.ima-caption-below{position:static!important;transform:none!important;translate:none!important;pointer-events:none;margin:8px auto 0;text-align:center;max-width:min(92vw,340px);white-space:normal}
+.ima-avatar-wrap>.ima-caption-below .ima-avatar-bubble-x{pointer-events:auto}

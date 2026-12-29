@@ -218,11 +218,11 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     }
   }
   return (
-    <span className="ima-avatar-wrap">
+    <span className="ima-avatar-wrap" data-caption-attached="below-circle" style={canMove ? { transform: `translate(${placement.x}px, ${placement.y}px)` } : undefined}>
       <button
         ref={ref} type="button"
         className={`ima-avatar ima-avatar-${size} state-${safeState} mood-${expr.mood} scene-${sceneName}${adornment !== 'none' ? ` adorn-${adornment}` : ''}${blinking ? ' is-blinking' : ''}${awake ? ' is-awake' : ''}${shownReaction ? ` react-${shownReaction}` : ''}${expr.comfortGlow ? ' comfort-glow' : ''}${canMove ? ' ima-avatar-movable' : ''}${scene2.mode==='hologram' ? ' mode-hologram' : ''}`}
-        style={{ '--ima-aura-a': expr.aura[0], '--ima-aura-b': expr.aura[1], '--ima-glow': expr.glow, '--ima-particle': expr.particle, ...(canMove ? { transform: `translate(${placement.x}px, ${placement.y}px) scale(${placement.scale})`, '--ima-yaw': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * 38}deg`, '--ima-pitch': `${placement.pitch ?? 0}deg`, '--ima-parallax': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * -14}px` } : {}) }}
+        style={{ '--ima-aura-a': expr.aura[0], '--ima-aura-b': expr.aura[1], '--ima-glow': expr.glow, '--ima-particle': expr.particle, ...(canMove ? { transform: `scale(${placement.scale})`, '--ima-yaw': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * 38}deg`, '--ima-pitch': `${placement.pitch ?? 0}deg`, '--ima-parallax': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * -14}px` } : {}) }}
         data-character-id="ima-canonical"
         data-avatar-renderer="interactive-shell-awaiting-rigged-3d"
         data-avatar-state={safeState} data-avatar-mood={expr.mood} data-avatar-scene={sceneName}
