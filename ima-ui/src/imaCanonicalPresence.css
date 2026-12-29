@@ -1,0 +1,19 @@
+/* Canonical presence (Ori 2026-12-29): ONE image everywhere — the image
+   outside the app (app icon). She never exceeds the circle behind her;
+   no text inside the circle; caption/labels live outside it. */
+.ima-avatar-hero,.ima-avatar-bar{border-radius:50%!important;overflow:hidden!important;aspect-ratio:1!important;isolation:isolate}
+.ima-avatar-hero .ima-fullbody,.ima-avatar-bar .ima-fullbody{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:50%!important;overflow:hidden!important;max-width:none!important;max-height:none!important}
+.ima-avatar-hero .ima-body-photo,.ima-avatar-bar .ima-body-photo,
+.ima-avatar-hero .ima-depth-canvas,.ima-avatar-bar .ima-depth-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 34%!important;border-radius:50%!important}
+.ima-avatar-hero .ima-space-backdrop,.ima-avatar-bar .ima-space-backdrop{inset:0!important;border-radius:50%!important}
+/* No text inside her circle, ever. Orbit/activity/doodle labels are
+   removed from inside; the live caption already sits below, outside. */
+.ima-avatar .ima-orbit,.ima-avatar .ima-avatar-activity,.ima-avatar .ima-doodle-badge,.ima-avatar .ima-zzz{display:none!important}
+.ima-caption-below{position:static!important;transform:none!important}
+/* Same canonical image, aligned to its place: small surfaces crop to
+   her face from the same outside-app image. */
+.ima-avatar-brand .ima-avatar-face,.ima-avatar-chat .ima-avatar-face{object-fit:cover!important;object-position:50% 30%!important;border-radius:50%!important}
+/* Floating: edge-drag moves the whole circle anywhere on screen. */
+.ima-avatar-hero,.ima-avatar-bar{touch-action:none}
+.ima-avatar.is-floating-drag{cursor:grabbing!important;z-index:60!important}
+@media (prefers-reduced-motion:reduce){.ima-avatar-hero .ima-body-photo{animation:none!important}}

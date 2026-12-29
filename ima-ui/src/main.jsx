@@ -12,12 +12,14 @@ import { startImaUpdatePlane } from './services/updateCoordinator';
 import { initializeImaAnalytics } from './services/analytics';
 import { captureInstallPrompt } from './imaInstall';
 import { startOtaCompletion } from './imaOtaUpdate';
+import { startCanonicalPresence } from './imaCanonicalPresence';
 
 registerContinuity();
 scheduleDeviceHealth();
 startImaUpdatePlane();
 initializeImaAnalytics();
 captureInstallPrompt();
+startCanonicalPresence();
 startOtaCompletion({ canReload: () => !document.querySelector('textarea:focus, input:focus') && !window.speechSynthesis?.speaking });
 
 if ('serviceWorker' in navigator) {
@@ -63,10 +65,6 @@ class EntryBoundary extends React.Component {
   static getDerivedStateFromError(error) { return { failed: true, message: String(error && error.message || error) }; }
   componentDidCatch(error) {
     console.error('IMA entry render failed', error);
-    // Record the real cause for diagnosis, and self-heal once: a stale
-    // service worker/cache after a deploy is the known cause of a render
-    // crash loop in the installed app (Ori 2026-12-26). One automatic
-    // hard recovery per session; never a reload loop.
     try { localStorage.setItem('ima-last-boot-error', JSON.stringify({ at: new Date().toISOString(), message: String(error && error.message || error) })); } catch (e) { /* private mode */ }
     try {
       if (!sessionStorage.getItem('ima-boot-recovered') && window.__imaHardRetry) {
@@ -90,8 +88,6 @@ class EntryBoundary extends React.Component {
   }
 }
 ReactDOM.createRoot(document.getElementById('root')).render(<EntryBoundary><App /></EntryBoundary>);
-// Boot-ok only after a real paint without the loading shell — setting
-// it synchronously after render() proved nothing (render is async).
 requestAnimationFrame(() => requestAnimationFrame(() => {
   try {
     if (!document.getElementById('ima-entry-loading')) {
@@ -100,6 +96,4 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
     }
   } catch (e) { /* private mode */ }
 }));
-// Skip link, chat live region and field labels until PublicApp.jsx
-// carries them natively (see accessibility.js).
 enhanceAccessibility();
