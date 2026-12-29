@@ -5,14 +5,14 @@
 h1{font-size:1.3rem;margin:.6rem}canvas{width:min(96vw,560px);height:min(62vh,560px);border-radius:20px;background:#000;touch-action:none}
 button,label{margin:.25rem;padding:.65rem 1rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font-size:1rem}
 button.on{background:#f5c542;color:#111}p{opacity:.85;padding:0 1rem}#status{font-weight:700;color:#ffe9b0;min-height:1.4em}details{padding:0 1rem 1rem;opacity:.9}.row{display:flex;flex-wrap:wrap;justify-content:center}</style></head>
-<body><h1 id="t">תמונה שטוחה → חיה, תלת־ממדית</h1>
+<body><h1 id="t">תמונה שטוחה → חיה, תלת־ממדית</h1><p><b>1</b> בוחרים תמונה · <b>2</b> גוררים אצבע או מטים טלפון · <b>3</b> התמונה מקבלת עומק</p>
 <canvas id="c" width="720" height="720" aria-label="living photo"></canvas>
 <div class="row"><label><span id="up">בחרו תמונה</span><input id="f" type="file" accept="image/*" hidden></label>
-<button data-m="parallax" class="on">תלת־ממד</button><button data-m="holo">הולוגרמה</button>
-<button data-m="anaglyph">משקפי אדום־כחול</button><button data-m="sbs">VR קרטון</button>
+<button data-m="parallax" class="on">עומק רגיל</button><button data-m="holo">כמו הולוגרמה</button>
+<button data-m="anaglyph">עם משקפי אדום־כחול</button><button data-m="sbs">עם משקפי קרטון</button>
 <button id="gyro">הפעלת הטיית טלפון</button><button id="xr" hidden>WebXR (מציאות מדומה בדפדפן)</button></div>
 <p id="status" aria-live="polite">גררו אצבע על התמונה — זה תמיד עובד. או לחצו "הפעלת הטיית טלפון" ואשרו, ואז הטו את הטלפון.</p>
-<p id="note">התמונה נשארת בטלפון שלכם, לא נשלחת לשום מקום. גררו אצבע על התמונה או הטו את הטלפון אחרי הפעלת ההטייה.</p><details><summary>מה זה WebXR ומהן המשקפיים?</summary><p>WebXR הוא מצב מציאות מדומה/רבודה בתוך הדפדפן — רק אם הטלפון והדפדפן תומכים. משקפי VR קרטון או משקפיים חכמים הם תוספת אפשרית בלבד, לא חובה. בלי שום מכשור: גרירת אצבע או הטיית טלפון נותנות את העומק.</p></details><p hidden> הולוגרמה אמיתית צריכה מסך מיוחד; כאן זו אשליית עומק משכנעת מסמארטפון רגיל.</p>
+<p id="note">התמונה נשארת בטלפון שלכם, לא נשלחת לשום מקום. גררו אצבע על התמונה או הטו את הטלפון אחרי הפעלת ההטייה.</p><details><summary>איך זה עובד? ומה זה WebXR והמשקפיים?</summary><p><b>בפשטות:</b> כמו בנסיעה ברכבת — עץ קרוב לחלון עובר מהר, הר רחוק כמעט לא זז. המחשב מנחש מה בתמונה קרוב ומה רחוק, חותך אותה לשכבות כמו דפי שקף, וכשמטים את הטלפון השכבות הקרובות זזות יותר מהרחוקות. העין קוראת את זה כעומק. בעולם מוסיפים לפעמים מודל תלת־ממדי מלא או מסך הולוגרפי מיוחד ששולח תמונה שונה לכל כיוון — כאן, בטלפון רגיל, זו אשליית עומק.</p><p>WebXR הוא מצב מציאות מדומה/רבודה בתוך הדפדפן — רק אם הטלפון והדפדפן תומכים. משקפי VR קרטון או משקפיים חכמים הם תוספת אפשרית בלבד, לא חובה. בלי שום מכשור: גרירת אצבע או הטיית טלפון נותנות את העומק.</p></details><p hidden> הולוגרמה אמיתית צריכה מסך מיוחד; כאן זו אשליית עומק משכנעת מסמארטפון רגיל.</p>
 <script>
 // Future-tech adapter: any display (holographic, light-field, XR, unknown)
 // plugs in here: {id, supported():Promise<bool>, present(frame)}
