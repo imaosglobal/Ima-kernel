@@ -1,0 +1,53 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>אמא · תמונה חיה תלת־ממדית</title>
+<style>body{margin:0;font-family:system-ui;background:#0b1026;color:#fff;text-align:center}
+h1{font-size:1.3rem;margin:.6rem}canvas{width:min(96vw,560px);height:min(62vh,560px);border-radius:20px;background:#000;touch-action:none}
+button,label{margin:.25rem;padding:.65rem 1rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font-size:1rem}
+button.on{background:#f5c542;color:#111}p{opacity:.85;padding:0 1rem}.row{display:flex;flex-wrap:wrap;justify-content:center}</style></head>
+<body><h1 id="t">תמונה שטוחה → חיה, תלת־ממדית</h1>
+<canvas id="c" width="720" height="720" aria-label="living photo"></canvas>
+<div class="row"><label><span id="up">בחרו תמונה</span><input id="f" type="file" accept="image/*" hidden></label>
+<button data-m="parallax" class="on">תלת־ממד</button><button data-m="holo">הולוגרמה</button>
+<button data-m="anaglyph">משקפי אדום־כחול</button><button data-m="sbs">VR קרטון</button>
+<button id="gyro">הטיית טלפון</button><button id="xr" hidden>WebXR</button></div>
+<p id="note">התמונה נשארת בטלפון שלכם, לא נשלחת לשום מקום. הזיזו אצבע על התמונה או הטו את הטלפון. הולוגרמה אמיתית צריכה מסך מיוחד; כאן זו אשליית עומק משכנעת מסמארטפון רגיל.</p>
+<script>
+// Future-tech adapter: any display (holographic, light-field, XR, unknown)
+// plugs in here: {id, supported():Promise<bool>, present(frame)}
+const adapters=[{id:'parallax'},{id:'holo'},{id:'anaglyph'},{id:'sbs'},
+ {id:'webxr',supported:async()=>!!(navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr').catch(()=>false))}];
+const c=document.getElementById('c'),x=c.getContext('2d');let img=new Image(),mode='parallax',tx=0,ty=0,px=0,py=0,ready=false;
+// Default living subject: drawn gradient orb until user picks a photo.
+function draw(t){requestAnimationFrame(draw);px+=(tx-px)*.06;py+=(ty-py)*.06;
+ const breathe=1+Math.sin(t/900)*.012,sway=Math.sin(t/1400)*6;
+ x.fillStyle=mode==='holo'?'#02060d':'#101736';x.fillRect(0,0,720,720);
+ const views=mode==='sbs'?[-1,1]:mode==='anaglyph'?[-1,1]:[0];
+ for(const v of views){x.save();if(mode==='sbs'){x.beginPath();x.rect(v<0?0:360,0,360,720);x.clip();x.translate(v<0?-180:180,0)}
+  if(mode==='anaglyph'){x.globalCompositeOperation=v<0?'lighter':'lighter';x.globalAlpha=.75}
+  const N=28;for(let i=0;i<N;i++){const d=i/N,off=(d-.5)*(px*46+v*14),offY=(d-.5)*py*30;
+   x.save();x.translate(360+off+sway*d,360+offY);x.scale(breathe,breathe);
+   x.beginPath();x.rect(-330,-330+i*(660/N)-1,660,660/N+2);x.clip();
+   if(ready){const s=Math.max(660/img.width,660/img.height);x.drawImage(img,-img.width*s/2,-img.height*s/2,img.width*s,img.height*s)}
+   else{const g=x.createRadialGradient(-80,-100,40,0,0,340);g.addColorStop(0,'#ffe9b0');g.addColorStop(.6,'#e88ca0');g.addColorStop(1,'#334');x.fillStyle=g;x.beginPath();x.arc(0,0,300,0,7);x.fill();
+    x.fillStyle='#221';const blink=(t%3400)<130?3:16;x.beginPath();x.ellipse(-90,-40,22,blink,0,0,7);x.ellipse(90,-40,22,blink,0,0,7);x.fill();
+    x.strokeStyle='#221';x.lineWidth=10;x.beginPath();x.arc(0,40,90,.15*Math.PI,.85*Math.PI);x.stroke()}
+   x.restore()}
+  x.restore()}
+ if(mode==='holo'){x.fillStyle='rgba(120,220,255,.08)';for(let y=0;y<720;y+=6)x.fillRect(0,y,720,2);
+  x.strokeStyle='rgba(120,220,255,.5)';x.strokeRect(14,14,692,692)}}
+requestAnimationFrame(draw);
+document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;
+ img.onload=()=>ready=true;img.src=URL.createObjectURL(f)}; // local only, never uploaded
+c.onpointermove=e=>{const r=c.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;
+ document.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('on',o===b))});
+document.getElementById('gyro').onclick=async()=>{if(window.DeviceOrientationEvent?.requestPermission)
+ await DeviceOrientationEvent.requestPermission().catch(()=>{});
+ addEventListener('deviceorientation',e=>{tx=Math.max(-1,Math.min(1,(e.gamma||0)/30));ty=Math.max(-1,Math.min(1,((e.beta||45)-45)/30))})};
+adapters[4].supported().then(ok=>{if(ok)document.getElementById('xr').hidden=false});
+const L={en:['Flat photo → alive, in 3D','Choose a photo'],ar:['صورة مسطحة → حية ثلاثية الأبعاد','اختر صورة'],
+ es:['Foto plana → viva, en 3D','Elige una foto']};const l=L[(navigator.language||'he').slice(0,2)];
+if(l){document.documentElement.lang=navigator.language.slice(0,2);document.documentElement.dir=l&&navigator.language.startsWith('ar')?'rtl':'ltr';
+ document.getElementById('t').textContent=l[0];document.getElementById('up').textContent=l[1]}
+</script></body></html>
