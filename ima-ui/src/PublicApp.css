@@ -201,3 +201,24 @@ html,body{overflow-x:clip;max-width:100%}
  .header-right .login-wrap{order:2;flex-basis:100%;align-items:center}
  .header-right select{order:1}
 }
+
+/* Top fixed (Ori 2026-12-29): language button never moves; no
+   background words; Google error readable, gone once Google works;
+   circle never covers header Google. */
+.ima-bg-words{display:none!important}
+.site-header{position:sticky;top:0;z-index:200;align-items:center}
+.presence-main{position:relative;z-index:1}
+.ima-avatar-wrap{z-index:5!important}
+.header-right{flex-wrap:nowrap!important;align-items:center;justify-content:flex-end;min-width:0}
+.header-right select{flex:0 0 auto;height:44px;min-height:44px}
+.header-right .login-wrap{order:0;flex:0 1 auto;flex-basis:auto!important;min-width:0;max-width:200px;align-items:center}
+.header-right .google-fallback{min-height:44px;padding:8px 14px;font-size:14px;white-space:nowrap}
+.header-right .login-wrap iframe{max-width:200px!important}
+.header-right .auth-error{position:absolute;top:calc(100% + 10px);left:12px;right:auto;width:min(340px,calc(100vw - 24px));z-index:210;background:#fff3d6;color:#5b2d00;border:2px solid #f5c86b;font-size:15px}
+.entry .auth-error{background:#fff3d6;color:#5b2d00;border:2px solid #f5c86b}
+@media(max-width:900px){
+ .site-header{grid-template-columns:auto minmax(0,1fr);align-items:center;row-gap:0}
+ .header-right{justify-content:flex-end}
+ .header-right .login-wrap{order:0;flex-basis:auto!important}
+ .header-right select{order:1}
+}
