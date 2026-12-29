@@ -132,7 +132,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     return () => { mesh.destroy(); depthMeshRef.current = null; setDepthReady(false); };
   }, [size, bodySrc]);
   useEffect(() => { // drag yaw/pitch drives the mesh itself, not just CSS
-    depthMeshRef.current?.setYawPitch(Math.sin((placement.yaw ?? 0) * Math.PI / 180) * 0.66, -(placement.pitch ?? 0) * Math.PI / 180 * 0.35);
+    depthMeshRef.current?.setYawPitch((placement.yaw ?? 0) * Math.PI / 180, Math.max(-1.25,Math.min(1.25,-(placement.pitch ?? 0) * Math.PI / 180))); // whole ball turns, all directions
   }, [placement.yaw, placement.pitch, depthReady]);
   useEffect(() => { depthMeshRef.current?.setHologram(scene2.mode === 'hologram'); }, [scene2.mode, depthReady]);
   const expr = expressionFor(safeState, mood);
@@ -157,7 +157,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     el.style.setProperty('--ima-parallax-x', `${(cx * -16).toFixed(1)}px`);
     el.style.setProperty('--ima-parallax-y', `${(cy * -16).toFixed(1)}px`);
     el.dataset.fullParallax = `${cx.toFixed(2)},${cy.toFixed(2)}`;
-    if (!gesture.current) depthMeshRef.current?.setYawPitch(cx * 0.66, cy * 0.45);
+    if (!gesture.current) depthMeshRef.current?.setYawPitch(cx * 1.15, cy * 0.85);
   }
   function parallax(e) {
     const el = ref.current;
@@ -243,7 +243,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
       <button
         ref={ref} type="button"
         className={`ima-avatar ima-avatar-${size} state-${safeState} mood-${expr.mood} scene-${sceneName}${adornment !== 'none' ? ` adorn-${adornment}` : ''}${blinking ? ' is-blinking' : ''}${awake ? ' is-awake' : ''}${shownReaction ? ` react-${shownReaction}` : ''}${expr.comfortGlow ? ' comfort-glow' : ''}${canMove ? ' ima-avatar-movable' : ''}${scene2.mode==='hologram' ? ' mode-hologram' : ''}`}
-        style={{ '--ima-aura-a': expr.aura[0], '--ima-aura-b': expr.aura[1], '--ima-glow': expr.glow, '--ima-particle': expr.particle, ...(canMove ? { transform: `scale(${placement.scale})`, '--ima-yaw': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * 38}deg`, '--ima-pitch': `${placement.pitch ?? 0}deg`, '--ima-parallax': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * -14}px`, '--ima-parallax-x': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * -16}px`, '--ima-parallax-y': `${Math.sin((placement.pitch ?? 0) * Math.PI / 180) * -16}px` } : {}) }}
+        style={{ '--ima-aura-a': expr.aura[0], '--ima-aura-b': expr.aura[1], '--ima-glow': expr.glow, '--ima-particle': expr.particle, ...(canMove ? { transform: `scale(${placement.scale})`, '--ima-yaw': '0deg' /* sphere mesh turns; flat photo must not coin-flip */, '--ima-pitch': `${placement.pitch ?? 0}deg`, '--ima-parallax': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * -14}px`, '--ima-parallax-x': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * -16}px`, '--ima-parallax-y': `${Math.sin((placement.pitch ?? 0) * Math.PI / 180) * -16}px` } : {}) }}
         data-character-id="ima-canonical"
         data-avatar-renderer="interactive-shell-awaiting-rigged-3d"
         data-avatar-state={safeState} data-avatar-mood={expr.mood} data-avatar-scene={sceneName}

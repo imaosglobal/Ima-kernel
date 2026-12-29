@@ -553,3 +553,8 @@
 .ima-avatar-wrap{display:grid;justify-items:center;gap:8px;max-width:100%}
 .ima-avatar-wrap>.ima-caption-below{position:static!important;inset:auto!important;bottom:auto!important;transform:none!important;translate:none!important;margin:2px auto 0}
 .ima-depth-canvas{border-radius:50%!important}
+
+/* Spherical ball (Ori 2026-12-29): when sphere canvas ready, flat photo
+   underneath must not show as a coin; it remains only as failure fallback. */
+.ima-body-photo.depth-covered{opacity:0!important}
+.ima-depth-canvas.is-ready{filter:drop-shadow(0 18px 28px rgba(40,25,70,.35))}
