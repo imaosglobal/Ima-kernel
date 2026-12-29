@@ -25,7 +25,7 @@ const T = {
     editor: 'עורך התמונות העתידני כאן: living-photo.html — נכנסים אחרי כניסה עם Google, והתמונה נשארת על המכשיר שלך.',
     shop: 'החנות והקהילה נמצאות בתחתית המסך, אחרי הכניסה. המחירים בשקלים, וההזמנה נרשמת בכנות, בלי חיוב מזויף.',
     thanks: 'בשמחה. אני כאן.',
-    bye: 'להתראות. אני כאן כשתחזור.',
+    bye: 'להתראות. אני כאן תמיד.',
     unknown: 'אני כאן איתך. בכנות: השרת המלא שלי נח כרגע, והשאלה הזו צריכה את המוח המלא שלי, אז לא אמציא תשובה. בינתיים אפשר לשאול מי אני, מה אני יכולה, מה השעה, חשבון פשוט, או איפה העורך, החנות והקהילה. ברגע שהשרת חוזר אני עונה בעצמי, במלואי.',
     time: (d) => `עכשיו ${d}.`,
     math: (expr, val) => `${expr} = ${val}.`,
@@ -132,4 +132,41 @@ export function localBrainReply(message, personalization = {}) {
   if (/תודה|thanks|thank you|شكرا|спасибо/.test(low)) return t.thanks;
   if (/להתראות|ביי|bye|goodbye|وداعا|до свидания|пока/.test(low)) return t.bye;
   return t.unknown;
+}
+
+// Voice tone by chat (Ori 2026-12-29): no duplicate answer/controls above
+// the chat; she changes her own voice when asked inside the chat, even
+// while the full server rests. She always speaks of herself as a woman.
+export const VOICE_PREF_KEY = 'ima-voice-pref-v1';
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+export function voiceCommandReply(message, personalization={}, storage){
+  const text=String(message||'').trim(), low=text.toLowerCase();
+  const isVoice=/קול|טון|דברי|תדברי|שקט|השתיק|voice|tone|speak|mute|quiet|louder|softer|slower|faster/.test(low);
+  if(!isVoice) return null;
+  const store=storage||(typeof localStorage!=='undefined'?localStorage:null);
+  let pref={voiceURI:'',pitch:1,rate:1,volume:1,muted:false,autoSpeak:true};
+  try{pref={...pref,...JSON.parse(store?.getItem(VOICE_PREF_KEY)||'{}')}}catch{}
+  const lang=detectLang(text,personalization);
+  let label=null;
+  const set=(patch,he,en)=>{pref={...pref,...patch};label=lang==='he'?he:en};
+  if(/אפס|ברירת מחדל|reset|default/.test(low)) set({pitch:1,rate:1,volume:1,muted:false},'חזרתי לקול הרגיל שלי','I am back to my usual voice');
+  else if(/השתיק|שקט|mute|quiet please|be quiet/.test(low)) set({muted:true},'השתקתי את הקול שלי. אני עדיין כאן, כותבת לך','I muted my voice. I am still here, writing to you');
+  else if(/בטלי השתקה|דברי שוב|unmute|speak again/.test(low)) set({muted:false},'חזרתי לדבר. אני כאן איתך','I am speaking again. I am here with you');
+  else if(/לאט|איטי|slower|slow down/.test(low)) set({rate:clamp((pref.rate||1)*0.85,0.5,2),muted:false},'אני מדברת עכשיו לאט יותר','I am speaking more slowly now');
+  else if(/מהר|מהיר|faster|speed up/.test(low)) set({rate:clamp((pref.rate||1)*1.18,0.5,2),muted:false},'אני מדברת עכשיו מהר יותר','I am speaking faster now');
+  else if(/גבוה|higher pitch/.test(low)) set({pitch:clamp((pref.pitch||1)*1.15,0.5,2),muted:false},'העליתי מעט את גובה הקול שלי','I raised my voice a little');
+  else if(/נמוך|lower pitch|deeper/.test(low)) set({pitch:clamp((pref.pitch||1)*0.87,0.5,2),muted:false},'הנמכתי מעט את גובה הקול שלי','I lowered my voice a little');
+  else if(/חזק|רם|louder/.test(low)) set({volume:clamp((pref.volume??1)+0.2,0,1),muted:false},'אני מדברת עכשיו חזק יותר','I am speaking louder now');
+  else if(/חלש|רך יותר|softer|quieter/.test(low)) set({volume:clamp((pref.volume??1)-0.2,0,1),pitch:clamp((pref.pitch||1)*0.96,0.5,2),muted:false},'אני מדברת עכשיו רך ושקט יותר','I am speaking softer and quieter now');
+  else if(/חם|אימהי|warm|motherly/.test(low)) set({pitch:1.05,rate:0.92,volume:0.95,muted:false},'אני מדברת עכשיו בטון חם ואימהי','I am speaking in a warm, motherly tone now');
+  else if(/רגוע|calm/.test(low)) set({pitch:0.95,rate:0.88,volume:0.9,muted:false},'אני מדברת עכשיו בטון רגוע','I am speaking in a calm tone now');
+  else if(/שמח|cheerful|happy/.test(low)) set({pitch:1.18,rate:1.05,muted:false},'אני מדברת עכשיו בטון שמח','I am speaking in a cheerful tone now');
+  else if(/רציני|serious/.test(low)) set({pitch:0.9,rate:0.95,muted:false},'אני מדברת עכשיו בטון רציני','I am speaking in a serious tone now');
+  else if(/תמיד.*דבר|דברי תמיד|always speak/.test(low)) set({autoSpeak:true,muted:false},'אדבר תמיד בקול, ואני כאן איתך','I will always speak aloud, and I am here with you');
+  else return lang==='he'
+    ? 'אני יכולה לשנות את הקול שלי כאן בצ׳אט: בקשי לאט יותר, מהר יותר, רך יותר, חם ואימהי, רגוע, שמח, רציני, חזק יותר, שקט, או חזרה לקול הרגיל שלי.'
+    : 'I can change my voice here in the chat: ask for slower, faster, softer, warm and motherly, calm, cheerful, serious, louder, mute, or back to my usual voice.';
+  pref.pitch=clamp(Number(pref.pitch)||1,0.5,2);pref.rate=clamp(Number(pref.rate)||1,0.5,2);pref.volume=clamp(Number(pref.volume??1),0,1);
+  try{store?.setItem(VOICE_PREF_KEY,JSON.stringify(pref))}catch{}
+  return label+'.';
 }

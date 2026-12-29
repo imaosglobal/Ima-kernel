@@ -1,0 +1,11 @@
+import fs from 'node:fs';import assert from 'node:assert';
+import {voiceCommandReply} from '../src/services/imaLocalBrain.js';
+const pub=fs.readFileSync(new URL('../src/PublicApp.jsx',import.meta.url),'utf8');
+assert(!pub.includes('ImaVoiceControls'),'no duplicate controls/caption above chat');
+let store={};const st={getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v};
+assert.match(voiceCommandReply('דברי לאט יותר',{},st),/אני מדברת/);
+assert(JSON.parse(store['ima-voice-pref-v1']).rate<1);
+assert.match(voiceCommandReply('טון חם ואימהי',{},st),/אימהי/);
+assert.match(voiceCommandReply('השתיקי את הקול',{},st),/השתקתי/);
+assert.equal(voiceCommandReply('מה השעה',{},st),null);
+console.log('chat-voice 5/5');
