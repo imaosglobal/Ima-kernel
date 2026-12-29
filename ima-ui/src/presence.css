@@ -685,3 +685,20 @@
  .ima-public.presence-first .guest-exit{max-width:none!important;font-size:12px!important;padding:8px 6px!important}
  .ima-public.presence-first .header-right select{max-width:76px!important}
 }
+
+/* Chat scrolls inside, centered, bounded by the screen; tabs scroll
+   sideways without cutting any tab (Ori 2026-12-29). The page itself
+   does not grow with the conversation: only .messages scrolls, the
+   composer stays inside the card, the card is centered and never
+   wider/taller than the screen, and nothing overlaps the dock. */
+.ima-public.presence-first .presence{display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important;max-width:100vw!important;box-sizing:border-box!important}
+.ima-public.presence-first .presence-chat{width:min(760px,calc(100vw - 16px))!important;max-width:calc(100vw - 16px)!important;margin-inline:auto!important;display:flex!important;flex-direction:column!important;min-height:0!important;box-sizing:border-box!important}
+.ima-public.presence-first .ima-chat-standard{display:flex!important;flex-direction:column!important;width:100%!important;max-height:calc(100dvh - 300px)!important;min-height:220px!important;overflow:hidden!important;box-sizing:border-box!important}
+.ima-public.presence-first .ima-chat-standard .messages{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;scroll-behavior:smooth!important;-webkit-overflow-scrolling:touch!important}
+.ima-public.presence-first .ima-chat-standard .composer{flex:0 0 auto!important;position:static!important;width:100%!important;box-sizing:border-box!important}
+@media(max-height:700px){.ima-public.presence-first .ima-chat-standard{max-height:calc(100dvh - 240px)!important}}
+/* Tabs: one row that scrolls left/right; every tab keeps its full
+   width, none is cut, centered when they all fit. */
+.ima-public.presence-first .ima-tabs.presence-dock{display:flex!important;flex-wrap:nowrap!important;justify-content:safe center!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;scroll-snap-type:x proximity!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}
+.ima-public.presence-first .ima-tabs.presence-dock::-webkit-scrollbar{display:none!important}
+.ima-public.presence-first .ima-tabs.presence-dock .tab{flex:0 0 auto!important;min-width:78px!important;scroll-snap-align:center!important;white-space:normal!important}
