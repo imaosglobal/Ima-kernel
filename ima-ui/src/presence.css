@@ -583,3 +583,10 @@
 .ima-avatar-wrap>.ima-caption-below{display:block!important;flex:0 0 auto!important;position:static!important;inset:auto!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;translate:none!important;margin:0 auto!important;align-self:center!important;text-align:center!important;z-index:6!important}
 .ima-avatar-wrap[data-avatar-size="bar"]>.ima-live-caption{display:block!important}
 .holo-stage>.ima-avatar-wrap{margin:0 auto!important}
+
+/* Zoom anchor (Ori 2026-12-29): pinch scale applies to the whole unit
+   (circle + caption), origin top-center, so caption keeps the exact
+   same relative place under the circle at every zoom. Caption text
+   counter-scales so it stays readable at its normal size. */
+.ima-avatar-wrap{transform-origin:50% 0}
+.ima-avatar-wrap>.ima-caption-below{transform:scale(calc(1 / var(--ima-scale,1)))!important;transform-origin:50% 0!important}

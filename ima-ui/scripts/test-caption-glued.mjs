@@ -10,6 +10,8 @@ const checks=[
  ['bar caption visible', css.includes('[data-avatar-size="bar"]>.ima-live-caption{display:block!important}')],
  ['floating drag moves wrap unit not circle', canon.includes("closest?.('.ima-avatar-wrap')")&&canon.includes('unit.style.translate')&&!canon.includes('el.style.translate = `${nx}px')],
  ['saved float applies to wrap, heals circle offset', canon.includes("el.style.translate = ''")],
+ ['zoom scales whole unit not circle alone', /ima-avatar-wrap[^>]*scale\(\$\{placement\.scale\}\)/.test(jsx)&&!jsx.includes('transform: `scale(${placement.scale})`')],
+ ['caption counter-scales, anchored under circle', css.includes('scale(calc(1 / var(--ima-scale,1)))')],
 ];
 let fail=0; for(const [n,ok] of checks){console.log(ok?'PASS':'FAIL',n); if(!ok)fail++;}
 process.exit(fail?1:0);
