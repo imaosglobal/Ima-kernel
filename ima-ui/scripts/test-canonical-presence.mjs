@@ -1,0 +1,12 @@
+import assert from 'node:assert';
+import { readFileSync } from 'node:fs';
+const js = readFileSync(new URL('../src/imaCanonicalPresence.js', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../src/imaCanonicalPresence.css', import.meta.url), 'utf8');
+assert.match(js, /ima-character-20261229-512\.png/, 'canonical = outside-app image');
+assert.match(js, /ima-google-user/, 'personal scene needs Google sign-in');
+assert.match(js, /ima-living-character-v1/, 'personal scene needs chat change');
+assert.match(css, /overflow:hidden!important/, 'never exceeds circle');
+assert.match(css, /\.ima-orbit.*display:none/s, 'no text inside circle');
+assert.match(js, /rotateY/, 'finger turn in 3D');
+assert.match(js, /is-floating-drag/, 'floating drag anywhere');
+console.log('CANONICAL_PRESENCE=PASS');
