@@ -167,7 +167,7 @@ html,body{overflow-x:clip;max-width:100%}
 .invention-design h4{margin:0 0 6px;font-size:16px}
 .invention-visual svg{max-width:100%}
 
-.photo-entry{display:flex;flex-direction:column;gap:2px;align-items:center;margin:14px auto 0;padding:14px 22px;min-height:52px;border-radius:999px;background:#f5c542;color:#111;font-weight:900;font-size:18px;text-decoration:none;max-width:min(92vw,420px)}
+.photo-entry{display:flex;flex-direction:column;gap:2px;align-items:center;margin:14px auto 0;padding:14px 22px;min-height:52px;border-radius:999px;background:linear-gradient(135deg,#3b1d6e,#6d4cc4 45%,#c86dd7 75%,#2fb9c9);color:#fff;border:2px solid rgba(255,255,255,.85);box-shadow:0 14px 34px rgba(59,29,110,.45);font-weight:900;font-size:18px;text-decoration:none;max-width:min(92vw,420px)}
 .photo-entry small{font-weight:600;font-size:14px}
 .photo-entry:focus-visible,.ima-tabs a.tab:focus-visible{outline:3px solid #111;outline-offset:3px}
 .ima-tabs a.tab{display:inline-flex;align-items:center;gap:6px;text-decoration:none;justify-content:center}
