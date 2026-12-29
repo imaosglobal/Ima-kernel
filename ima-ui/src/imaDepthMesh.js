@@ -13,8 +13,8 @@ export function detectTech(nav=globalThis.navigator||{},win=globalThis){
     tier:GLB_SLOT.url?'rigged-3d':'depth-mesh-2.5d'};}
 export function mountDepthMesh(canvas,imgSrc,{yaw=0,pitch=0,hologram=false,onReady}={}){
   const gl=canvas.getContext?.('webgl'); if(!gl) return {ok:false,reason:'no-webgl',fallback:'css-3d-layers'};
-  const vs=`attribute vec3 p;attribute vec2 uv;varying vec2 v;varying vec3 nrm;uniform float yaw;uniform float pitch;
-  void main(){v=uv;vec2 d=(p.xy-.5)*2.;float r2=dot(d,d);
+  const vs=`attribute vec3 p;attribute vec2 uv;varying vec2 v;varying vec2 disc;varying vec3 nrm;uniform float yaw;uniform float pitch;
+  void main(){v=uv;disc=(p.xy-.5)*2.;vec2 d=(p.xy-.5)*2.;float r2=dot(d,d);
   /* Spherical wrap (Ori 2026-12-29): image lives on a ball surface,
      not a flat coin. Disc points lift to z=sqrt(1-r^2), then the whole
      ball rotates in every direction; shading follows the normal. */
@@ -24,14 +24,14 @@ export function mountDepthMesh(canvas,imgSrc,{yaw=0,pitch=0,hologram=false,onRea
   q=vec3(q.x*cy+q.z*sy,q.y,-q.x*sy+q.z*cy);n=vec3(n.x*cy+n.z*sy,n.y,-n.x*sy+n.z*cy);
   q=vec3(q.x,q.y*cx-q.z*sx,q.y*sx+q.z*cx);n=vec3(n.x,n.y*cx-n.z*sx,n.y*sx+n.z*cx);
   nrm=n;gl_Position=vec4(q.x*1.96,q.y*1.96,q.z*.5,1.);}`;
-  const fs=`precision mediump float;varying vec2 v;varying vec3 nrm;uniform sampler2D t;uniform float holo;
+  const fs=`precision mediump float;varying vec2 v;varying vec2 disc;varying vec3 nrm;uniform sampler2D t;uniform float holo;
   void main(){vec4 c=texture2D(t,v);float light=.58+.42*max(0.,dot(normalize(nrm),normalize(vec3(-.45,.65,.75))));float rim=pow(1.-abs(nrm.z),2.)*.28;c.rgb*=light;c.rgb+=rim*vec3(.55,.45,.85);if(nrm.z<0.)c.rgb*=.62; /* back approximated darker, honest */if(holo>0.5){float s=.92+.08*sin(v.y*420.);
   c=vec4(mix(c.rgb,vec3(.45,.85,1.),.45)*s,c.a*.82);}
   /* Ori 2026-12-29: rotating the plane shrinks it and exposed a sharp
      square inside her circle. Fade mesh edges into the same photo
      underneath so no square edge can ever show. */
-  float d=distance(v,vec2(.5,.5));
-  c.a*=1.-smoothstep(.47,.5,d);
+  float d=length(disc);
+  if(d>1.)discard; c.a*=1.-smoothstep(.97,1.,d);
   gl_FragColor=c;}`;
   const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return o;};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
@@ -40,7 +40,7 @@ export function mountDepthMesh(canvas,imgSrc,{yaw=0,pitch=0,hologram=false,onRea
   const buf=(data,ty)=>{const b=gl.createBuffer();gl.bindBuffer(ty,b);gl.bufferData(ty,data,gl.STATIC_DRAW);return b;};
   buf(new Float32Array(pts),gl.ARRAY_BUFFER);
   const pa=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pa);gl.vertexAttribPointer(pa,3,gl.FLOAT,false,0,0);
-  const uvs=[];for(let i=0;i<pts.length;i+=3)uvs.push(pts[i],1-pts[i+1]);
+  const uvs=[];for(let i=0;i<pts.length;i+=3)uvs.push(.5+(pts[i]-.5)*.58,1-pts[i+1]); /* portrait crop: full body fills ball, no side bands */
   buf(new Float32Array(uvs),gl.ARRAY_BUFFER);
   const ua=gl.getAttribLocation(pr,'uv');gl.enableVertexAttribArray(ua);gl.vertexAttribPointer(ua,2,gl.FLOAT,false,0,0);
   buf(new Uint16Array(idx),gl.ELEMENT_ARRAY_BUFFER);

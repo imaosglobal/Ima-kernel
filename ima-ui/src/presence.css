@@ -558,3 +558,18 @@
    underneath must not show as a coin; it remains only as failure fallback. */
 .ima-body-photo.depth-covered{opacity:0!important}
 .ima-depth-canvas.is-ready{filter:drop-shadow(0 18px 28px rgba(40,25,70,.35))}
+
+/* Ori 2026-12-29 screenshots final: ONE full circle, caption glued
+   under it, no portal ring/background text competing behind her. */
+.entry::before{display:none!important}
+.presence .holo-stage::after,.entry .holo-stage::after{display:none!important}
+.ima-public.presence-first{background-position:center -42vh!important}
+.holo-stage{height:auto!important;display:flex!important;flex-direction:column;align-items:center;gap:6px!important;transform:none!important}
+.ima-avatar-wrap{display:grid!important;justify-items:center;gap:6px!important;position:relative;z-index:5}
+.entry .ima-avatar-hero,.presence .ima-avatar-hero{width:min(88vw,380px)!important;aspect-ratio:1!important;border-radius:50%!important;overflow:hidden!important}
+.ima-avatar-hero .ima-fullbody{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:50%!important;overflow:hidden!important}
+.ima-avatar-hero .ima-space-backdrop{display:none!important}
+.ima-avatar-hero .ima-body-photo,.ima-avatar-hero .ima-depth-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 50%!important;border-radius:50%!important}
+.ima-avatar-wrap>.ima-caption-below{position:static!important;inset:auto!important;margin:0 auto!important;transform:none!important;translate:none!important;z-index:6}
+.holo-label{position:static!important;margin:0 auto!important;text-align:center!important}
+.holo-speak{position:static!important;margin:0 auto!important}
