@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פרלקסה מלאה — הטמעה ושיתוף | אמא</title>
+<meta name="description" content="הטמיעו את הכדור החי של אמא בכל מקום. פרלקסה מלאה, המצאה של אורי כהן.">
+<style>body{font-family:system-ui,sans-serif;background:#171233;color:#fff;margin:0;padding:20px;text-align:center}iframe{border:0;border-radius:24px;max-width:100%}code{display:block;background:#241b4d;padding:12px;border-radius:12px;direction:ltr;text-align:left;overflow:auto;font-size:12px}button{background:linear-gradient(90deg,#7b2ff7,#f107a3,#00c9c8);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:18px;font-weight:700;cursor:pointer}a{color:#ffd97a}</style>
+</head><body>
+<h1>אמא, מכל זווית</h1>
+<p>כמו תמונת הילדות שזזה עם הראש — כדור מלא, בלי משקפיים. המצאה של אורי כהן, יוצרה של אמא.</p>
+<iframe src="parallax.html" width="360" height="480" loading="lazy" title="אמא — פרלקסה מלאה"></iframe>
+<p><button id="share">שתפו את הכדור</button></p>
+<h2>הטמיעו אצלכם — שורה אחת, חינם</h2>
+<code id="snippet">&lt;iframe src="https://imaosglobal.github.io/Ima-kernel/parallax.html" width="360" height="480" style="border:0;border-radius:24px" loading="lazy" title="אמא — פרלקסה מלאה, המצאה של אורי כהן"&gt;&lt;/iframe&gt;</code>
+<p><button id="copy">העתיקו את שורת ההטמעה</button></p>
+<p id="msg" role="status"></p>
+<p><a href="./">חזרה לאמא</a> · <a href="living-photo.html">עורך תמונות עתידני</a></p>
+<script>
+const url='https://imaosglobal.github.io/Ima-kernel/parallax.html';
+document.getElementById('share').onclick=async()=>{const d={title:'אמא — פרלקסה מלאה',text:'אמא, מכל זווית. המצאה של אורי כהן.',url};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(url);msg('הקישור הועתק');}}catch(e){}};
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('snippet').textContent);msg('שורת ההטמעה הועתקה');}catch(e){msg('לא הצלחנו להעתיק — סמנו והעתיקו ידנית');}};
+function msg(t){document.getElementById('msg').textContent=t;}
+</script></body></html>
