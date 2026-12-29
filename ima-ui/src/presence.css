@@ -573,3 +573,13 @@
 .ima-avatar-wrap>.ima-caption-below{position:static!important;inset:auto!important;margin:0 auto!important;transform:none!important;translate:none!important;z-index:6}
 .holo-label{position:static!important;margin:0 auto!important;text-align:center!important}
 .holo-speak{position:static!important;margin:0 auto!important}
+
+/* Caption glued under circle (Ori repeated 2026-12-29): ONE unit.
+   Wrap shrink-wraps circle+caption; caption is second row, 6px under
+   circle, centered on circle axis, moves with wrap transform on drag.
+   No parent stage/label rule may separate them. */
+.ima-avatar-wrap{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:fit-content!important;max-width:100%!important;height:auto!important;position:relative!important}
+.ima-avatar-wrap>.ima-avatar{flex:0 0 auto!important;margin:0!important}
+.ima-avatar-wrap>.ima-caption-below{display:block!important;flex:0 0 auto!important;position:static!important;inset:auto!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;translate:none!important;margin:0 auto!important;align-self:center!important;text-align:center!important;z-index:6!important}
+.ima-avatar-wrap[data-avatar-size="bar"]>.ima-live-caption{display:block!important}
+.holo-stage>.ima-avatar-wrap{margin:0 auto!important}
