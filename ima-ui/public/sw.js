@@ -1,4 +1,4 @@
-const CACHE = 'ima-shell-v17';
+const CACHE = 'ima-shell-v18';
 const SHELL = [
   '/Ima-kernel/',
   '/Ima-kernel/index.html',
