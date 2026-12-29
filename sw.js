@@ -1,4 +1,4 @@
-const CACHE = 'ima-shell-v14';
+const CACHE = 'ima-shell-v15';
 const SHELL = [
   '/Ima-kernel/',
   '/Ima-kernel/index.html',
@@ -6,6 +6,7 @@ const SHELL = [
   '/Ima-kernel/manifest.webmanifest?v=20261227-character',
   '/Ima-kernel/ota/manifest.json',
   '/Ima-kernel/partners.html',
+  '/Ima-kernel/living-photo.html',
   '/Ima-kernel/llms.txt',
   '/Ima-kernel/icons/ima-character-20261227-192.png',
   '/Ima-kernel/icons/ima-character-20261227-512.png',
@@ -44,6 +45,7 @@ self.addEventListener('fetch', event => {
     url.pathname === '/Ima-kernel/index.html' ||
     url.pathname === '/Ima-kernel/ota/manifest.json' ||
     url.pathname === '/Ima-kernel/campaign.html' ||
+    url.pathname === '/Ima-kernel/living-photo.html' ||
     url.pathname === '/Ima-kernel/version.json' ||
     url.pathname === '/Ima-kernel/sw.js' ||
     url.pathname === '/Ima-kernel/manifest.json' ||
