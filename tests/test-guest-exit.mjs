@@ -4,7 +4,7 @@ const css=readFileSync(new URL('../ima-ui/src/presence.css',import.meta.url),'ut
 let pass=0,fail=0;const ok=(n,c)=>{c?pass++:fail++;console.log((c?'PASS':'FAIL')+' '+n)};
 ok('exit label Hebrew',app.includes("he:'יציאה לדף הבית'"));
 ok('exit clears guest key',app.includes('localStorage.removeItem(GUEST_KEY)'));
-ok('exit sets guest false',app.includes('setGuest(false)'));
+ok('exit does not unmount link mid-click',app.includes('no setGuest here'));
 ok('exit link only for guest without user',app.includes('{guest&&!user&&<a className="guest-exit" href={location.pathname+'));
 ok('entry still exists',app.includes('enterGuest')&&app.includes('guest-entry'));
 ok('css readable',css.includes('.guest-exit')&&css.includes('min-height:44px'));
@@ -15,5 +15,6 @@ ok('google only on entry screen',(app.match(/<GoogleLogin/g)||[]).length===1&&ap
 ok('header google/message hidden guard',css.includes('.presence-header .login-wrap')&&css.includes('.presence-header .auth-error{display:none!important}'));
 ok('language beside circle bounded',css.includes('.language-select{grid-area:language')&&css.includes('max-width:38vw!important'));
 ok('dock centered rtl-safe',css.includes('.ima-tabs.presence-dock{left:0!important;right:0!important;translate:none!important'));
-ok('five equal tabs',css.includes('grid-template-columns:repeat(5,minmax(0,1fr))'));
+ok('tabs scroll ltr reachable',css.includes('direction:ltr!important;justify-content:flex-start!important;width:fit-content!important'));
+ok('google fits screen',css.includes('.entry .login-wrap{width:min(340px,calc(100vw - 32px))')&&app.includes('window.innerWidth-48'));
 console.log(`${pass}/${pass+fail}`);process.exit(fail?1:0);
