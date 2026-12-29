@@ -1,0 +1,6 @@
+name = "ima-fallback"
+main = "worker.js"
+compatibility_date = "2026-12-29"
+# Free plan: 100,000 requests/day, no instance hours, no sleep.
+# No secrets, no KV, no storage bindings — nothing personal is kept.
+workers_dev = true
