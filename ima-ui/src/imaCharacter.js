@@ -35,6 +35,12 @@ export const IMA_CHARACTER = Object.freeze({
   canonicalVideoReferences: IMA_CHARACTER_DNA.canonicalVideoReferences,
   visualRules: IMA_CHARACTER_DNA.visualRules,
   states: IMA_CHARACTER_DNA.states,
+  // ONE uniform character everywhere (Ori 2026-12-29): any image update
+  // ships to every surface together; Facebook upload only after Ori sees it.
+  uniformSurfaces: Object.freeze(['site-entry','chat','shop','community','app-icon','manifest','favicon','facebook-profile','facebook-cover','editor-self-edit']),
+  profileAsset: 'assets/ima-profile-canonical.svg',
+  backgroundAsset: 'assets/ima-background-canonical.svg',
+  doodle: Object.freeze({unified:true,calendar:'multi-people',timeline:'ima-and-world',rule:'one base look, daily doodle layer, simultaneous everywhere'}),
   nonCanonicalAssets: Object.freeze([
     {
       path: 'mother_character.glb',

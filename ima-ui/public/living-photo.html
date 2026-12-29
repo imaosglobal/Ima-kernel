@@ -19,12 +19,12 @@ details{padding:0 1rem 1rem;opacity:.95}.row{display:flex;flex-wrap:wrap;justify
 .home-link{display:inline-flex;align-items:center;min-height:52px;padding:.6rem 1.1rem;border-radius:999px;background:#fff;color:#111;font-weight:800;text-decoration:none;margin:.4rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
-<body><a class="home-link" href="./?tab=chat">⌂ חזרה לאמא</a><h1 id="t">עורך תמונות עתידני 🙂</h1><p style="font-size:1.15rem;margin:.2rem 0 1rem">עריכת תמונות כמו שלא נעשתה מעולם — ומשאירה אותך עם וואו. המצאה של אורי כהן.</p>
+<body><script>try{if(!localStorage.getItem('ima-google-user')){document.body.innerHTML='<main style="padding:2rem"><h1>עורך תמונות עתידני</h1><p>העורך נפתח אחרי כניסה תקינה עם Google לאמא.</p><p><a href="./?tab=chat" style="color:#ffe9b0;font-size:1.2rem">כניסה לאמא עם Google</a></p><p>בכנות: שרת הכניסה מושעה עד ינואר, לכן הכניסה עצמה תחזור כשהוא יחזור.</p></main>';throw new Error('sign-in required')}}catch(e){if(e.message!=='sign-in required')console.warn(e)}</script><a class="home-link" href="./?tab=chat">⌂ חזרה לאמא</a><h1 id="t">עורך תמונות עתידני 🙂</h1><p style="font-size:1.15rem;margin:.2rem 0 1rem">עריכת תמונות כמו שלא נעשתה מעולם — ומשאירה אותך עם וואו. המצאה של אורי כהן.</p>
 <p id="auto" aria-live="polite">אמא מזהה את המכשיר ובוחרת בשבילכם…</p>
 <div class="row bar" id="tabs"><b style="align-self:center">תמונות:</b><span id="tablist"></span>
 <label class="small" style="border:1px solid #ffffff55;border-radius:999px;padding:.45rem .7rem">+ תמונה בלשונית חדשה<input id="f2" type="file" accept="image/*" multiple hidden></label></div>
 <canvas id="c" width="720" height="720" role="img" aria-label="עורך תמונות עתידני: סמיילי מחייך כברירת מחדל. בחרו תמונה משלכם כדי להחליף אותו"></canvas>
-<div class="row bar"><label id="pick"><span id="up">בחירת תמונה</span><input id="f" type="file" accept="image/*" hidden></label><button id="gyro" class="small">הטיית טלפון</button></div>
+<div class="row bar"><label id="pick"><span id="up">בחירת תמונה</span><input id="f" type="file" accept="image/*" hidden></label><button id="gyro" class="small">הטיית טלפון</button><button id="selfEdit" class="small">אמא עורכת את עצמה</button></div>
 <p style="margin:.25rem"><b>מצב:</b> אמא בחרה, אפשר לשנות בלחיצה</p>
 <div class="row bar">
 <button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="holo" class="small">הולוגרמה רגילה (על המסך)</button><button data-m="pyramid" class="small">הולוגרמה צפה באוויר</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR (תמונה אחת)</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
