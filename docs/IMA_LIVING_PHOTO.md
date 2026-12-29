@@ -44,3 +44,7 @@ depth quality (on-device depth models when free/small enough), presets, language
 and distribution — measured, one visible improvement at a time, no regression.
 Future displays plug in via the adapter interface in the page
 (`{id, supported(), present(frame)}`): holographic, light-field, XR, unknown.
+
+## Always-ask upgrade loop (Ori, 2026-12-29)
+Every day ask honestly: what else can be upgraded in the editor, IMA, and Muse? Answer honestly (done / not yet / blocked and why), then ship the top honest upgrade. Never claim an upgrade that was not verified.
+Editor gaps audited 2026-12-29: added brightness/contrast/color/warmth adjustment, reset, hold-for-before comparison, remembered locally on device. Not yet: redo, crop, rotate/flip image, true background removal, true 3D model from one photo, autosave of full project, keyboard shortcuts. Each is a future daily slice, honestly labelled until shipped.

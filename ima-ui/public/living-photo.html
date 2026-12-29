@@ -40,6 +40,13 @@ canvas{box-shadow:0 18px 50px rgba(0,0,0,.45)}
 <div class="row bar"><b style="align-self:center">שמירה:</b>
 <button id="savePng" class="small">הורדת PNG</button><button id="saveJpg" class="small">הורדת JPG</button>
 <button id="saveLive" class="small">הורדת קובץ חי</button><button id="saveView" class="small">הורדת מה שרואים עכשיו</button></div>
+<div class="row bar" id="adjust"><b style="align-self:center">כוונון:</b>
+<label>בהירות <input id="adjB" type="range" min="50" max="150" value="100"></label>
+<label>ניגודיות <input id="adjC" type="range" min="50" max="150" value="100"></label>
+<label>צבע <input id="adjS" type="range" min="0" max="200" value="100"></label>
+<label>חום/קור <input id="adjH" type="range" min="-40" max="40" value="0"></label>
+<button id="adjReset" class="small">איפוס כוונון</button>
+<button id="beforeBtn" class="small">החזיקו: לפני</button></div>
 <div class="bar" id="layers" style="text-align:right"></div><div class="row bar" id="editor"><b style="align-self:center">עריכה:</b>
 <button data-tool="view" class="small on">צפייה</button><button data-tool="draw" class="small">ציור</button><button data-tool="pipe" class="small">צנרת</button><button data-tool="line" class="small">קו</button><button data-tool="rect" class="small">מלבן</button><button data-tool="circle" class="small">עיגול</button><button data-tool="text" class="small">טקסט</button><button data-tool="measure" class="small">מדידה</button><button data-tool="move" class="small">הזזה</button><button data-tool="erase" class="small">מחיקה</button>
 <span id="toolOpts" hidden><input id="ecolor" type="color" value="#ffd23f" aria-label="צבע"><input id="ewidth" type="range" min="2" max="24" value="6" aria-label="עובי"></span>
@@ -599,4 +606,14 @@ status.textContent='דוגמת קוצץ טעונה. אפשר להחליף בתמ
 render();
 })();
 </script>
-<footer style="padding:1rem;opacity:.9">עורך תמונות עתידני — המצאה של <b>אורי כהן</b>, יוצרה של אמא IMA © 2026</footer></body></html>
+<footer style="padding:1rem;opacity:.9">עורך תמונות עתידני — המצאה של <b>אורי כהן</b>, יוצרה של אמא IMA © 2026</footer>
+<script>
+// Honest upgrade loop (Ori 2026-12-29): always ask what else can be upgraded, answer honestly, upgrade honestly.
+(function(){var cv=document.getElementById('c');if(!cv)return;var ids=['adjB','adjC','adjS','adjH'];function apply(off){var v=ids.map(function(i){return document.getElementById(i).value});cv.style.filter=off?'none':'brightness('+v[0]+'%) contrast('+v[1]+'%) saturate('+v[2]+'%) hue-rotate('+v[3]+'deg)';try{localStorage.setItem('ima-editor-adjust',JSON.stringify(v))}catch(e){}}
+try{var old=JSON.parse(localStorage.getItem('ima-editor-adjust')||'null');if(old)ids.forEach(function(id,i){document.getElementById(id).value=old[i]})}catch(e){}
+ids.forEach(function(id){document.getElementById(id).addEventListener('input',function(){apply(false)})});
+document.getElementById('adjReset').onclick=function(){[100,100,100,0].forEach(function(v,i){document.getElementById(ids[i]).value=v});apply(false)};
+var bb=document.getElementById('beforeBtn');['pointerdown','keydown'].forEach(function(ev){bb.addEventListener(ev,function(){apply(true)})});['pointerup','pointerleave','keyup'].forEach(function(ev){bb.addEventListener(ev,function(){apply(false)})});
+apply(false);})();
+</script>
+</body></html>
