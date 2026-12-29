@@ -25,6 +25,7 @@ button{transition:transform .15s,background .15s}button:active{transform:scale(.
 canvas{box-shadow:0 18px 50px rgba(0,0,0,.45)}
 #ctxHint{font-size:.95rem;opacity:.9;min-height:1.3em;margin:.2rem}
 [hidden]{display:none!important}
+.sec{max-width:620px;margin:.6rem auto;padding:.6rem;border:1px solid #ffffff2e;border-radius:18px;background:#ffffff0d}.sec>h2{font-size:1.05rem;margin:.2rem}.sec p{margin:.3rem}.more summary{cursor:pointer;font-weight:700;padding:.6rem}.more{max-width:620px;margin:.4rem auto}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><script>try{if(!localStorage.getItem('ima-google-user')){document.body.innerHTML='<main style="padding:2rem"><h1>עורך תמונות עתידני</h1><p>העורך נפתח אחרי כניסה תקינה עם Google לאמא.</p><p><a href="./?tab=chat" style="color:#ffe9b0;font-size:1.2rem">כניסה לאמא עם Google</a></p><p>בכנות: שרת הכניסה מושעה עד ינואר, לכן הכניסה עצמה תחזור כשהוא יחזור.</p></main>';throw new Error('sign-in required')}}catch(e){if(e.message!=='sign-in required')console.warn(e)}</script><a class="home-link" href="./?tab=chat">⌂ חזרה לאמא</a><h1 id="t">עורך תמונות עתידני 🙂</h1><p style="font-size:1.15rem;margin:.2rem 0 1rem">עריכת תמונות כמו שלא נעשתה מעולם — ומשאירה אותך עם וואו. המצאה של אורי כהן.</p>
@@ -33,13 +34,21 @@ canvas{box-shadow:0 18px 50px rgba(0,0,0,.45)}
 <label class="small" style="border:1px solid #ffffff55;border-radius:999px;padding:.45rem .7rem">+ תמונה בלשונית חדשה<input id="f2" type="file" accept="image/*" multiple hidden></label></div>
 <canvas id="c" width="720" height="720" role="img" aria-label="עורך תמונות עתידני: סמיילי מחייך כברירת מחדל. בחרו תמונה משלכם כדי להחליף אותו"></canvas>
 <div class="row bar"><label id="pick"><span id="up">בחירת תמונה</span><input id="f" type="file" accept="image/*" hidden></label><button id="gyro" class="small">הטיית טלפון</button></div>
-<p style="margin:.25rem"><b>מצב:</b> אמא בחרה, אפשר לשנות בלחיצה</p>
+<section class="sec"><h2>איך רואים?</h2><p>אמא בחרה בשבילכם. אפשר לשנות בלחיצה.</p>
 <div class="row bar">
-<button data-m="fullparallax" class="small">פרלקסה מלאה — מכל זווית, בלי משקפיים</button><button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="lenticular" class="small">לנטיקולרי — כמו תמונת ילדות, זווית משנה תמונה</button><button data-m="holo" class="small">הולוגרמה רגילה (על המסך)</button><button data-m="pyramid" class="small">הולוגרמה צפה באוויר</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR קרטון (טלפון בתוך משקפי קרטון)</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
+<button data-m="fullparallax" class="small">מכל זווית</button><button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב</button><button data-m="holo" class="small">הולוגרמה</button></div>
+<details class="more"><summary>עוד דרכים לראות — רק אם יש לכם את הציוד</summary>
+<p>רוב האנשים לא צריכים את אלה. הם כאן למי שיש לו.</p><div class="row bar">
+<button data-m="lenticular" class="small">כמו תמונת ילדות</button><button data-m="pyramid" class="small">הולוגרמה באוויר (פירמידה שקופה)</button><button data-m="anaglyph" class="small">משקפי נייר אדום־כחול</button><button data-m="sbs" class="small">טלפון במשקפי קרטון</button><button id="xr" class="small" disabled>משקפי VR: בודק…</button>
+<button id="tv3d" class="small">טלוויזיה תלת־ממדית (כמו בלו־ריי)</button></div>
+<p>בלו־ריי תלת־ממדי שלח שתי תמונות, אחת לכל עין. הכפתור הזה שומר תמונה כזו, זו לצד זו, לטלוויזיה או למשקפיים שיודעים לקרוא אותה.</p></details></section>
 <p id="ctxHint" aria-live="polite"></p><div class="row" id="vrctl" hidden><label id="ipdWrap" hidden>מרחק בין העיניים <input id="ipd" type="range" min="0" max="40" value="18"></label><button id="fs">מסך מלא לרוחב</button></div>
-<div class="row bar"><b style="align-self:center">שמירה:</b>
-<button id="savePng" class="small">הורדת PNG</button><button id="saveJpg" class="small">הורדת JPG</button>
-<button id="saveLive" class="small">הורדת קובץ חי</button><button id="saveView" class="small">הורדת מה שרואים עכשיו</button></div>
+<section class="sec"><h2>שמירה והמשך בכל תוכנה</h2>
+<p>אפשר להמשיך את העבודה בכל תוכנת תמונות, היום ובעתיד, ולחזור לכאן.</p><div class="row bar">
+<button id="continueApp" class="small">להמשיך בתוכנה אחרת</button><button id="copyImg" class="small">העתקה להדבקה בתוכנה אחרת</button>
+<button id="savePng" class="small">שמירה PNG</button><button id="saveJpg" class="small">שמירה JPG</button><button id="saveWebp" class="small">שמירה WebP</button>
+<button id="saveLive" class="small">קובץ חי של אמא</button><button id="saveView" class="small">מה שרואים עכשיו</button></div>
+<p>להביא תמונה מתוכנה אחרת: הדביקו כאן, גררו לכאן, או בחרו תמונה למעלה.</p></section>
 <div class="row bar" id="adjust"><b style="align-self:center">כוונון:</b>
 <label>בהירות <input id="adjB" type="range" min="50" max="150" value="100"></label>
 <label>ניגודיות <input id="adjC" type="range" min="50" max="150" value="100"></label>
@@ -55,9 +64,9 @@ canvas{box-shadow:0 18px 50px rgba(0,0,0,.45)}
 <span id="toolOpts" hidden><input id="ecolor" type="color" value="#ffd23f" aria-label="צבע"><input id="ewidth" type="range" min="2" max="24" value="6" aria-label="עובי"></span>
 <button id="undoBtn" class="small">בטל</button><button id="redoBtn" class="small" disabled>שחזור</button><button id="clearBtn" class="small">נקה עריכה</button></div>
 <p style="margin:.2rem">העריכה נשארת בכל המצבים: עומק, סיבוב, הולוגרמה, VR ומבפנים. מהנדס יכול לצייר צנרת על תמונת בניין ולראות אותה בכל תצוגה.</p><p id="status" aria-live="polite">גררו על התמונה, צבטו לקרוב/רחוק, או הטו את הטלפון.</p>
-<details open><summary>הכל גלוי: שיתוף, שמירה, שימושים והסבר</summary>
-<div class="row"><button id="share">שיתוף הכלי</button><button id="exportBtn">ייצוא קובץ חי (.ima-live)</button>
-<label>ייבוא קובץ חי<input id="importF" type="file" accept=".json,.ima-live,application/json" hidden></label>
+<details><summary>שיתוף והסבר קצר</summary>
+<div class="row"><button id="share">שיתוף הכלי</button><button id="exportBtn">קובץ חי לשיתוף</button>
+<label>פתיחת קובץ חי<input id="importF" type="file" accept=".json,.ima-live,application/json" hidden></label>
 <button id="embedBtn">הטמעה באתר שלי</button><button id="wmBtn">סימן מים: כבוי</button></div>
 <p id="diag"></p>
 <p id="note">התמונה נשארת במכשיר שלכם, לא נשלחת לשום מקום. הולוגרמה אמיתית צריכה מסך מיוחד; כאן זו אשליית עומק משכנעת מכל מכשיר רגיל.</p>
@@ -580,6 +589,35 @@ document.getElementById('saveJpg').onclick=()=>download(compositeCanvas().toData
 document.getElementById('saveView').onclick=()=>download(c.toDataURL('image/png'),'ima-view.png');
 document.getElementById('saveLive').onclick=()=>document.getElementById('exportBtn').click();
 renderLayers();
+// --- Connect to every photo app, today and future (Ori 2026-12-29) ---
+// Open doors, no lock-in: share file to any app, copy/paste, drag-drop,
+// PNG/JPG/WebP, open .ima-live, embed, and a tiny adapter registry so a
+// future app/display can plug in: IMAEditor.register({id,open(file),present(frame)})
+function loadFile(f){const dt=new DataTransfer();dt.items.add(f);const inp=document.getElementById('f');inp.files=dt.files;inp.dispatchEvent(new Event('change'))}
+window.IMAEditor={adapters:[],register(a){if(a&&a.id)this.adapters.push(a);return a},
+ async openFile(f){if(f)loadFile(f)},async share(){document.getElementById('continueApp').click()}};
+addEventListener('message',e=>{const d=e.data||{};if(d.type==='ima-editor:open'&&d.dataUrl){img=new Image();img.onload=()=>{ready=true;buildDepth()};img.src=d.dataUrl}});
+function learnLocal(k){try{const p=JSON.parse(localStorage.getItem('ima-editor-learn')||'{}');p[k]=(p[k]||0)+1;localStorage.setItem('ima-editor-learn',JSON.stringify(p))}catch(_){}}
+document.getElementById('continueApp').onclick=async()=>{learnLocal('continue');compositeCanvas().toBlob(async b=>{
+ const f=new File([b],'ima-edited.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'עורך תמונות עתידני'});status.textContent='נשלח לתוכנה שבחרתם. אפשר לחזור לכאן ולהמשיך.';return}catch(_){}}
+ download(URL.createObjectURL(b),'ima-edited.png');status.textContent='נשמר כקובץ. פתחו אותו בכל תוכנת תמונות.'},'image/png')};
+document.getElementById('copyImg').onclick=async()=>{learnLocal('copy');try{
+ const b=await new Promise(r=>compositeCanvas().toBlob(r,'image/png'));
+ await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);
+ status.textContent='הועתק. הדביקו בכל תוכנת תמונות.'}catch(_){status.textContent='הדפדפן לא נתן להעתיק תמונה. השתמשו ב"להמשיך בתוכנה אחרת".'}};
+document.getElementById('saveWebp').onclick=()=>{learnLocal('webp');download(compositeCanvas().toDataURL('image/webp',.92),'ima-edited.webp')};
+document.getElementById('tv3d').onclick=()=>{learnLocal('tv3d');
+ const src=compositeCanvas(),cv=document.createElement('canvas');cv.width=1440;cv.height=720;const g=cv.getContext('2d');
+ g.drawImage(src,-18,0,720,720);g.drawImage(src,702,0,720,720);
+ download(cv.toDataURL('image/png'),'ima-tv3d-side-by-side.png');
+ status.textContent='נשמרה תמונה לטלוויזיה תלת־ממדית: שתי תמונות זו לצד זו, אחת לכל עין, כמו בבלו־ריי.'};
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith('image/'));
+ if(f){loadFile(f);status.textContent='התמונה הגיעה מהתוכנה האחרת. ממשיכים כאן.'}});
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();const f=[...(e.dataTransfer?.files||[])].find(f=>f.type.startsWith('image/'));
+ if(f){loadFile(f);status.textContent='התמונה נגררה לכאן. ממשיכים כאן.'}});
+
 // --- Open format .ima-live v1 + embed + watermark (lessons: ZIP/PDF/HTML open spec wins) ---
 let watermark=false;
 const wmBtn=document.getElementById('wmBtn');
