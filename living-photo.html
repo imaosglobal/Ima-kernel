@@ -35,7 +35,7 @@ canvas{box-shadow:0 18px 50px rgba(0,0,0,.45)}
 <div class="row bar"><label id="pick"><span id="up">בחירת תמונה</span><input id="f" type="file" accept="image/*" hidden></label><button id="gyro" class="small">הטיית טלפון</button></div>
 <p style="margin:.25rem"><b>מצב:</b> אמא בחרה, אפשר לשנות בלחיצה</p>
 <div class="row bar">
-<button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="lenticular" class="small">לנטיקולרי — כמו תמונת ילדות, זווית משנה תמונה</button><button data-m="holo" class="small">הולוגרמה רגילה (על המסך)</button><button data-m="pyramid" class="small">הולוגרמה צפה באוויר</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR קרטון (טלפון בתוך משקפי קרטון)</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
+<button data-m="fullparallax" class="small">פרלקסה מלאה — מכל זווית, בלי משקפיים</button><button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="lenticular" class="small">לנטיקולרי — כמו תמונת ילדות, זווית משנה תמונה</button><button data-m="holo" class="small">הולוגרמה רגילה (על המסך)</button><button data-m="pyramid" class="small">הולוגרמה צפה באוויר</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR קרטון (טלפון בתוך משקפי קרטון)</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
 <p id="ctxHint" aria-live="polite"></p><div class="row" id="vrctl" hidden><label id="ipdWrap" hidden>מרחק בין העיניים <input id="ipd" type="range" min="0" max="40" value="18"></label><button id="fs">מסך מלא לרוחב</button></div>
 <div class="row bar"><b style="align-self:center">שמירה:</b>
 <button id="savePng" class="small">הורדת PNG</button><button id="saveJpg" class="small">הורדת JPG</button>
@@ -88,7 +88,7 @@ const preset=PRESETS[q.get('use')]||null;
 const c=document.getElementById('c'),x=c.getContext('2d');
 const offL=document.createElement('canvas'),offR=document.createElement('canvas');
 offL.width=offR.width=offL.height=offR.height=720;
-let img=new Image(),mode='parallax',tx=0,ty=0,px=0,py=0,ready=false;
+let img=new Image(),mode='fullparallax',tx=0,ty=0,px=0,py=0,ready=false;
 let userInputAt=0,dragging=false,gyroOn=false,gyroEvents=0,yaw=0,pitch=0,lastPX=0,lastPY=0;
 let zoomF=1,pinchD=0,panX=0,panY=0;const pointers=new Map();
 let layers=28,depthMul=preset?preset.depth:1,motionMul=preset?preset.motion:1;
@@ -115,9 +115,9 @@ function autoChoose(){
  if(profile.mode==='sbs'){delete profile.mode;learn({mode:null})} // cardboard VR is never auto/remembered on a phone
  if(profile.mode)return{mode:profile.mode,why:'זכרנו מה בחרתם במכשיר הזה'};
  if(preset)return{mode:preset.mode,why:'התאמנו ל'+preset.he};
- if(D.reduced)return{mode:'parallax',why:'תנועה עדינה לפי הגדרת המכשיר'};
+ if(D.reduced)return{mode:'fullparallax',why:'פרלקסה מלאה בתנועה עדינה לפי הגדרת המכשיר'};
  if(D.kind==='מחשב'||D.kind==='מסך גדול')return{mode:'orbit',why:'במחשב הכי כיף לסובב בעכבר'};
- return{mode:'parallax',why:'בטלפון העומק עובד מהטייה ומגע'};
+ return{mode:'fullparallax',why:'בטלפון פרלקסה מלאה עובדת מהטייה ומגע — לצדדים, למעלה ולמטה'};
 }
 function applyAuto(){
  const a=autoChoose();setMode(a.mode,false);
@@ -135,7 +135,7 @@ function applyAuto(){
    autoEl.textContent+=' המכשיר גם תומך ב־VR בדפדפן (בשינוי ידני).'}
   else b.textContent='מצב VR בדפדפן לא נתמך במכשיר הזה (לא צריך אותו)'});
 }
-const modeMsgShort={parallax:'עומק רגיל',holo:'כמו הולוגרמה',orbit:'סיבוב תלת־ממדי',
+const modeMsgShort={fullparallax:'פרלקסה מלאה',parallax:'עומק רגיל',holo:'כמו הולוגרמה',orbit:'סיבוב תלת־ממדי',
  lenticular:'לנטיקולרי',anaglyph:'משקפי אדום־כחול',sbs:'משקפי קרטון VR',pyramid:'הולוגרמה צפה באוויר'};
 function drawScene(g,v,t){
  const breathe=1+Math.sin(t/900)*.012*motionMul,sway=Math.sin(t/1400)*6*motionMul;
@@ -145,7 +145,7 @@ function drawScene(g,v,t){
  if(holo){const eg=g.createRadialGradient(360,648,10,360,648,230);
   eg.addColorStop(0,'rgba(120,220,255,.55)');eg.addColorStop(1,'rgba(120,220,255,0)');
   g.fillStyle=eg;g.beginPath();g.ellipse(360,648,230,42,0,0,7);g.fill()}
- const N=layers;for(let i=0;i<N;i++){const d=i/N,off=(d-.5)*(px*130*depth+v*22),offY=(d-.5)*py*80*depth;
+ const N=layers;for(let i=0;i<N;i++){const d=i/N,off=(d-.5)*(px*130*depth+v*22),offY=(d-.5)*py*(mode==='fullparallax'?150:80)*depth;
   g.save();g.translate(360+panX+off+sway*d,360+panY+offY+bob);g.scale(breathe*zoom,breathe*zoom);
   if(holo){g.globalAlpha=.93;g.shadowColor='rgba(120,220,255,.9)';g.shadowBlur=26}
   g.beginPath();g.rect(-340,-340+i*(680/N)-3,680,680/N+6);g.clip();
@@ -239,6 +239,11 @@ function draw(t){requestAnimationFrame(draw);
   drawScene(offR.getContext('2d'),1,t);tint(offR,'#00ffff');
   x.fillStyle='#000';x.fillRect(0,0,720,720);x.globalCompositeOperation='lighter';
   x.drawImage(offL,0,0);x.drawImage(offR,0,0);x.globalCompositeOperation='source-over'}
+ else if(mode==='fullparallax'){drawScene(x,px*1.6,t);x.save();
+  for(let i=0;i<720;i+=6){x.fillStyle=`rgba(255,255,255,${0.04+0.09*Math.abs(Math.sin((i+px*140)/24))})`;x.fillRect(i,0,2,720)}
+  for(let j=0;j<720;j+=6){x.fillStyle=`rgba(255,255,255,${0.03+0.07*Math.abs(Math.sin((j+py*140)/24))})`;x.fillRect(0,j,720,2)}
+  x.restore();x.fillStyle='#fff';x.font='bold 25px system-ui';x.textAlign='center';
+  x.fillText('פרלקסה מלאה: הטו או גררו — צדדים, מעלה, מטה, בלי משקפיים',360,690)}
  else if(mode==='lenticular'){drawScene(x,Math.sin(yaw)*1.4,t);x.save();for(let i=0;i<720;i+=6){x.fillStyle=`rgba(255,255,255,${0.05+0.10*Math.abs(Math.sin((i+yaw*90)/24))})`;x.fillRect(i,0,2,720)}x.restore();x.fillStyle='#fff';x.font='bold 26px system-ui';x.textAlign='center';x.fillText('הטו או גררו — אותה תמונה, זווית אחרת',360,690)} else if(mode==='orbit')drawOrbit(t);
  else if(mode==='pyramid')drawPyramid(t);
  
@@ -290,7 +295,7 @@ c.onwheel=e=>{e.preventDefault();zoomF=Math.max(.5,Math.min(3,zoomF*(e.deltaY<0?
  status.textContent='גלגלת: ×'+zoomF.toFixed(2);userInputAt=performance.now()};
 c.ondblclick=()=>{zoomF=1;panX=panY=0;status.textContent='חזרנו לגודל רגיל.'};
 document.addEventListener('gesturestart',e=>e.preventDefault()); // no page zoom tearing the image
-const modeMsg={parallax:'עומק רגיל: גררו או הטו את המכשיר.',
+const modeMsg={fullparallax:'פרלקסה מלאה: גררו או הטו לצדדים, למעלה ולמטה — רואים את התמונה מכל זווית, בלי משקפיים.',parallax:'עומק רגיל: גררו או הטו את המכשיר.',
  holo:'הולוגרמה רגילה: התמונה זוהרת וצפה על המסך עצמו, כמו רוח אור. היא לא יוצאת מהמסך.',
  anaglyph:'משקפי נייר אדום־כחול: בלי משקפיים רואים צל אדום־כחול, וזה תקין.',
  sbs:'VR קרטון זה רק כששמים את הטלפון בתוך משקפי קרטון ולוחצים מסך מלא. בלי משקפיים, עומק רגיל עם הטייה הוא הבחירה הנכונה בטלפון.',
@@ -753,7 +758,7 @@ function setTool(name){var b=document.querySelector('[data-tool="'+name+'"]');if
 function undo(){clickId('undoBtn');schedule()} // reuse slice-A undo/redo stack, no duplicate
 function redo(){var b=document.getElementById('redoBtn');
  if(b&&!b.disabled){b.click();schedule()}else say('אין עריכה לשחזר.')}
-var modeKeys=['parallax','orbit','holo','pyramid','anaglyph','sbs'];
+var modeKeys=['fullparallax','parallax','orbit','lenticular','holo','pyramid','anaglyph','sbs'];
 var toolKeys={v:'view',b:'draw',p:'pipe',l:'line',r:'rect',o:'circle',t:'text',m:'measure',h:'move',e:'erase'};
 document.addEventListener('keydown',function(ev){
  var t=ev.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
