@@ -123,6 +123,12 @@ export const INVENTIONS = [
     tiers: [{ id: 'basic', name: 'Basic', bomUsd: [22, 40] }],
   },
 
+  {
+    id: 'ima-hologram-device', status: 'concept', visual: 'hologram',
+    he: { name: 'מכשיר ההולוגרמה של אמא + תוכנת תמונה חיה', desc: 'חבילה אחת: טלפון נכנס לבסיס קטן, פירמידה שקופה מעליו, והדמות צפה באוויר. התוכנה הנלווית היא חלק מהחבילה: כל תמונה מקבלת עומק וחיים, עריכה על התמונה (ציור, צנרת, מדידה), סיבוב תלת־ממדי ומבט מבפנים, בכל שפה ופרטי. כפתור אחד, בלי משקפיים, לכל גיל. בכנות: החזרת אור חכמה, לא לייזר. קונספט — לא למכירה.' },
+    en: { name: 'IMA hologram device + Living Photo software', desc: 'One package: a phone slides into a small base, a transparent pyramid above it, and the figure floats in the air. The companion software is part of the package: any photo gains depth and life, on-photo editing (drawing, pipes, measuring), full 3D rotation and inside views, every language, private. One button, no glasses, every age. Honestly: smart light reflection, not a laser. Concept — not for sale.' },
+    tiers: [{ id: 'basic', name: 'Basic + software', bomUsd: [18, 35] }, { id: 'pro', name: 'Pro built-in screen + software', bomUsd: [60, 120] }],
+  },
 ];
 
 export function inventionText(inv, lang, field) {

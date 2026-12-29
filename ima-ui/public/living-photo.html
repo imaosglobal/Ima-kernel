@@ -22,9 +22,14 @@ details{padding:0 1rem 1rem;opacity:.95}.row{display:flex;flex-wrap:wrap;justify
 <div class="row bar"><label id="pick"><span id="up">בחירת תמונה</span><input id="f" type="file" accept="image/*" hidden></label><button id="gyro" class="small">הטיית טלפון</button></div>
 <p style="margin:.25rem"><b>מצב:</b> אמא בחרה, אפשר לשנות בלחיצה</p>
 <div class="row bar">
-<button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="holo" class="small">הולוגרמה צפה על המסך</button><button data-m="pyramid" class="small">הולוגרמה באוויר (פירמידה)</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR (תמונה אחת)</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
+<button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="holo" class="small">הולוגרמה רגילה (על המסך)</button><button data-m="pyramid" class="small">הולוגרמה צפה באוויר</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR (תמונה אחת)</button><button data-m="inside" class="small">מבפנים: קוצץ הציפורניים</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
 <div class="row" id="vrctl" hidden><label>מרחק בין העיניים <input id="ipd" type="range" min="0" max="40" value="18"></label><button id="fs">מסך מלא לרוחב</button></div>
-<p id="status" aria-live="polite">גררו על התמונה, צבטו לקרוב/רחוק, או הטו את הטלפון.</p>
+<div class="row bar" id="editor"><b style="align-self:center">עריכה:</b>
+<button data-tool="view" class="small on">צפייה</button><button data-tool="draw" class="small">ציור</button><button data-tool="pipe" class="small">צנרת</button><button data-tool="line" class="small">קו</button><button data-tool="rect" class="small">מלבן</button><button data-tool="circle" class="small">עיגול</button><button data-tool="text" class="small">טקסט</button><button data-tool="measure" class="small">מדידה</button><button data-tool="move" class="small">הזזה</button><button data-tool="erase" class="small">מחיקה</button>
+<input id="ecolor" type="color" value="#ffd23f" aria-label="צבע"><input id="ewidth" type="range" min="2" max="24" value="6" aria-label="עובי">
+<button id="undoBtn" class="small">בטל</button><button id="clearBtn" class="small">נקה עריכה</button><button id="demoBtn" class="small">דוגמה: מוצר מבפנים</button></div>
+<div class="row" id="cutrow" hidden><label>פתיחה מבפנים <input id="cut" type="range" min="0" max="100" value="55"></label></div>
+<p style="margin:.2rem">העריכה נשארת בכל המצבים: עומק, סיבוב, הולוגרמה, VR ומבפנים. מהנדס יכול לצייר צנרת על תמונת בניין ולראות אותה בכל תצוגה.</p><p id="status" aria-live="polite">גררו על התמונה, צבטו לקרוב/רחוק, או הטו את הטלפון.</p>
 <details><summary>עוד: שיתוף, קובץ חי, שימושים והסבר</summary>
 <div class="row"><button id="share">שיתוף הכלי</button><button id="exportBtn">ייצוא קובץ חי (.ima-live)</button>
 <label>ייבוא קובץ חי<input id="importF" type="file" accept=".json,.ima-live,application/json" hidden></label>
@@ -105,7 +110,7 @@ function applyAuto(){
   else b.textContent='מצב VR בדפדפן לא נתמך במכשיר הזה (לא צריך אותו)'});
 }
 const modeMsgShort={parallax:'עומק רגיל',holo:'כמו הולוגרמה',orbit:'סיבוב תלת־ממדי',
- anaglyph:'משקפי אדום־כחול',sbs:'משקפי קרטון VR',pyramid:'הולוגרמה בפירמידה'};
+ anaglyph:'משקפי אדום־כחול',sbs:'משקפי קרטון VR',pyramid:'הולוגרמה צפה באוויר',inside:'מוצר מבפנים'};
 function drawScene(g,v,t){
  const breathe=1+Math.sin(t/900)*.012*motionMul,sway=Math.sin(t/1400)*6*motionMul;
  const holo=mode==='holo',bob=holo?Math.sin(t/1100)*16*motionMul:0,zoom=(holo?.84:1)*zoomF;
@@ -153,31 +158,32 @@ function buildDepth(){depthCanvas=document.createElement('canvas');depthCanvas.w
      if(xx>=0&&xx<64&&yy>=0&&yy<64){sum+=src[yy*64+xx];n++}}
     grid[y*64+x]=sum/n}}
   depthGrid=grid}catch(_){depthData=null;depthGrid=null}}
+let ballCv=null;
+function ballCanvas(){if(ballCv)return ballCv;ballCv=document.createElement('canvas');ballCv.width=ballCv.height=720;const g=ballCv.getContext('2d');
+ const gr=g.createRadialGradient(280,260,40,360,360,380);gr.addColorStop(0,'#ffe9b0');gr.addColorStop(.6,'#e88ca0');gr.addColorStop(1,'#334');
+ g.fillStyle=gr;g.beginPath();g.arc(360,360,320,0,7);g.fill();g.fillStyle='#221';
+ g.beginPath();g.ellipse(270,320,22,16,0,0,7);g.ellipse(450,320,22,16,0,0,7);g.fill();
+ g.strokeStyle='#221';g.lineWidth=10;g.beginPath();g.arc(360,400,90,.15*Math.PI,.85*Math.PI);g.stroke();return ballCv}
 function drawOrbit(t){x.fillStyle='#0a0f24';x.fillRect(0,0,720,720);
+ // True turntable: image wrapped on a cylinder/sphere surface, drawn in
+ // vertical strips. A ball stays a ball at every angle — never a cone.
  const auto=(t-userInputAt>5000&&!dragging&&!D.reduced)?Math.sin(t/2200)*.9*motionMul:0;
- const Y=yaw+auto,P=pitch,cy=Math.cos(Y),sy=Math.sin(Y),cp=Math.cos(P),sp=Math.sin(P);
- const G=D.lowPower?18:26,S=560*zoomF,proj=[];
- for(let j=0;j<=G;j++){proj[j]=[];for(let i=0;i<=G;i++){const u=i/G,v=j/G;
-  let X=(u-.5)*S,Yy=(v-.5)*S,Z=Math.tanh((depthAt(u,v)-.15)*1.4)*70*Math.min(1.3,depthMul); // capped, gentle
-  let x1=X*cy+Z*sy,z1=-X*sy+Z*cy,y1=Yy*cp-z1*sp,z2=Yy*sp+z1*cp;
-  const f=900/(900+z2);proj[j][i]=[360+panX+x1*f,360+panY+y1*f,z2]}}
- const cells=[];for(let j=0;j<G;j++)for(let i=0;i<G;i++)cells.push([i,j,(proj[j][i][2]+proj[j+1][i+1][2])/2]);
- cells.sort((a,b)=>b[2]-a[2]);
- for(const[i,j]of cells){const a=proj[j][i],b=proj[j][i+1],cc=proj[j+1][i];
-  x.save();x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);
-  x.lineTo(proj[j+1][i+1][0],proj[j+1][i+1][1]);x.lineTo(cc[0],cc[1]);x.closePath();x.clip();
-  const u0=i/G,v0=j/G,du=1/G,dv=1/G;
-  const m00=(b[0]-a[0])/(du*720),m01=(b[1]-a[1])/(du*720),m10=(cc[0]-a[0])/(dv*720),m11=(cc[1]-a[1])/(dv*720);
-  x.transform(m00,m01,m10,m11,a[0]-m00*u0*720-m10*v0*720,a[1]-m01*u0*720-m11*v0*720);
-  if(ready){const sc=Math.max(720/img.width,720/img.height);
-   x.drawImage(img,(720-img.width*sc)/2,(720-img.height*sc)/2,img.width*sc,img.height*sc)}
-  else{const gr=x.createRadialGradient(280,260,40,360,360,380);gr.addColorStop(0,'#ffe9b0');
-   gr.addColorStop(.6,'#e88ca0');gr.addColorStop(1,'#334');x.fillStyle=gr;x.fillRect(0,0,720,720);
-   x.fillStyle='#221';x.beginPath();x.ellipse(270,320,22,16,0,0,7);x.ellipse(450,320,22,16,0,0,7);x.fill();
-   x.strokeStyle='#221';x.lineWidth=10;x.beginPath();x.arc(360,400,90,.15*Math.PI,.85*Math.PI);x.stroke()}
+ const Y=yaw+auto,P=Math.max(-1,Math.min(1,pitch));
+ const src=ready?img:ballCanvas(),sw=src.width,sh=src.height;
+ const R=300*zoomF,N=D.lowPower?48:80,span=2.4; // radians of surface shown
+ const squash=1-Math.abs(P)*.25,yOff=P*90;
+ for(let i=0;i<N;i++){const u=i/N,ang=(u-.5)*span+Y;
+  const cosA=Math.cos(ang);if(cosA<=0.02)continue; // back side hidden
+  const sx=u*sw,swd=sw/N+1;
+  const dx=360+panX+Math.sin(ang)*R;
+  const dw=Math.max(1,cosA*(span*R/N)+1);
+  const hgt=600*zoomF*squash*(0.82+0.18*cosA);
+  x.save();x.globalAlpha=.55+.45*cosA;
+  x.drawImage(src,sx,0,swd,sh,dx-dw/2,360+panY+yOff-hgt/2,dw,hgt);
+  x.fillStyle='rgba(0,0,20,'+(0.35*(1-cosA))+')';x.fillRect(dx-dw/2,360+panY+yOff-hgt/2,dw,hgt);
   x.restore()}
- x.fillStyle='rgba(255,255,255,.75)';x.font='26px system-ui';x.textAlign='center';
- x.fillText('גררו לסיבוב · הצד האחורי מומצא בקירוב',360,690)}
+ x.fillStyle='rgba(255,255,255,.8)';x.font='26px system-ui';x.textAlign='center';
+ x.fillText('גררו לסיבוב מלא · כדור נשאר כדור · האחור מומצא בקירוב',360,690)}
 function drawPyramid(t){x.fillStyle='#000';x.fillRect(0,0,720,720);
  const bob=Math.sin(t/1100)*10*motionMul;
  x.save();x.beginPath();x.moveTo(360,70);x.lineTo(620,600);x.lineTo(100,600);x.closePath();x.clip();
@@ -209,6 +215,7 @@ function draw(t){requestAnimationFrame(draw);
   x.drawImage(offL,0,0);x.drawImage(offR,0,0);x.globalCompositeOperation='source-over'}
  else if(mode==='orbit')drawOrbit(t);
  else if(mode==='pyramid')drawPyramid(t);
+ else if(mode==='inside')drawInside(t);
  else if(mode==='sbs'){const ipd=+document.getElementById('ipd').value;
   if(!document.fullscreenElement){drawScene(x,0,t);
    x.fillStyle='rgba(0,0,0,.55)';x.fillRect(40,636,640,56);
@@ -217,7 +224,8 @@ function draw(t){requestAnimationFrame(draw);
   else{for(const v of[-1,1]){x.save();x.beginPath();x.rect(v<0?0:360,0,360,720);x.clip();
    x.translate((v<0?-180:180)-v*ipd,0);x.scale(.92,.92);x.translate(31,31);drawScene(x,v,t);x.restore()}
    x.fillStyle='#000';x.fillRect(356,0,8,720)}}
- else drawScene(x,0,t)}
+ else drawScene(x,0,t);
+ drawEdits(x)}
 requestAnimationFrame(draw);
 document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;
  const url=URL.createObjectURL(f);const probe=new Image();
@@ -233,11 +241,11 @@ document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return
 function setFromPointer(e){const r=c.getBoundingClientRect();
  tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
  ty=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));userInputAt=performance.now()}
-c.onpointerdown=e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);dragging=true;
+c.onpointerdown=e=>{if(tool!=='view'&&pointers.size===0){dragging=true;editDown(e);return}pointers.set(e.pointerId,[e.clientX,e.clientY]);dragging=true;
  lastPX=e.clientX;lastPY=e.clientY;c.setPointerCapture?.(e.pointerId);
  if(pointers.size===2){const a=[...pointers.values()];pinchD=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}
  else setFromPointer(e)};
-c.onpointermove=e=>{if(pointers.has(e.pointerId))pointers.set(e.pointerId,[e.clientX,e.clientY]);
+c.onpointermove=e=>{if(tool!=='view'&&dragging){editMove(e);return}if(pointers.has(e.pointerId))pointers.set(e.pointerId,[e.clientX,e.clientY]);
  if(pointers.size===2){const a=[...pointers.values()];
   const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);
   if(pinchD>0){zoomF=Math.max(.5,Math.min(3,zoomF*d/pinchD)); // pinch: near/far, whole image scales
@@ -249,7 +257,7 @@ c.onpointermove=e=>{if(pointers.has(e.pointerId))pointers.set(e.pointerId,[e.cli
   yaw+=(e.clientX-lastPX)*.012;pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-lastPY)*.01));
   lastPX=e.clientX;lastPY=e.clientY;userInputAt=performance.now();return}
  if(dragging||e.pointerType==='mouse')setFromPointer(e)};
-const endP=e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinchD=0;
+const endP=e=>{if(tool!=='view'){editUp();dragging=false;return}pointers.delete(e.pointerId);if(pointers.size<2)pinchD=0;
  if(pointers.size===0)dragging=false;userInputAt=performance.now()};
 c.onpointerup=endP;c.onpointercancel=endP;
 c.onwheel=e=>{e.preventDefault();zoomF=Math.max(.5,Math.min(3,zoomF*(e.deltaY<0?1.08:.93)));
@@ -257,14 +265,15 @@ c.onwheel=e=>{e.preventDefault();zoomF=Math.max(.5,Math.min(3,zoomF*(e.deltaY<0?
 c.ondblclick=()=>{zoomF=1;panX=panY=0;status.textContent='חזרנו לגודל רגיל.'};
 document.addEventListener('gesturestart',e=>e.preventDefault()); // no page zoom tearing the image
 const modeMsg={parallax:'עומק רגיל: גררו או הטו את המכשיר.',
- holo:'הולוגרמה על המסך: עותק צף וזוהר של התמונה, כמו רוח אור מעל בסיס. זו לא הולוגרמה אמיתית באוויר — לזה יש מצב פירמידה.',
+ holo:'הולוגרמה רגילה: התמונה זוהרת וצפה על המסך עצמו, כמו רוח אור. היא לא יוצאת מהמסך.',
  anaglyph:'משקפי נייר אדום־כחול: בלי משקפיים רואים צל אדום־כחול, וזה תקין.',
  sbs:'VR: על המסך רואים תמונה אחת שלמה עם עומק. רק במסך מלא עם משקפי קרטון היא מתפצלת לשתי עיניים ומתאחדת במוח.',
  orbit:'סיבוב תלת־ממדי: גררו לכל הכיוונים. האחור מומצא בקירוב.',
- pyramid:'הולוגרמה באוויר: כאילו הפירמידה השקופה כבר על המסך, והדמות צפה בתוכה כהולוגרמה אחת.'};
+ pyramid:'הולוגרמה צפה באוויר: הדמות נראית מרחפת מעל המסך בתוך פירמידה שקופה. בטלפון רגיל זו הדמיה; במכשיר ההולוגרמה של אמא היא באמת תצוף באוויר.',
+ inside:'מבפנים: קוצץ הציפורניים פתוח, כל הרכיבים גלויים ומתויגים. הזיזו את מחוון הפתיחה, וערכו עליו בכל כלי.'};
 function setMode(m,manual){mode=m;
  document.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('on',o.dataset.m===m));
- document.getElementById('vrctl').hidden=m!=='sbs';
+ document.getElementById('vrctl').hidden=m!=='sbs';document.getElementById('cutrow').hidden=m!=='inside';
  if(manual){learn({mode:m});status.textContent=modeMsg[m]+' (נזכור את הבחירה במכשיר הזה)'}}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m,true));
 document.getElementById('fs').onclick=async()=>{try{await document.documentElement.requestFullscreen();
@@ -326,6 +335,82 @@ xrBtn.onclick=async()=>{try{
   session.requestAnimationFrame(frame)}
  catch(_){xrBtn.disabled=true;xrBtn.textContent='מצב VR בדפדפן לא זמין כאן (לא צריך אותו)'}};
 
+
+// --- Editor: work ON the photo (pipes, shapes, text, measure) in every mode ---
+let tool='view',edits=[],curEdit=null,moveTarget=null,lastEditPt=null;
+const toolMsg={view:'צפייה: גררו, הטו, צבטו.',draw:'ציור חופשי על התמונה.',pipe:'צנרת: גררו קו עבה עם מחברים, כמו צינור על תוכנית בניין.',
+ line:'קו ישר.',rect:'מלבן.',circle:'עיגול.',text:'לחצו על התמונה וכתבו הערה.',measure:'מדידה: גררו בין שתי נקודות.',
+ move:'הזזה: גררו עריכה קיימת למקום חדש.',erase:'מחיקה: לחצו על עריכה כדי למחוק אותה.'};
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;
+ document.querySelectorAll('[data-tool]').forEach(o=>o.classList.toggle('on',o===b));status.textContent=toolMsg[tool]});
+document.getElementById('undoBtn').onclick=()=>{edits.pop();status.textContent='העריכה האחרונה בוטלה.'};
+document.getElementById('clearBtn').onclick=()=>{edits=[];status.textContent='כל העריכה נוקתה. התמונה המקורית לא נפגעה.'};
+document.getElementById('demoBtn').onclick=()=>setMode('inside',true);
+function editPt(e){const r=c.getBoundingClientRect();
+ return[((e.clientX-r.left)/r.width)*720,((e.clientY-r.top)/r.height)*720]}
+function drawOneEdit(g,ed){g.save();g.strokeStyle=ed.color;g.fillStyle=ed.color;
+ g.lineWidth=ed.width;g.lineCap='round';g.lineJoin='round';const p=ed.pts;
+ if(ed.tool==='draw'||ed.tool==='pipe'){if(ed.tool==='pipe'){g.lineWidth=ed.width*3;
+   g.strokeStyle='rgba(0,0,0,.45)';path(g,p);g.stroke();g.strokeStyle=ed.color;g.lineWidth=ed.width*2.2}
+  path(g,p);g.stroke();
+  if(ed.tool==='pipe')for(const q of[p[0],p[p.length-1]]){g.beginPath();g.arc(q[0],q[1],ed.width*1.7,0,7);g.fill()}}
+ else if(ed.tool==='line'||ed.tool==='measure'){path(g,p);g.stroke();
+  if(ed.tool==='measure'&&p.length>1){const d=Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1]);
+   g.font='700 26px system-ui';g.textAlign='center';
+   g.fillText((d/10).toFixed(1)+' ס״מ (הערכה)',(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2-14)}}
+ else if(ed.tool==='rect'&&p.length>1)g.strokeRect(p[0][0],p[0][1],p[1][0]-p[0][0],p[1][1]-p[0][1]);
+ else if(ed.tool==='circle'&&p.length>1){g.beginPath();
+  g.ellipse((p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2,Math.abs(p[1][0]-p[0][0])/2,Math.abs(p[1][1]-p[0][1])/2,0,0,7);g.stroke()}
+ else if(ed.tool==='text'){g.font='700 30px system-ui';g.textAlign='center';
+  g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=5;g.strokeText(ed.text,p[0][0],p[0][1]);g.fillText(ed.text,p[0][0],p[0][1])}
+ g.restore()}
+function path(g,p){g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]))}
+function drawEdits(g){if(!edits.length&&!curEdit)return;
+ g.save();
+ if(mode==='orbit'){const sq=Math.max(.25,Math.abs(Math.cos(yaw)));g.translate(360,360);g.scale(sq,1);g.translate(-360,-360)}
+ for(const ed of edits)drawOneEdit(g,ed);
+ if(curEdit)drawOneEdit(g,curEdit);
+ g.restore()}
+function nearestEdit(pt){let best=null,bd=60;
+ for(const ed of edits)for(const q of ed.pts){const d=Math.hypot(q[0]-pt[0],q[1]-pt[1]);
+  if(d<bd){bd=d;best=ed}}return best}
+function editDown(e){const pt=editPt(e);userInputAt=performance.now();
+ if(tool==='text'){const txt=prompt('מה לכתוב על התמונה?');if(txt)
+  edits.push({tool,color:document.getElementById('ecolor').value,width:6,pts:[pt],text:txt});return true}
+ if(tool==='erase'){const ed=nearestEdit(pt);if(ed){edits=edits.filter(o=>o!==ed);
+  status.textContent='נמחק.'}return true}
+ if(tool==='move'){moveTarget=nearestEdit(pt);lastEditPt=pt;return true}
+ curEdit={tool,color:document.getElementById('ecolor').value,
+  width:+document.getElementById('ewidth').value,pts:[pt]};return true}
+function editMove(e){const pt=editPt(e);userInputAt=performance.now();
+ if(tool==='move'&&moveTarget){const dx=pt[0]-lastEditPt[0],dy=pt[1]-lastEditPt[1];
+  moveTarget.pts=moveTarget.pts.map(q=>[q[0]+dx,q[1]+dy]);lastEditPt=pt;return true}
+ if(!curEdit)return false;
+ if(curEdit.tool==='draw'||curEdit.tool==='pipe')curEdit.pts.push(pt);
+ else curEdit.pts[1]=pt;return true}
+function editUp(){if(curEdit){if(curEdit.pts.length>1||curEdit.tool==='draw')edits.push(curEdit);curEdit=null}
+ moveTarget=null}
+// --- Inside view: Ori's nail clipper opened, every part labeled ---
+function drawInside(t){x.fillStyle='#0a0f24';x.fillRect(0,0,720,720);
+ const open=+document.getElementById('cut').value/100,bob=Math.sin(t/1400)*6*motionMul;
+ const parts=[
+  ['מעטפת חיצונית','#e88ca0',0,-190],['חמש תעלות אצבע','#ffd23f',0,-120],
+  ['חיישני מיקום ומצלמה','#7ee0ff',-190,-40],['להב סגור ולא חשוף','#c0c8ff',190,-40],
+  ['מנוע מדויק','#ffb26b',-190,50],['סוללה נטענת USB-C','#9dff9d',190,50],
+  ['תא גזירים אטום','#d8b4ff',0,130],['מוח ובקרה','#ffffff',0,205]];
+ x.save();x.translate(360,360+bob);x.scale(zoomF,zoomF);
+ // body shell outline opening with slider
+ x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=3;
+ x.beginPath();x.ellipse(0,0,250+open*40,275,0,0,7);x.stroke();
+ for(const[name,col,dx,dy]of parts){const px2=dx*open,py2=dy*(0.35+0.65*open);
+  x.fillStyle=col;x.globalAlpha=.92;
+  x.beginPath();x.roundRect(px2-105,py2-26,210,52,16);x.fill();x.globalAlpha=1;
+  x.fillStyle='#111';x.font='700 23px system-ui';x.textAlign='center';
+  x.fillText(name,px2,py2+8);
+  x.strokeStyle='rgba(255,255,255,.35)';x.beginPath();x.moveTo(0,0);x.lineTo(px2,py2);x.stroke()}
+ x.restore();
+ x.fillStyle='rgba(255,255,255,.9)';x.font='25px system-ui';x.textAlign='center';
+ x.fillText('קוצץ הציפורניים של אורי, מבפנים — כל רכיב גלוי',360,692)}
 // --- Open format .ima-live v1 + embed + watermark (lessons: ZIP/PDF/HTML open spec wins) ---
 let watermark=false;
 const wmBtn=document.getElementById('wmBtn');
@@ -335,14 +420,14 @@ drawScene=function(g,v,t){_drawScene(g,v,t);if(watermark){g.save();g.fillStyle='
 function imgDataURL(){if(!ready)return null;const cv=document.createElement('canvas');const sc=Math.min(1,1024/Math.max(img.width,img.height));cv.width=img.width*sc;cv.height=img.height*sc;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',.88)}
 document.getElementById('exportBtn').onclick=()=>{
  const doc={format:'ima-live',version:1,created:new Date().toISOString(),creator:'Ori Cohen · IMA',
-  mode,use:q.get('use')||null,depth:depthMul,motion:motionMul,watermark,
+  mode,use:q.get('use')||null,depth:depthMul,motion:motionMul,watermark,edits,
   image:imgDataURL(),note:'Open format: any app may read/write ima-live v1. Image stays yours.'};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(doc)],{type:'application/json'}));
  a.download='photo.ima-live.json';a.click();status.textContent='הקובץ החי יוצא. שלחו אותו לכל אחד — הוא נפתח כאן ובכל תוכנה שתתמוך בפורמט הפתוח.'};
 document.getElementById('importF').onchange=e=>{const f=e.target.files[0];if(!f)return;
  f.text().then(txt=>{try{const doc=JSON.parse(txt);
   if(doc.format!=='ima-live')throw 0;
-  if(doc.mode)setMode(doc.mode,false);watermark=!!doc.watermark;wmBtn.textContent='סימן מים: '+(watermark?'דלוק':'כבוי');
+  if(doc.mode)setMode(doc.mode,false);if(Array.isArray(doc.edits))edits=doc.edits;watermark=!!doc.watermark;wmBtn.textContent='סימן מים: '+(watermark?'דלוק':'כבוי');
   if(doc.image){img=new Image();img.onload=()=>{ready=true;buildDepth()};img.src=doc.image}
   status.textContent='קובץ חי נטען. זה הכוח של פורמט פתוח — כמו ZIP ו־PDF.'}
   catch(_){status.textContent='זה לא קובץ ima-live תקין.'}})};
