@@ -590,3 +590,12 @@
    counter-scales so it stays readable at its normal size. */
 .ima-avatar-wrap{transform-origin:50% 0}
 .ima-avatar-wrap>.ima-caption-below{transform:scale(calc(1 / var(--ima-scale,1)))!important;transform-origin:50% 0!important}
+
+/* One caption only (Ori screenshots 2026-12-29): header/bar avatar
+   never carries a caption — only the main hero circle does, glued
+   under it at every zoom/drag, above the circle, never covered. */
+.ima-avatar-wrap:not([data-avatar-size="hero"])>.ima-caption-below{display:none!important}
+.ima-avatar-wrap[data-avatar-size="hero"]>.ima-caption-below{position:relative!important;z-index:30!important}
+.ima-avatar-wrap{isolation:isolate;overflow:visible!important}
+.ima-public.presence-first{background-position:center top!important;background-size:cover!important;overflow-x:clip!important}
+.presence-first .entry{overflow-x:clip!important;max-width:100vw!important}
