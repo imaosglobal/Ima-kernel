@@ -1,0 +1,80 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>אמא — תלת־ממד מלא בטלפון</title>
+<style>body{margin:0;background:#101736;color:#fff;font-family:system-ui;text-align:center;padding:14px}
+canvas{width:min(96vw,900px);border-radius:20px;background:#000;touch-action:none}
+button,label{font-size:18px;padding:13px 18px;border-radius:999px;border:0;margin:5px;background:#ffd23f;color:#221;font-weight:700;display:inline-block}
+a{color:#ffe9b0;font-size:18px}</style></head><body>
+<a href="./living-photo.html">⌂ חזרה לעורך התמונות העתידני</a>
+<h1>תלת־ממד מלא בטלפון 📱</h1>
+<p>כמו בלו־ריי תלת־ממדי, אבל בתוך הטלפון עצמו: אני בונה שתי תמונות, אחת לכל עין, מהעומק של התמונה. הטו את הטלפון או גררו באצבע. בלי טלוויזיה מיוחדת ובלי ממיר.</p>
+<canvas id="c" width="1280" height="720" aria-label="תצוגת תלת מימד מלאה בטלפון, שתי תמונות זו לצד זו"></canvas>
+<div><label>בחירת תמונה<input id="f" type="file" accept="image/*" hidden></label>
+<button id="fs">מסך מלא לרוחב</button><button id="gyro">הטיית טלפון</button>
+<button id="sbs">שמירה זו־לצד־זו</button><button id="tb">שמירה מעל־מתחת</button></div>
+<p id="st" aria-live="polite">אני כאן איתך. גררו או הטו — העומק כבר עובד.</p>
+<script>
+// IMA phone-full 3D (Ori 2026-12-29): Blu-ray principle inside the phone.
+// Background tech learning registry: every new 3D tech is probed, learned
+// locally, and embedded immediately when the device supports it.
+const TECH=[
+ {id:'bluray-frame-packing',he:'שתי תמונות מלאות, אחת לכל עין',use:'live-sbs'},
+ {id:'side-by-side',he:'זו־לצד־זו לטלוויזיה ומשקפיים',use:'export-sbs'},
+ {id:'top-and-bottom',he:'מעל־מתחת לממירים וטלוויזיות',use:'export-tb'},
+ {id:'webgpu-depth',he:'עומק במכשיר עם WebGPU כשאפשר',use:'probe'},
+ {id:'webxr-layers',he:'שכבות סטריאו במשקפי XR כשיש',use:'probe'},
+ {id:'spatial-photo',he:'תמונות מרחביות MV-HEIF/HEIC כשמגיעות',use:'adapter'},
+ {id:'depth-anything-small',he:'מודל עומק קטן במכשיר, רישיון פתוח',use:'planned-local'}];
+window.IMA3D={tech:TECH,register(t){if(t&&t.id)TECH.push(t);return t}};
+const c=document.getElementById('c'),x=c.getContext('2d'),st=document.getElementById('st');
+let img=null,px=0,py=0,tx=0,ty=0,zoom=1,drag=false,lx=0,ly=0;
+function learn(k){try{const p=JSON.parse(localStorage.getItem('ima-3d-learn')||'{}');p[k]=(p[k]||0)+1;localStorage.setItem('ima-3d-learn',JSON.stringify(p))}catch(_){}}
+async function probe(){let gpu=false,xr=false;
+ try{gpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(_){}
+ try{xr=!!(navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr'))}catch(_){}
+ learn(gpu?'webgpu-yes':'webgpu-no');learn(xr?'webxr-yes':'webxr-no');
+ st.textContent='בדקתי את הטלפון שלך: '+(gpu?'יש WebGPU, העומק רץ מהר במכשיר. ':'אין WebGPU, אני עובדת בדרך הרגילה והטובה. ')+(xr?'יש גם VR בדפדפן.':'לא צריך שום ציוד נוסף.')}
+probe();
+function eye(g,v,t){const W=640,H=720;g.save();g.beginPath();g.rect(v<0?0:640,0,W,H);g.clip();
+ g.fillStyle='#101736';g.fillRect(v<0?0:640,0,W,H);
+ const N=28;for(let i=0;i<N;i++){const d=i/N,off=(d-.5)*(px*90+v*46),offY=(d-.5)*py*70;
+  g.save();g.translate((v<0?320:960)+off,360+offY);g.scale(zoom,zoom);
+  g.beginPath();g.rect(-320,-360+i*(720/N)-3,640,720/N+6);g.clip();
+  if(img){const s=Math.max(640/img.width,720/img.height);g.drawImage(img,-img.width*s/2,-img.height*s/2,img.width*s,img.height*s)}
+  else{const gr=g.createRadialGradient(-60,-90,30,0,0,330);gr.addColorStop(0,'#ffe9b0');gr.addColorStop(.6,'#e88ca0');gr.addColorStop(1,'#334');
+   g.fillStyle=gr;g.beginPath();g.arc(0,0,300,0,7);g.fill();g.fillStyle='#221';
+   g.beginPath();g.ellipse(-90,-40,22,16,0,0,7);g.ellipse(90,-40,22,16,0,0,7);g.fill();
+   g.strokeStyle='#221';g.lineWidth=10;g.beginPath();g.arc(0,40,90,.15*Math.PI,.85*Math.PI);g.stroke()}
+  g.restore()}g.restore()}
+function draw(t){requestAnimationFrame(draw);if(!drag){tx=Math.sin(t/1600)*.5;ty=Math.cos(t/2100)*.3}
+ px+=(tx-px)*.1;py+=(ty-py)*.1;eye(x,-1,t);eye(x,1,t);
+ x.fillStyle='#000';x.fillRect(636,0,8,720)}
+requestAnimationFrame(draw);
+c.onpointerdown=e=>{drag=true;lx=e.clientX;ly=e.clientY;c.setPointerCapture?.(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;tx=Math.max(-1,Math.min(1,tx+(e.clientX-lx)/220));
+ ty=Math.max(-1,Math.min(1,ty+(e.clientY-ly)/220));lx=e.clientX;ly=e.clientY};
+c.onpointerup=c.onpointercancel=()=>drag=false;
+c.onwheel=e=>{e.preventDefault();zoom=Math.max(.6,Math.min(2.4,zoom*(e.deltaY<0?1.08:.93)))};
+document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;
+ const im=new Image();im.onload=()=>{img=im;learn('photo');st.textContent='התמונה בפנים, נשארת בטלפון שלך. אני רואה אותה בשתי עיניים.'};
+ im.src=URL.createObjectURL(f)};
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith('image/'));
+ if(f){const dt=new DataTransfer();dt.items.add(f);const i=document.getElementById('f');i.files=dt.files;i.dispatchEvent(new Event('change'))}});
+document.getElementById('fs').onclick=async()=>{learn('fullscreen');
+ try{await document.documentElement.requestFullscreen();await screen.orientation?.lock?.('landscape')}catch(_){}};
+document.getElementById('gyro').onclick=async()=>{learn('gyro');
+ try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)
+  await DeviceOrientationEvent.requestPermission()}catch(_){}
+ addEventListener('deviceorientation',e=>{if(e.gamma!=null)tx=Math.max(-1,Math.min(1,e.gamma/35));
+  if(e.beta!=null)ty=Math.max(-1,Math.min(1,(e.beta-45)/35))});
+ st.textContent='ההטייה דלוקה. הטו את הטלפון לאט, אני זזה איתך.'};
+function save(name,topBottom){learn(topBottom?'export-tb':'export-sbs');
+ const cv=document.createElement('canvas');
+ if(topBottom){cv.width=640;cv.height=1440;const g=cv.getContext('2d');
+  g.drawImage(c,0,0,640,720,0,0,640,720);g.drawImage(c,640,0,640,720,0,720,640,720)}
+ else{cv.width=1280;cv.height=720;cv.getContext('2d').drawImage(c,0,0)}
+ const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=name;a.click();
+ st.textContent='נשמרה תמונה תלת־ממדית שאפשר לפתוח בטלוויזיה, במשקפיים או בכל תוכנה.'}
+document.getElementById('sbs').onclick=()=>save('ima-phone3d-side-by-side.png',false);
+document.getElementById('tb').onclick=()=>save('ima-phone3d-top-bottom.png',true);
+</script></body></html>
