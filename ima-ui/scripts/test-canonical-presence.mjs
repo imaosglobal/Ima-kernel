@@ -17,4 +17,7 @@ assert.doesNotMatch(avatar, /livingCaption\(living/, 'caption is live state, nev
 assert.match(avatar, /captionFor\(living\.actionState/, 'caption from true state');
 assert.match(index, /rel="preload" as="image" href="\/Ima-kernel\/icons\/ima-character-20261229-512\.png"/, 'canonical preloaded');
 assert.match(js, /מתחברת ל/, 'stale connecting caption guarded');
+const editor = readFileSync(new URL('../public/living-photo.html', import.meta.url), 'utf8');
+assert.match(editor, /im\.src='icons\/ima-character-20261229-512\.png'/, 'editor IMA image = site canonical, single source');
+assert.doesNotMatch(editor, /ima-512\.svg/, 'editor never stale separate image');
 console.log('CANONICAL_PRESENCE=PASS');
