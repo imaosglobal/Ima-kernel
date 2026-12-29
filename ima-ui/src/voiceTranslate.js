@@ -58,7 +58,12 @@ export function speakText(text, code) {
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = tag;
   const voices = window.speechSynthesis.getVoices();
-  const match = voices.find(v => v.lang === tag) ||
+  let pref={};try{pref=JSON.parse(localStorage.getItem('ima-voice-pref-v1')||'{}')}catch{}
+  if(pref.muted)return false;
+  utter.pitch=Math.min(2,Math.max(.5,Number(pref.pitch)||1));
+  utter.rate=Math.min(2,Math.max(.5,Number(pref.rate)||1));
+  utter.volume=Math.min(1,Math.max(0,Number(pref.volume??1)));
+  const match = voices.find(v=>v.voiceURI===pref.voiceURI) || voices.find(v => v.lang === tag) ||
     voices.find(v => v.lang && v.lang.startsWith(code));
   if (match) utter.voice = match;
   window.speechSynthesis.cancel();

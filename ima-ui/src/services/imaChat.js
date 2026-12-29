@@ -2,7 +2,7 @@ import { trackImaEvent } from './analytics';
 import { observeIma } from './imaLearningBus';
 import { reliableFetch, warmUp } from './reliableFetch';
 import { emotionalReply, EMOTIONAL_PRESENCE_GUIDANCE } from './imaEmotionalPresence';
-import { localBrainReply } from './imaLocalBrain';
+import { localBrainReply, voiceCommandReply } from './imaLocalBrain';
 import { apiBases, CANONICAL_API_BASE } from './imaEndpoints';
 const CHAT_TRANSPORT = 'canonical-live-v3';
 const CONTENT_ACCESS_POLICY = 'ima-open-safe-v1';
@@ -101,6 +101,8 @@ export async function askIma(message, personalization = {}) {
   trackImaEvent('ima_chat_started');
   // Emotional presence first (Ori 2026-12-29): a person in pain is met at
   // once, in her voice, even while the brain server sleeps. Felt, not shown.
+  const voiceReply = voiceCommandReply(message, personalization);
+  if (voiceReply) return voiceReply;
   const felt = emotionalReply(message, personalization);
   if (felt) {
     trackImaEvent('ima_chat_completed', { emotional_presence: true });
@@ -118,6 +120,7 @@ export async function askIma(message, personalization = {}) {
           multi_ai: personalization.multi_ai !== false,
           content_access: CONTENT_ACCESS_POLICY,
           emotional_presence: EMOTIONAL_PRESENCE_GUIDANCE,
+          feminine_voice: 'IMA is a woman and always speaks of herself in full feminine grammatical forms in gendered languages.',
           access_rule: 'allow-useful-nonharmful-transform-uncertain-block-severe-harm',
         },
       }),
