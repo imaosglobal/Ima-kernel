@@ -176,7 +176,7 @@ export async function revokeLivingMemory(recordId) {
 
 
 export async function getAuthConfig() {
-  const response = await reliableFetch(CANONICAL_API_BASE + '/ima-api/auth/config', { cache: 'no-store', attempts: 3, timeoutMs: 60000 });
+  const response = await reliableFetch(CANONICAL_API_BASE + '/ima-api/auth/config', { cache: 'no-store', attempts: 1, timeoutMs: 8000 });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || 'IMA auth config unavailable');
   return data;
