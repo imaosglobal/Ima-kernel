@@ -3,7 +3,7 @@ export default {
   loginHint: 'Accedi per aprire la tua conversazione personale con IMA.',
   title: 'IMA — intelligenza incentrata sulla persona, per tutti',
   sub: 'Un’intelligenza incentrata sulla persona, creata per aiutarti a pensare, imparare, creare e agire — a modo tuo.',
-  speak: 'Ascolta IMA', stop: 'Ferma', afterLogin: 'Dopo l’accesso, IMA si aprirà qui per la tua conversazione personale.',
+  speak: 'Guarda IMA', stop: 'Ferma', afterLogin: 'Dopo l’accesso, IMA si aprirà qui per la tua conversazione personale.',
   why: 'Perché IMA?',
   why1t: 'La persona prima di tutto', why1: 'IMA è costruita intorno alla persona, alle sue scelte e alla sua capacità di agire.',
   why2t: 'Impara con le persone', why2: 'L’uso reale e i riscontri possono diventare apprendimento e miglioramento — con verifica.',

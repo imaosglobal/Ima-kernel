@@ -3,7 +3,7 @@ export default {
   loginHint: 'IMA ile kişisel konuşmanı açmak için giriş yap.',
   title: 'IMA — herkes için insan merkezli zekâ',
   sub: 'Düşünmene, öğrenmene, yaratmana ve harekete geçmene yardımcı olmak için tasarlanmış insan merkezli zekâ — senin yolunla.',
-  speak: 'IMA’yı dinle', stop: 'Durdur', afterLogin: 'Girişten sonra IMA, kişisel konuşman için burada açılır.',
+  speak: 'IMA’yı izle', stop: 'Durdur', afterLogin: 'Girişten sonra IMA, kişisel konuşman için burada açılır.',
   why: 'Neden IMA?',
   why1t: 'Önce insan', why1: 'IMA, insanın, seçimlerinin ve harekete geçme yeteneğinin etrafında inşa edilmiştir.',
   why2t: 'İnsanlarla öğrenir', why2: 'Gerçek kullanım ve geri bildirim, doğrulamayla birlikte öğrenmeye ve iyileşmeye dönüşebilir.',

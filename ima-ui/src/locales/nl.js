@@ -3,7 +3,7 @@ export default {
   loginHint: 'Log in om je persoonlijke gesprek met IMA te openen.',
   title: 'IMA — mensgerichte intelligentie voor iedereen',
   sub: 'Mensgerichte intelligentie die je helpt denken, leren, creëren en handelen — op jouw manier.',
-  speak: 'Hoor IMA', stop: 'Stop', afterLogin: 'Na het inloggen opent IMA hier voor je persoonlijke gesprek.',
+  speak: 'Bekijk IMA', stop: 'Stop', afterLogin: 'Na het inloggen opent IMA hier voor je persoonlijke gesprek.',
   why: 'Waarom IMA?',
   why1t: 'De mens eerst', why1: 'IMA is gebouwd rond de mens, diens keuzes en het vermogen om te handelen.',
   why2t: 'Leert met mensen', why2: 'Echt gebruik en feedback kunnen leren en verbetering worden — met verificatie.',

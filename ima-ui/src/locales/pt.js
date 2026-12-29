@@ -3,7 +3,7 @@ export default {
   loginHint: 'Entre para abrir a sua conversa pessoal com a IMA.',
   title: 'IMA — inteligência centrada no ser humano para todos',
   sub: 'Inteligência centrada no ser humano, feita para ajudar você a pensar, aprender, criar e agir — do seu jeito.',
-  speak: 'Ouvir a IMA', stop: 'Parar', afterLogin: 'Depois de entrar, a IMA abre aqui para a sua conversa pessoal.',
+  speak: 'Ver a IMA', stop: 'Parar', afterLogin: 'Depois de entrar, a IMA abre aqui para a sua conversa pessoal.',
   why: 'Por que a IMA?',
   why1t: 'O ser humano primeiro', why1: 'A IMA é construída em torno da pessoa, das suas escolhas e da sua capacidade de agir.',
   why2t: 'Aprende com as pessoas', why2: 'O uso real e o feedback podem se tornar aprendizado e melhoria — com verificação.',

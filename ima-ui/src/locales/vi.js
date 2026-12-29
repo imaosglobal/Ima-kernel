@@ -3,7 +3,7 @@ export default {
   loginHint: 'Đăng nhập để mở cuộc trò chuyện riêng của bạn với IMA.',
   title: 'IMA — trí tuệ lấy con người làm trung tâm cho mọi người',
   sub: 'Trí tuệ lấy con người làm trung tâm, được tạo ra để giúp bạn suy nghĩ, học hỏi, sáng tạo và hành động — theo cách của bạn.',
-  speak: 'Nghe IMA', stop: 'Dừng', afterLogin: 'Sau khi đăng nhập, IMA sẽ mở tại đây cho cuộc trò chuyện riêng của bạn.',
+  speak: 'Xem IMA', stop: 'Dừng', afterLogin: 'Sau khi đăng nhập, IMA sẽ mở tại đây cho cuộc trò chuyện riêng của bạn.',
   why: 'Vì sao là IMA?',
   why1t: 'Con người trước tiên', why1: 'IMA được xây dựng xoay quanh con người, lựa chọn của họ và khả năng hành động của họ.',
   why2t: 'Học cùng mọi người', why2: 'Việc sử dụng thật và phản hồi có thể trở thành học hỏi và cải thiện — với sự kiểm chứng.',
