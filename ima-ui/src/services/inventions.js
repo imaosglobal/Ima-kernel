@@ -92,6 +92,37 @@ export const INVENTIONS = [
     he: { name: 'המצאה יומית של אמא (Daily Invention)', desc: 'מנגנון פעיל בתיעוד: בכל יום אמא שואלת מה אפשר להמציא שעוד לא קיים. לא מוצר למכירה — אין מחיר.' },
     en: { name: 'IMA Daily Invention', desc: 'A documented active mechanism: every day IMA asks what can be invented that does not exist yet. Not a product for sale — no price.' },
   },
+  {
+    id: 'verified-pill-dispenser', status: 'concept', visual: 'pill',
+    he: { name: 'מחלק תרופות סגור ומאמת', desc: 'רק המנה של עכשיו, רק אם היא נכונה: מחסנית אטומה ונעולה, אימות משקל וראייה של המנה לפני שחרור — אי־התאמה עוצרת ולא משחררת. הנחיה קולית בכל שפה, כפתור אחד גדול, נעילת ילדים, בלי מנוי חובה, עובד גם בלי אינטרנט. בכנות: המכשיר לא יודע אם בלעו. קונספט — לא למכירה.' },
+    en: { name: 'Locked, verified pill dispenser', desc: 'Only the current dose, only if it is correct: sealed locked cartridge, weight-and-vision verification of the dose before release — a mismatch stops and does not dispense. Voice guidance in every language, one large button, child lock, no required subscription, works offline. Honestly: it cannot know if the dose was swallowed. Concept — not for sale.' },
+    tiers: [{ id: 'basic', name: 'Basic', bomUsd: [38, 65] }],
+  },
+  {
+    id: 'stove-guard', status: 'concept', visual: 'stove',
+    he: { name: 'שומר כיריים — נוכחות וחום, ניתוק אוטומטי', desc: 'סיר נשכח לא יהפוך לשריפה: חיישן נוכחות בלי מצלמה וחיישן חום סיר יחד — אדם במטבח, מבשלים בלי הפרעה; אין אדם והחום עולה, התראה קולית ואז ניתוק אוטומטי עם אימות שהחום יורד. כפתור אחד, כל שפה. בכנות: לא מכבה שריפה שכבר פרצה. קונספט — לא למכירה.' },
+    en: { name: 'Stove guard — presence + heat, auto shutoff', desc: 'A forgotten pot must not become a fire: camera-free presence sensing plus pot-temperature sensing together — person in the kitchen, cook undisturbed; nobody there and heat rising, voice warning then automatic shutoff with verification that heat falls. One button, every language. Honestly: it does not put out a fire already started. Concept — not for sale.' },
+    tiers: [{ id: 'basic', name: 'Basic', bomUsd: [28, 50] }],
+  },
+  {
+    id: 'safe-enclosed-food-cutter', status: 'concept', visual: 'cutter',
+    he: { name: 'חותך מזון סגור ובטוח לכולם', desc: 'להב שלא נוגעים בו לעולם — לא בחיתוך ולא בניקוי: מחסנית להב אטומה, מכסה נעול, חיישנים מוודאים שאין יד בתא, עובי חיתוך מדוד ומוקרא בקול, כפתור אחד, יד אחת, לעיוורים, לרעד, לילדים בהשגחה ולקשישים. קונספט — לא למכירה.' },
+    en: { name: 'Enclosed safe food cutter for everyone', desc: 'A blade you never touch — not while cutting, not while cleaning: sealed blade cartridge, locked lid, sensors verify no hand is in the chamber, measured slice thickness read aloud, one button, one hand, for blind users, tremor, supervised children and elderly users. Concept — not for sale.' },
+    tiers: [{ id: 'basic', name: 'Basic', bomUsd: [32, 58] }],
+  },
+  {
+    id: 'foot-rinse-dry-check', status: 'concept', visual: 'foot',
+    he: { name: 'תחנת שטיפה־ייבוש־בדיקה לכפות רגליים', desc: 'בלי השריה ובלי כווייה: שטיפה קצרה בלחץ נמוך עם תקרה קשיחה 35–37 מעלות ושני חיישנים, ייבוש באוויר עד שחיישן מוודא יובש גם בין האצבעות, ובדיקת סוליה עם הפניה לרופא בחשד לפצע — לא אבחון. לסוכרת, לנוירופתיה ולמי שלא מגיע לכפות הרגליים. קונספט — לא למכירה.' },
+    en: { name: 'Foot rinse–dry–check station', desc: 'No soaking, no scalding: a short low-pressure rinse with a hard 35–37°C ceiling and dual sensors, warm-air drying until a sensor verifies dryness including between the toes, and sole inspection with referral to a clinician on suspected wounds — not a diagnosis. For diabetes, neuropathy and anyone who cannot reach their feet. Concept — not for sale.' },
+    tiers: [{ id: 'basic', name: 'Basic', bomUsd: [45, 80] }],
+  },
+  {
+    id: 'measured-tooth-station', status: 'concept', visual: 'tooth',
+    he: { name: 'תחנת צחצוח מדודה לילדים ולכולם', desc: 'כמות משחה מדודה לפי גיל בלי סחיטה, הנחיית כיסוי ולחץ וזמן מלא בלולאה סגורה, ותא סגור לייבוש וחיטוי מברשת — בלי טלפון ובלי מנוי. לא תחליף לרופא שיניים. קונספט — לא למכירה.' },
+    en: { name: 'Measured tooth-brushing station for children and everyone', desc: 'Age-measured toothpaste dose with no squeezing, closed-loop guidance for coverage, pressure and full brushing time, and a sealed brush drying/sanitizing chamber — no phone, no subscription. Not a substitute for a dentist. Concept — not for sale.' },
+    tiers: [{ id: 'basic', name: 'Basic', bomUsd: [22, 40] }],
+  },
+
 ];
 
 export function inventionText(inv, lang, field) {
