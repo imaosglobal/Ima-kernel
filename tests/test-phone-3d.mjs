@@ -1,0 +1,15 @@
+import {readFileSync} from 'node:fs';
+const s=readFileSync(new URL('../ima-ui/public/phone-3d.html',import.meta.url),'utf8');
+const d=readFileSync(new URL('../docs/IMA_3D_TECH_LEARNING.md',import.meta.url),'utf8');
+let n=0,f=0;const t=(c,m)=>{n++;if(!c){f++;console.error('FAIL',m)}};
+t(s.includes('תלת־ממד מלא בטלפון'),'phone full title');
+t(s.includes('אחת לכל עין'),'two eyes bluray principle');
+t(s.includes('deviceorientation'),'tilt works');
+t(s.includes('requestFullscreen'),'fullscreen landscape');
+t(s.includes('ima-phone3d-side-by-side'),'sbs export');
+t(s.includes('ima-phone3d-top-bottom'),'tb export');
+t(s.includes('navigator.gpu'),'webgpu probe background');
+t(s.includes('IMA3D')&&s.includes('register'),'future tech adapter');
+t(s.includes('living-photo.html'),'back to editor');
+t(d.includes('לומדת כל טכנולוגיית'),'tech learning doc');
+console.log(`phone-3d ${n-f}/${n}`);process.exit(f?1:0);
