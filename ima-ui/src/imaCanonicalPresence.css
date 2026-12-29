@@ -18,3 +18,12 @@
 .ima-body-photo.depth-covered{opacity:1!important;visibility:visible!important}
 .ima-depth-canvas{opacity:.96}
 .ima-avatar-hero .ima-body-photo,.ima-avatar-bar .ima-body-photo{object-position:50% 50%!important}
+
+/* Stable angle-set (Ori 2026-12-29): click/tap never flashes a white
+   circle; base photo always fully there; glued angle views above it. */
+.ima-avatar{-webkit-tap-highlight-color:transparent!important;tap-highlight-color:transparent}
+.ima-avatar:active,.ima-avatar:focus{background:transparent!important}
+.ima-avatar:focus-visible{outline:3px solid rgba(217,164,65,.9);outline-offset:3px}
+.ima-avatar-hero .ima-angle-base,.ima-avatar-bar .ima-angle-base{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;z-index:1}
+.ima-avatar-hero .ima-angle-frame,.ima-avatar-bar .ima-angle-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 50%!important;border-radius:50%!important;pointer-events:none;z-index:2;will-change:opacity}
+.ima-lenticular-strips{display:none!important}

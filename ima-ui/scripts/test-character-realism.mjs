@@ -11,6 +11,6 @@ t('hologram mode css+command',()=>{assert.ok(css.includes('mode-hologram'));asse
 t('scene carries mode',()=>{assert.equal(resolveLivingScene('idle',{mode:'hologram'}).mode,'hologram');});
 t('depth mesh math',()=>{assert.ok(depthAt(.5,.45)>.8);assert.ok(depthAt(0,0)<.4);assert.equal(meshGrid(4).length,75);});
 t('honest tiers',()=>{assert.equal(GLB_SLOT.status,'PLANNED');assert.equal(detectTech({},{}).tier,'depth-mesh-2.5d');assert.equal(detectTech({xr:{}},{}).webxr,true);});
-t('avatar hologram class',()=>{assert.ok(av.includes('mode-hologram'));assert.ok(av.includes('depth-mesh-2.5d'));});
-t('depth mesh actually mounted in hero',()=>{assert.ok(av.includes('mountDepthMesh(depthCanvasRef.current'));assert.ok(av.includes('ima-depth-canvas'));assert.ok(av.includes('setYawPitch'));assert.ok(css.includes('.ima-depth-canvas.is-ready'));});
+t('avatar hologram class',()=>{assert.ok(av.includes('mode-hologram'));assert.ok(av.includes('angle-set-full-parallax'));});
+t('angle-set glued views in hero, no WebGL white flicker',()=>{assert.ok(av.includes('ima-angle-frame'));assert.ok(av.includes('applyAngleSet'));assert.ok(!av.includes('mountDepthMesh'));});
 console.log(n+'/'+n);

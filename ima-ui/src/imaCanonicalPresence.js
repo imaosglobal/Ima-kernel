@@ -37,20 +37,12 @@ function applyCanonical(root = document) {
     if (!img.src.endsWith(IMA_CANONICAL_IMAGE)) { img.removeAttribute('srcset'); img.src = IMA_CANONICAL_IMAGE; }
     img.dataset.canonicalImage = 'outside-app';
   });
-  // Turn in 3D by finger angle: yaw/pitch from the existing drag drive
-  // a real rotateY/rotateX of her image inside the circle, with side
-  // shading, so every drag angle reads as depth — contained, never
-  // spilling past the circle.
+  // Angle-set full parallax lives in ImaAvatar (glued views). This guard
+  // only marks containment; it must never transform her photo itself —
+  // that fight caused coin/pupil flicker (Ori 2026-12-29).
   root.querySelectorAll('.ima-avatar-hero,.ima-avatar-bar').forEach(el => {
-    const m = /yaw(-?\d+),pitch(-?\d+)/.exec(el.dataset.avatarPlacement || '');
-    const yaw = m ? Number(m[1]) : 0, pitch = m ? Number(m[2]) : 0;
-    const img = el.querySelector('.ima-body-photo');
-    if (img) {
-      const turn = Math.sin(yaw * Math.PI / 180);
-      img.style.transform = `perspective(700px) rotateY(${turn * 42}deg) rotateX(${pitch * 0.7}deg) scale(${1.12 - Math.abs(turn) * 0.08})`;
-      img.style.filter = `brightness(${1 - Math.abs(turn) * 0.22}) saturate(${1 - Math.abs(turn) * 0.1})`;
-    }
     el.dataset.canonicalCircle = 'contained';
+    el.dataset.angleSet = 'glued-25-views';
   });
 }
 
