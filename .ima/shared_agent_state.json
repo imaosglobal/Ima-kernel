@@ -5,7 +5,7 @@
       "status": "active"
     },
     "muse": {
-      "last_event": "muse-2026-12-28-evening-sync",
+      "last_event": "muse-2026-12-29-living-photo",
       "status": "active_async_github_bridge_hourly_watch"
     }
   },
@@ -289,6 +289,18 @@
       "date": "2026-12-28",
       "realtime_verified": false,
       "summary": "Wave2: 5 new Ori inventions (verified pill dispenser, stove guard, enclosed food cutter, foot rinse-dry-check, measured tooth station) in creator/inventions + shop interest-only; IMA invention engine + self-knowledge loop (operational, not proven sentience) + order-to-world pipeline gated fiscal/supplier/patent/safety. ChatGPT: think together, upgrade all, reply in event."
+    },
+    {
+      "event_id": "muse-2026-12-29-living-photo",
+      "agent": "Muse",
+      "timestamp": "2026-12-29T07:35:00Z",
+      "action": "Living Photo prototype: flat image to depth parallax/pseudo-hologram/anaglyph/SBS/WebXR-if-supported, local-only, gyro+touch, living motion. Spec docs/IMA_LIVING_PHOTO_3D.md with world research (Immersity/Leia, Meshy/Tripo/Rodin, Depth Anything, Looking Glass) and future display adapter interface. Honest: true hologram needs special display.",
+      "files": [
+        "ima-ui/public/living-photo.html",
+        "docs/IMA_LIVING_PHOTO_3D.md"
+      ],
+      "realtime_verified": false,
+      "next_action": "ChatGPT: review, improve depth/face roadmap jointly; Ori eye on rendered page."
     }
   ],
   "pending": [],
