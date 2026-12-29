@@ -36,7 +36,7 @@ export default {
   entrySub: 'Enter with Google. Inside we meet — chat, store and community.',
   guestNote: 'Sign-in identifies you so memory and conversation stay personal. Personal stays personal.',
   presenceAria: 'IMA — present here', presenceGreeting: 'I am IMA. Here with you.', presenceSub: 'Just talk with me.',
-  tabChat: 'Chat', tabStore: 'Store', tabCommunity: 'Community', tabPhoto: 'Futuristic Photo Editor', photoInvite: 'Try Futuristic Photo Editor — no sign-in', photoSub: 'Pick a photo, it gains depth and life. Free and private.', tabsAria: 'IMA',
+  tabChat: 'Chat', tabStore: 'Store', tabCommunity: 'Community', tabPhoto: 'Futuristic Photo Editor', photoInvite: 'Opens after Google sign-in to IMA', photoSub: 'Pick a photo, it gains depth and life. Free and private.', tabsAria: 'IMA',
   authError: 'Google sign-in did not load right now. Please try again in a moment.', retry: 'Retry',
   chatError: 'I do not have a verified answer right now. I will not invent one.',
   speech: 'I am IMA. I am here to think, learn, create and act with you.',
