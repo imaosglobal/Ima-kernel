@@ -24,13 +24,18 @@ details{padding:0 1rem 1rem;opacity:.95}.row{display:flex;flex-wrap:wrap;justify
 <div class="row bar">
 <button data-m="parallax" class="small">עומק</button><button data-m="orbit" class="small">סיבוב תלת־ממדי</button><button data-m="holo" class="small">הולוגרמה רגילה (על המסך)</button><button data-m="pyramid" class="small">הולוגרמה צפה באוויר</button><button data-m="anaglyph" class="small">אדום־כחול</button><button data-m="sbs" class="small">VR (תמונה אחת)</button><button data-m="inside" class="small">מבפנים: קוצץ הציפורניים</button><button id="xr" class="small" disabled>VR בדפדפן: בודק…</button></div>
 <div class="row" id="vrctl" hidden><label>מרחק בין העיניים <input id="ipd" type="range" min="0" max="40" value="18"></label><button id="fs">מסך מלא לרוחב</button></div>
-<div class="row bar" id="editor"><b style="align-self:center">עריכה:</b>
+<div class="row bar" id="tabs"><b style="align-self:center">תמונות:</b><span id="tablist"></span>
+<label class="small" style="border:1px solid #ffffff55;border-radius:999px;padding:.45rem .7rem">+ תמונה בלשונית חדשה<input id="f2" type="file" accept="image/*" multiple hidden></label></div>
+<div class="row bar"><b style="align-self:center">שמירה:</b>
+<button id="savePng" class="small">הורדת PNG</button><button id="saveJpg" class="small">הורדת JPG</button>
+<button id="saveLive" class="small">הורדת קובץ חי</button><button id="saveView" class="small">הורדת מה שרואים עכשיו</button></div>
+<div class="bar" id="layers" style="text-align:right"></div><div class="row bar" id="editor"><b style="align-self:center">עריכה:</b>
 <button data-tool="view" class="small on">צפייה</button><button data-tool="draw" class="small">ציור</button><button data-tool="pipe" class="small">צנרת</button><button data-tool="line" class="small">קו</button><button data-tool="rect" class="small">מלבן</button><button data-tool="circle" class="small">עיגול</button><button data-tool="text" class="small">טקסט</button><button data-tool="measure" class="small">מדידה</button><button data-tool="move" class="small">הזזה</button><button data-tool="erase" class="small">מחיקה</button>
 <input id="ecolor" type="color" value="#ffd23f" aria-label="צבע"><input id="ewidth" type="range" min="2" max="24" value="6" aria-label="עובי">
 <button id="undoBtn" class="small">בטל</button><button id="clearBtn" class="small">נקה עריכה</button><button id="demoBtn" class="small">דוגמה: מוצר מבפנים</button></div>
 <div class="row" id="cutrow" hidden><label>פתיחה מבפנים <input id="cut" type="range" min="0" max="100" value="55"></label></div>
 <p style="margin:.2rem">העריכה נשארת בכל המצבים: עומק, סיבוב, הולוגרמה, VR ומבפנים. מהנדס יכול לצייר צנרת על תמונת בניין ולראות אותה בכל תצוגה.</p><p id="status" aria-live="polite">גררו על התמונה, צבטו לקרוב/רחוק, או הטו את הטלפון.</p>
-<details><summary>עוד: שיתוף, קובץ חי, שימושים והסבר</summary>
+<details open><summary>הכל גלוי: שיתוף, שמירה, שימושים והסבר</summary>
 <div class="row"><button id="share">שיתוף הכלי</button><button id="exportBtn">ייצוא קובץ חי (.ima-live)</button>
 <label>ייבוא קובץ חי<input id="importF" type="file" accept=".json,.ima-live,application/json" hidden></label>
 <button id="embedBtn">הטמעה באתר שלי</button><button id="wmBtn">סימן מים: כבוי</button></div>
@@ -368,7 +373,7 @@ function path(g,p){g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo
 function drawEdits(g){if(!edits.length&&!curEdit)return;
  g.save();
  if(mode==='orbit'){const sq=Math.max(.25,Math.abs(Math.cos(yaw)));g.translate(360,360);g.scale(sq,1);g.translate(-360,-360)}
- for(const ed of edits)drawOneEdit(g,ed);
+ for(const ed of edits)if(!ed.hidden)drawOneEdit(g,ed);
  if(curEdit)drawOneEdit(g,curEdit);
  g.restore()}
 function nearestEdit(pt){let best=null,bd=60;
@@ -411,6 +416,50 @@ function drawInside(t){x.fillStyle='#0a0f24';x.fillRect(0,0,720,720);
  x.restore();
  x.fillStyle='rgba(255,255,255,.9)';x.font='25px system-ui';x.textAlign='center';
  x.fillText('קוצץ הציפורניים של אורי, מבפנים — כל רכיב גלוי',360,692)}
+
+// --- Multi-image tabs, layers, save/download (phone-simple CAD) ---
+// Learned from AutoCAD/Revit/SketchUp/Blender/Figma/Photoshop core:
+// tabs per drawing, layers, measure, annotate, export. Here: one tap each.
+let tabs=[],curTab=-1;
+function renderTabs(){const el=document.getElementById('tablist');el.innerHTML='';
+ tabs.forEach((tb,i)=>{const b=document.createElement('button');b.className='small'+(i===curTab?' on':'');
+  b.textContent=tb.name;b.onclick=()=>switchTab(i);el.appendChild(b);
+  const x2=document.createElement('button');x2.className='small';x2.textContent='×';
+  x2.title='סגירת לשונית';x2.onclick=()=>{tabs.splice(i,1);if(curTab>=tabs.length)curTab=tabs.length-1;
+   if(curTab>=0)loadTab(curTab);renderTabs()};el.appendChild(x2)})}
+function saveCurTab(){if(curTab>=0&&tabs[curTab]){tabs[curTab].edits=edits;
+ tabs[curTab].image=imgDataURL();tabs[curTab].mode=mode}}
+function loadTab(i){const tb=tabs[i];edits=tb.edits||[];setMode(tb.mode||'parallax',false);
+ if(tb.image){img=new Image();img.onload=()=>{ready=true;buildDepth()};img.src=tb.image}
+ renderLayers();status.textContent='לשונית: '+tb.name}
+function switchTab(i){saveCurTab();curTab=i;loadTab(i);renderTabs()}
+document.getElementById('f2').onchange=e=>{[...e.target.files].forEach((f,k)=>{
+ const url=URL.createObjectURL(f);const probe=new Image();
+ probe.onload=()=>{saveCurTab();tabs.push({name:f.name.slice(0,18)||('תמונה '+(tabs.length+1)),
+   edits:[],mode,image:null});curTab=tabs.length-1;img=probe;ready=true;buildDepth();edits=[];
+  saveCurTab();renderTabs();renderLayers();
+  status.textContent='נפתחה לשונית חדשה: '+f.name};probe.src=url})};
+function renderLayers(){const el=document.getElementById('layers');
+ if(!edits.length){el.innerHTML='<p style="margin:.2rem">שכבות: עוד אין עריכה. ציירו צנרת, קו או הערה והיא תופיע כאן.</p>';return}
+ el.innerHTML='<b>שכבות עריכה:</b> ';
+ edits.forEach((ed,i)=>{const b=document.createElement('button');b.className='small';
+  b.textContent=(ed.hidden?'🙈 ':'👁 ')+(i+1)+'. '+({draw:'ציור',pipe:'צנרת',line:'קו',rect:'מלבן',circle:'עיגול',text:'טקסט',measure:'מדידה'}[ed.tool]||ed.tool);
+  b.onclick=()=>{ed.hidden=!ed.hidden;renderLayers()};el.appendChild(b)})}
+const _editUp=editUp;editUp=function(){_editUp();renderLayers()};
+document.getElementById('undoBtn').addEventListener('click',renderLayers);
+document.getElementById('clearBtn').addEventListener('click',renderLayers);
+function download(href,name){const a=document.createElement('a');a.href=href;a.download=name;a.click();
+ status.textContent='נשמר: '+name+' — אפשר לפתוח בכל מכשיר.'}
+function compositeCanvas(){const cv=document.createElement('canvas');cv.width=cv.height=720;
+ const g=cv.getContext('2d');g.fillStyle='#101736';g.fillRect(0,0,720,720);
+ if(ready){const sc=Math.max(720/img.width,720/img.height);
+  g.drawImage(img,(720-img.width*sc)/2,(720-img.height*sc)/2,img.width*sc,img.height*sc)}
+ for(const ed of edits)if(!ed.hidden)drawOneEdit(g,ed);return cv}
+document.getElementById('savePng').onclick=()=>download(compositeCanvas().toDataURL('image/png'),'ima-edited.png');
+document.getElementById('saveJpg').onclick=()=>download(compositeCanvas().toDataURL('image/jpeg',.92),'ima-edited.jpg');
+document.getElementById('saveView').onclick=()=>download(c.toDataURL('image/png'),'ima-view.png');
+document.getElementById('saveLive').onclick=()=>document.getElementById('exportBtn').click();
+renderLayers();
 // --- Open format .ima-live v1 + embed + watermark (lessons: ZIP/PDF/HTML open spec wins) ---
 let watermark=false;
 const wmBtn=document.getElementById('wmBtn');
