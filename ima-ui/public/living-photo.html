@@ -10,15 +10,18 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IMA Living Photo — תמונה חיה","url":"https://imaosglobal.github.io/Ima-kernel/living-photo.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"creator":{"@type":"Person","name":"Ori Cohen"},"description":"Turn any flat photo into a living 3D-depth image, auto-adapted to the device. Private: the photo never leaves the device."}</script>
 <style>body{margin:0;font-family:system-ui;background:#0b1026;color:#fff;text-align:center}
 h1{font-size:1.25rem;margin:.45rem}canvas{width:min(96vw,520px);height:min(46vh,520px);border-radius:20px;background:#000;touch-action:none}
-button,label{margin:.18rem;padding:.5rem .8rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font-size:1rem;cursor:pointer}
+button,label{margin:.25rem;padding:.7rem 1rem;min-height:52px;font-size:1.05rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font-size:1rem;cursor:pointer}
 button.on{background:#f5c542;color:#111}button:disabled{opacity:.45}p{opacity:.85;padding:0 1rem}
 #status{font-weight:700;color:#ffe9b0;min-height:1.4em}#diag{font-size:.8rem;opacity:.65;direction:ltr}
 #auto{background:#ffffff14;border:1px solid #ffffff33;border-radius:16px;margin:.4rem auto;padding:.5rem .8rem;max-width:560px}
 details{padding:0 1rem 1rem;opacity:.95}.row{display:flex;flex-wrap:wrap;justify-content:center}
-#pick{background:#f5c542;color:#111;font-weight:800}.bar{max-width:620px;margin:0 auto}.small{font-size:.92rem;padding:.45rem .7rem}a{color:#ffe9b0}.uses a{margin:.15rem .35rem;display:inline-block}</style></head>
-<body><h1 id="t">תמונה שטוחה → חיה, תלת־ממדית</h1>
+#pick{background:#f5c542;color:#111;font-weight:800}.bar{max-width:620px;margin:0 auto}.small{font-size:.92rem;padding:.45rem .7rem}a{color:#ffe9b0}.uses a{margin:.15rem .35rem;display:inline-block}:focus-visible{outline:3px solid #f5c542;outline-offset:3px}
+.home-link{display:inline-flex;align-items:center;min-height:52px;padding:.6rem 1.1rem;border-radius:999px;background:#fff;color:#111;font-weight:800;text-decoration:none;margin:.4rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><a class="home-link" href="./?tab=chat">⌂ חזרה לאמא</a><h1 id="t">תמונה חיה 🙂 בוחרים תמונה, היא מקבלת עומק וחיים</h1>
 <p id="auto" aria-live="polite">אמא מזהה את המכשיר ובוחרת בשבילכם…</p>
-<canvas id="c" width="720" height="720" aria-label="living photo"></canvas>
+<canvas id="c" width="720" height="720" role="img" aria-label="תמונה חיה: סמיילי מחייך כברירת מחדל. בחרו תמונה משלכם כדי להחליף אותו"></canvas>
 <div class="row bar"><label id="pick"><span id="up">בחירת תמונה</span><input id="f" type="file" accept="image/*" hidden></label><button id="gyro" class="small">הטיית טלפון</button></div>
 <p style="margin:.25rem"><b>מצב:</b> אמא בחרה, אפשר לשנות בלחיצה</p>
 <div class="row bar">
