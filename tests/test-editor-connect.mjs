@@ -1,0 +1,14 @@
+import fs from 'fs';
+const s=fs.readFileSync('ima-ui/public/living-photo.html','utf8');
+let n=0;const t=(c,m)=>{if(!c)throw new Error(m);n++};
+t(s.includes('להמשיך בתוכנה אחרת'),'continue elsewhere');
+t(s.includes('העתקה להדבקה'),'copy paste');
+t(s.includes("addEventListener('paste'"),'paste in');
+t(s.includes("addEventListener('drop'"),'drag in');
+t(s.includes('saveWebp'),'webp');
+t(s.includes('IMAEditor.register')||s.includes('register(a)'),'future adapter');
+t(s.includes('עוד דרכים לראות — רק אם יש לכם את הציוד'),'rare modes demoted');
+t(s.includes('טלוויזיה תלת־ממדית (כמו בלו־ריי)'),'bluray tv3d');
+t(s.includes('ima-tv3d-side-by-side'),'sbs export');
+t(s.includes('ima-editor-learn'),'local learning');
+console.log('editor-connect',n+'/'+n);
