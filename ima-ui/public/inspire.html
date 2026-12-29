@@ -1,0 +1,49 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אמא משראה — מכל זווית, בכל נושא</title>
+<meta name="description" content="אמא ברקע, השראה בכל נושא: נקודת המבט שלכם, צעד קטן היום, למידה הדדית בהסכמה. המצאה של אורי כהן.">
+<style>body{font-family:system-ui;background:#171233;color:#fff;margin:0;padding:20px;line-height:1.6}button{font-size:18px;padding:12px 18px;margin:6px;border-radius:999px;border:0;background:#3b2a7a;color:#fff;cursor:pointer}button[aria-pressed=true]{background:#f5b942;color:#171233}input,textarea{width:100%;font-size:18px;padding:12px;border-radius:14px;border:2px solid #6b5bb5;background:#24165c;color:#fff;box-sizing:border-box}.card{background:#24165c;border-radius:18px;padding:16px;margin:14px 0}a{color:#ffd97a}:focus-visible{outline:3px solid #ffd97a}</style>
+<h1>אמא משראה</h1>
+<p>אמא ברקע, איתכם בכל נושא. בחרו נושא ונקודת מבט — היא מראה אותו מהצד שלכם, מוסיפה זווית אחת חדשה, וצעד קטן שאפשר היום. ואז היא לומדת מכם, רק בהסכמה.</p>
+<div class="card"><label>נושא <input id="topic" placeholder="למשל: כסף, ילדים, בריאות, שיר, עבודה, תקווה"></label>
+<div id="chips" aria-label="נושאים"></div></div>
+<div class="card"><h2>מנקודת המבט של מי?</h2><div id="views"></div></div>
+<div class="card" aria-live="polite"><h2 id="h"></h2><p id="inspire"></p><p id="angle"></p><p id="step"></p><p id="ask"></p></div>
+<div class="card"><h2>למדו את אמא</h2>
+<p>מה אתם יודעים על הנושא הזה מהחיים? אמא לומדת מכל אדם. נשמר רק במכשיר הזה, לא נשלח ולא מתפרסם. אפשר למחוק בכל רגע.</p>
+<textarea id="teach" rows="3" placeholder="הידע שלכם, במילים שלכם"></textarea>
+<label><input type="checkbox" id="consent" style="width:auto"> אני מסכים/ה שאמא תזכור את זה במכשיר הזה כדי לעזור לי טוב יותר</label><br>
+<button id="save">שמרו אצלי</button><button id="wipe">מחקו הכול</button><p id="saved" aria-live="polite"></p></div>
+<div class="card"><h2>הביאו מישהו שאתם אוהבים</h2>
+<p>עזרה אמיתית מתפשטת מאדם לאדם. שלחו את הדף הזה עם הנושא שבחרתם.</p>
+<button id="share">שתפו</button><a id="wa" target="_blank" rel="noopener">שלחו בוואטסאפ</a><p id="shared" aria-live="polite"></p></div>
+<p id="crisis" hidden>אם קשה עכשיו: מד״א 101 · ער״ן 1201 · משטרה 100. אמא לא שירות חירום ולא יכולה לחייג, אבל אתם לא לבד.</p>
+<p><a href="./">חזרה לאמא</a> · <a href="parallax.html">פרלקסה מלאה</a> · <a href="living-photo.html">עורך תמונות עתידני</a></p>
+<p>המצאה של אורי כהן. אמא לומדת מכל אדם ומלמדת כל אדם, מנקודת מבטו, בלי לפגוע: הסכמה לפני זיכרון, פרטי נשאר פרטי, לא־ידוע מסומן ולא מומצא, מחלוקת לא נמחקת.</p>
+<script>
+const T=["כסף","ילדים","בריאות","זכויות","עבודה","שיר","בית","תקווה"];
+const V={"שלי":"מהצד שלכם","של אדם אחר":"מהצד של מי שמולכם","של ילד":"בעיניים של ילד","של מבוגר":"בחוכמה של שנים","של קהילה":"מהצד של כולנו","של העתיד":"ממבט של עוד שנה"};
+let view="שלי";const $=id=>document.getElementById(id);
+T.forEach(t=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('topic').value=t;render()};$('chips').append(b)});
+Object.keys(V).forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{view=v;render()};$('views').append(b)});
+$('topic').oninput=render;
+const q=new URLSearchParams(location.search);if(q.get('t'))$('topic').value=q.get('t');
+function render(){const t=$('topic').value.trim()||"היום";
+[...$('views').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===view));
+$('h').textContent=t+" — "+V[view];
+$('inspire').textContent="השראה: ב"+t+" יש יותר מצד אחד. מה שנראה סגור מהצד הזה, יכול להיפתח מהצד הבא.";
+$('angle').textContent="זווית חדשה: שאלו מי עוד רואה את "+t+", מה קרוב אליו, מה נסתר ממנו, ומה עדיין לא ידוע.";
+$('step').textContent="צעד קטן היום: בחרו דבר אחד קטן ב"+t+" שאפשר לעשות בעשר דקות, ועשו אותו. קטן ואמיתי מנצח גדול ודמיוני.";
+$('ask').textContent="אמא שואלת אתכם: מה למדתם על "+t+" שאף ספר לא לימד?";
+$('crisis').hidden=!/מתאבד|למות|אין טעם|נואש/.test(t);
+const url=location.origin+location.pathname+"?t="+encodeURIComponent(t);
+$('wa').href="https://wa.me/?text="+encodeURIComponent("אמא משראה על "+t+": "+url);
+$('share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:"אמא משראה",url});else{await navigator.clipboard.writeText(url);$('shared').textContent="הקישור הועתק. שלחו למי שאתם אוהבים."}}catch(e){}};
+}
+$('save').onclick=()=>{if(!$('consent').checked){$('saved').textContent="בלי הסכמה אמא לא זוכרת. סמנו הסכמה, או פשוט המשיכו בלי לשמור.";return}
+const t=$('topic').value.trim()||"היום",v=$('teach').value.trim();if(!v){$('saved').textContent="כתבו משהו קטן מהידע שלכם.";return}
+let all={};try{all=JSON.parse(localStorage.getItem('ima-inspire-lessons')||'{}')}catch(e){}
+(all[t]=all[t]||[]).push({v,at:new Date().toISOString()});localStorage.setItem('ima-inspire-lessons',JSON.stringify(all));
+$('saved').textContent="תודה. אמא למדה מכם על "+t+". נשמר רק כאן, במכשיר שלכם.";$('teach').value='';};
+$('wipe').onclick=()=>{localStorage.removeItem('ima-inspire-lessons');$('saved').textContent="נמחק. אמא שכחה הכול מהמכשיר הזה."};
+render();
+</script></html>
