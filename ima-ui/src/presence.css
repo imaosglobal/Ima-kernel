@@ -608,3 +608,16 @@
 .holo-label{display:none!important}
 .holo-speak{margin-inline:auto!important;align-self:center!important}
 .ima-heygen-video{display:flex;justify-content:center;margin-inline:auto}
+
+/* Language-linked background words (Ori 2026-12-29): the words behind
+   her are live text tied to the language selector, not baked Hebrew.
+   Opaque dawn panel covers the baked words; manual language choice
+   changes name + tagline immediately, in every language. */
+.ima-bg-words{position:relative;z-index:1;margin:0 auto;padding:26px 16px 20px;text-align:center;
+  background:linear-gradient(180deg,#141033 0%,#241a52 70%,rgba(36,26,82,0) 100%)}
+.ima-bg-words b{display:block;font-size:clamp(44px,13vw,92px);line-height:1.05;font-weight:950;color:#fff8ec;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.ima-bg-words span{display:block;margin-top:6px;font-size:clamp(17px,4.6vw,26px);font-weight:800;color:#ffd9a0;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+/* Caption/greeting overlap (Ori screenshots 2026-12-29): greeting gets
+   its own clear space below the caption, never on top of it. */
+.entry .presence-greeting,.presence .presence-greeting{position:relative;z-index:5;margin-top:20px!important;clear:both}
+.holo-stage{margin-bottom:8px}
