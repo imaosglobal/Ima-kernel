@@ -4,14 +4,15 @@
 <style>body{margin:0;font-family:system-ui;background:#0b1026;color:#fff;text-align:center}
 h1{font-size:1.3rem;margin:.6rem}canvas{width:min(96vw,560px);height:min(62vh,560px);border-radius:20px;background:#000;touch-action:none}
 button,label{margin:.25rem;padding:.65rem 1rem;border-radius:999px;border:1px solid #ffffff55;background:#ffffff22;color:#fff;font-size:1rem}
-button.on{background:#f5c542;color:#111}p{opacity:.85;padding:0 1rem}.row{display:flex;flex-wrap:wrap;justify-content:center}</style></head>
-<body><h1 id="t">תמונה שטוחה → חיה, תלת־ממדית</h1>
+button.on{background:#f5c542;color:#111}p{opacity:.85;padding:0 1rem}#status{font-weight:700;color:#ffe9b0;min-height:1.4em}details{padding:0 1rem 1rem;opacity:.9}.row{display:flex;flex-wrap:wrap;justify-content:center}</style></head>
+<body><h1 id="t">תמונה שטוחה → חיה, תלת־ממדית</h1><p><b>1</b> בוחרים תמונה · <b>2</b> גוררים אצבע או מטים טלפון · <b>3</b> התמונה מקבלת עומק</p>
 <canvas id="c" width="720" height="720" aria-label="living photo"></canvas>
 <div class="row"><label><span id="up">בחרו תמונה</span><input id="f" type="file" accept="image/*" hidden></label>
-<button data-m="parallax" class="on">תלת־ממד</button><button data-m="holo">הולוגרמה</button>
-<button data-m="anaglyph">משקפי אדום־כחול</button><button data-m="sbs">VR קרטון</button>
-<button id="gyro">הטיית טלפון</button><button id="xr" hidden>WebXR</button></div>
-<p id="note">התמונה נשארת בטלפון שלכם, לא נשלחת לשום מקום. הזיזו אצבע על התמונה או הטו את הטלפון. הולוגרמה אמיתית צריכה מסך מיוחד; כאן זו אשליית עומק משכנעת מסמארטפון רגיל.</p>
+<button data-m="parallax" class="on">עומק רגיל</button><button data-m="holo">כמו הולוגרמה</button>
+<button data-m="anaglyph">עם משקפי אדום־כחול</button><button data-m="sbs">עם משקפי קרטון</button>
+<button id="gyro">הפעלת הטיית טלפון</button><button id="xr" hidden>WebXR (מציאות מדומה בדפדפן)</button></div>
+<p id="status" aria-live="polite">גררו אצבע על התמונה — זה תמיד עובד. או לחצו "הפעלת הטיית טלפון" ואשרו, ואז הטו את הטלפון.</p>
+<p id="note">התמונה נשארת בטלפון שלכם, לא נשלחת לשום מקום. גררו אצבע על התמונה או הטו את הטלפון אחרי הפעלת ההטייה.</p><details><summary>איך זה עובד? ומה זה WebXR והמשקפיים?</summary><p><b>בפשטות:</b> כמו בנסיעה ברכבת — עץ קרוב לחלון עובר מהר, הר רחוק כמעט לא זז. המחשב מנחש מה בתמונה קרוב ומה רחוק, חותך אותה לשכבות כמו דפי שקף, וכשמטים את הטלפון השכבות הקרובות זזות יותר מהרחוקות. העין קוראת את זה כעומק. בעולם מוסיפים לפעמים מודל תלת־ממדי מלא או מסך הולוגרפי מיוחד ששולח תמונה שונה לכל כיוון — כאן, בטלפון רגיל, זו אשליית עומק.</p><p>WebXR הוא מצב מציאות מדומה/רבודה בתוך הדפדפן — רק אם הטלפון והדפדפן תומכים. משקפי VR קרטון או משקפיים חכמים הם תוספת אפשרית בלבד, לא חובה. בלי שום מכשור: גרירת אצבע או הטיית טלפון נותנות את העומק.</p></details><p hidden> הולוגרמה אמיתית צריכה מסך מיוחד; כאן זו אשליית עומק משכנעת מסמארטפון רגיל.</p>
 <script>
 // Future-tech adapter: any display (holographic, light-field, XR, unknown)
 // plugs in here: {id, supported():Promise<bool>, present(frame)}
@@ -25,7 +26,7 @@ function draw(t){requestAnimationFrame(draw);px+=(tx-px)*.06;py+=(ty-py)*.06;
  const views=mode==='sbs'?[-1,1]:mode==='anaglyph'?[-1,1]:[0];
  for(const v of views){x.save();if(mode==='sbs'){x.beginPath();x.rect(v<0?0:360,0,360,720);x.clip();x.translate(v<0?-180:180,0)}
   if(mode==='anaglyph'){x.globalCompositeOperation=v<0?'lighter':'lighter';x.globalAlpha=.75}
-  const N=28;for(let i=0;i<N;i++){const d=i/N,off=(d-.5)*(px*46+v*14),offY=(d-.5)*py*30;
+  const N=28;for(let i=0;i<N;i++){const d=i/N,off=(d-.5)*(px*72+v*14),offY=(d-.5)*py*46;
    x.save();x.translate(360+off+sway*d,360+offY);x.scale(breathe,breathe);
    x.beginPath();x.rect(-330,-330+i*(660/N)-1,660,660/N+2);x.clip();
    if(ready){const s=Math.max(660/img.width,660/img.height);x.drawImage(img,-img.width*s/2,-img.height*s/2,img.width*s,img.height*s)}
@@ -39,13 +40,31 @@ function draw(t){requestAnimationFrame(draw);px+=(tx-px)*.06;py+=(ty-py)*.06;
 requestAnimationFrame(draw);
 document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;
  img.onload=()=>ready=true;img.src=URL.createObjectURL(f)}; // local only, never uploaded
-c.onpointermove=e=>{const r=c.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2};
+const status=document.getElementById('status');let dragging=false;
+function setFromPointer(e){const r=c.getBoundingClientRect();tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));ty=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2))}
+c.onpointerdown=e=>{dragging=true;c.setPointerCapture?.(e.pointerId);setFromPointer(e);status.textContent='גרירה פעילה — הזיזו את האצבע והתמונה תזוז בעומק.'};
+c.onpointermove=e=>{if(dragging||e.pointerType==='mouse')setFromPointer(e)};
+c.onpointerup=c.onpointercancel=()=>{dragging=false};
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;
  document.querySelectorAll('[data-m]').forEach(o=>o.classList.toggle('on',o===b))});
-document.getElementById('gyro').onclick=async()=>{if(window.DeviceOrientationEvent?.requestPermission)
- await DeviceOrientationEvent.requestPermission().catch(()=>{});
- addEventListener('deviceorientation',e=>{tx=Math.max(-1,Math.min(1,(e.gamma||0)/30));ty=Math.max(-1,Math.min(1,((e.beta||45)-45)/30))})};
+let gyroOn=false,gyroSeen=false,baseG=null,baseB=null,gyroTimer=null;
+function onOrient(e){if(e.gamma==null&&e.beta==null)return;gyroSeen=true;clearTimeout(gyroTimer);
+ if(baseG==null){baseG=e.gamma||0;baseB=e.beta||0;status.textContent='הטיית הטלפון פועלת — הטו את הטלפון ימינה־שמאלה וקדימה־אחורה.'}
+ tx=Math.max(-1,Math.min(1,((e.gamma||0)-baseG)/22));ty=Math.max(-1,Math.min(1,((e.beta||0)-baseB)/22))}
+document.getElementById('gyro').onclick=async ev=>{const b=ev.currentTarget;
+ if(gyroOn){gyroOn=false;removeEventListener('deviceorientation',onOrient);b.classList.remove('on');b.textContent='הפעלת הטיית טלפון';status.textContent='ההטייה כובתה. גרירת אצבע על התמונה עדיין עובדת.';return}
+ if(!window.DeviceOrientationEvent){status.textContent='הדפדפן הזה לא חושף חיישן הטייה. גררו אצבע על התמונה — זה עובד תמיד.';return}
+ try{if(typeof DeviceOrientationEvent.requestPermission==='function'){
+   const r=await DeviceOrientationEvent.requestPermission();
+   if(r!=='granted'){status.textContent='ההרשאה להטייה נדחתה. אפשר לאשר בהגדרות הדפדפן, או פשוט לגרור אצבע על התמונה.';return}}}catch(_){
+   status.textContent='לא הצלחנו לבקש הרשאת הטייה. גררו אצבע על התמונה — זה עובד תמיד.';return}
+ gyroOn=true;gyroSeen=false;baseG=baseB=null;b.classList.add('on');b.textContent='הטייה פעילה — לחצו לכיבוי';
+ status.textContent='ממתין לחיישן… הטו את הטלפון.';
+ addEventListener('deviceorientation',onOrient);
+ clearTimeout(gyroTimer);gyroTimer=setTimeout(()=>{if(!gyroSeen)status.textContent='לא מגיע מידע מהחיישן במכשיר/דפדפן הזה. גררו אצבע על התמונה — זה עובד תמיד.'},2500)};
 adapters[4].supported().then(ok=>{if(ok)document.getElementById('xr').hidden=false});
+document.getElementById('xr').onclick=async()=>{try{await navigator.xr.requestSession('immersive-vr');
+ status.textContent='WebXR הופעל.'}catch(_){status.textContent='WebXR לא זמין כאן כרגע. לא צריך אותו — גרירה או הטייה מספיקות.'}};
 const L={en:['Flat photo → alive, in 3D','Choose a photo'],ar:['صورة مسطحة → حية ثلاثية الأبعاد','اختر صورة'],
  es:['Foto plana → viva, en 3D','Elige una foto']};const l=L[(navigator.language||'he').slice(0,2)];
 if(l){document.documentElement.lang=navigator.language.slice(0,2);document.documentElement.dir=l&&navigator.language.startsWith('ar')?'rtl':'ltr';
