@@ -734,3 +734,19 @@
 .entry .google-fallback{max-width:calc(100vw - 32px)!important;white-space:normal!important;text-align:center!important;justify-content:center!important;box-sizing:border-box!important}
 .entry .auth-error{max-width:calc(100vw - 32px)!important;box-sizing:border-box!important}
 .ima-public.presence-first .guest-exit{background:#fff3d6!important;color:#3d2c52!important;border:2px solid #f5c86b!important;border-radius:999px!important;font-weight:800!important;text-decoration:none!important}
+
+/* Entry overlaps, live check 2026-12-30 (old cbf5a70 rendered): watch
+   button covered by her circle, Google error low-contrast over the
+   entry card edge, small brand icon partly blocked, English language
+   text clipped. Root fixes in current main, in flow, no overlap:
+   watch button own row above her layers; error readable cream/brown,
+   static, never swallows taps, removed by JS once Google config
+   loads; language select wide enough for "English" plus its arrow;
+   brand icon never clipped by the header grid. */
+.entry .holo-stage{position:relative!important;z-index:1!important}
+.entry .holo-speak{position:relative!important;z-index:40!important;margin-top:14px!important;flex:0 0 auto!important}
+.entry .login-wrap{gap:10px!important;position:relative!important;z-index:8!important}
+.entry .auth-error{position:static!important;display:block!important;background:#fff3d6!important;color:#5b2d00!important;border:2px solid #f5c86b!important;font-size:15px!important;font-weight:800!important;line-height:1.5!important;padding:10px 14px!important;border-radius:14px!important;pointer-events:none!important}
+.ima-public.presence-first .header-right .language-select{width:min(154px,44vw)!important;max-width:44vw!important;font-size:15px!important;padding-inline:10px 26px!important}
+.ima-public.presence-first .site-header .brand{overflow:visible!important}
+.ima-public.presence-first .site-header .brand .ima-avatar-wrap{flex:0 0 auto!important}
