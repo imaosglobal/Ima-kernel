@@ -1,0 +1,3 @@
+# IMA Open World — Nobel-level quality bar
+Ori 2026-12-30: open world like top games, character select with separate paths, modern UI, coins explained, improve always, IMA responsible for all content/site/character/chat/servers/software/Git elements, chooses everything, Nobel level herself.
+Bar: first minute wonder; character paths (child/creator/helper/explorer/elder); districts, minimap, fast travel, daily events; light coins = play only, never real money, no gambling; hearts = helping; online honest: local friend-ghosts until live server proven; every element measured, device-verified before announcement; accessibility, every language/age, children safe, no violence/sex/drugs/crime; original only.
