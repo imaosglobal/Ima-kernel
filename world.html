@@ -20,9 +20,9 @@ button.chip{cursor:pointer}button.chip:focus-visible,a:focus-visible{outline:3px
 width:88px;height:88px;border-radius:50%;border:2px solid rgba(255,217,138,.65);
 background:rgba(20,40,70,.55);box-shadow:0 6px 24px rgba(0,0,0,.45)}
 #mission{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);inset-inline-end:10px;z-index:5;
-max-width:min(250px,44vw);background:rgba(24,12,48,.66);backdrop-filter:blur(10px);
+max-width:min(300px,58vw);background:rgba(18,8,38,.82);backdrop-filter:blur(10px);
 border:1px solid rgba(255,217,138,.5);border-radius:16px;padding:10px 14px}
-#mission h1{font-size:16px;margin:0 0 3px;color:#ffd98a}#mission p{margin:0;font-size:14px;line-height:1.45}
+#mission h1{font-size:16px;margin:0 0 3px;color:#ffd98a;text-wrap:balance}#mission p{margin:0;font-size:14px;line-height:1.5;text-wrap:balance;overflow-wrap:normal;hyphens:none}
 #dialogue{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 212px);inset-inline:0;z-index:30;
 display:flex;justify-content:center;pointer-events:none;padding:0 12px}
 #dialogue .bubble{pointer-events:auto;display:flex;gap:10px;align-items:center;max-width:min(92vw,560px);
@@ -48,25 +48,26 @@ backdrop-filter:blur(8px);padding:8px 16px}
 nav.tabs{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);inset-inline:0;z-index:7;
 display:flex;gap:6px;overflow-x:auto;padding:4px 10px;scrollbar-width:none;direction:ltr;touch-action:pan-x;cursor:grab;-webkit-overflow-scrolling:touch}
 nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs{justify-content:safe center;nav.tabs a:first-child{margin-inline-start:auto}nav.tabs a:last-child{margin-inline-end:auto}nav.tabs{scroll-snap-type:x proximity}nav.tabs a{flex:none;white-space:nowrap;scroll-snap-align:start;color:#fff;text-decoration:none;
-background:rgba(24,12,48,.68);border:1px solid rgba(255,217,138,.4);border-radius:999px;
+nav.tabs{justify-content:safe center;nav.tabs a:first-child{margin-inline-start:auto}nav.tabs a:last-child{margin-inline-end:auto}nav.tabs{scroll-snap-type:x proximity}nav.tabs a{flex:none;white-space:nowrap;scroll-snap-align:start;color:#fff!important;text-decoration:none;text-shadow:0 1px 6px #000;
+background:rgba(18,8,38,.88);border:1px solid rgba(255,217,138,.4);border-radius:999px;
 padding:9px 15px;font-size:14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 nav.tabs a[aria-current]{background:linear-gradient(135deg,#f7cf6b,#e08a1e);color:#3a1c00}
 #fallback{position:fixed;inset:0;z-index:9;display:none;place-items:center;padding:20px;
 background:linear-gradient(180deg,#2e1a52,#7b3f8c)}
 #fallback .card{max-width:520px;background:rgba(255,248,232,.96);color:#3a1c00;border-radius:20px;
 padding:22px;text-align:center}#fallback a{color:#8a4b1d;font-weight:800}
-#loading{position:fixed;inset:0;z-index:8;display:grid;place-items:center;pointer-events:none;
-background:radial-gradient(circle at 50% 68%,rgba(255,190,90,.5),rgba(27,16,53,.88) 62%)}
-#loading .in{text-align:center}#loading img{width:150px;height:190px;border-radius:24px;
-object-fit:cover;object-position:50% 16%;border:3px solid #ffd98a;box-shadow:0 0 70px rgba(255,190,90,.8)}
-#loading p{font-size:18px;font-weight:800;color:#ffe9b8;text-shadow:0 2px 12px #000}
+/* Minimal loading only (Ori 2026-12-30): no scenery poster, world shows instantly */
+#loading{position:fixed;inset-inline:0;bottom:calc(env(safe-area-inset-bottom,0px) + 150px);z-index:8;display:flex;justify-content:center;pointer-events:none;background:none}
+#loading .in{display:flex;gap:10px;align-items:center;background:rgba(24,12,48,.78);border:1px solid rgba(255,217,138,.6);border-radius:999px;padding:8px 18px}
+#loading .spin{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,217,138,.35);border-top-color:#ffd98a;animation:ima-spin .8s linear infinite}
+@keyframes ima-spin{to{transform:rotate(360deg)}}
+#loading p{margin:0;font-size:15px;font-weight:800;color:#ffe9b8}
 @media (max-width:560px){#minimap{width:58px;height:58px;top:calc(env(safe-area-inset-top,0px) + 104px)}#mission{max-width:56vw;padding:8px 11px;top:calc(env(safe-area-inset-top,0px) + 104px)}#stats{max-width:100vw;flex-wrap:wrap;justify-content:flex-start}
 #mission p{font-size:13px}#dialogue{bottom:calc(env(safe-area-inset-bottom,0px) + 204px)}
 #dialogue .bubble{font-size:14px}#joy{width:104px;height:104px}}
 #questDist{display:inline-block;margin-top:6px;background:rgba(255,217,138,.92);color:#3a1c00;
 border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
-#tutorial{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 204px);inset-inline:12px;z-index:8;
+#tutorial{position:fixed;top:calc(env(safe-area-inset-top,0px) + 168px);inset-inline:12px;z-index:35;
 display:none;justify-content:center;pointer-events:none}
 #tutorial .card{pointer-events:auto;max-width:520px;background:rgba(255,248,232,.97);color:#3a1c00;
 border:2px solid #eaa93c;border-radius:18px;padding:12px 16px;box-shadow:0 14px 44px rgba(0,0,0,.45);
@@ -74,6 +75,8 @@ font-size:15px;line-height:1.55}
 #tutorial button{min-height:44px;border-radius:999px;border:1.5px solid #eaa93c;background:#fff;
 font-weight:800;padding:8px 18px;cursor:pointer;margin-top:8px}
 #photoFlash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:20}
+#toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 150px);inset-inline:0;z-index:40;display:none;justify-content:center;pointer-events:none;padding:0 12px}
+#toast span{background:rgba(255,248,232,.97);color:#3a1c00;border:2px solid #eaa93c;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:800;box-shadow:0 12px 36px rgba(0,0,0,.45)}
 body.photo-mode .hud,body.photo-mode #minimap,body.photo-mode #mission,body.photo-mode #dialogue,
 body.photo-mode #joy,body.photo-mode #actions,body.photo-mode nav.tabs{display:none!important}
 #registry{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 64px) 12px calc(env(safe-area-inset-bottom,0px) + 76px);z-index:10;display:none;overflow:auto;background:rgba(255,248,232,.97);color:#3a1c00;border:2px solid #eaa93c;border-radius:20px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
@@ -91,8 +94,7 @@ body.photo-mode #joy,body.photo-mode #actions,body.photo-mode nav.tabs{display:n
 </head>
 <body>
 <div id="stage" aria-label="העולם של אמא"></div>
-<div id="loading"><div class="in">
-<img src="icons/ima-character-20261229-512.png" alt="אמא">
+<div id="loading" role="status"><div class="in"><span class="spin" aria-hidden="true"></span>
 <p id="loadingText">אמא פותחת את העולם…</p></div></div>
 
 <header class="hud">
@@ -115,6 +117,7 @@ body.photo-mode #joy,body.photo-mode #actions,body.photo-mode nav.tabs{display:n
 <div id="tutorial"><div class="card"><b id="tutTitle"></b><div id="tutText"></div>
 <button id="tutClose" type="button"></button></div></div>
 <div id="photoFlash"></div>
+<div id="toast" role="status" aria-live="polite"><span id="toastText"></span></div>
 <div id="dialogue"><div class="bubble">
 <img src="icons/ima-character-20261229-512.png" alt="">
 <div><b id="imaName">אמא</b> · <span id="imaSay"></span></div>
@@ -520,16 +523,26 @@ const tmp=document.createElement('canvas');tmp.width=512;tmp.height=640;
 base(tmp.getContext('2d'));g.save();g.translate(256,0);
 g.transform(.86,0,dir*.05,1,0,0);g.drawImage(tmp,-256,0);g.restore()}
 else if(n==='sideL'||n==='sideR'){const dir=n==='sideL'?-1:1;
+/* Side view readable full figure width, never a thin line: gentle
+   turn only, hair+dress body widened behind her own figure. */
 const tmp=document.createElement('canvas');tmp.width=512;tmp.height=640;
-base(tmp.getContext('2d'));g.save();g.translate(256,0);
-g.transform(dir*.62,0,dir*.08,1,0,0);g.drawImage(tmp,-256,0);g.restore()}
+base(tmp.getContext('2d'));
+g.save();g.globalAlpha=.55;g.translate(256+dir*34,6);g.transform(dir*.94,0,dir*.04,1,0,0);
+g.drawImage(tmp,-256,0);g.restore();
+g.save();g.translate(256,0);g.transform(dir*.92,0,dir*.05,1,0,0);
+g.drawImage(tmp,-256,0);g.restore();
+g.globalCompositeOperation='source-atop';
+const rim=g.createLinearGradient(256-dir*190,0,256+dir*190,0);
+rim.addColorStop(0,'rgba(255,205,110,.5)');rim.addColorStop(.5,'rgba(255,205,110,0)');
+rim.addColorStop(1,'rgba(120,60,10,.22)');g.fillStyle=rim;g.fillRect(0,0,512,640);
+g.globalCompositeOperation='source-over'}
 else{base(g);g.globalCompositeOperation='source-atop';
 const hair=g.createLinearGradient(0,60,0,470);
-hair.addColorStop(0,'#5d3317');hair.addColorStop(1,'#3a1e0c');
+hair.addColorStop(0,'#a06a34');hair.addColorStop(.55,'#7c4a20');hair.addColorStop(1,'#5d3317');
 g.fillStyle=hair;g.beginPath();g.ellipse(256,265,105,205,0,0,6.29);g.fill();
 const dress=g.createLinearGradient(0,380,0,640);
-dress.addColorStop(0,'rgba(232,161,58,0)');dress.addColorStop(.4,'rgba(232,161,58,.9)');
-dress.addColorStop(1,'rgba(180,105,20,.96)');g.fillStyle=dress;
+dress.addColorStop(0,'rgba(247,207,107,.25)');dress.addColorStop(.4,'rgba(240,178,74,.95)');
+dress.addColorStop(1,'rgba(214,138,32,.98)');g.fillStyle=dress;
 g.fillRect(90,380,332,260);g.globalCompositeOperation='source-over'}
 imaViews[n].needsUpdate=true}
 imaPlane.userData.cutout='precomputed-transparent-asset'}
@@ -542,6 +555,10 @@ imaPlane.material.needsUpdate=true}
 const imaPlane=new THREE.Mesh(new THREE.PlaneGeometry(2.56,3.2),
 new THREE.MeshBasicMaterial({map:imaViews.front,transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide,alphaTest:.02}));
 imaPlane.position.y=2.05;imaPlane.renderOrder=20;ima.group.add(imaPlane);
+/* Generous invisible tap target: tapping IMA always waves */
+const imaHit=new THREE.Mesh(new THREE.PlaneGeometry(4.6,5.2),
+new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,depthTest:false}));
+imaHit.position.y=2.2;imaHit.renderOrder=21;ima.group.add(imaHit);
 const imaGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,
 depthWrite:false,blending:THREE.AdditiveBlending,opacity:.9}));
 imaGlow.scale.set(3.6,3.6,1);imaGlow.renderOrder=19;imaGlow.position.y=2.1;ima.group.add(imaGlow);
@@ -674,14 +691,28 @@ const d=Math.hypot(player.x-c.mesh.position.x,player.z-c.mesh.position.z);
 if(d<bd){bd=d;best={x:c.mesh.position.x,z:c.mesh.position.z}}}return best}
 const id=questTargetPlace()||'inspire';
 const p=PLACES.find(v=>v.id===id);return p?{x:p.doorX,z:p.doorZ}:null}
-const trail=[];const trailGeo=new THREE.CircleGeometry(.62,18);
+/* Continuous golden ribbon trail, not sparse dots */
+const RIBBON_SEG=64;
+const ribbonGeo=new THREE.BufferGeometry();
+ribbonGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array((RIBBON_SEG+1)*2*3),3));
+{const idx=[];for(let i=0;i<RIBBON_SEG;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
+ribbonGeo.setIndex(idx)}
+const questRibbon=new THREE.Mesh(ribbonGeo,new THREE.MeshBasicMaterial({color:0xffc94d,
+transparent:true,opacity:.75,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
+questRibbon.renderOrder=4;questRibbon.frustumCulled=false;scene.add(questRibbon);
+const trail=[];const trailGeo=new THREE.CircleGeometry(.5,18);
 for(let i=0;i<30;i++){const m=new THREE.Mesh(trailGeo,
 new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.85,
 depthWrite:false,blending:THREE.AdditiveBlending}));
 m.rotation.x=-Math.PI/2;m.position.y=1.79;m.renderOrder=4;scene.add(m);trail.push(m)}
-const questArrow=new THREE.Mesh(new THREE.ConeGeometry(.55,1.7,4),
-new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.95,depthWrite:false}));
-questArrow.renderOrder=8;scene.add(questArrow);
+const questArrow=new THREE.Group();
+const arrowHead=new THREE.Mesh(new THREE.ConeGeometry(.85,2.3,6),
+new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.98,depthWrite:false}));
+arrowHead.rotation.x=Math.PI/2;arrowHead.position.z=1.5;questArrow.add(arrowHead);
+const arrowShaft=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,1.9,8),
+new THREE.MeshBasicMaterial({color:0xffe9b8,transparent:true,opacity:.95,depthWrite:false}));
+arrowShaft.rotation.x=Math.PI/2;arrowShaft.position.z=-.4;questArrow.add(arrowShaft);
+questArrow.renderOrder=8;questArrow.traverse(o=>o.renderOrder=8);scene.add(questArrow);
 const questRing=new THREE.Mesh(new THREE.RingGeometry(2.2,2.9,36),
 new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.9,
 depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
@@ -690,13 +721,23 @@ scene.add(questRing);
 let questDistM=null;
 function updateGuidance(){
 const tg=questTarget();if(!tg){trail.forEach(m=>m.visible=false);
-questArrow.visible=false;questRing.visible=false;$('questDist').textContent='';
+questArrow.visible=false;questRing.visible=false;questRibbon.visible=false;$('questDist').textContent='';
 questDistM=null;return}
 const dx=tg.x-player.x,dz=tg.z-player.z,dist=Math.hypot(dx,dz);
 questDistM=Math.round(dist);
 $('questDist').textContent=dist<4?t().arrived:t().dist(questDistM);
 /* curved golden path: quadratic through plaza-side control point */
 const cx=(player.x+tg.x)/2*.55,cz=(player.z+tg.z)/2*.55;
+questRibbon.visible=dist>3.5;
+{const pos=ribbonGeo.attributes.position;
+for(let i=0;i<=RIBBON_SEG;i++){const u=i/RIBBON_SEG;
+const x=(1-u)*(1-u)*player.x+2*(1-u)*u*cx+u*u*tg.x;
+const z=(1-u)*(1-u)*player.z+2*(1-u)*u*cz+u*u*tg.z;
+const tx=2*(1-u)*(cx-player.x)+2*u*(tg.x-cx),tz=2*(1-u)*(cz-player.z)+2*u*(tg.z-cz);
+const tl=Math.hypot(tx,tz)||1,nx=-tz/tl,nz=tx/tl,w=.95;
+pos.setXYZ(i*2,x+nx*w,1.82,z+nz*w);pos.setXYZ(i*2+1,x-nx*w,1.82,z-nz*w)}
+pos.needsUpdate=true;ribbonGeo.computeBoundingSphere();
+questRibbon.material.opacity=.55+.3*Math.abs(Math.sin(elapsed*3))}
 trail.forEach((m,i)=>{const u=(i+1)/(trail.length+1);
 const x=(1-u)*(1-u)*player.x+2*(1-u)*u*cx+u*u*tg.x;
 const z=(1-u)*(1-u)*player.z+2*(1-u)*u*cz+u*u*tg.z;
@@ -707,7 +748,7 @@ questRing.visible=dist>3.5;questRing.position.x=tg.x;questRing.position.z=tg.z;
 questRing.scale.setScalar(1+Math.sin(elapsed*3.2)*.14);
 questArrow.visible=dist>3.5;
 questArrow.position.set(player.x,player.y+5.6+Math.sin(elapsed*3)*.3,player.z);
-questArrow.rotation.set(Math.PI/2,0,-Math.atan2(dx,dz)+Math.PI)}
+questArrow.rotation.set(0,Math.atan2(dx,dz),0);questArrow.scale.setScalar(1+Math.sin(elapsed*4)*.12)}
 
 /* --- original procedural sound/music, off until asked --- */
 let audio=null,soundOn=false,bgTimer=null,stepT=0;
@@ -733,6 +774,10 @@ $('soundBtn').firstChild.textContent=soundOn?'🔊 ':'🔇 ';
 if(soundOn){ensureAudio();bgChord();bgTimer=setInterval(bgChord,4200)}
 else clearInterval(bgTimer)};
 
+/* Visible feedback toast: photo, wave, tutorial actions */
+let toastTimer=null;
+function showToast(text){$('toastText').textContent=text;$('toast').style.display='flex';
+clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').style.display='none'},2600)}
 /* --- controls: joystick, drag-orbit camera, WASD, run, jump --- */
 const keys={};let joyVec={x:0,y:0},camYaw=Math.PI,camPitch=.34,running=false,walkTarget=null;
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;
@@ -765,10 +810,15 @@ if(!tapStart)return;const moved=Math.hypot(e.clientX-tapStart[0],e.clientY-tapSt
 if(moved<12&&Date.now()-tapStart[2]<350){
 const ray=new THREE.Raycaster();
 ray.setFromCamera(new THREE.Vector2((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1),camera);
-if(ray.intersectObject(imaPlane).length){ /* tap IMA herself: she waves */
+{const imaScreen=new THREE.Vector3(ima.x,3.6,ima.z).project(camera);
+const imaPx=(imaScreen.x*.5+.5)*innerWidth,imaPy=(-imaScreen.y*.5+.5)*innerHeight;
+const nearIma=Math.hypot(e.clientX-imaPx,e.clientY-imaPy)<110;
+if(nearIma||ray.intersectObject(imaHit).length||ray.intersectObject(imaPlane).length){
+/* tap IMA herself: she waves, bubble + toast, always */
 ima.wave=1.9;ima.joy=1.4;$('imaSay').textContent=t().wave;
+$('dialogue').style.visibility='visible';showToast('💛 '+t().wave);
 burst(ima.x,4.4,ima.z,0xff9ec4,30);sSuccess();
-setTimeout(renderQuest,2600);tapStart=null;return}
+setTimeout(renderQuest,2600);tapStart=null;return}}
  /* tap ground: walk there, visibly */
 const nd=new THREE.Vector3((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1,.5).unproject(camera);
 const dir=nd.sub(camera.position).normalize();
@@ -878,13 +928,13 @@ player.mesh.rotation.y=player.heading;
 animatePerson(player.mesh,player.walkPhase,Math.min(.85,player.speed/9));
 if(player.speed>2&&(stepT+=dt)>.34){stepT=0;sStep()}
 /* IMA walks beside you, always facing you/camera, golden presence */
-const sideX=player.x+Math.sin(player.heading-1.25)*2.7,
-sideZ=player.z+Math.cos(player.heading-1.25)*2.7;
+const sideX=player.x+Math.sin(player.heading-1.35)*3.9,
+sideZ=player.z+Math.cos(player.heading-1.35)*3.9;
 ima.x+=(sideX-ima.x)*Math.min(1,dt*4.2);
 ima.z+=(sideZ-ima.z)*Math.min(1,dt*4.2);
 const imaBob=reduced?0:Math.sin(elapsed*2.1)*.13;
 ima.group.position.set(ima.x,1.7+imaBob,ima.z);
-imaPlane.rotation.y=Math.atan2(camera.position.x-ima.x,camera.position.z-ima.z);
+imaPlane.rotation.y=Math.atan2(camera.position.x-ima.x,camera.position.z-ima.z);imaHit.rotation.y=imaPlane.rotation.y;
 /* direction-aware: she turns front / side / back as she walks */
 {const mvx=sideX-ima.x,mvz=sideZ-ima.z,sp=Math.hypot(mvx,mvz);
 if(sp>.04){ima.heading=Math.atan2(mvx,mvz)}
@@ -909,9 +959,12 @@ else imaPlane.scale.set(1,1,1)
 /* anchored beside player, always inside the camera frame */
 {const v=new THREE.Vector3(ima.x,3.4,ima.z).project(camera);
 if(Math.abs(v.x)>.72||v.y>.92||v.y<-.95){
-ima.x+=(player.x-ima.x)*Math.min(1,dt*5);
-ima.z+=(player.z-ima.z)*Math.min(1,dt*5);
-ima.group.position.x=ima.x;ima.group.position.z=ima.z}}
+ima.x+=(sideX-ima.x)*Math.min(1,dt*5);
+ima.z+=(sideZ-ima.z)*Math.min(1,dt*5)}
+/* separation: never overlapping the player */
+const sepX=ima.x-player.x,sepZ=ima.z-player.z,sep=Math.hypot(sepX,sepZ);
+if(sep<3.3&&sep>.01){ima.x=player.x+sepX/sep*3.3;ima.z=player.z+sepZ/sep*3.3}
+ima.group.position.x=ima.x;ima.group.position.z=ima.z}
 /* camera: smooth third-person follow */
 const camDist=12.5;
 camTarget.set(player.x-Math.sin(camYaw)*Math.cos(camPitch)*camDist,
@@ -989,9 +1042,12 @@ $('tutTitle').textContent=t().tutT;$('tutText').textContent=t().tut;
 $('tutClose').textContent=t().tutB;$('tutorial').style.display='flex';$('dialogue').style.visibility='hidden'}
 $('tutClose').onclick=()=>{localStorage.setItem('ima-world-tutorial','1');
 $('tutorial').style.display='none';$('dialogue').style.visibility='visible'};
-setTimeout(showTutorial,900);
+setTimeout(showTutorial,350);
 let photoMode=false;
-$('photoBtn').onclick=()=>{photoMode=!photoMode;
+$('photoBtn').onclick=()=>{showToast('📷 '+t().photo);
+const fl0=$('photoFlash');fl0.style.transition='none';fl0.style.opacity=.85;
+requestAnimationFrame(()=>{fl0.style.transition='opacity .6s';fl0.style.opacity=0});
+photoMode=!photoMode;
 document.body.classList.toggle('photo-mode',photoMode);
 if(photoMode){setTimeout(()=>{renderer.render(scene,camera);
 const a=document.createElement('a');a.download='ima-world-moment.png';
@@ -1024,7 +1080,7 @@ setTimeout(renderQuest,3200)}}
 localStorage.setItem('ima-world-visits',+(localStorage.getItem('ima-world-visits')||0)+1);
 
 renderQuest();frame();
-setTimeout(()=>{$('loading').style.display='none'},650);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{$('loading').style.display='none'}));setTimeout(()=>{$('loading').style.display='none'},900);
 
 /* Interface registry (Game OS): honest status only. Closed code is never
    claimed; closed systems are known via public docs/APIs/user-authorized
