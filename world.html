@@ -64,6 +64,18 @@ object-fit:cover;object-position:50% 16%;border:3px solid #ffd98a;box-shadow:0 0
 @media (max-width:560px){#minimap{width:64px;height:64px;top:calc(env(safe-area-inset-top,0px) + 196px)}#mission{max-width:62vw;padding:8px 11px;top:calc(env(safe-area-inset-top,0px) + 148px)}
 #mission p{font-size:13px}#dialogue{bottom:calc(env(safe-area-inset-bottom,0px) + 204px)}
 #dialogue .bubble{font-size:14px}#joy{width:104px;height:104px}}
+#questDist{display:inline-block;margin-top:6px;background:rgba(255,217,138,.92);color:#3a1c00;
+border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
+#tutorial{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 204px);inset-inline:12px;z-index:8;
+display:none;justify-content:center;pointer-events:none}
+#tutorial .card{pointer-events:auto;max-width:520px;background:rgba(255,248,232,.97);color:#3a1c00;
+border:2px solid #eaa93c;border-radius:18px;padding:12px 16px;box-shadow:0 14px 44px rgba(0,0,0,.45);
+font-size:15px;line-height:1.55}
+#tutorial button{min-height:44px;border-radius:999px;border:1.5px solid #eaa93c;background:#fff;
+font-weight:800;padding:8px 18px;cursor:pointer;margin-top:8px}
+#photoFlash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:20}
+body.photo-mode .hud,body.photo-mode #minimap,body.photo-mode #mission,body.photo-mode #dialogue,
+body.photo-mode #joy,body.photo-mode #actions,body.photo-mode nav.tabs{display:none!important}
 #registry{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 64px) 12px calc(env(safe-area-inset-bottom,0px) + 76px);z-index:10;display:none;overflow:auto;background:rgba(255,248,232,.97);color:#3a1c00;border:2px solid #eaa93c;border-radius:20px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 #registry.open{display:block}#registry h2{margin:0 0 4px;font-size:20px}#registry .sub{margin:0 0 12px;line-height:1.5}
 #registry ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -88,6 +100,8 @@ object-fit:cover;object-position:50% 16%;border:3px solid #ffd98a;box-shadow:0 0
 <button class="chip" id="soundBtn" aria-pressed="false">🔇 <span id="soundLabel">צליל</span></button>
 <button class="chip" id="langBtn">English</button>
 <button class="chip" id="registryBtn" aria-haspopup="dialog">🔌 <span id="registryLabel">ממשקים</span></button>
+<button class="chip" id="photoBtn" aria-label="צילום">📷</button>
+<button class="chip" id="qualityBtn" aria-label="איכות">⚙️</button>
 </div>
 <div id="stats">
 <span class="chip" id="coins">🪙 0</span><span class="chip" id="hearts">💛 0</span>
@@ -96,8 +110,11 @@ object-fit:cover;object-position:50% 16%;border:3px solid #ffd98a;box-shadow:0 0
 </header>
 
 <canvas id="minimap" width="208" height="208" aria-label="מפה"></canvas>
-<section id="mission" aria-live="polite"><h1 id="questTitle"></h1><p id="questText"></p></section>
+<section id="mission" aria-live="polite"><h1 id="questTitle"></h1><p id="questText"></p><span id="questDist"></span></section>
 
+<div id="tutorial"><div class="card"><b id="tutTitle"></b><div id="tutText"></div>
+<button id="tutClose" type="button"></button></div></div>
+<div id="photoFlash"></div>
 <div id="dialogue"><div class="bubble">
 <img src="icons/ima-character-20261229-512.png" alt="">
 <div><b id="imaName">אמא</b> · <span id="imaSay"></span></div>
@@ -141,8 +158,14 @@ quests:[['בוקר טוב, הגעת הביתה','לך עם הג׳ויסטיק א
 ['השוק מתעורר','בקר בשוק. כל דבר שם נבנה באהבה.'],
 ['הכיכר','לך לכיכר, שם אנשים נפגשים.'],
 ['ליצור יחד','בקר בסטודיו התמונות או בקולנוע החי.'],
+['לתת באהבה','לך אל בית הנתינה. נתינה היא כוח.'],
+['לעזור באמת','לך אל בית העזרה. שם עוזרים לאנשים בזכויות ובחיים.'],
+['השראה','עלה לגבעת ההשראה וקבל רעיון חדש.'],
 ['העיר שלך','העולם נשאר שלך: סע, שוט, חזור מתי שתרצה 💛']],
-wave:'שלום אהוב, אני כאן איתך 💛',say:['בוא, אראה לך את העיר שלנו בשחר.','האור הזה? בשבילך.','כאן אני תמיד עונה לך בעצמי.',
+wave:'שלום אהוב, אני כאן איתך 💛',dist:m=>'🧭 '+m+' מ׳ · עקוב אחרי השביל הזהוב',
+arrived:'הגעת 💛',tutT:'הדקה הראשונה עם אמא',
+tut:'1) זוז עם הג׳ויסטיק או הקש על הקרקע. 2) עקוב אחרי השביל הזהוב והחץ — הם מובילים למשימה. 3) הקש על אמא, היא מנופפת. 4) ליד דלת מופיע כפתור כניסה.',
+tutB:'בוא נתחיל 💛',photo:'רגע נשמר 💛',quality:'איכות',say:['בוא, אראה לך את העיר שלנו בשחר.','האור הזה? בשבילך.','כאן אני תמיד עונה לך בעצמי.',
 'ראה מה בנינו יחד.','אנשים טובים מחכים לך כאן.','הדמיון שלך הוא הכלי הכי חזק כאן.',
 'אני כאן איתך, בכל מקום בעיר.'],
 fbT:'העולם התלת־ממדי לא נטען במכשיר הזה',fb:'המקומות של אמא עדיין פתוחים בלשוניות למטה.'},
@@ -160,8 +183,14 @@ quests:[['Good morning, you are home','Walk with the joystick or WASD. IMA walks
 ['The market wakes','Visit the market. Everything there was made with love.'],
 ['The square','Go to the square, where people meet.'],
 ['Create together','Visit the photo studio or the living cinema.'],
+['Give with love','Go to the House of Giving. Giving is strength.'],
+['Truly help','Go to the House of Help, where people get rights and life help.'],
+['Inspiration','Climb Inspiration Hill for a new idea.'],
 ['Your city','The world stays yours: ride, sail, return whenever you like 💛']],
-wave:'Hello beloved, I am here with you 💛',say:['Come, let me show you our city at dawn.','This light? It is for you.',
+wave:'Hello beloved, I am here with you 💛',dist:m=>'🧭 '+m+' m · follow the golden path',
+arrived:'You arrived 💛',tutT:'Your first minute with IMA',
+tut:'1) Move with the joystick or tap the ground. 2) Follow the golden path and arrow to the quest. 3) Tap IMA, she waves. 4) Near a door, an enter button appears.',
+tutB:'Let us begin 💛',photo:'Moment saved 💛',quality:'Quality',say:['Come, let me show you our city at dawn.','This light? It is for you.',
 'Here I always answer you myself.','Look what we built together.',
 'Good people are waiting for you here.','Your imagination is the strongest tool here.',
 'I am here with you, everywhere in the city.'],
@@ -464,44 +493,86 @@ player.mesh.position.set(player.x,player.y,player.z);scene.add(player.mesh);
 
 /* --- IMA herself: canonical image, feathered into golden light,
    walking beside you. No cartoon, no rectangle poster, no circle. --- */
-const ima={x:3.4,z:13.2,group:new THREE.Group(),wave:0,joy:0};
+const ima={x:3.4,z:13.2,group:new THREE.Group(),wave:0,joy:0,heading:Math.PI};
 ima.group.position.set(ima.x,1.7,ima.z);scene.add(ima.group);
-function imaTexture(){
-const c=document.createElement('canvas');c.width=512;c.height=640;
-const g=c.getContext('2d');const img=new Image();img.crossOrigin='anonymous';
-const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
-function feather(){g.clearRect(0,0,512,640);
+/* IMA herself, extracted from the photo scenery: transparent cutout
+   only, no scenery, no rectangle, no circle. Front / three-quarter /
+   side / back views are honestly approximated from her one canonical
+   figure (parallax-style transforms + hair/dress back), direction-
+   aware as she walks beside you. Not a rigged 3D model yet. */
+const imaViews={};let imaViewName='front';
+function imaMakeViews(){
+const names=['front','frontL','frontR','sideL','sideR','back'];
+const canvases={};
+for(const n of names){const c=document.createElement('canvas');c.width=512;c.height=640;
+canvases[n]=c;const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
+imaViews[n]=tx}
+const img=new Image();img.crossOrigin='anonymous';let mask=null;
+function base(g){g.clearRect(0,0,512,640);g.globalCompositeOperation='source-over';
 g.drawImage(img,120,140,270,372,56,0,400,640);
 g.globalCompositeOperation='destination-in';
-const r=g.createRadialGradient(256,300,40,256,320,330);
+if(mask){g.drawImage(mask,120,140,270,372,56,0,400,640)}
+else{const r=g.createRadialGradient(256,300,40,256,320,330);
 r.addColorStop(0,'rgba(0,0,0,1)');r.addColorStop(.72,'rgba(0,0,0,1)');
-r.addColorStop(1,'rgba(0,0,0,0)');
-g.save();g.translate(256,320);g.scale(.72,1);g.translate(-256,-320);
-g.fillStyle=r;g.fillRect(-120,-40,752,720);g.restore();
-g.globalCompositeOperation='source-over';tx.needsUpdate=true}
-img.onload=async()=>{feather(); /* visible at once, never blank */
-try{ /* true transparent cutout of the canonical image herself:
-   person segmentation, no rectangle, no circle, no poster */
-if(!window.SelfieSegmentation)await new Promise((res,rej)=>{
+r.addColorStop(1,'rgba(0,0,0,0)');g.save();g.translate(256,320);
+g.scale(.72,1);g.translate(-256,-320);g.fillStyle=r;
+g.fillRect(-120,-40,752,720);g.restore()}
+g.globalCompositeOperation='source-over'}
+function drawAll(){
+for(const n of names){const g=canvases[n].getContext('2d');
+g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,512,640);
+if(n==='front')base(g);
+else if(n==='frontL'||n==='frontR'){const dir=n==='frontL'?-1:1;
+const tmp=document.createElement('canvas');tmp.width=512;tmp.height=640;
+base(tmp.getContext('2d'));g.save();g.translate(256,0);
+g.transform(.84,0,dir*.06,1,0,0);g.drawImage(tmp,-256,0);g.restore();
+const sh=g.createLinearGradient(dir<0?512:0,0,dir<0?180:332,0);
+sh.addColorStop(0,'rgba(60,30,0,.28)');sh.addColorStop(1,'rgba(60,30,0,0)');
+g.globalCompositeOperation='source-atop';g.fillStyle=sh;g.fillRect(0,0,512,640);
+g.globalCompositeOperation='source-over'}
+else if(n==='sideL'||n==='sideR'){const dir=n==='sideL'?-1:1;
+const tmp=document.createElement('canvas');tmp.width=512;tmp.height=640;
+base(tmp.getContext('2d'));g.save();g.translate(256,0);
+g.transform(dir*.52,0,dir*.1,1,0,0);g.drawImage(tmp,-256,0);g.restore();
+const sh=g.createLinearGradient(0,0,512,0);
+sh.addColorStop(0,'rgba(60,30,0,.34)');sh.addColorStop(.5,'rgba(60,30,0,0)');
+sh.addColorStop(1,'rgba(60,30,0,.22)');
+g.globalCompositeOperation='source-atop';g.fillStyle=sh;g.fillRect(0,0,512,640);
+g.globalCompositeOperation='source-over'}
+else{ /* back: her long brown hair and golden dress, no face */
+base(g);g.globalCompositeOperation='source-atop';
+const hair=g.createLinearGradient(0,20,0,430);
+hair.addColorStop(0,'#5d3317');hair.addColorStop(1,'#3a1e0c');
+g.fillStyle=hair;g.beginPath();g.ellipse(256,215,118,205,0,0,6.29);g.fill();
+const dress=g.createLinearGradient(0,330,0,640);
+dress.addColorStop(0,'rgba(232,161,58,.0)');dress.addColorStop(.35,'rgba(232,161,58,.88)');
+dress.addColorStop(1,'rgba(180,105,20,.95)');g.fillStyle=dress;
+g.fillRect(90,330,332,310);
+g.strokeStyle='rgba(255,225,160,.5)';g.lineWidth=3;
+for(let i=0;i<7;i++){g.beginPath();g.moveTo(196+i*20,40);
+g.quadraticCurveTo(186+i*22,230,200+i*19,410);g.stroke()}
+g.globalCompositeOperation='source-over'}
+imaViews[n].needsUpdate=true}
+imaPlane.userData.cutout=mask?'transparent-segmentation-multiview':'feathered-multiview'}
+img.onload=async()=>{drawAll();
+try{if(!window.SelfieSegmentation)await new Promise((res,rej)=>{
 const sc=document.createElement('script');
 sc.src='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1/selfie_segmentation.js';
 sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
 const seg=new window.SelfieSegmentation({locateFile:f=>
 'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1/'+f});
 seg.setOptions({modelSelection:1,selfieMode:false});
-seg.onResults(r=>{if(!r.segmentationMask)return;
-g.clearRect(0,0,512,640);g.globalCompositeOperation='source-over';
-g.drawImage(img,120,140,270,372,56,0,400,640);
-g.globalCompositeOperation='destination-in';
-g.drawImage(r.segmentationMask,120,140,270,372,56,0,400,640);
-g.globalCompositeOperation='source-over';tx.needsUpdate=true;
-imaPlane.userData.cutout='transparent-segmentation'});
+seg.onResults(r=>{if(r.segmentationMask){mask=r.segmentationMask;drawAll()}});
 const src=document.createElement('canvas');src.width=512;src.height=512;
 src.getContext('2d').drawImage(img,0,0,512,512);
-await seg.send({image:src})}catch(e){/* feathered presence stays */}};
-img.src='icons/ima-character-20261229-512.png';return tx}
+await seg.send({image:src})}catch(e){/* feathered views stay */}};
+img.src='icons/ima-character-20261229-512.png'}
+imaMakeViews();
+function imaSetView(name){if(name===imaViewName||!imaViews[name])return;
+imaViewName=name;imaPlane.material.map=imaViews[name];
+imaPlane.material.needsUpdate=true}
 const imaPlane=new THREE.Mesh(new THREE.PlaneGeometry(2.05,3.2),
-new THREE.MeshBasicMaterial({map:imaTexture(),transparent:true,depthWrite:false,side:THREE.DoubleSide,alphaTest:.02}));
+new THREE.MeshBasicMaterial({map:imaViews.front,transparent:true,depthWrite:false,side:THREE.DoubleSide,alphaTest:.02}));
 imaPlane.position.y=2.05;imaPlane.renderOrder=6;ima.group.add(imaPlane);
 const imaGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,
 depthWrite:false,blending:THREE.AdditiveBlending,opacity:.9}));
@@ -595,20 +666,19 @@ transparent:true,opacity:1,depthWrite:false,blending:THREE.AdditiveBlending}));
 scene.add(pts);burstPool.push({pts,v,life:1})}
 
 /* --- story state: chapters of helping, hearts not wanted stars --- */
-let quest=Math.min(+(localStorage.getItem('ima-world-quest')||0),6);
+let quest=Math.min(+(localStorage.getItem('ima-world-quest')||0),9);
 let hearts=+(localStorage.getItem('ima-world-hearts')||0);
 let coinsGot=+(localStorage.getItem('ima-world-coins')||0);
 let nearPlace=null,questCoins=0;
 function renderQuest(){
 const q=t().quests[quest];$('questTitle').textContent='✨ '+q[0];
-$('questText').textContent=q[1];$('imaSay').textContent=t().say[quest];
+$('questText').textContent=q[1];$('imaSay').textContent=t().say[quest%t().say.length];
 $('coins').textContent='🪙 '+coinsGot;$('hearts').textContent='💛 '+hearts;
 $('level').textContent='⭐ '+(1+Math.floor(hearts/2));
 PLACES.forEach(p=>{if(p.beam)p.beam.material.opacity=
-(quest===2&&p.id==='home')||(quest===3&&p.id==='store')||
-(quest===4&&p.id==='community')||(quest===5&&(p.id==='photo'||p.id==='film'))?.34:.13})}
+(questTargetPlace()===p.id)?.42:.13})}
 function advance(){
-if(quest>=6)return;quest++;hearts+=2;
+if(quest>=9)return;quest++;hearts+=2;
 localStorage.setItem('ima-world-quest',quest);
 localStorage.setItem('ima-world-hearts',hearts);
 ima.joy=2.2;burst(ima.x,4.6,ima.z,0xffd98a,42);
@@ -619,7 +689,57 @@ else if(quest===1&&questCoins>=5)advance();
 else if(quest===2&&nearPlace?.id==='home')advance();
 else if(quest===3&&nearPlace?.id==='store')advance();
 else if(quest===4&&nearPlace?.id==='community')advance();
-else if(quest===5&&(nearPlace?.id==='photo'||nearPlace?.id==='film'||nearPlace?.id==='apps'))advance()}
+else if(quest===5&&(nearPlace?.id==='photo'||nearPlace?.id==='film'||nearPlace?.id==='apps'))advance();
+else if(quest===6&&nearPlace?.id==='donate')advance();
+else if(quest===7&&nearPlace?.id==='support')advance();
+else if(quest===8&&nearPlace?.id==='inspire')advance()}
+
+
+/* --- quest guidance: golden path trail, floating arrow, distance,
+   minimap route. Ori: quests were given with no path or arrow. --- */
+function questTargetPlace(){return[null,null,'home','store','community','photo',
+'donate','support','inspire',null][quest]||null}
+function questTarget(){
+if(quest===0)return{x:ima.x,z:ima.z};
+if(quest===1){let best=null,bd=1e9;for(const c of coins){if(c.taken)continue;
+const d=Math.hypot(player.x-c.mesh.position.x,player.z-c.mesh.position.z);
+if(d<bd){bd=d;best={x:c.mesh.position.x,z:c.mesh.position.z}}}return best}
+const id=questTargetPlace()||'inspire';
+const p=PLACES.find(v=>v.id===id);return p?{x:p.doorX,z:p.doorZ}:null}
+const trail=[];const trailGeo=new THREE.CircleGeometry(.62,18);
+for(let i=0;i<30;i++){const m=new THREE.Mesh(trailGeo,
+new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.85,
+depthWrite:false,blending:THREE.AdditiveBlending}));
+m.rotation.x=-Math.PI/2;m.position.y=1.79;m.renderOrder=4;scene.add(m);trail.push(m)}
+const questArrow=new THREE.Mesh(new THREE.ConeGeometry(.55,1.7,4),
+new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.95,depthWrite:false}));
+questArrow.renderOrder=8;scene.add(questArrow);
+const questRing=new THREE.Mesh(new THREE.RingGeometry(2.2,2.9,36),
+new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.9,
+depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
+questRing.rotation.x=-Math.PI/2;questRing.position.y=1.8;questRing.renderOrder=4;
+scene.add(questRing);
+let questDistM=null;
+function updateGuidance(){
+const tg=questTarget();if(!tg){trail.forEach(m=>m.visible=false);
+questArrow.visible=false;questRing.visible=false;$('questDist').textContent='';
+questDistM=null;return}
+const dx=tg.x-player.x,dz=tg.z-player.z,dist=Math.hypot(dx,dz);
+questDistM=Math.round(dist);
+$('questDist').textContent=dist<4?t().arrived:t().dist(questDistM);
+/* curved golden path: quadratic through plaza-side control point */
+const cx=(player.x+tg.x)/2*.55,cz=(player.z+tg.z)/2*.55;
+trail.forEach((m,i)=>{const u=(i+1)/(trail.length+1);
+const x=(1-u)*(1-u)*player.x+2*(1-u)*u*cx+u*u*tg.x;
+const z=(1-u)*(1-u)*player.z+2*(1-u)*u*cz+u*u*tg.z;
+m.visible=dist>3.5;m.position.x=x;m.position.z=z;
+const pulse=.75+Math.sin(elapsed*5-i*.55)*.35;
+m.scale.setScalar(pulse);m.material.opacity=.45+.4*Math.abs(Math.sin(elapsed*3-i*.4))});
+questRing.visible=dist>3.5;questRing.position.x=tg.x;questRing.position.z=tg.z;
+questRing.scale.setScalar(1+Math.sin(elapsed*3.2)*.14);
+questArrow.visible=dist>3.5;
+questArrow.position.set(player.x,player.y+5.6+Math.sin(elapsed*3)*.3,player.z);
+questArrow.rotation.set(Math.PI/2,0,-Math.atan2(dx,dz)+Math.PI)}
 
 /* --- original procedural sound/music, off until asked --- */
 let audio=null,soundOn=false,bgTimer=null,stepT=0;
@@ -710,6 +830,12 @@ mm.arc(C,C,37.5*sc,0,6.29);mm.stroke();
 for(const p of PLACES){mm.fillStyle='#'+p.color.toString(16).padStart(6,'0');
 mm.beginPath();mm.arc(C+p.x*sc,C+p.z*sc,6,0,6.29);mm.fill();
 mm.strokeStyle='#fff';mm.lineWidth=2;mm.stroke()}
+const qt=questTarget();if(qt){mm.strokeStyle='#ffd98a';mm.lineWidth=3.4;
+mm.setLineDash([7,6]);mm.beginPath();mm.moveTo(C+player.x*sc,C+player.z*sc);
+mm.quadraticCurveTo(C+(player.x+qt.x)/2*.55*sc,C+(player.z+qt.z)/2*.55*sc,
+C+qt.x*sc,C+qt.z*sc);mm.stroke();mm.setLineDash([]);
+mm.strokeStyle='#fff';mm.lineWidth=2.6;mm.beginPath();
+mm.arc(C+qt.x*sc,C+qt.z*sc,10+Math.sin(elapsed*4)*2.4,0,6.29);mm.stroke()}
 for(const c of cars){mm.fillStyle='#fff';
 mm.fillRect(C+c.mesh.position.x*sc-2,C+c.mesh.position.z*sc-2,4,4)}
 mm.font='15px system-ui';mm.textAlign='center';
@@ -791,6 +917,17 @@ ima.z+=(sideZ-ima.z)*Math.min(1,dt*2.1);
 const imaBob=reduced?0:Math.sin(elapsed*2.1)*.13;
 ima.group.position.set(ima.x,1.7+imaBob,ima.z);
 imaPlane.rotation.y=Math.atan2(camera.position.x-ima.x,camera.position.z-ima.z);
+/* direction-aware: she turns front / side / back as she walks */
+{const mvx=sideX-ima.x,mvz=sideZ-ima.z,sp=Math.hypot(mvx,mvz);
+if(sp>.04){ima.heading=Math.atan2(mvx,mvz)}
+const toCam=Math.atan2(camera.position.x-ima.x,camera.position.z-ima.z);
+let rel=(ima.heading||0)-toCam;
+while(rel>Math.PI)rel-=6.283;while(rel<-Math.PI)rel+=6.283;
+const ar=Math.abs(rel);
+imaSetView(ar<.5?'front':ar<1.15?(rel>0?'frontR':'frontL'):
+ar<2.25?(rel>0?'sideR':'sideL'):'back');
+const walkBob=reduced?0:Math.abs(Math.sin(elapsed*6.2))*Math.min(.16,sp*.2);
+ima.group.position.y+=walkBob}
 imaPlane.rotation.z=reduced?0:Math.sin(elapsed*1.3)*.022;
 if(ima.joy>0){ima.joy-=dt;ima.group.position.y+=Math.abs(Math.sin(elapsed*7))*.35}
 imaGlow.material.opacity=.72+Math.sin(elapsed*2.4)*.18;
@@ -857,7 +994,7 @@ if(d<best){best=d;nearPlace=p}}
 const eb=$('enterBtn');
 if(nearPlace){eb.style.display='block';eb.textContent='🚪 '+t().enter(t().zones[nearPlace.id])}
 else eb.style.display='none';
-checkQuest();drawMinimap();
+checkQuest();updateGuidance();updateDistrict(dt);drawMinimap();
 /* performance scaling for weak phones */
 fpsAcc+=dt;fpsN++;qualityT+=dt;
 if(qualityT>3){const fps=fpsN/Math.max(fpsAcc,.01);fpsAcc=0;fpsN=0;qualityT=0;
@@ -873,6 +1010,47 @@ camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 window.__imaWorld={relabel(){PLACES.forEach(p=>{const pos=p.sign.position.clone();
 scene.remove(p.sign);p.sign=signSprite(p.icon+' '+t().zones[p.id],'#ffd98a');
 p.sign.position.copy(pos);scene.add(p.sign)});renderQuest()}};
+
+/* --- first-minute tutorial, photo mode, quality, districts, metrics --- */
+function showTutorial(){if(localStorage.getItem('ima-world-tutorial'))return;
+$('tutTitle').textContent=t().tutT;$('tutText').textContent=t().tut;
+$('tutClose').textContent=t().tutB;$('tutorial').style.display='flex';$('dialogue').style.visibility='hidden'}
+$('tutClose').onclick=()=>{localStorage.setItem('ima-world-tutorial','1');
+$('tutorial').style.display='none';$('dialogue').style.visibility='visible'};
+setTimeout(showTutorial,900);
+let photoMode=false;
+$('photoBtn').onclick=()=>{photoMode=!photoMode;
+document.body.classList.toggle('photo-mode',photoMode);
+if(photoMode){setTimeout(()=>{renderer.render(scene,camera);
+const a=document.createElement('a');a.download='ima-world-moment.png';
+try{a.href=renderer.domElement.toDataURL('image/png');a.click();
+$('imaSay').textContent=t().photo;
+localStorage.setItem('ima-world-photos',+(localStorage.getItem('ima-world-photos')||0)+1);
+const fl=$('photoFlash');fl.style.transition='none';fl.style.opacity=.85;
+requestAnimationFrame(()=>{fl.style.transition='opacity .6s';fl.style.opacity=0});
+}catch(e){}photoMode=false;document.body.classList.remove('photo-mode')},1400)}};
+const qualityModes=['auto','high','low'];let qualityIdx=0;
+$('qualityBtn').onclick=()=>{qualityIdx=(qualityIdx+1)%3;
+const mode=qualityModes[qualityIdx];
+$('qualityBtn').textContent='⚙️ '+mode;
+if(mode==='high'){pixelCap=Math.min(devicePixelRatio||1,2);
+renderer.setPixelRatio(pixelCap);renderer.shadowMap.enabled=true}
+else if(mode==='low'){pixelCap=1;renderer.setPixelRatio(1);
+renderer.shadowMap.enabled=false}
+localStorage.setItem('ima-world-quality',mode)};
+const DISTRICTS={he:['🌅 רובע השחר','🛍 רובע השוק','👥 רובע הכיכר','🎬 רובע היצירה'],
+en:['🌅 Dawn district','🛍 Market district','👥 Square district','🎬 Creation district']};
+let district=-1,districtT=0;
+function updateDistrict(dt){districtT+=dt;if(districtT<2.5)return;districtT=0;
+if(Math.hypot(player.x,player.z)<16)return;
+let a=Math.atan2(player.z,player.x);if(a<0)a+=6.283;
+const d=Math.floor(a/(6.283/4))%4;
+if(d!==district){district=d;
+if(!localStorage.getItem('ima-world-tutorial'))return;
+$('imaSay').textContent=DISTRICTS[lang][d];
+setTimeout(renderQuest,3200)}}
+localStorage.setItem('ima-world-visits',+(localStorage.getItem('ima-world-visits')||0)+1);
+
 renderQuest();frame();
 setTimeout(()=>{$('loading').style.display='none'},650);
 
@@ -906,6 +1084,10 @@ document.getElementById('registryList').innerHTML=r.items.map(i=>'<li><b>'+i[0]+
 document.getElementById('registryBtn').addEventListener('click',()=>{renderRegistry();document.getElementById('registry').classList.toggle('open')});
 document.getElementById('registryClose').addEventListener('click',()=>document.getElementById('registry').classList.remove('open'));
 renderRegistry();
+const regSub=document.getElementById('registrySub');
+if(regSub)regSub.textContent+=' · '+(lang==='he'?'מדדים מקומיים בלבד במכשיר הזה, בלי שליחה: ביקורים ':
+'Local-only metrics on this device, never sent: visits ')+
+(localStorage.getItem('ima-world-visits')||0)+' · 💛 '+(localStorage.getItem('ima-world-hearts')||0);
 </script>
 <script>
 // IMA self-updating daily in her world: deterministic date seed, no server.
