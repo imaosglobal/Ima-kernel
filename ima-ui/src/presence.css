@@ -809,3 +809,17 @@ transform:translate(calc(var(--ima-gaze-x,0px)*2),calc(var(--ima-gaze-y,0px)*2 +
 filter:brightness(.9)}
 @media (prefers-reduced-motion:reduce){
 .ima-public.presence-first[data-place="gate"] .entry .ima-body-photo{transform:none!important}}
+
+/* Entry blink+gaze unmistakable (Ori 2026-12-30 rendered): angle frames
+   above the photo must move with her gaze/blink, not cover it. */
+.ima-public.presence-first[data-place="gate"] .entry .ima-body-photo,
+.ima-public.presence-first[data-place="gate"] .entry .ima-angle-frame{
+transform:translate(calc(var(--ima-gaze-x,0px)*3),calc(var(--ima-gaze-y,0px)*3)) scale(1.24)!important;
+transition:transform .18s ease!important}
+.ima-public.presence-first[data-place="gate"] .entry .ima-avatar.is-blinking .ima-body-photo,
+.ima-public.presence-first[data-place="gate"] .entry .ima-avatar.is-blinking .ima-angle-frame{
+transform:translate(calc(var(--ima-gaze-x,0px)*3),calc(var(--ima-gaze-y,0px)*3 + 5px)) scale(1.24,1.08)!important;
+filter:brightness(.92)!important}
+@media (prefers-reduced-motion:reduce){
+.ima-public.presence-first[data-place="gate"] .entry .ima-body-photo,
+.ima-public.presence-first[data-place="gate"] .entry .ima-angle-frame{transform:none!important;transition:none!important}}

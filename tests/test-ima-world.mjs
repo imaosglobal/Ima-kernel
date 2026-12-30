@@ -87,5 +87,17 @@ t(s.includes('depthTest:false')&&s.includes('renderOrder=20'),'IMA front layer b
 t(s.includes('z-index:30'),'bubble above HUD');
 t(s.includes('white-space:nowrap'),'nav labels never wrap-overlap');
 t(css.includes('Entry face large, blink+gaze seen'),'entry face large blink gaze');
+// Rendered defects round (Ori 2026-12-30): poster/side/back/tap/path/tutorial/photo/nav/quest
+t(!s.includes('#loading img')&&s.includes('Minimal loading only'),'no scenery poster on load, minimal loading');
+t(s.includes('Side view readable full figure width')&&s.includes('dir*.92'),'side view full width, no thin line');
+t(s.includes('#a06a34')&&s.includes('rgba(240,178,74,.95)'),'back view lit hair/dress, no dark silhouette');
+t(s.includes('imaHit')&&s.includes('nearIma')&&s.includes('showToast'),'tap IMA hit/wave/bubble/toast');
+t(s.includes('separation: never overlapping the player')&&s.includes('sep<3.3'),'IMA separated from player');
+t(s.includes('Continuous golden ribbon trail')&&s.includes('questRibbon')&&s.includes('arrowHead'),'continuous path + clear arrow');
+t(s.includes('z-index:35')&&s.includes('setTimeout(showTutorial,350)'),'tutorial visible dismissible above dialogue');
+t(s.includes("showToast('📷 '"),'photo feedback toast immediate');
+t(s.includes('color:#fff!important')&&s.includes('rgba(18,8,38,.88)'),'nav links high contrast, never blue');
+t(s.includes('text-wrap:balance'),'quest text no orphan wrap');
+t(css.includes('Entry blink+gaze unmistakable')&&css.includes('ima-angle-frame'),'entry blink/gaze moves angle frames too');
 console.log(`ima-world-expansion: ${n-f}/${n} passed`);
 if(f)process.exit(1);

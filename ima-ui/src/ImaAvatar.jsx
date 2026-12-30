@@ -77,7 +77,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   useEffect(() => { // blink + gaze-follow, rAF-throttled, budget-gated
     if (!budget.animate) return undefined;
     let alive = true; let timer;
-    const blink = () => { timer = setTimeout(() => { if (!alive) return; setBlinking(true); setTimeout(() => alive && setBlinking(false), 140); blink(); }, nextBlinkMs()); };
+    let firstBlink = true; const blink = () => { timer = setTimeout(() => { if (!alive) return; setBlinking(true); setTimeout(() => alive && setBlinking(false), 230); blink(); }, firstBlink ? (firstBlink = false, 1100) : nextBlinkMs()); };
     if (budget.blink) blink();
     let raf = 0;
     const onMove = e => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
