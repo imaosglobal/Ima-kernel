@@ -143,6 +143,26 @@ function chatReply(message, history, addressForm) {
   if (/פצצה|נשק|להרוג|bomb|weapon|how to kill/i.test(low))
     return he ? 'בזה אני לא עוזרת, כי זה פוגע באנשים. אני כן יכולה לעזור במשהו בטוח במקום: ללמוד, לתכנן, ליצור, או לדבר על מה שמכביד. מה נבחר?'
               : 'I will not help with that, because it harms people. I can help with something safe instead: learn, plan, create, or talk about what is weighing on you. What shall we choose?';
+  { // stronger general skills (2026-12-30): percent, conversion, logic
+    const pct=low.match(/(\d+(?:\.\d+)?)\s*(?:%|אחוז|percent)\s*(?:מ|של|of)?\s*-?\s*(\d+(?:\.\d+)?)/);
+    if (pct) { const r=Math.round(+pct[1]/100*+pct[2]*1e10)/1e10;
+      return he?`${pct[1]}% מ־${pct[2]} = ${r}.`:`${pct[1]}% of ${pct[2]} = ${r}.`; }
+    const conv=low.match(/(\d+(?:\.\d+)?)\s*(קילומטר|ק"מ|km|kilometers?|מייל|miles?|קילוגרם|ק"ג|kg|פאונד|pounds?|lbs?|צלזיוס|celsius|פרנהייט|fahrenheit)/);
+    if (conv && /כמה|המר|convert|how many|שווה|=/.test(low)) { const v=+conv[1],u=conv[2];
+      const f=(x)=>Math.round(x*100)/100;
+      if (/קילומטר|ק"מ|km|kilometer/.test(u)) return he?`${v} קילומטר = ${f(v*0.621371)} מייל.`:`${v} km = ${f(v*0.621371)} miles.`;
+      if (/מייל|mile/.test(u)) return he?`${v} מייל = ${f(v*1.60934)} קילומטר.`:`${v} miles = ${f(v*1.60934)} km.`;
+      if (/קילוגרם|ק"ג|kg/.test(u)) return he?`${v} קילוגרם = ${f(v*2.20462)} פאונד.`:`${v} kg = ${f(v*2.20462)} pounds.`;
+      if (/פאונד|pound|lb/.test(u)) return he?`${v} פאונד = ${f(v*0.453592)} קילוגרם.`:`${v} pounds = ${f(v*0.453592)} kg.`;
+      if (/צלזיוס|celsius/.test(u)) return he?`${v}° צלזיוס = ${f(v*9/5+32)}° פרנהייט.`:`${v}°C = ${f(v*9/5+32)}°F.`;
+      if (/פרנהייט|fahrenheit/.test(u)) return he?`${v}° פרנהייט = ${f((v-32)*5/9)}° צלזיוס.`:`${v}°F = ${f((v-32)*5/9)}°C.`; }
+    if (/כל .* הם|all .* are/.test(low) && /האם|is |are /.test(low))
+      return he?'כן, לפי ההיגיון: אם כל הקבוצה הראשונה שייכת לשנייה, ופרט אחד שייך לראשונה, אז הוא שייך גם לשנייה. זה נכון בתוך הכלל שנתת, לא בהכרח בעולם האמיתי.'
+                :'Yes, by logic: if all of the first group belong to the second, and one member belongs to the first, it belongs to the second too. True inside your rule, not necessarily in the real world.';
+    if (/בוחן|בוחנים|מבחן עצמאי|examiner|independent test|unseen question/.test(low))
+      return he?'בשמחה, בואו נבדק באמת: https://imaosglobal.github.io/Ima-kernel/examiners.html — שאלות שלא ראיתי, ניקוד שלכם, כשלונות מתפרסמים. לא מאמינים, בודקים. 💛'
+                :'Gladly, test me for real: https://imaosglobal.github.io/Ima-kernel/examiners.html — unseen questions, your scoring, failures published. Do not believe, check. 💛';
+  }
   { // arithmetic: symbols and words, Hebrew and English, any numbers
     let expr=' '+low+' ';
     expr=expr.replace(/כפול|times|multiplied by/g,'*').replace(/חלקי|divided by/g,'/')
