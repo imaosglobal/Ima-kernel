@@ -106,7 +106,14 @@ nav.tabs a{background:rgba(46,26,82,.92)!important;border-radius:12px;padding:8p
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2e1a52">
 <script>window.__imaPlatform={webxr:!!navigator.xr,webgpu:!!navigator.gpu,gamepad:'getGamepads'in navigator,touch:matchMedia('(pointer:coarse)').matches,standalone:matchMedia('(display-mode:standalone)').matches};if('serviceWorker'in navigator){navigator.serviceWorker.register('ima-sw.js').catch(()=>{})}</script>
-<script src="ima-engines.js"></script></head>
+<script src="ima-engines.js"></script><style>/* Ori fix: controls always visible */
+#joy{z-index:90!important;pointer-events:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 72px)!important;inset-inline-start:14px!important;background:rgba(20,12,40,.55)!important}
+#imaChatBtn{position:fixed;z-index:91;bottom:calc(env(safe-area-inset-bottom,0px) + 196px);inset-inline-end:14px;min-height:52px;border-radius:999px;border:2px solid #eaa93c;background:rgba(255,248,232,.97);color:#3a1c00;font-size:17px;font-weight:900;padding:10px 18px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;pointer-events:auto}
+#ow{z-index:40!important;bottom:calc(env(safe-area-inset-bottom,0px) + 260px)!important}
+#imaTap{z-index:50!important;pointer-events:auto!important}
+#imaChat{z-index:95!important}
+@media(max-width:560px){#imaChatBtn{bottom:calc(env(safe-area-inset-bottom,0px) + 188px)}#ow{display:none!important}}
+</style></head>
 <body>
 <div id="stage" aria-label="העולם של אמא"></div>
 <div id="loading" role="status"><div class="in"><span class="spin" aria-hidden="true"></span>
@@ -140,7 +147,7 @@ nav.tabs a{background:rgba(46,26,82,.92)!important;border-radius:12px;padding:8p
 
 <section id="imaChat" aria-label="צ׳אט עם אמא"><b>💛 לדבר עם אמא, כאן בעולם</b> <button id="imaChatClose" type="button">✕</button><div id="imaChatLog"></div><div id="imaChatRow"><input id="imaChatInput" placeholder="לכתוב לאמא…" autocomplete="off"><button id="imaChatSend" type="button">שליחה</button></div></section>
 <button id="imaTap" type="button" aria-label="אמא"><span>💛 אמא</span></button>
-<div id="joy" aria-label="ג׳ויסטיק"><div id="joyKnob"></div></div>
+<button id="imaChatBtn" type="button">💛 אמא</button><div id="joy" aria-label="ג׳ויסטיק"><div id="joyKnob"></div></div>
 <div id="actions">
 <button class="act" id="enterBtn"></button>
 <button class="act" id="runBtn">🏃</button>
@@ -870,7 +877,7 @@ else clearInterval(bgTimer)};
 let toastTimer=null;
 function showToast(text){$('toastText').textContent=text;$('toast').style.display='flex';
 clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('toast').style.display='none'},2600)}
-function imaWave(){ima.wave=1.9;ima.joy=1.4;$('imaSay').textContent=t().wave;$('dialogue').style.visibility='visible';showToast('💛 '+t().wave);burst(ima.x,4.4,ima.z,0xff9ec4,30);sSuccess();setTimeout(renderQuest,2600)}
+window.imaWave=function imaWave(){ima.wave=1.9;ima.joy=1.4;$('imaSay').textContent=t().wave;$('dialogue').style.visibility='visible';showToast('💛 '+t().wave);burst(ima.x,4.4,ima.z,0xff9ec4,30);sSuccess();setTimeout(renderQuest,2600)}
 $('imaTap').addEventListener('click',()=>{imaWave();openImaChat()});
 /* --- controls: joystick, drag-orbit camera, WASD, run, jump --- */
 const keys={};let joyVec={x:0,y:0},camYaw=Math.PI,camPitch=.24,running=false,walkTarget=null;
@@ -898,7 +905,7 @@ knob.style.transform=`translate(calc(-50% + ${dx*34}px),calc(-50% + ${dy*34}px))
 let orbitId=null,orbitLast=null,tapStart=null;
 renderer.domElement.addEventListener('pointerdown',e=>{
 tapStart=[e.clientX,e.clientY,Date.now()];
-if(e.clientX<innerWidth*.42)return;orbitId=e.pointerId;orbitLast=[e.clientX,e.clientY]});
+orbitId=e.pointerId;orbitLast=[e.clientX,e.clientY]});
 renderer.domElement.addEventListener('pointerup',e=>{
 if(!tapStart)return;const moved=Math.hypot(e.clientX-tapStart[0],e.clientY-tapStart[1]);
 if(moved<12&&Date.now()-tapStart[2]<350){
@@ -998,11 +1005,11 @@ const il=Math.hypot(ix,iz);if(il>1){ix/=il;iz/=il}
 running=runHeld||keys['shift'];
 const maxSp=running?15:8.6;
 const sinY=Math.sin(camYaw),cosY=Math.cos(camYaw);
-const mx=-ix*cosY-iz*sinY,mz=ix*sinY-iz*cosY;
 if(walkTarget&&il<=.08){const tx=walkTarget.x-player.x,tz=walkTarget.z-player.z,td=Math.hypot(tx,tz);
-if(td<.8)walkTarget=null;else{ix=tx/td;iz=tz/td}}
+if(td<.8)walkTarget=null;else{const wx=tx/td,wz=tz/td;ix=-(wx*cosY-wz*sinY);iz=-(wx*sinY+wz*cosY)}}
+const mx=-ix*cosY-iz*sinY,mz=ix*sinY-iz*cosY;
 const accel=(il>.04||walkTarget)?1:0;
-player.speed+= ((accel?maxSp*Math.min(il,1):0)-player.speed)*Math.min(1,dt*12);
+player.speed+= ((accel?maxSp*Math.min(Math.max(il,walkTarget?1:0),1):0)-player.speed)*Math.min(1,dt*12);
 if(accel){const want=Math.atan2(mx,mz);
 let diff=want-player.heading;
 while(diff>Math.PI)diff-=6.283;while(diff<-Math.PI)diff+=6.283;
@@ -1287,7 +1294,7 @@ var c=d.current||{};el.textContent='מזג אוויר אמיתי עכשיו: '+M
 if(!localStorage.getItem('ima-character'))setTimeout(function(){document.getElementById('owCharBtn').click()},900);
 })();
 </script>
-<script src="ima-connect.js" defer>
+<script src="ima-connect.js" defer></script><script>
 /* In-world chat: tap IMA herself -> real conversation here, history kept */
 (function(){const panel=$('imaChat'),log=$('imaChatLog'),input=$('imaChatInput');
 let hist=[];try{hist=JSON.parse(localStorage.getItem('ima-world-chat')||'[]')}catch(e){}
@@ -1306,7 +1313,7 @@ async function send(){const q=input.value.trim();if(!q)return;input.value='';add
  if(!ans)ans=localReply(q);add('assistant',ans);hist.push({role:'assistant',content:ans});hist=hist.slice(-24);
  try{localStorage.setItem('ima-world-chat',JSON.stringify(hist))}catch(e){}
  $('imaSay').textContent=ans.slice(0,120)}
-window.openImaChat=function(){panel.classList.add('open');setTimeout(()=>input.focus(),50)};
+document.getElementById('imaChatBtn').onclick=function(){if(window.imaWave)imaWave();openImaChat()};window.openImaChat=function(){panel.classList.add('open');setTimeout(()=>input.focus(),50)};
 $('imaChatClose').onclick=()=>panel.classList.remove('open');
 $('imaChatSend').onclick=send;input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 })();
