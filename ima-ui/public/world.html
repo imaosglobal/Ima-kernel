@@ -170,15 +170,15 @@ quests:[['בוקר טוב, הגעת הביתה','לך עם הג׳ויסטיק א
 ['הבית שלנו','לך אל בית אמא — שם מדברים איתה.'],
 ['השוק מתעורר','בקר בשוק. כל דבר שם נבנה באהבה.'],
 ['הכיכר','לך לכיכר, שם אנשים נפגשים.'],
-['ליצור יחד','בקר בסטודיו התמונות או בקולנוע החי.'],
+['ליצור יחד','הסטודיו לתמונות והקולנוע החי מחכים.'],
 ['לתת באהבה','לך אל בית הנתינה. נתינה היא כוח.'],
-['לעזור באמת','לך אל בית העזרה. שם עוזרים לאנשים בזכויות ובחיים.'],
+['לעזור באמת','הדרך אל בית העזרה. שם עוזרים לאנשים בזכויות ובחיים.'],
 ['השראה','עלה לגבעת ההשראה וקבל רעיון חדש.'],
 ['העיר שלך','העולם נשאר שלך: סע, שוט, חזור מתי שתרצה 💛']],
 wave:'שלום אהוב, אני כאן איתך 💛',dist:m=>'🧭 '+m+' מ׳ · עקוב אחרי שביל האבנים הצהובות 🧱💛',
 arrived:'הגעת 💛',tutT:'הדקה הראשונה עם אמא',
 tut:'1) זוז עם הג׳ויסטיק או הקש על הקרקע. 2) עקוב אחרי שביל האבנים הצהובות 🧱💛 והחץ — הם מובילים למשימה. 3) הקש על אמא, היא מנופפת. 4) ליד דלת מופיע כפתור כניסה.',
-tutB:'בוא נתחיל 💛',photo:'רגע נשמר 💛',quality:'איכות',say:['בוא, אראה לך את העיר שלנו בשחר.','האור הזה? בשבילך.','כאן אני תמיד עונה לך בעצמי.',
+tutB:'נתחיל יחד 💛',photo:'רגע נשמר 💛',quality:'איכות',say:['הולכים יחד, אראה לך את העיר שלנו בשחר.','האור הזה? בשבילך.','כאן אני תמיד עונה לך בעצמי.',
 'ראה מה בנינו יחד.','אנשים טובים מחכים לך כאן.','הדמיון שלך הוא הכלי הכי חזק כאן.',
 'אני כאן איתך, בכל מקום בעיר.'],
 fbT:'העולם התלת־ממדי לא נטען במכשיר הזה',fb:'המקומות של אמא עדיין פתוחים בלשוניות למטה.'},
@@ -1233,12 +1233,12 @@ document.body.dataset.imaDailyPhase=phase;document.body.dataset.imaLivingCharact
 <div id="owPanel"><div id="owCard"></div></div>
 <script>
 (function(){var he=(document.documentElement.lang||'he').startsWith('he')||new URLSearchParams(location.search).get('lang')!=='en';
-var CH=[['child','🧒','ילד סקרן','משימות גילוי ומשחק'],['creator','🎨','יוצר','תמונות, סרטים ובנייה'],['helper','🤝','עוזר','עזרה לאנשים וזכויות'],['explorer','🧭','חוקר','מקומות, אגדות ומדע'],['elder','🌿','חכם','סיפורים, רוגע והשראה']];
+var CH=[['child','🧒','סקרנות','משימות גילוי ומשחק'],['creator','🎨','יצירה','תמונות, סרטים ובנייה'],['helper','🤝','עזרה','עזרה לאנשים וזכויות'],['explorer','🧭','חקר','מקומות, אגדות ומדע'],['elder','🌿','חוכמה','סיפורים, רוגע והשראה']];
 var panel=document.getElementById('owPanel'),card=document.getElementById('owCard');
 function show(h){card.innerHTML=h;panel.style.display='flex'}
 panel.onclick=function(e){if(e.target===panel)panel.style.display='none'};
 document.getElementById('owCharBtn').onclick=function(){var cur=localStorage.getItem('ima-character')||'';
-show('<h2>מי אתה בעולם של אמא?</h2><p>לכל דמות מסלול משימות משלה. אפשר להחליף בכל זמן.</p><div id="owGrid">'+CH.map(function(c){return '<button class="owChar" data-c="'+c[0]+'"><b>'+c[1]+' '+c[2]+'</b><br>'+c[3]+(cur===c[0]?' ✓':'')+'</button>'}).join('')+'</div>');
+show('<h2>איזו דמות מתאימה לך בעולם של אמא?</h2><p>לכל דמות מסלול משימות משלה. אפשר להחליף בכל זמן.</p><div id="owGrid">'+CH.map(function(c){return '<button class="owChar" data-c="'+c[0]+'"><b>'+c[1]+' '+c[2]+'</b><br>'+c[3]+(cur===c[0]?' ✓':'')+'</button>'}).join('')+'</div>');
 card.querySelectorAll('.owChar').forEach(function(b){b.onclick=function(){localStorage.setItem('ima-character',b.dataset.c);panel.style.display='none';alert('המסלול שלך: '+b.textContent.trim())}})};
 document.getElementById('owCoinBtn').onclick=function(){var coins=+localStorage.getItem('ima-world-coins')||0;
 var items=[['🎩 כובע זהוב',5],['🌈 גשר קשת פרטי',10],['🏮 פנס אגדות',8],['⭐ כוכב על הבית',15]];

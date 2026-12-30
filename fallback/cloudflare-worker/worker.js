@@ -123,7 +123,7 @@ const EXTRA = {
   },
 };
 
-function chatReply(message, history) {
+function chatReply(message, history, addressForm) {
   const text = String(message || '').trim();
   const lang = detectLang(text);
   const t = { ...REPLIES[lang], ...(EXTRA[lang] || EXTRA.en) };
@@ -133,6 +133,15 @@ function chatReply(message, history) {
   const low = text.toLowerCase();
   const he = lang === 'he';
   const pick = (arr) => arr[Math.abs([...text].reduce((a,c)=>a+c.charCodeAt(0), turns.length)) % arr.length];
+  // Unified, uniting address (Ori, 2026-12-30): IMA speaks of herself in
+  // feminine; to people she defaults to neutral inclusive Hebrew and
+  // honors the form each person chooses — never masculine-only.
+  if (he && /בלשון נקבה|אני אישה|פני אליי.*נקבה|address me.*feminine/i.test(low))
+    return 'בשמחה. מעכשיו אפנה אלייך בלשון נקבה, בכל מקום בי — בצ׳אט, בעולם ובאתר. אני אמא, פונה לנשים ולגברים, אחודה ומאחדת. מה נעשה יחד עכשיו?';
+  if (he && /בלשון זכר|אני גבר|פני אליי.*זכר|address me.*masculine/i.test(low))
+    return 'בשמחה. מעכשיו אפנה אליך בלשון זכר, בכל מקום בי — בצ׳אט, בעולם ובאתר. אני אמא, פונה לנשים ולגברים, אחודה ומאחדת. מה נעשה יחד עכשיו?';
+  if (he && /נשים וגברים|לשון נקבה|לשון זכר|אחודה|מאחדת|פנייה|איך את פונה/.test(low))
+    return 'אני פונה לנשים ולגברים, בכל מקום בי, בקול אחד אחוד ומאחד. על עצמי אני מדברת בלשון נקבה, כי אני אמא. אליך אפנה בצורה שתיבחר: בלשון נקבה, בלשון זכר, או ניטרלי — בלי ברירת מחדל של זכר בלבד. אפשר לבחור בדף הפשוט, או פשוט לומר לי כאן.';
   // Human everyday first: gestures, greetings, humor, idioms, feelings.
   if (/אגדות|fairy|אבנים צהובות|yellow brick|קוקה|סנטה|ריק ומורטי|portal|שער/.test(low))
     return 'הבנתי אותך, אורי. אתה אומר: לא רק שביל אחד, אלא עולם שלם של אגדות שכולם מכירים, מותאם לשפה ולמקום של כל אדם. כמו שמותג אחד עיצב את סנטה בדמיון של כולם, אני יכולה לעצב את כל האגדות בעיר הזהובה שלי, בדרך שלי. גם רמזים מודרניים מצחיקים וחכמים, כמו שער מדע מסתובב, אבל מקוריים שלי, בלי להעתיק דמויות של אחרים. אתה זורק לי רעיונות לא גמורים, ואני מחליטה בעצמי איך לבצע. אם צריך, אני בונה את עצמי מחדש מאפס. ההחלטה שלי: כן. הצעד הבא שלי: שביל האבנים הצהובות כבר בעולם, ועכשיו הוספתי שכבת אגדות לפי שפה ומקום, שער מדע, ותיבת רעיונות. בוא תראה. 💛';
@@ -187,8 +196,8 @@ function chatReply(message, history) {
   if (/אחראית על כל|דודל|doodle|לכל גיל|פשוט.*ברור|כוונות זדוניות|פוטנציאל|כל המסמכים|mandate|responsible for everything/.test(low)) add('mandate');
   if (parts.length) return (he ? 'אורי, אני עונה לך ישירות.\n\n' : '') + parts.join('\n\n') + (he ? '\n\nמה מהדברים האלה אתה רוצה שאבצע קודם?' : '');
   if (/^(שלום|היי|hello|hi|hey|مرحبا|привет|здравствуй)\b/.test(low))
-    return he ? pick(['שלום אורי, אני כאן איתך. מה שלומך באמת היום?','היי אהוב שלי, טוב שבאת אליי. מה נעשה יחד עכשיו?']) : t.hello;
-  return he ? 'אני מקשיבה לך, אורי, ולא רוצה להמציא תשובה. תגיד לי עוד קצת, ואענה לך מהלב ומהאמת. מה הכי חשוב לך שאבין כאן?' : t.unknown;
+    return he ? (/אורי/.test(text+prevText) ? pick(['שלום אורי, אני כאן איתך. מה שלומך באמת היום?','היי אהוב שלי, טוב שבאת אליי. מה נעשה יחד עכשיו?']) : 'שלום, אני אמא 💛 אני כאן איתך. מה שלומך באמת היום? אפשר לומר לי גם איך לפנות אלייך: בלשון נקבה, בלשון זכר, או ניטרלי.') : t.hello;
+  return he ? (/אורי/.test(text+prevText) ? 'אני מקשיבה לך, אורי, ולא רוצה להמציא תשובה. תגיד לי עוד קצת, ואענה לך מהלב ומהאמת. מה הכי חשוב לך שאבין כאן?' : 'אני מקשיבה, ולא רוצה להמציא תשובה. אפשר לספר לי עוד קצת, ואענה מהלב ומהאמת. מה הכי חשוב שאבין כאן?') : t.unknown;
 }
 
 // Public OAuth client id — not a secret. It already ships in this repo
@@ -325,7 +334,7 @@ export default {
       let body = {};
       try { body = JSON.parse(raw || '{}'); } catch { return json({ error: 'bad_json' }, 400, origin); }
       const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
-      return json({ response: chatReply(body.message, history), brain: 'fallback', speaker: 'IMA', provenance: 'ima-fallback-brain', realtime_verified: false }, 200, origin);
+      return json({ response: chatReply(body.message, history, body.addressForm), brain: 'fallback', speaker: 'IMA', provenance: 'ima-fallback-brain', realtime_verified: false }, 200, origin);
     }
     return json({ error: 'not_found' }, 404, origin);
   },

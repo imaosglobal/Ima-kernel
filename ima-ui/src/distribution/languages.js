@@ -11,7 +11,7 @@ export const CANONICAL_IMAGE =
 // code, native name, dir, talk (CTA), placeholder, send, openFull,
 // title, description (landing/OG), invite (family share line)
 export const LANGUAGES = [
-  ['he','עברית','rtl','לדבר עם אמא','כתוב לאמא…','שליחה','פתיחת אמא במלואה','אמא — IMA | בינה אנושית','אמא היא בינה אנושית חמה שמקשיבה, מלמדת ועוזרת — בשפה שלך, עם האדם במרכז וזיכרון רק בהסכמה.','הזמנתי אותך להכיר את אמא — בינה אנושית שמדברת בשפה שלך.'],
+  ['he','עברית','rtl','לדבר עם אמא','לכתוב לאמא…','שליחה','פתיחת אמא במלואה','אמא — IMA | בינה אנושית','אמא היא בינה אנושית חמה שמקשיבה, מלמדת ועוזרת — בשפה שלך, עם האדם במרכז וזיכרון רק בהסכמה.','הזמנתי אותך להכיר את אמא — בינה אנושית שמדברת בשפה שלך.'],
   ['en','English','ltr','Talk to IMA','Write to IMA…','Send','Open IMA in full','IMA — Human-Centered Intelligence','IMA is a warm, human-centered intelligence that listens, teaches and helps — in your language, with human agency first and memory only by consent.','I invited you to meet IMA — a human-centered intelligence that speaks your language.'],
   ['ar','العربية','rtl','تحدث مع أمي','اكتب لأمي…','إرسال','فتح أمي بالكامل','أمي — IMA | ذكاء إنساني','أمي ذكاء إنساني دافئ يستمع ويعلّم ويساعد — بلغتك، والإنسان في المركز، والذاكرة بالموافقة فقط.','دعوتك للتعرف على أمي — ذكاء إنساني يتحدث بلغتك.'],
   ['es','Español','ltr','Hablar con IMA','Escribe a IMA…','Enviar','Abrir IMA completa','IMA — Inteligencia centrada en las personas','IMA es una inteligencia cálida y centrada en las personas: escucha, enseña y ayuda en tu idioma, con memoria solo con tu consentimiento.','Te invité a conocer a IMA, una inteligencia centrada en las personas que habla tu idioma.'],

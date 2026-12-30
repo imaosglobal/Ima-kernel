@@ -110,7 +110,7 @@ if(e.key==="Enter") send()
 onClick={send}
 disabled={loading}
 >
-{loading?"...":"שלח"}
+{loading?"...":"שליחה"}
 </button>
 
 </div>

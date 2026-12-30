@@ -30,6 +30,12 @@
 <h1 id="title">שלום, אני אמא 💛</h1>
 <p class="greet" id="greet"></p>
 <div class="doodle" id="doodle" aria-label="הדודל של אמא היום"><span id="doodle-emoji">✋</span><small id="doodle-text"></small></div>
+<div class="sizes" role="group" aria-label="איך לפנות אלייך">
+  <span id="addr-label" style="align-self:center;font-weight:700">איך לפנות אלייך?</span>
+  <button data-addr="f" aria-pressed="false">בלשון נקבה</button>
+  <button data-addr="m" aria-pressed="false">בלשון זכר</button>
+  <button data-addr="neutral" aria-pressed="true">ניטרלי</button>
+</div>
 <div class="sizes" role="group" aria-label="גודל אותיות">
   <button data-size="kid" aria-pressed="false">ילד</button>
   <button data-size="" aria-pressed="true">מבוגר</button>
@@ -96,6 +102,10 @@ document.querySelectorAll('[data-size]').forEach(function (b) {
     });
   };
 });
+var addr = localStorage.getItem('ima-address-form') || 'neutral';
+function renderAddr(){document.querySelectorAll('[data-addr]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.addr===addr);});}
+document.querySelectorAll('[data-addr]').forEach(function(b){b.onclick=function(){addr=b.dataset.addr;localStorage.setItem('ima-address-form',addr);renderAddr();};});
+renderAddr();
 render();
 </script>
 </body>

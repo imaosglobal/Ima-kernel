@@ -27,7 +27,7 @@ const RTL = new Set(['he','ar','fa','ur']);
 const COPY = {
   he: {
     label:'IMA — אמא · בינה אנושית',
-    title:'מה תרצה לעשות?',
+    title:'מה מתחשק לעשות?',
     subtitle:'אמא מתחילה ממשימה אמיתית — לחשוב, ללמוד, ליצור, להבין או לפתור.',
     cta:'לדבר עם אמא',
     login:'כניסה עם Google',
@@ -37,7 +37,7 @@ const COPY = {
     trust:'האדם במרכז',
     trustText:'אמת לפני הכרזה · אישי נשאר אישי · יכולת הפעולה נשארת אצלך.',
     feedback:'מה חסר לך?',
-    feedbackPlaceholder:'כתוב במשפט אחד מה היית רוצה שאמא תעשה טוב יותר.',
+    feedbackPlaceholder:'במשפט אחד: מה כדאי שאמא תעשה טוב יותר?',
     send:'שליחה',
     saved:'המשוב נשמר.',
     failed:'לא הצלחתי לאמת את השמירה.',
@@ -46,15 +46,15 @@ const COPY = {
     github:'קוד פתוח',
     chat:'שיחה',
     close:'סגירה',
-    write:'כתוב לאמא…',
+    write:'לכתוב לאמא…',
     publicChat:'שיחה עם אמא',
     personal:'מרחב אישי',
     logout:'יציאה',
     install:'התקנה',
     installUnavailable:'התקנה אינה זמינה כרגע בדפדפן הזה.',
-    needLogin:'היכנס עם Google כדי לשמור מרחב אישי וזיכרון; אפשר להתחיל שיחה עם אמא גם בלי כניסה.',
+    needLogin:'כניסה עם Google כדי לשמור מרחב אישי וזיכרון; אפשר להתחיל שיחה עם אמא גם בלי כניסה.',
     closing:'Use IMA. Question IMA. Teach IMA. Build IMA. Test IMA.',
-    experiences:[['rights','זכויות ואפשרויות','מפה עבורי זכויות, סיוע, הכנסה, הכשרה והזדמנויות אפשריות. אל תניח זכאות: הפרד עובדות, תנאים, מידע חסר ומה צריך לאמת מול מקור רשמי. חפש גם מסלול חלופי אם מסלול אחד חסום.'],['discover','לגלות','גלה משהו מפתיע'],['create','ליצור','צור משהו יחד'],['play','לשחק','בוא נשחק'],['story','סיפור','בוא ניכנס לסיפור'],['music','מוזיקה','ניצור או נגלה מוזיקה'],['explore','לחקור','בוא נחקור עולם או רעיון']]
+    experiences:[['rights','זכויות ואפשרויות','מפה עבורי זכויות, סיוע, הכנסה, הכשרה והזדמנויות אפשריות. אל תניח זכאות: הפרד עובדות, תנאים, מידע חסר ומה צריך לאמת מול מקור רשמי. חפש גם מסלול חלופי אם מסלול אחד חסום.'],['discover','לגלות','לגלות משהו מפתיע'],['create','ליצור','ליצור משהו יחד'],['play','לשחק','לשחק יחד'],['story','סיפור','להיכנס לסיפור יחד'],['music','מוזיקה','ניצור או נגלה מוזיקה'],['explore','לחקור','לחקור עולם או רעיון יחד']]
   },
   en: {
     label:'IMA — human-centered intelligence',
@@ -170,7 +170,7 @@ export function ChatPanel({lang,user,onClose,chatOnly=false,initialMessage='',wi
   return <section className={'chat-panel'+(chatOnly?' chat-only-panel':'')} id="chat">
     <header className="chat-head"><div className="chat-id"><MamaFigure compact/><div><b>אמא · IMA</b><small>{user?t.personal:t.publicChat}</small></div></div>{!chatOnly&&<button className="icon-button" onClick={onClose} aria-label={t.close}>×</button>}</header>
     <div className="chat-messages" aria-live="polite">
-      {!messages.length&&<div className="chat-empty"><div>{lang==='he'?'שאל את אמא משהו אמיתי — או בחר חוויה.':'Ask IMA something real — or choose an experience.'}</div><div className="experience-choices">{t.experiences.map(([type,label,prompt])=><button key={type} type="button" onClick={()=>startExperience(type,prompt)}>{label}</button>)}</div></div>}
+      {!messages.length&&<div className="chat-empty"><div>{lang==='he'?'אפשר לשאול את אמא משהו אמיתי — או לבחור חוויה.':'Ask IMA something real — or choose an experience.'}</div><div className="experience-choices">{t.experiences.map(([type,label,prompt])=><button key={type} type="button" onClick={()=>startExperience(type,prompt)}>{label}</button>)}</div></div>}
       {messages.map((m,i)=><div key={i} className={'bubble-row '+m.role}><div className={'mama-response-figure '+(m.action||'idle')+(speaking&&m.role==='ima'&&i===messages.length-1?' speaking':'')}><MamaFigure compact/></div><div className={'bubble '+m.role}>{m.text}{m.role==='ima'&&<button className="mama-speak-button" onClick={()=>speak(m.text)} aria-label={he?'השמעי את תשובת אמא':'Speak IMA answer'}>{speaking&&i===messages.length-1?'◼':'▶'}</button>}</div></div>)}
       {busy&&<div className="bubble-row ima"><div className={'mama-response-figure '+mamaAction}><MamaFigure compact/></div><div className="bubble ima muted">IMA…</div></div>}
     </div>
@@ -202,7 +202,7 @@ function LiveWindow({lang,user,onClose}){
       </div>
     </header>
     {mode!=='mini'&&<div className="ima-live-window-body">
-      <div className="ima-live-context"><span>{he?'מצב':'Mode'}: {mode}</span><span>{he?'מחובר למשתמש':'User-scoped'}: {user?.name||user?.email||'IMA'}</span></div>
+      <div className="ima-live-context"><span>{he?'מצב':'Mode'}: {mode}</span><span>{he?'מחובר':'User-scoped'}: {user?.name||user?.email||'IMA'}</span></div>
       <ChatPanel lang={lang} user={user} chatOnly windowMode/>
       <div className="ima-live-capabilities"><b>{he?'יכולות החלון':'Window capabilities'}</b><span>{he?'הזזה':'Move'}</span><span>{he?'שינוי גודל':'Resize'}</span><span>{he?'מסך מפוצל':'Split view'}</span><span>{he?'מזעור':'Minimize'}</span><span>{he?'חלון נפרד':'Detached window'}</span><span>{he?'מוכנות למכשיר':'Device-ready'}</span></div>
     </div>}
