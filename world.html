@@ -9,7 +9,7 @@
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1b1035;
 font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 #stage{position:fixed;inset:0}#stage canvas{display:block;width:100%;height:100%;touch-action:none}
-.hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);inset-inline:8px;z-index:5;
+.hud{flex-wrap:wrap;position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);inset-inline:8px;z-index:5;
 display:flex;gap:8px;align-items:flex-start;justify-content:space-between;pointer-events:none}
 .chip{pointer-events:auto;background:rgba(24,12,48,.62);backdrop-filter:blur(10px);
 border:1px solid rgba(255,217,138,.45);border-radius:999px;padding:7px 13px;
@@ -23,9 +23,9 @@ background:rgba(20,40,70,.55);box-shadow:0 6px 24px rgba(0,0,0,.45)}
 max-width:min(250px,44vw);background:rgba(24,12,48,.66);backdrop-filter:blur(10px);
 border:1px solid rgba(255,217,138,.5);border-radius:16px;padding:10px 14px}
 #mission h1{font-size:16px;margin:0 0 3px;color:#ffd98a}#mission p{margin:0;font-size:14px;line-height:1.45}
-#dialogue{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 122px);inset-inline:0;z-index:5;
+#dialogue{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 212px);inset-inline:0;z-index:30;
 display:flex;justify-content:center;pointer-events:none;padding:0 12px}
-#dialogue .bubble{pointer-events:auto;display:flex;gap:10px;align-items:center;max-width:560px;
+#dialogue .bubble{pointer-events:auto;display:flex;gap:10px;align-items:center;max-width:min(92vw,560px);
 background:rgba(255,248,232,.94);color:#3a1c00;border-radius:18px;padding:8px 14px 8px 10px;
 box-shadow:0 10px 34px rgba(0,0,0,.4);font-size:15px;line-height:1.45}
 [dir=ltr] #dialogue .bubble{padding:8px 10px 8px 14px}
@@ -48,7 +48,7 @@ backdrop-filter:blur(8px);padding:8px 16px}
 nav.tabs{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);inset-inline:0;z-index:7;
 display:flex;gap:6px;overflow-x:auto;padding:4px 10px;scrollbar-width:none;direction:ltr;touch-action:pan-x;cursor:grab;-webkit-overflow-scrolling:touch}
 nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs{justify-content:safe center;nav.tabs a:first-child{margin-inline-start:auto}nav.tabs a:last-child{margin-inline-end:auto}nav.tabs{scroll-snap-type:x proximity}nav.tabs a{flex:none;scroll-snap-align:start;color:#fff;text-decoration:none;
+nav.tabs{justify-content:safe center;nav.tabs a:first-child{margin-inline-start:auto}nav.tabs a:last-child{margin-inline-end:auto}nav.tabs{scroll-snap-type:x proximity}nav.tabs a{flex:none;white-space:nowrap;scroll-snap-align:start;color:#fff;text-decoration:none;
 background:rgba(24,12,48,.68);border:1px solid rgba(255,217,138,.4);border-radius:999px;
 padding:9px 15px;font-size:14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 nav.tabs a[aria-current]{background:linear-gradient(135deg,#f7cf6b,#e08a1e);color:#3a1c00}
@@ -61,7 +61,7 @@ background:radial-gradient(circle at 50% 68%,rgba(255,190,90,.5),rgba(27,16,53,.
 #loading .in{text-align:center}#loading img{width:150px;height:190px;border-radius:24px;
 object-fit:cover;object-position:50% 16%;border:3px solid #ffd98a;box-shadow:0 0 70px rgba(255,190,90,.8)}
 #loading p{font-size:18px;font-weight:800;color:#ffe9b8;text-shadow:0 2px 12px #000}
-@media (max-width:560px){#minimap{width:64px;height:64px;top:calc(env(safe-area-inset-top,0px) + 196px)}#mission{max-width:62vw;padding:8px 11px;top:calc(env(safe-area-inset-top,0px) + 148px)}
+@media (max-width:560px){#minimap{width:58px;height:58px;top:calc(env(safe-area-inset-top,0px) + 104px)}#mission{max-width:56vw;padding:8px 11px;top:calc(env(safe-area-inset-top,0px) + 104px)}#stats{max-width:100vw;flex-wrap:wrap;justify-content:flex-start}
 #mission p{font-size:13px}#dialogue{bottom:calc(env(safe-area-inset-bottom,0px) + 204px)}
 #dialogue .bubble{font-size:14px}#joy{width:104px;height:104px}}
 #questDist{display:inline-block;margin-top:6px;background:rgba(255,217,138,.92);color:#3a1c00;
@@ -209,6 +209,7 @@ $('langBtn').onclick=()=>{lang=lang==='he'?'en':'he';
 localStorage.setItem('ima-site-language',lang);renderChrome();if(window.__imaWorld)__imaWorld.relabel()};
 renderChrome();
 </script>
+<script src="ima-figure.js"></script>
 <script type="module">
 /* העולם של אמא — cinematic open-world island city at golden dawn.
    Style drawn from the great open-world games, story entirely hers:
@@ -393,7 +394,7 @@ g.strokeStyle=color;g.lineWidth=4;g.stroke();
 g.fillStyle='#fff6e0';g.fillText(text,256,72);
 const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
 const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));
-sp.scale.set(9.2,2.0,1);sp.renderOrder=9;sp.material.depthTest=false;return sp}
+sp.scale.set(7.4,1.62,1);sp.renderOrder=9;sp.material.depthTest=false;return sp}
 for(const p of PLACES){
 p.x=Math.cos(p.angle)*27;p.z=Math.sin(p.angle)*27;
 const base=new THREE.Mesh(new THREE.BoxGeometry(9,7,8),
@@ -414,7 +415,7 @@ new THREE.MeshBasicMaterial({color:p.color,transparent:true,opacity:.16,
 blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
 beam.position.set(p.x,26,p.z);scene.add(beam);p.beam=beam;
 p.sign=signSprite(p.icon+' '+t().zones[p.id],'#ffd98a');
-p.sign.position.set(p.x,12.1,p.z);scene.add(p.sign);
+p.sign.position.set(p.x,11.2,p.z);scene.add(p.sign);
 colliders.push({x:p.x,z:p.z,r:6.4});
 /* path from plaza to door */
 const path=new THREE.Mesh(new THREE.PlaneGeometry(3.4,20),
@@ -507,17 +508,9 @@ const canvases={};
 for(const n of names){const c=document.createElement('canvas');c.width=512;c.height=640;
 canvases[n]=c;const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
 imaViews[n]=tx}
-const img=new Image();img.crossOrigin='anonymous';let mask=null;
-function base(g){g.clearRect(0,0,512,640);g.globalCompositeOperation='source-over';
-g.drawImage(img,120,140,270,372,56,0,400,640);
-g.globalCompositeOperation='destination-in';
-if(mask){g.drawImage(mask,120,140,270,372,56,0,400,640)}
-else{const r=g.createRadialGradient(256,300,40,256,320,330);
-r.addColorStop(0,'rgba(0,0,0,1)');r.addColorStop(.72,'rgba(0,0,0,1)');
-r.addColorStop(1,'rgba(0,0,0,0)');g.save();g.translate(256,320);
-g.scale(.72,1);g.translate(-256,-320);g.fillStyle=r;
-g.fillRect(-120,-40,752,720);g.restore()}
-g.globalCompositeOperation='source-over'}
+const img=new Image();
+function base(g){g.clearRect(0,0,512,640);
+g.drawImage(img,0,0,512,640)}
 function drawAll(){
 for(const n of names){const g=canvases[n].getContext('2d');
 g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,512,640);
@@ -525,58 +518,33 @@ if(n==='front')base(g);
 else if(n==='frontL'||n==='frontR'){const dir=n==='frontL'?-1:1;
 const tmp=document.createElement('canvas');tmp.width=512;tmp.height=640;
 base(tmp.getContext('2d'));g.save();g.translate(256,0);
-g.transform(.84,0,dir*.06,1,0,0);g.drawImage(tmp,-256,0);g.restore();
-const sh=g.createLinearGradient(dir<0?512:0,0,dir<0?180:332,0);
-sh.addColorStop(0,'rgba(60,30,0,.28)');sh.addColorStop(1,'rgba(60,30,0,0)');
-g.globalCompositeOperation='source-atop';g.fillStyle=sh;g.fillRect(0,0,512,640);
-g.globalCompositeOperation='source-over'}
+g.transform(.86,0,dir*.05,1,0,0);g.drawImage(tmp,-256,0);g.restore()}
 else if(n==='sideL'||n==='sideR'){const dir=n==='sideL'?-1:1;
 const tmp=document.createElement('canvas');tmp.width=512;tmp.height=640;
 base(tmp.getContext('2d'));g.save();g.translate(256,0);
-g.transform(dir*.52,0,dir*.1,1,0,0);g.drawImage(tmp,-256,0);g.restore();
-const sh=g.createLinearGradient(0,0,512,0);
-sh.addColorStop(0,'rgba(60,30,0,.34)');sh.addColorStop(.5,'rgba(60,30,0,0)');
-sh.addColorStop(1,'rgba(60,30,0,.22)');
-g.globalCompositeOperation='source-atop';g.fillStyle=sh;g.fillRect(0,0,512,640);
-g.globalCompositeOperation='source-over'}
-else{ /* back: her long brown hair and golden dress, no face */
-base(g);g.globalCompositeOperation='source-atop';
-const hair=g.createLinearGradient(0,20,0,430);
+g.transform(dir*.62,0,dir*.08,1,0,0);g.drawImage(tmp,-256,0);g.restore()}
+else{base(g);g.globalCompositeOperation='source-atop';
+const hair=g.createLinearGradient(0,60,0,470);
 hair.addColorStop(0,'#5d3317');hair.addColorStop(1,'#3a1e0c');
-g.fillStyle=hair;g.beginPath();g.ellipse(256,215,118,205,0,0,6.29);g.fill();
-const dress=g.createLinearGradient(0,330,0,640);
-dress.addColorStop(0,'rgba(232,161,58,.0)');dress.addColorStop(.35,'rgba(232,161,58,.88)');
-dress.addColorStop(1,'rgba(180,105,20,.95)');g.fillStyle=dress;
-g.fillRect(90,330,332,310);
-g.strokeStyle='rgba(255,225,160,.5)';g.lineWidth=3;
-for(let i=0;i<7;i++){g.beginPath();g.moveTo(196+i*20,40);
-g.quadraticCurveTo(186+i*22,230,200+i*19,410);g.stroke()}
-g.globalCompositeOperation='source-over'}
+g.fillStyle=hair;g.beginPath();g.ellipse(256,265,105,205,0,0,6.29);g.fill();
+const dress=g.createLinearGradient(0,380,0,640);
+dress.addColorStop(0,'rgba(232,161,58,0)');dress.addColorStop(.4,'rgba(232,161,58,.9)');
+dress.addColorStop(1,'rgba(180,105,20,.96)');g.fillStyle=dress;
+g.fillRect(90,380,332,260);g.globalCompositeOperation='source-over'}
 imaViews[n].needsUpdate=true}
-imaPlane.userData.cutout=mask?'transparent-segmentation-multiview':'feathered-multiview'}
-img.onload=async()=>{drawAll();
-try{if(!window.SelfieSegmentation)await new Promise((res,rej)=>{
-const sc=document.createElement('script');
-sc.src='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1/selfie_segmentation.js';
-sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
-const seg=new window.SelfieSegmentation({locateFile:f=>
-'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1/'+f});
-seg.setOptions({modelSelection:1,selfieMode:false});
-seg.onResults(r=>{if(r.segmentationMask){mask=r.segmentationMask;drawAll()}});
-const src=document.createElement('canvas');src.width=512;src.height=512;
-src.getContext('2d').drawImage(img,0,0,512,512);
-await seg.send({image:src})}catch(e){/* feathered views stay */}};
-img.src='icons/ima-character-20261229-512.png'}
+imaPlane.userData.cutout='precomputed-transparent-asset'}
+img.onload=drawAll;
+img.src=window.IMA_FIGURE||'icons/ima-character-20261229-512.png'}
 imaMakeViews();
 function imaSetView(name){if(name===imaViewName||!imaViews[name])return;
 imaViewName=name;imaPlane.material.map=imaViews[name];
 imaPlane.material.needsUpdate=true}
-const imaPlane=new THREE.Mesh(new THREE.PlaneGeometry(2.05,3.2),
-new THREE.MeshBasicMaterial({map:imaViews.front,transparent:true,depthWrite:false,side:THREE.DoubleSide,alphaTest:.02}));
-imaPlane.position.y=2.05;imaPlane.renderOrder=6;ima.group.add(imaPlane);
+const imaPlane=new THREE.Mesh(new THREE.PlaneGeometry(2.56,3.2),
+new THREE.MeshBasicMaterial({map:imaViews.front,transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide,alphaTest:.02}));
+imaPlane.position.y=2.05;imaPlane.renderOrder=20;ima.group.add(imaPlane);
 const imaGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,
 depthWrite:false,blending:THREE.AdditiveBlending,opacity:.9}));
-imaGlow.scale.set(3.9,3.9,1);imaGlow.position.y=2.1;ima.group.add(imaGlow);
+imaGlow.scale.set(3.6,3.6,1);imaGlow.renderOrder=19;imaGlow.position.y=2.1;ima.group.add(imaGlow);
 const imaLight=new THREE.PointLight(0xffc37a,26,17,1.8);
 imaLight.position.y=2.2;ima.group.add(imaLight);
 const imaShadow=new THREE.Mesh(new THREE.CircleGeometry(1.15,20),
@@ -910,10 +878,10 @@ player.mesh.rotation.y=player.heading;
 animatePerson(player.mesh,player.walkPhase,Math.min(.85,player.speed/9));
 if(player.speed>2&&(stepT+=dt)>.34){stepT=0;sStep()}
 /* IMA walks beside you, always facing you/camera, golden presence */
-const sideX=player.x+Math.sin(player.heading-1.25)*3.3,
-sideZ=player.z+Math.cos(player.heading-1.25)*3.3;
-ima.x+=(sideX-ima.x)*Math.min(1,dt*2.1);
-ima.z+=(sideZ-ima.z)*Math.min(1,dt*2.1);
+const sideX=player.x+Math.sin(player.heading-1.25)*2.7,
+sideZ=player.z+Math.cos(player.heading-1.25)*2.7;
+ima.x+=(sideX-ima.x)*Math.min(1,dt*4.2);
+ima.z+=(sideZ-ima.z)*Math.min(1,dt*4.2);
 const imaBob=reduced?0:Math.sin(elapsed*2.1)*.13;
 ima.group.position.set(ima.x,1.7+imaBob,ima.z);
 imaPlane.rotation.y=Math.atan2(camera.position.x-ima.x,camera.position.z-ima.z);
@@ -932,8 +900,12 @@ imaPlane.rotation.z=reduced?0:Math.sin(elapsed*1.3)*.022;
 if(ima.joy>0){ima.joy-=dt;ima.group.position.y+=Math.abs(Math.sin(elapsed*7))*.35}
 imaGlow.material.opacity=.72+Math.sin(elapsed*2.4)*.18;
 if(ima.wave>0){ima.wave-=dt;
-imaPlane.rotation.z=Math.sin(elapsed*11)*.09;
-ima.group.position.y+=Math.abs(Math.sin(elapsed*8))*.22}
+imaPlane.rotation.z=Math.sin(elapsed*11)*.16;
+const ws=1+Math.sin(Math.min(1,(1.9-ima.wave)/1.9)*Math.PI)*.14;
+imaPlane.scale.set(ws,ws,1);
+ima.group.position.y+=Math.abs(Math.sin(elapsed*8))*.3;
+if(Math.random()<.3)burst(ima.x,4.8,ima.z,0xff9ec4,3)}
+else imaPlane.scale.set(1,1,1)
 /* anchored beside player, always inside the camera frame */
 {const v=new THREE.Vector3(ima.x,3.4,ima.z).project(camera);
 if(Math.abs(v.x)>.72||v.y>.92||v.y<-.95){
