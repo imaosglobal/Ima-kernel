@@ -3,7 +3,7 @@ import { observeIma } from './imaLearningBus';
 import { reliableFetch, warmUp } from './reliableFetch';
 import { emotionalReply, EMOTIONAL_PRESENCE_GUIDANCE } from './imaEmotionalPresence';
 import { localBrainReply, voiceCommandReply } from './imaLocalBrain';
-import { apiBases, CANONICAL_API_BASE } from './imaEndpoints';
+import { apiBases, CANONICAL_API_BASE, FALLBACK_API_BASE } from './imaEndpoints';
 const CHAT_TRANSPORT = 'canonical-live-v3';
 const CONTENT_ACCESS_POLICY = 'ima-open-safe-v1';
 const LIVE_SESSION_KEY = 'ima-live-001-session-v1';
@@ -224,25 +224,47 @@ export async function revokeLivingMemory(recordId) {
 }
 
 
+// Google sign-in lives on the always-awake Cloudflare Worker first
+// (Ori approved 2026-12-30): Render suspended until January 2027 made
+// the button impossible to complete. Render stays as the later fallback
+// when it returns; the same credential verifies on either server.
+const AUTH_BASES = [FALLBACK_API_BASE, CANONICAL_API_BASE];
+
 export async function getAuthConfig() {
-  const response = await reliableFetch(CANONICAL_API_BASE + '/ima-api/auth/config', { cache: 'no-store', attempts: 1, timeoutMs: 8000 });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || 'IMA auth config unavailable');
-  return data;
+  let lastError = null;
+  for (const base of AUTH_BASES) {
+    try {
+      const response = await reliableFetch(base + '/ima-api/auth/config', { cache: 'no-store', attempts: 1, timeoutMs: 8000 });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !(data.google?.client_id || data.client_id)) throw new Error(data.error || 'IMA auth config unavailable');
+      return data;
+    } catch (error) { lastError = error; }
+  }
+  throw lastError || new Error('IMA auth config unavailable');
 }
 
 export async function signInWithGoogleCredential(credential, nonce, language) {
-  const response = await reliableFetch(CANONICAL_API_BASE + '/ima-api/auth/google', {
-    retrySafe: false, timeoutMs: 60000,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ credential, nonce, language }),
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok || !data.token) throw new Error(data.error || 'Google sign-in failed');
+  let data = null; let lastError = null;
+  for (const base of AUTH_BASES) {
+    try {
+      const response = await reliableFetch(base + '/ima-api/auth/google', {
+        retrySafe: false, timeoutMs: 30000,
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ credential, nonce, language }),
+      });
+      const parsed = await response.json().catch(() => ({}));
+      if (!response.ok || !parsed.token) throw new Error(parsed.error || 'Google sign-in failed');
+      data = parsed; break;
+    } catch (error) { lastError = error; }
+  }
+  if (!data) throw lastError || new Error('Google sign-in failed');
   localStorage.setItem('ima-public-session-token', data.token);
   localStorage.setItem('ima-google-session-token', data.token);
-  setCookie(GOOGLE_TOKEN_COOKIE,data.token);
+  // The Worker returns the short-lived Google credential as the token;
+  // its cookie must die with it, not live a year. Render sessions carry
+  // no expires_in and keep the previous lifetime.
+  setCookie(GOOGLE_TOKEN_COOKIE,data.token, data.expires_in ? Math.max(60, data.expires_in) : undefined);
   if (data.user) { localStorage.setItem('ima-google-user', JSON.stringify(data.user)); setCookie(GOOGLE_USER_COOKIE,JSON.stringify(data.user)); }
   trackImaEvent('ima_google_signin_completed');
   return data;

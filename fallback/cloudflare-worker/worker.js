@@ -8,9 +8,19 @@
 // current traffic, and it answers from the edge in milliseconds.
 //
 // This Worker is a safe, stateless stand-in for the kernel's chat surface:
-//   GET  /health          -> { ok: true, service: 'ima-fallback' }
-//   GET  /ima-api/session -> { token } (opaque, not stored)
-//   POST /ima-api/chat    -> { response } in her voice, honest limits
+//   GET  /health              -> { ok: true, service: 'ima-fallback' }
+//   GET  /ima-api/session     -> { token } (opaque, not stored)
+//   POST /ima-api/chat        -> { response } in her voice, honest limits
+//   GET  /ima-api/auth/config -> Google sign-in config (public client id)
+//   POST /ima-api/auth/google -> verify a Google ID token, return the user
+//
+// Google sign-in moved here 2026-12-30 (Ori approved): it was tied to the
+// suspended Render service, so the button could never complete. The ID
+// token is verified properly: RS256 signature against Google's published
+// JWKS, issuer, audience, expiry, nonce and verified email. No secret is
+// needed or stored: the returned session token is the short-lived Google
+// credential itself, which this Worker can re-verify at any time; it
+// expires with the credential (about an hour), never a forged session.
 //
 // Safety: no secrets, no storage, no personal data kept, CORS only for
 // IMA's own site origin, body size capped, simple per-IP rate limit.
@@ -93,6 +103,112 @@ function chatReply(message) {
   return t.unknown;
 }
 
+// Public OAuth client id — not a secret. It already ships in this repo
+// (Main.js) and in every browser that renders the Google button.
+export const GOOGLE_CLIENT_ID = '1093623573018-6s23clvor9u80r08135aelfatuib3a55.apps.googleusercontent.com';
+const GOOGLE_JWKS_URL = 'https://www.googleapis.com/oauth2/v3/certs';
+const GOOGLE_ISSUERS = new Set(['accounts.google.com', 'https://accounts.google.com']);
+let jwksCache = { keys: null, expiresAt: 0 };
+
+function b64urlToBytes(text) {
+  const b64 = String(text).replace(/-/g, '+').replace(/_/g, '/');
+  const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+  const raw = atob(padded);
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  return bytes;
+}
+
+function b64urlToJson(text) {
+  return JSON.parse(new TextDecoder().decode(b64urlToBytes(text)));
+}
+
+async function googleJwks(fetchImpl) {
+  const now = Date.now();
+  if (jwksCache.keys && jwksCache.expiresAt > now) return jwksCache.keys;
+  const response = await fetchImpl(GOOGLE_JWKS_URL);
+  if (!response.ok) throw new Error('google_keys_unavailable');
+  const data = await response.json();
+  const maxAge = /max-age=(\d+)/.exec(response.headers.get('Cache-Control') || '');
+  const ttlMs = Math.min(Math.max((maxAge ? Number(maxAge[1]) : 3600) * 1000, 60000), 86400000);
+  jwksCache = { keys: Array.isArray(data.keys) ? data.keys : [], expiresAt: now + ttlMs };
+  return jwksCache.keys;
+}
+
+// Verify a Google ID token. Returns { ok:true, claims } or
+// { ok:false, error } — never throws for a bad token, so a bogus
+// credential is a clean 401, not a 500. Options exist for tests:
+// { clientId, nonce, nowSeconds, jwks, fetchImpl }.
+export async function verifyGoogleIdToken(credential, options = {}) {
+  const clientId = options.clientId || GOOGLE_CLIENT_ID;
+  const now = options.nowSeconds || Math.floor(Date.now() / 1000);
+  const parts = String(credential || '').split('.');
+  if (parts.length !== 3) return { ok: false, error: 'malformed_credential' };
+  let header; let claims;
+  try { header = b64urlToJson(parts[0]); claims = b64urlToJson(parts[1]); }
+  catch { return { ok: false, error: 'malformed_credential' }; }
+  if (header.alg !== 'RS256' || !header.kid) return { ok: false, error: 'unsupported_credential' };
+  let keys;
+  try { keys = options.jwks || await googleJwks(options.fetchImpl || fetch); }
+  catch { return { ok: false, error: 'google_keys_unavailable' }; }
+  const jwk = keys.find((k) => k.kid === header.kid && k.kty === 'RSA');
+  if (!jwk) return { ok: false, error: 'unknown_signing_key' };
+  let verified = false;
+  try {
+    const key = await crypto.subtle.importKey(
+      'jwk', { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: 'RS256', ext: true },
+      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    verified = await crypto.subtle.verify(
+      'RSASSA-PKCS1-v1_5', key,
+      b64urlToBytes(parts[2]),
+      new TextEncoder().encode(parts[0] + '.' + parts[1]));
+  } catch { verified = false; }
+  if (!verified) return { ok: false, error: 'bad_signature' };
+  if (!GOOGLE_ISSUERS.has(claims.iss)) return { ok: false, error: 'bad_issuer' };
+  const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
+  if (!audiences.includes(clientId)) return { ok: false, error: 'bad_audience' };
+  if (!Number.isFinite(claims.exp) || claims.exp <= now) return { ok: false, error: 'expired' };
+  if (Number.isFinite(claims.iat) && claims.iat > now + 300) return { ok: false, error: 'not_yet_valid' };
+  if (options.nonce && claims.nonce !== options.nonce) return { ok: false, error: 'bad_nonce' };
+  if (!claims.sub) return { ok: false, error: 'missing_subject' };
+  if (claims.email && claims.email_verified !== true && claims.email_verified !== 'true') {
+    return { ok: false, error: 'email_not_verified' };
+  }
+  return { ok: true, claims };
+}
+
+async function googleAuth(request, origin) {
+  if (origin && !ALLOWED_ORIGINS.has(origin)) return json({ error: 'origin_not_allowed' }, 403, origin);
+  const raw = await request.text();
+  if (raw.length > 16384) return json({ error: 'too_large' }, 413, origin);
+  let body = {};
+  try { body = JSON.parse(raw || '{}'); } catch { return json({ error: 'bad_json' }, 400, origin); }
+  const credential = String(body.credential || '').trim();
+  if (!credential) return json({ error: 'missing_credential' }, 400, origin);
+  const result = await verifyGoogleIdToken(credential, { nonce: String(body.nonce || '') });
+  if (!result.ok) {
+    const status = result.error === 'google_keys_unavailable' ? 502 : 401;
+    return json({ error: 'Google credential could not be verified', reason: result.error }, status, origin);
+  }
+  const claims = result.claims;
+  const now = Math.floor(Date.now() / 1000);
+  return json({
+    // The session token is the verified, short-lived Google credential
+    // itself: no secret exists to leak, and it dies when Google's token
+    // expires. The site keeps the user profile for the editor gate.
+    token: credential,
+    scope: 'google-user',
+    expires_in: Math.max(0, claims.exp - now),
+    user: {
+      id: 'google:' + claims.sub,
+      name: claims.name || null,
+      email: claims.email || null,
+      picture: claims.picture || null,
+      email_verified: claims.email_verified === true || claims.email_verified === 'true',
+    },
+  }, 200, origin);
+}
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
@@ -105,6 +221,12 @@ export default {
 
     if (url.pathname === '/health') {
       return json({ ok: true, service: 'ima-fallback', brain: 'fallback' }, 200, origin);
+    }
+    if (url.pathname === '/ima-api/auth/config' && request.method === 'GET') {
+      return json({ google: { enabled: true, client_id: GOOGLE_CLIENT_ID }, memory: 'consent-based' }, 200, origin);
+    }
+    if (url.pathname === '/ima-api/auth/google' && request.method === 'POST') {
+      return googleAuth(request, origin);
     }
     if (url.pathname === '/ima-api/session' && request.method === 'GET') {
       return json({ token: 'ima-fallback-' + crypto.randomUUID() }, 200, origin);

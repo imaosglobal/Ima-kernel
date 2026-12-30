@@ -29,10 +29,9 @@ https://cool-voice-bee7.imaosglobal.workers.dev/
 (`FALLBACK_API_BASE` ב־`ima-ui/src/services/imaEndpoints.js`),
 אחרי השרת הראשי ולפני כל הגדרה מקומית.
 
-נשאר צעד אחד: להחליף את תבנית Hello World בקוד של אמא.
-או בדשבורד: Workers & Pages ← cool-voice-bee7 ← Edit code ←
-להדביק את `worker.js` מהתיקייה הזו ← Deploy.
-או מהמחשב:
+הקוד הזה כבר פרוס חי (אומת 29.12.2026, `/health` מחזיר
+`ima-fallback`), והמאגר מחובר ל־Cloudflare: כל דחיפה ל־main
+פורסת מחדש לבד. לפריסה ידנית מהמחשב:
 
 ```bash
 cd fallback/cloudflare-worker
@@ -40,10 +39,19 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-עד שהקוד מוחלף, הכתובת מחזירה Hello World, הצ'אט לא מקבל טוקן,
-והמוח המקומי עונה — היא לא שותקת ולא ממציאה.
 אימות אחרי פריסה: `GET /health` מחזיר
 `{"ok":true,"service":"ima-fallback","brain":"fallback"}`.
+
+## כניסה עם Google (30.12.2026)
+
+הכניסה עם Google עברה לכאן באישור אורי, כי היא הייתה קשורה
+ל־Render המושעה עד ינואר והכפתור לא יכול היה להסתיים.
+`GET /ima-api/auth/config` נותן את מזהה הלקוח הציבורי,
+ו־`POST /ima-api/auth/google` מאמת את טוקן Google באמת:
+חתימת RS256 מול המפתחות הציבוריים של Google, מנפיק, קהל,
+תפוגה, nonce ואימייל מאומת. אין סוד ואין אחסון: טוקן ההפעלה
+הוא אישור Google קצר־החיים עצמו, ופג יחד איתו. האתר מנסה
+את השרת הזה קודם ו־Render אחר כך כשיחזור.
 
 ## בטיחות
 
