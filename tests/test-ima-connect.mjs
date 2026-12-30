@@ -1,0 +1,15 @@
+import assert from 'node:assert';import fs from 'node:fs';
+const js=fs.readFileSync(new URL('../ima-ui/public/ima-connect.js',import.meta.url),'utf8');
+const idx=fs.readFileSync(new URL('../ima-ui/index.html',import.meta.url),'utf8');
+const world=fs.readFileSync(new URL('../ima-ui/public/world.html',import.meta.url),'utf8');
+const doc=fs.readFileSync(new URL('../docs/IMA_CONNECT_ALL.md',import.meta.url),'utf8');
+let n=0;const t=(c,m)=>{assert.ok(c,m);n++};
+for(const id of['chat','world','store','community','photo','film','apps','inspire','donate','support','partners'])t(js.includes("id:'"+id+"'"),id);
+t(js.includes('ima-context-v1'),'context');t(js.includes('currency'),'currency');
+t(js.includes('api.github.com/repos/imaosglobal/Ima-kernel'),'github read');
+t(!/ghp_|github_pat_|Bearer /.test(js),'no token');
+t(js.includes('realtime_verified:false'),'realtime honest');
+t(js.includes('ima-improvement-candidates'),'self improve');
+t(idx.includes('ima-connect.js'),'shell wired');t(world.includes('ima-connect.js'),'world wired');
+t(doc.includes('Never embed a token'),'doc gate');
+console.log(n+'/'+n+' ima-connect guards passed');
