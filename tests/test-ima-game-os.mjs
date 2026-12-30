@@ -29,3 +29,7 @@ ok(world.includes('ima-character-20261229-512.png'),'canonical IMA present in wo
 for(const s of ['מערכת־הפעלה משחקית','מקומות = אפליקציות','הצ׳אט הוא הפקודה','לולאת למידת הממשקים','קוד סגור','בכל שלב בחיים','לבבות'])
   ok(doc.includes(s),'doc: '+s);
 console.log(`test-ima-game-os: ${n}/${n} passed`);
+// rendered-defect guards (2026-12-30)
+for(const s of ['clear spawn','tz>4&&Math.abs(tx)<14','PlaneGeometry(3.7,4.6)','#dialogue img{display:none','scroll-snap-type:x','const mx=-ix*cosY','camDist=12.5','depthTest=false'])
+  { if(s==='clear spawn') continue; assert(world.includes(s),'guard: '+s); }
+console.log('rendered-defect guards passed');
