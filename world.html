@@ -98,6 +98,8 @@ nav.tabs{background:rgba(20,12,40,.92)!important;border-radius:18px 18px 0 0;pad
 #mission{max-width:min(340px,52vw)}
 @media(max-width:560px){#minimap{top:calc(env(safe-area-inset-top,0px) + 190px)}#mission{top:calc(env(safe-area-inset-top,0px) + 96px)}}
 </style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2e1a52">
+<script>window.__imaPlatform={webxr:!!navigator.xr,webgpu:!!navigator.gpu,gamepad:'getGamepads'in navigator,touch:matchMedia('(pointer:coarse)').matches,standalone:matchMedia('(display-mode:standalone)').matches};if('serviceWorker'in navigator){navigator.serviceWorker.register('ima-sw.js').catch(()=>{})}</script>
 </head>
 <body>
 <div id="stage" aria-label="העולם של אמא"></div>
@@ -238,7 +240,7 @@ let pixelCap=Math.min(devicePixelRatio||1,2);
 renderer.setPixelRatio(pixelCap);
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.outputColorSpace=THREE.SRGBColorSpace;const isWebGL2=!!renderer.capabilities.isWebGL2;const maxAniso=renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():1;window.__imaGraphics={webgl2:isWebGL2,anisotropy:maxAniso,fps:null};
 stage.appendChild(renderer.domElement);
 
 const scene=new THREE.Scene();
@@ -917,7 +919,7 @@ const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;
 waterUni.time.value=elapsed;updateSky(reduced?0:dt);
 /* movement input, camera-relative */
 let ix=joyVec.x,iz=joyVec.y;
-if(keys['a']||keys['arrowleft'])ix-=1;if(keys['d']||keys['arrowright'])ix+=1;
+try{const gp=navigator.getGamepads&&[...navigator.getGamepads()].find(Boolean);if(gp){const ax=gp.axes[0]||0,ay=gp.axes[1]||0;if(Math.abs(ax)>.18)ix+=ax;if(Math.abs(ay)>.18)iz+=ay}}catch(e){} if(keys['a']||keys['arrowleft'])ix-=1;if(keys['d']||keys['arrowright'])ix+=1;
 if(keys['w']||keys['arrowup'])iz-=1;if(keys['s']||keys['arrowdown'])iz+=1;
 const il=Math.hypot(ix,iz);if(il>1){ix/=il;iz/=il}
 running=runHeld||keys['shift'];
@@ -1042,7 +1044,7 @@ else eb.style.display='none';
 checkQuest();updateGuidance();updateDistrict(dt);drawMinimap();
 /* performance scaling for weak phones */
 fpsAcc+=dt;fpsN++;qualityT+=dt;
-if(qualityT>3){const fps=fpsN/Math.max(fpsAcc,.01);fpsAcc=0;fpsN=0;qualityT=0;
+if(qualityT>3){const fps=fpsN/Math.max(fpsAcc,.01);window.__imaGraphics.fps=Math.round(fps);const qb=$('qualityBtn');if(qb)qb.title='FPS '+Math.round(fps);fpsAcc=0;fpsN=0;qualityT=0;
 if(fps<34&&pixelCap>1){pixelCap=Math.max(1,pixelCap-.35);
 renderer.setPixelRatio(pixelCap);
 if(pixelCap<=1.05)renderer.shadowMap.enabled=false}
