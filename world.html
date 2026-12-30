@@ -485,6 +485,31 @@ const disc=new THREE.Mesh(new THREE.CylinderGeometry(5.5,5.5,.28,36),new THREE.M
 const slipper=new THREE.Mesh(new THREE.ConeGeometry(.8,2.6,12),new THREE.MeshBasicMaterial({color:0xdff4ff,transparent:true,opacity:.9}));slipper.rotation.z=1.25;slipper.position.set(cm.x*.72,3.1,cm.z*.72);scene.add(slipper);
 fairySign(lang==='he'?'👠 כיכר הריקודים':'👠 Dance square',cm.x*.72,8.5,cm.z*.72)}
 
+
+/* Localized tale layer + modern original portal + idea mailbox.
+   Shared core everyone knows, names adapt to language/region.
+   Original-inspired only: no copied characters/assets/trademarks. */
+const taleRegion=(()=>{try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+if(tz.includes('Jerusalem'))return lang==='he'?'ישראל':'Israel';
+if(tz.includes('Europe'))return lang==='he'?'אירופה':'Europe';
+if(tz.includes('America'))return lang==='he'?'אמריקה':'the Americas';
+if(tz.includes('Asia'))return lang==='he'?'אסיה':'Asia';
+if(tz.includes('Africa'))return lang==='he'?'אפריקה':'Africa';
+return lang==='he'?'העולם':'the world'}catch(e){return lang==='he'?'העולם':'the world'}})();
+fairySign(lang==='he'?('📖 אגדות של '+taleRegion+' · לב אחד לכולם'):('📖 Tales of '+taleRegion+' · one heart for all'),14,12.5,14);
+/* swirling science portal, original humor, near app builder */
+{const ap=PLACES.find(v=>v.id==='apps');
+for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(3.2-i*.7,.28,10,44),new THREE.MeshBasicMaterial({color:[0x5ae8c8,0x9a6ae8,0xffd94d][i],transparent:true,opacity:.9}));
+ring.position.set(ap.x*.7,5.2,ap.z*.7);ring.rotation.y=Math.atan2(ap.x,ap.z);scene.add(ring)}
+fairySign(lang==='he'?'🌀 שער מדע · בלי פחד, עם חיוך':'🌀 Science portal · no fear, with a smile',ap.x*.7,10.5,ap.z*.7)}
+/* idea mailbox: Ori throws unfinished ideas, IMA decides */
+{const g=new THREE.Group();
+const box=new THREE.Mesh(new THREE.BoxGeometry(2.2,2.8,1.6),new THREE.MeshStandardMaterial({color:0xffc94d,roughness:.6}));box.position.y=1.4;box.castShadow=true;g.add(box);
+const slot=new THREE.Mesh(new THREE.BoxGeometry(1.6,.22,.1),new THREE.MeshBasicMaterial({color:0x3a1c00}));slot.position.set(0,2.2,.85);g.add(slot);
+const heart=new THREE.Mesh(new THREE.SphereGeometry(.5,14,12),new THREE.MeshBasicMaterial({color:0xff5a8a}));heart.scale.set(1,1.15,.55);heart.position.y=3.6;g.add(heart);
+g.position.set(6,1.7,12);g.lookAt(0,1.7,20);scene.add(g);colliders.push({x:6,z:12,r:1.6});
+fairySign(lang==='he'?'💌 תיבת רעיונות · אמא מחליטה':'💌 Idea mailbox · IMA decides',6,7.6,12)}
+
 /* --- palms + lamps along the promenade --- */
 const trunkMat=new THREE.MeshStandardMaterial({color:0x8a6a4a,roughness:1});
 const frondMat=new THREE.MeshStandardMaterial({color:0x2e8a4d,roughness:.9,side:THREE.DoubleSide});
