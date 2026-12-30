@@ -769,3 +769,18 @@
 .ima-public.presence-first[data-place="gate"] .entry .ima-fullbody{overflow:hidden!important;border-radius:50%!important;background:#1b1638!important}
 .ima-public.presence-first[data-place="gate"] .entry .ima-body-photo,.ima-public.presence-first[data-place="gate"] .entry .ima-depth-canvas{inset:-2%!important;width:104%!important;height:104%!important;object-fit:cover!important;object-position:50% 42%!important;border-radius:50%!important;transform:none!important}
 .ima-public.presence-first[data-place="gate"] .entry .ima-space-backdrop,.ima-public.presence-first[data-place="gate"] .entry .ima-avatar-aura,.ima-public.presence-first[data-place="gate"] .entry .ima-avatar-depth,.ima-public.presence-first[data-place="gate"] .entry .ima-avatar-hairlight{display:none!important}
+
+/* Living character (Ori 2026-12-30): canonical image, alive + self-updating.
+   Breathing/sway always (budget-gated), wave on tap, talk-light synced to
+   speaking, place accent glow, daily phase tint. No circle/poster added:
+   glow is light around her, never a ring she must fit inside. */
+.ima-avatar.living-character .ima-body-photo,.ima-avatar.living-character .ima-avatar-face{animation:ima-living-breathe 4.8s ease-in-out infinite;transform-origin:50% 88%}
+@keyframes ima-living-breathe{0%,100%{transform:translate(var(--ima-gaze-x,0),var(--ima-gaze-y,0)) scale(1) rotate(-.4deg)}50%{transform:translate(var(--ima-gaze-x,0),calc(var(--ima-gaze-y,0px) - 4px)) scale(1.012) rotate(.4deg)}}
+.ima-avatar.living-character.is-waving{animation:ima-living-wave 1.2s ease-in-out}
+@keyframes ima-living-wave{0%,100%{rotate:0deg}20%{rotate:-3deg}45%{rotate:3deg}70%{rotate:-2deg}}
+.ima-talk-light{position:absolute;left:50%;top:58%;width:34%;height:12%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,214,150,.85),transparent 70%);mix-blend-mode:screen;pointer-events:none;animation:ima-talk-pulse .9s ease-in-out infinite}
+@keyframes ima-talk-pulse{0%,100%{opacity:.35;scale:.92}50%{opacity:.9;scale:1.08}}
+.ima-avatar.living-character.phase-night{--ima-glow:rgba(150,160,255,.45)}
+.ima-avatar.living-character.phase-dawn,.ima-avatar.living-character.phase-dusk{--ima-glow:rgba(255,190,120,.6)}
+.ima-avatar.living-character .ima-avatar-aura{background:radial-gradient(circle,var(--ima-place-accent,#f5c86b)33,transparent 65%)}
+@media (prefers-reduced-motion:reduce){.ima-avatar.living-character .ima-body-photo,.ima-avatar.living-character .ima-avatar-face,.ima-avatar.living-character.is-waving,.ima-talk-light{animation:none!important}}

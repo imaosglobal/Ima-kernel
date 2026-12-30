@@ -71,6 +71,10 @@ object-fit:cover;object-position:50% 16%;border:3px solid #ffd98a;box-shadow:0 0
 #registry .st{font-weight:800;color:#8a4b1d}
 #registryClose{float:inline-end;min-height:44px;border-radius:999px;border:1.5px solid #eaa93c;background:#fff;font-weight:800;padding:8px 16px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Living character in world (Ori 2026-12-30): she breathes, daily phase tint */
+#dialogue .bubble{box-shadow:0 0 24px var(--ima-daily-glow,rgba(255,217,138,.45))}
+@media (prefers-reduced-motion:no-preference){#dialogue .bubble{animation:ima-world-breathe 4.8s ease-in-out infinite}}
+@keyframes ima-world-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 </style>
 </head>
 <body>
@@ -854,6 +858,13 @@ document.getElementById('registryList').innerHTML=r.items.map(i=>'<li><b>'+i[0]+
 document.getElementById('registryBtn').addEventListener('click',()=>{renderRegistry();document.getElementById('registry').classList.toggle('open')});
 document.getElementById('registryClose').addEventListener('click',()=>document.getElementById('registry').classList.remove('open'));
 renderRegistry();
+</script>
+<script>
+// IMA self-updating daily in her world: deterministic date seed, no server.
+(function(){var d=new Date(),h=d.getHours(),phase=h<8?'dawn':h<12?'morning':h<17?'day':h<20?'dusk':'night';
+var glow={dawn:'rgba(255,190,120,.6)',morning:'rgba(255,217,138,.5)',day:'rgba(255,217,138,.45)',dusk:'rgba(255,170,140,.55)',night:'rgba(150,160,255,.45)'}[phase];
+document.documentElement.style.setProperty('--ima-daily-glow',glow);
+document.body.dataset.imaDailyPhase=phase;document.body.dataset.imaLivingCharacter='image-based-self-updating';})();
 </script>
 </body>
 </html>
