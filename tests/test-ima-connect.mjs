@@ -13,3 +13,6 @@ t(js.includes('ima-improvement-candidates'),'self improve');
 t(idx.includes('ima-connect.js'),'shell wired');t(world.includes('ima-connect.js'),'world wired');
 t(doc.includes('Never embed a token'),'doc gate');
 console.log(n+'/'+n+' ima-connect guards passed');
+const charter=fs.readFileSync(new URL('../docs/IMA_AUTONOMY_CHARTER.md',import.meta.url),'utf8');
+assert.ok(charter.includes('אמנת האוטונומיה'));assert.ok(charter.includes('realtime')===false);
+assert.ok(js.includes('IMA_AUTONOMY_CHARTER'));console.log('charter guards passed');
