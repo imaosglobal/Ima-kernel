@@ -70,7 +70,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   const doodle = doodleFor(new Date(), lang);
   const daily = dailySelfUpdate(new Date(), lang); // self-updating, no server
   const placeLook = placeAccent(place);
-  const talk = talkPulse(state);
+  const talkLight = talkPulse(state);
   const techTier = bestTier(detectCapabilities());
   React.useEffect(()=>{ applyDailyFavicon(); },[]);
   const proactive = proactiveBubble({ hour: new Date().getHours(), dismissed: bubbleDismissed, reminderDue, improvedToday });
@@ -242,11 +242,11 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     <span className="ima-avatar-wrap" data-caption-attached="below-circle" data-avatar-size={size} style={canMove ? { transform: `translate(${placement.x}px, ${placement.y}px) scale(${Math.min(1.2, Math.max(0.5, placement.scale))})`, transformOrigin: '50% 0', '--ima-scale': Math.min(1.2, Math.max(0.5, placement.scale)), marginBottom: `${Math.max(0, (Math.min(1.2, Math.max(0.5, placement.scale)) - 1) * 420)}px` } : undefined}>
       <button
         ref={ref} type="button"
-        className={`ima-avatar ima-avatar-${size} state-${safeState} mood-${expr.mood} scene-${sceneName}${adornment !== 'none' ? ` adorn-${adornment}` : ''}${blinking ? ' is-blinking' : ''}${awake ? ' is-awake' : ''}${shownReaction ? ` react-${shownReaction}` : ''}${waving ? ' is-waving' : ''}${talk.talking ? ' is-talking' : ''} living-character phase-${daily.phase} place-${place}${expr.comfortGlow ? ' comfort-glow' : ''}${canMove ? ' ima-avatar-movable' : ''}${scene2.mode==='hologram' ? ' mode-hologram' : ''}`}
+        className={`ima-avatar ima-avatar-${size} state-${safeState} mood-${expr.mood} scene-${sceneName}${adornment !== 'none' ? ` adorn-${adornment}` : ''}${blinking ? ' is-blinking' : ''}${awake ? ' is-awake' : ''}${shownReaction ? ` react-${shownReaction}` : ''}${waving ? ' is-waving' : ''}${talkLight.talking ? ' is-talking' : ''} living-character phase-${daily.phase} place-${place}${expr.comfortGlow ? ' comfort-glow' : ''}${canMove ? ' ima-avatar-movable' : ''}${scene2.mode==='hologram' ? ' mode-hologram' : ''}`}
         style={{ '--ima-aura-a': placeLook.accent, '--ima-aura-b': expr.aura[1], '--ima-glow': placeLook.glow, '--ima-particle': expr.particle, '--ima-place-accent': placeLook.accent, ...(canMove ? { '--ima-yaw': '0deg' /* sphere mesh turns; flat photo must not coin-flip */, '--ima-pitch': `${placement.pitch ?? 0}deg`, '--ima-parallax': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * -14}px`, '--ima-parallax-x': `${Math.sin((placement.yaw ?? 0) * Math.PI / 180) * -16}px`, '--ima-parallax-y': `${Math.sin((placement.pitch ?? 0) * Math.PI / 180) * -16}px` } : {}) }}
         data-character-id="ima-canonical"
         data-avatar-renderer="interactive-shell-awaiting-rigged-3d"
-        data-avatar-state={safeState} data-avatar-mood={daily.mood} data-avatar-scene={sceneName} data-living-character="image-based-self-updating" data-daily-phase={daily.phase} data-daily-season={daily.season} data-daily-holiday={daily.holiday || 'none'} data-place={place} data-talk-light={talk.light}
+        data-avatar-state={safeState} data-avatar-mood={daily.mood} data-avatar-scene={sceneName} data-living-character="image-based-self-updating" data-daily-phase={daily.phase} data-daily-season={daily.season} data-daily-holiday={daily.holiday || 'none'} data-place={place} data-talk-light={talkLight.light}
         data-avatar-placement={canMove ? `${Math.round(placement.x)},${Math.round(placement.y)},${placement.scale.toFixed(2)},yaw${Math.round(placement.yaw ?? 0)},pitch${Math.round(placement.pitch ?? 0)}` : undefined}
         data-avatar-3d="angle-set-full-parallax" data-angle-set="glued-25-views" data-lenticular="angle-views" data-full-parallax="sides-above-below-no-glasses" data-angle-view={Math.round((((placement.yaw??0)%360)+360)%360/45)%8} data-view={Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) > 135 && Math.abs(((placement.yaw ?? 0) % 360 + 360) % 360) < 225 ? 'back' : (Math.abs(placement.yaw ?? 0) > 45 ? 'side' : 'front')} data-mode={scene2.mode||'real'} data-doodle-date={doodle.date} data-doodle-space={doodle.space} data-doodle-accent={doodle.accent} data-tech-tier={techTier} data-fullbody={fullBody ? 'true' : undefined} data-headphones={scene2.headphones ? 'on' : 'off'} data-laptop={scene2.laptop ? 'open' : 'closed'} data-space={scene2.space} data-device={scene2.device||undefined} data-software={scene2.software||undefined}
         aria-label={`${customName || t('name')} — ${stateLabel}. ${t('talkToIma')}${canMove ? `. ${t('avatarMoveHint')}` : ''}`}
@@ -276,7 +276,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         {activity ? <span className="ima-avatar-activity">{activity}</span> : null}
         {reminderDue ? <span className="ima-avatar-badge" aria-label={t('avatarReminder')}>●</span> : null}
         {improvedToday ? <span className="ima-avatar-sparkle" aria-label={t('avatarImprovedToday')}>✦</span> : null}
-        {talk.talking ? <span className="ima-talk-light" aria-hidden="true" /> : null}
+        {talkLight.talking ? <span className="ima-talk-light" aria-hidden="true" /> : null}
         {expr.waveform ? <span className="ima-avatar-wave" aria-hidden="true"><i /><i /><i /><i /><i /></span> : null}
         {shownReaction === 'heart' ? <span className="ima-avatar-heart" aria-hidden="true">♥</span> : null}
         {shownReaction === 'celebrate' ? <span className="ima-avatar-confetti" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ '--i': i }} />)}</span> : null}

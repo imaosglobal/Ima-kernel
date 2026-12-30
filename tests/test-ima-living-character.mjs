@@ -25,3 +25,8 @@ ok(css.includes('ima-living-breathe') && css.includes('ima-talk-pulse') && css.i
 ok(world.includes('imaDailyPhase') && world.includes('ima-world-breathe'), 'world daily+breathe');
 ok(!living.includes('rigged') || living.includes('not a rigged'), 'honest not rigged 3D');
 console.log(`test-ima-living-character: ${n}/${n} passed`);
+// world rendered-defect guards (Ori 2026-12-30)
+const w2 = read('ima-ui/public/world.html');
+for (const s of ['PlaneGeometry(2.5,3.15)','heading-1.25','p.sign.position.set(p.x,13.6','touch-action:pan-x','walkTarget','dt*12','maxSp=running?15:8.6'])
+  ok(w2.includes(s), 'world ' + s);
+console.log('world guards ok');
