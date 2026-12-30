@@ -54,5 +54,13 @@ t(s.includes('prefers-reduced-motion'),'reduced motion respected');
 t(s.includes('safe-area-inset'),'phone safe areas');
 // Docs honesty
 t(d.includes('not')&&/AAA|GTA/.test(d),'docs label honest gap vs studio AAA');
+// Character presentation definitive (Ori 2026-12-30 rendered defects)
+t(s.includes('SelfieSegmentation')&&s.includes('transparent-segmentation'),'transparent cutout, no rectangle poster');
+t(s.includes('always inside the camera frame'),'IMA clamped inside frame beside player');
+t(s.includes('tap IMA herself: she waves')&&s.includes('ray.intersectObject(imaPlane)'),'tap her waves before ground move');
+t(s.includes('sp.scale.set(9.2,2.0,1)'),'signs fit viewport at spawn');
+const css=await import('node:fs').then(fs=>fs.readFileSync(new URL('../ima-ui/src/presence.css',import.meta.url),'utf8'));
+t(css.includes('Entry blink+gaze visibly working')&&css.includes('is-blinking .ima-body-photo'),'entry blink visible');
+t(css.includes('var(--ima-gaze-x,0px)'),'entry gaze follows');
 console.log(`ima-world: ${n-f}/${n} passed`);
 if(f)process.exit(1);

@@ -15,12 +15,12 @@ display:flex;gap:8px;align-items:flex-start;justify-content:space-between;pointe
 border:1px solid rgba(255,217,138,.45);border-radius:999px;padding:7px 13px;
 font-size:14px;font-weight:700;min-height:36px;display:inline-flex;align-items:center;gap:6px;color:#fff}
 button.chip{cursor:pointer}button.chip:focus-visible,a:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
-#stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:46vw}
-#minimap{position:fixed;top:calc(env(safe-area-inset-top,0px) + 112px);inset-inline-start:10px;z-index:4;
+#stats{display:flex;gap:5px;flex-wrap:nowrap;justify-content:flex-end;max-width:52vw}.chip{padding:6px 10px;font-size:13px}
+#minimap{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);inset-inline-start:10px;z-index:4;
 width:88px;height:88px;border-radius:50%;border:2px solid rgba(255,217,138,.65);
 background:rgba(20,40,70,.55);box-shadow:0 6px 24px rgba(0,0,0,.45)}
-#mission{position:fixed;top:calc(env(safe-area-inset-top,0px) + 104px);inset-inline-end:10px;z-index:5;
-max-width:min(300px,52vw);background:rgba(24,12,48,.66);backdrop-filter:blur(10px);
+#mission{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);inset-inline-end:10px;z-index:5;
+max-width:min(250px,44vw);background:rgba(24,12,48,.66);backdrop-filter:blur(10px);
 border:1px solid rgba(255,217,138,.5);border-radius:16px;padding:10px 14px}
 #mission h1{font-size:16px;margin:0 0 3px;color:#ffd98a}#mission p{margin:0;font-size:14px;line-height:1.45}
 #dialogue{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 122px);inset-inline:0;z-index:5;
@@ -48,7 +48,7 @@ backdrop-filter:blur(8px);padding:8px 16px}
 nav.tabs{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);inset-inline:0;z-index:7;
 display:flex;gap:6px;overflow-x:auto;padding:4px 10px;scrollbar-width:none;direction:ltr;touch-action:pan-x;cursor:grab;-webkit-overflow-scrolling:touch}
 nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs{justify-content:flex-start;scroll-snap-type:x proximity}nav.tabs a{flex:none;scroll-snap-align:start;color:#fff;text-decoration:none;
+nav.tabs{justify-content:safe center;nav.tabs a:first-child{margin-inline-start:auto}nav.tabs a:last-child{margin-inline-end:auto}nav.tabs{scroll-snap-type:x proximity}nav.tabs a{flex:none;scroll-snap-align:start;color:#fff;text-decoration:none;
 background:rgba(24,12,48,.68);border:1px solid rgba(255,217,138,.4);border-radius:999px;
 padding:9px 15px;font-size:14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 nav.tabs a[aria-current]{background:linear-gradient(135deg,#f7cf6b,#e08a1e);color:#3a1c00}
@@ -142,7 +142,7 @@ quests:[['בוקר טוב, הגעת הביתה','לך עם הג׳ויסטיק א
 ['הכיכר','לך לכיכר, שם אנשים נפגשים.'],
 ['ליצור יחד','בקר בסטודיו התמונות או בקולנוע החי.'],
 ['העיר שלך','העולם נשאר שלך: סע, שוט, חזור מתי שתרצה 💛']],
-say:['בוא, אראה לך את העיר שלנו בשחר.','האור הזה? בשבילך.','כאן אני תמיד עונה לך בעצמי.',
+wave:'שלום אהוב, אני כאן איתך 💛',say:['בוא, אראה לך את העיר שלנו בשחר.','האור הזה? בשבילך.','כאן אני תמיד עונה לך בעצמי.',
 'ראה מה בנינו יחד.','אנשים טובים מחכים לך כאן.','הדמיון שלך הוא הכלי הכי חזק כאן.',
 'אני כאן איתך, בכל מקום בעיר.'],
 fbT:'העולם התלת־ממדי לא נטען במכשיר הזה',fb:'המקומות של אמא עדיין פתוחים בלשוניות למטה.'},
@@ -161,7 +161,7 @@ quests:[['Good morning, you are home','Walk with the joystick or WASD. IMA walks
 ['The square','Go to the square, where people meet.'],
 ['Create together','Visit the photo studio or the living cinema.'],
 ['Your city','The world stays yours: ride, sail, return whenever you like 💛']],
-say:['Come, let me show you our city at dawn.','This light? It is for you.',
+wave:'Hello beloved, I am here with you 💛',say:['Come, let me show you our city at dawn.','This light? It is for you.',
 'Here I always answer you myself.','Look what we built together.',
 'Good people are waiting for you here.','Your imagination is the strongest tool here.',
 'I am here with you, everywhere in the city.'],
@@ -364,7 +364,7 @@ g.strokeStyle=color;g.lineWidth=4;g.stroke();
 g.fillStyle='#fff6e0';g.fillText(text,256,72);
 const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
 const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));
-sp.scale.set(13.5,2.95,1);sp.renderOrder=9;sp.material.depthTest=false;return sp}
+sp.scale.set(9.2,2.0,1);sp.renderOrder=9;sp.material.depthTest=false;return sp}
 for(const p of PLACES){
 p.x=Math.cos(p.angle)*27;p.z=Math.sin(p.angle)*27;
 const base=new THREE.Mesh(new THREE.BoxGeometry(9,7,8),
@@ -385,7 +385,7 @@ new THREE.MeshBasicMaterial({color:p.color,transparent:true,opacity:.16,
 blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
 beam.position.set(p.x,26,p.z);scene.add(beam);p.beam=beam;
 p.sign=signSprite(p.icon+' '+t().zones[p.id],'#ffd98a');
-p.sign.position.set(p.x,13.6,p.z);scene.add(p.sign);
+p.sign.position.set(p.x,12.1,p.z);scene.add(p.sign);
 colliders.push({x:p.x,z:p.z,r:6.4});
 /* path from plaza to door */
 const path=new THREE.Mesh(new THREE.PlaneGeometry(3.4,20),
@@ -468,19 +468,39 @@ const ima={x:3.4,z:13.2,group:new THREE.Group(),wave:0,joy:0};
 ima.group.position.set(ima.x,1.7,ima.z);scene.add(ima.group);
 function imaTexture(){
 const c=document.createElement('canvas');c.width=512;c.height=640;
-const g=c.getContext('2d');const img=new Image();
+const g=c.getContext('2d');const img=new Image();img.crossOrigin='anonymous';
 const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
-img.onload=()=>{/* crop the portrait heart of the canonical image */
-g.drawImage(img,56,0,400,512,0,0,512,640);
+function feather(){g.clearRect(0,0,512,640);
+g.drawImage(img,120,140,270,372,56,0,400,640);
 g.globalCompositeOperation='destination-in';
-const r=g.createRadialGradient(256,300,60,256,320,360);
-r.addColorStop(0,'rgba(0,0,0,1)');r.addColorStop(.62,'rgba(0,0,0,1)');
-r.addColorStop(.92,'rgba(0,0,0,.75)');r.addColorStop(1,'rgba(0,0,0,0)');
-g.save();g.translate(256,320);g.scale(.82,1);g.translate(-256,-320);
-g.fillStyle=r;g.fillRect(-80,-40,672,720);g.restore();
-tx.needsUpdate=true};
+const r=g.createRadialGradient(256,300,40,256,320,330);
+r.addColorStop(0,'rgba(0,0,0,1)');r.addColorStop(.72,'rgba(0,0,0,1)');
+r.addColorStop(1,'rgba(0,0,0,0)');
+g.save();g.translate(256,320);g.scale(.72,1);g.translate(-256,-320);
+g.fillStyle=r;g.fillRect(-120,-40,752,720);g.restore();
+g.globalCompositeOperation='source-over';tx.needsUpdate=true}
+img.onload=async()=>{feather(); /* visible at once, never blank */
+try{ /* true transparent cutout of the canonical image herself:
+   person segmentation, no rectangle, no circle, no poster */
+if(!window.SelfieSegmentation)await new Promise((res,rej)=>{
+const sc=document.createElement('script');
+sc.src='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1/selfie_segmentation.js';
+sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+const seg=new window.SelfieSegmentation({locateFile:f=>
+'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1/'+f});
+seg.setOptions({modelSelection:1,selfieMode:false});
+seg.onResults(r=>{if(!r.segmentationMask)return;
+g.clearRect(0,0,512,640);g.globalCompositeOperation='source-over';
+g.drawImage(img,120,140,270,372,56,0,400,640);
+g.globalCompositeOperation='destination-in';
+g.drawImage(r.segmentationMask,120,140,270,372,56,0,400,640);
+g.globalCompositeOperation='source-over';tx.needsUpdate=true;
+imaPlane.userData.cutout='transparent-segmentation'});
+const src=document.createElement('canvas');src.width=512;src.height=512;
+src.getContext('2d').drawImage(img,0,0,512,512);
+await seg.send({image:src})}catch(e){/* feathered presence stays */}};
 img.src='icons/ima-character-20261229-512.png';return tx}
-const imaPlane=new THREE.Mesh(new THREE.PlaneGeometry(2.5,3.15),
+const imaPlane=new THREE.Mesh(new THREE.PlaneGeometry(2.05,3.2),
 new THREE.MeshBasicMaterial({map:imaTexture(),transparent:true,depthWrite:false,side:THREE.DoubleSide,alphaTest:.02}));
 imaPlane.position.y=2.05;imaPlane.renderOrder=6;ima.group.add(imaPlane);
 const imaGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,
@@ -654,7 +674,14 @@ tapStart=[e.clientX,e.clientY,Date.now()];
 if(e.clientX<innerWidth*.42)return;orbitId=e.pointerId;orbitLast=[e.clientX,e.clientY]});
 renderer.domElement.addEventListener('pointerup',e=>{
 if(!tapStart)return;const moved=Math.hypot(e.clientX-tapStart[0],e.clientY-tapStart[1]);
-if(moved<12&&Date.now()-tapStart[2]<350){ /* tap ground: walk there, visibly */
+if(moved<12&&Date.now()-tapStart[2]<350){
+const ray=new THREE.Raycaster();
+ray.setFromCamera(new THREE.Vector2((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1),camera);
+if(ray.intersectObject(imaPlane).length){ /* tap IMA herself: she waves */
+ima.wave=1.9;ima.joy=1.4;$('imaSay').textContent=t().wave;
+burst(ima.x,4.4,ima.z,0xff9ec4,30);sSuccess();
+setTimeout(renderQuest,2600);tapStart=null;return}
+ /* tap ground: walk there, visibly */
 const nd=new THREE.Vector3((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1,.5).unproject(camera);
 const dir=nd.sub(camera.position).normalize();
 if(dir.y<-.02){const tt=(1.7-camera.position.y)/dir.y;
@@ -767,6 +794,15 @@ imaPlane.rotation.y=Math.atan2(camera.position.x-ima.x,camera.position.z-ima.z);
 imaPlane.rotation.z=reduced?0:Math.sin(elapsed*1.3)*.022;
 if(ima.joy>0){ima.joy-=dt;ima.group.position.y+=Math.abs(Math.sin(elapsed*7))*.35}
 imaGlow.material.opacity=.72+Math.sin(elapsed*2.4)*.18;
+if(ima.wave>0){ima.wave-=dt;
+imaPlane.rotation.z=Math.sin(elapsed*11)*.09;
+ima.group.position.y+=Math.abs(Math.sin(elapsed*8))*.22}
+/* anchored beside player, always inside the camera frame */
+{const v=new THREE.Vector3(ima.x,3.4,ima.z).project(camera);
+if(Math.abs(v.x)>.72||v.y>.92||v.y<-.95){
+ima.x+=(player.x-ima.x)*Math.min(1,dt*5);
+ima.z+=(player.z-ima.z)*Math.min(1,dt*5);
+ima.group.position.x=ima.x;ima.group.position.z=ima.z}}
 /* camera: smooth third-person follow */
 const camDist=12.5;
 camTarget.set(player.x-Math.sin(camYaw)*Math.cos(camPitch)*camDist,

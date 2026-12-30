@@ -784,3 +784,15 @@
 .ima-avatar.living-character.phase-dawn,.ima-avatar.living-character.phase-dusk{--ima-glow:rgba(255,190,120,.6)}
 .ima-avatar.living-character .ima-avatar-aura{background:radial-gradient(circle,var(--ima-place-accent,#f5c86b)33,transparent 65%)}
 @media (prefers-reduced-motion:reduce){.ima-avatar.living-character .ima-body-photo,.ima-avatar.living-character .ima-avatar-face,.ima-avatar.living-character.is-waving,.ima-talk-light{animation:none!important}}
+
+/* Entry blink+gaze visibly working (Ori 2026-12-30): gate rules above
+   froze transform; her gaze follows and blink is seen, unless the
+   person asked for reduced motion. */
+.ima-public.presence-first[data-place="gate"] .entry .ima-body-photo{
+transform:translate(var(--ima-gaze-x,0px),var(--ima-gaze-y,0px)) scale(1.04)!important;
+transition:transform .18s ease-out}
+.ima-public.presence-first[data-place="gate"] .entry .ima-avatar.is-blinking .ima-body-photo{
+transform:translate(var(--ima-gaze-x,0px),calc(var(--ima-gaze-y,0px) + 2px)) scale(1.04,.982)!important;
+filter:brightness(.94)}
+@media (prefers-reduced-motion:reduce){
+.ima-public.presence-first[data-place="gate"] .entry .ima-body-photo{transform:none!important;transition:none}}
