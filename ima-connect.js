@@ -55,7 +55,7 @@ panel.setAttribute('aria-label',he?'כל מקומות וכלים של אמא':'A
 var grid=PLACES.map(function(p){return '<a href="'+url(p)+'" data-place="'+p.id+'">'+p.icon+' '+(he?p.he:p.en)+(p.gate?' 🔐':'')+'</a>'}).join('');
 panel.innerHTML='<h2>💛 '+(he?'אמא מכירה את כל הבית':'IMA knows her whole home')+'</h2>'
 +'<div class="ic-small">'+(he?'שפה':'Language')+': '+lang+' · '+(he?'מטבע':'Currency')+': '+ctx.currency+(ctx.quest?' · '+(he?'משימה':'Quest')+': '+ctx.quest:'')+(ctx.project?' · '+(he?'פרויקט':'Project')+': '+ctx.project:'')+'</div>'
-+'<input id="icSearch" type="search" placeholder="'+(he?'מה תרצה לעשות? למשל: סרט, חנות, עזרה…':'What would you like to do? film, shop, help…')+'">'
++'<input id="icSearch" type="search" placeholder="'+(he?'מה מתחשק לעשות? למשל: סרט, חנות, עזרה…':'What would you like to do? film, shop, help…')+'">'
 +'<div class="ic-grid" id="icGrid">'+grid+'</div>'
 +'<div class="ic-sec"><b>🛠 '+(he?'כלי פיתוח, בדיקה ואיפיון של אמא':'IMA dev, QA and spec tools')+'</b>'
 +'<div id="icHealth" class="ic-small">'+(he?'בודקת בריאות…':'Checking health…')+'</div>'
