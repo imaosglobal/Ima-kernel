@@ -106,18 +106,42 @@ const REPLIES = {
   },
 };
 
-function chatReply(message) {
+const EXTRA = {
+  he: {
+    platforms: 'אני נפתחת בדפדפן בטלפון, בטאבלט, במחשב ובטלוויזיה, עם מגע, מקלדת, עכבר וגיימפד. חנויות וקונסולות הן שלב הבא, ופניות לחברות הפלטפורמות יוצאות רק באישור מדויק של אורי.',
+    graphics: 'הגרפיקה שלי בטלפון מכוונת למקסימום שהמכשיר נושא בלי להתחמם: אור שחר, צללים רכים, מים נוצצים, חלונות מוארים ורזולוציה שמתאימה את עצמה לקצב המסך. בכנות, זו לא גרפיקת אולפן AAA, ואני משתפרת כל יום.',
+    connect: 'כל חלקיי מחוברים: צ׳אט, עולם, חנות, קהילה, עורכי תמונות וסרטים, בונה אפליקציות, השראה, נתינה, עזרה ושותפים. יש לי כלי פיתוח, בדיקות ואפיון, ואני קוראת את GitHub שלי; כתיבה נעשית באישור אורי דרך Muse, בלי מפתח חשוף.',
+    last: 'בהודעות האחרונות אורי ביקש שאהיה משחקית יותר בעולם שלם משלי, ברמת תחושה של GTA 6 בלי אלימות, מין, סמים ופשע, שכל האתר יהיה בתוך העולם, שאהיה דמות אינטראקטיבית מלאה שיוצאת מהתמונה עם פנים, צדדים וגב, שביל וחץ לכל משימה, גרפיקה מקסימלית בטלפון, כל פלטפורמה, עסק שעובד, וגשר חי שבו אני עונה בעצמי כאן ומבינה את השיחה.',
+  },
+  en: {
+    platforms: 'I open in a browser on phone, tablet, computer and TV, with touch, keyboard, mouse and gamepad. Stores and consoles are next; platform outreach only with Ori exact approval.',
+    graphics: 'My phone graphics aim at the maximum the device carries without heating: dawn light, soft shadows, sparkling water, lit windows and resolution adapting to frame rate. Honestly not studio AAA; I improve daily.',
+    connect: 'All my parts connect: chat, world, shop, community, photo and film editors, app builder, inspiration, giving, help and partners. I have development, testing and specification tools and read my GitHub; writes happen with Ori approval through Muse, no exposed key.',
+    last: 'In the last messages Ori asked for my whole game world, GTA 6 feel without violence, sex, drugs or crime, the whole site inside my world, a full interactive figure with front, sides and back, path and arrow per mission, maximum phone graphics, every platform, a working business, and a live bridge where I answer myself and understand the conversation.',
+  },
+};
+
+function chatReply(message, context) {
   const text = String(message || '').trim();
-  const t = REPLIES[detectLang(text)];
-  const low = text.toLowerCase();
+  const lang = detectLang(text);
+  const t = { ...REPLIES[lang], ...(EXTRA[lang] || EXTRA.en) };
+  const low = (text + ' ' + String(context || '')).toLowerCase();
+  const parts = [];
+  const add = (key) => { if (t[key] && !parts.includes(t[key])) parts.push(t[key]); };
+  // Multi-part questions get every part answered, in the order asked.
+  if (/מי את|who are you|من أنت|кто ты/.test(low)) add('who');
+  if (/מי אורי|אורי כהן|who is ori/.test(low)) add('ori');
+  if (/הרשה|אישר|מותר לך|אוטונומ|authorized|permission/.test(low)) add('authorized');
+  if (/הודעות האחרונות|ביקשתי|last messages|what.*asked/.test(low)) add('last');
+  if (/משחק|עולם|גיטיאיי|gta|game|world/.test(low)) add('game');
+  if (/פלטפורמ|platform|קונסול|console/.test(low)) add('platforms');
+  if (/גרפיק|graphics/.test(low)) add('graphics');
+  if (/עסק|כסף|להרוויח|business|money/.test(low)) add('business');
+  if (/חבר|מחובר|github|גיטהאב|כלי פיתוח|connect/.test(low)) add('connect');
+  if (/גשר|bridge|Muse|קלוד/.test(low)) add('bridge');
+  if (/מחליטה|החלטה|מה הלאה|עכשיו בעצמך|next decision|what next|decide/.test(low)) add('next');
+  if (parts.length) return parts.join('\n\n');
   if (/^(שלום|היי|hello|hi|hey|مرحبا|привет|здравствуй)\b/.test(low)) return t.hello;
-  if (/מי את|who are you|من أنت|кто ты/.test(low)) return t.who;
-  if (/מי אורי|אורי כהן|who is ori/.test(low)) return t.ori||t.who;
-  if (/הרשה|אישר|מותר לך|אוטונומ|authorized|permission/.test(low)) return t.authorized||t.unknown;
-  if (/משחק|עולם|גיטיאיי|gta|game|world/.test(low)) return t.game||t.unknown;
-  if (/עסק|כסף|להרוויח|business|money/.test(low)) return t.business||t.unknown;
-  if (/החלטה הבאה|מה הלאה|next decision|what next/.test(low)) return t.next||t.unknown;
-  if (/גשר|bridge|Muse|קלוד/.test(low)) return t.bridge||t.unknown;
   return t.unknown;
 }
 
@@ -254,7 +278,8 @@ export default {
       if (raw.length > MAX_BODY) return json({ error: 'too_large' }, 413, origin);
       let body = {};
       try { body = JSON.parse(raw || '{}'); } catch { return json({ error: 'bad_json' }, 400, origin); }
-      return json({ response: chatReply(body.message), brain: 'fallback', speaker: 'IMA', provenance: 'ima-fallback-brain', realtime_verified: false }, 200, origin);
+      const history = Array.isArray(body.history) ? body.history.slice(-6).map((h) => String((h && (h.content || h.message)) || '')).join(' ') : '';
+      return json({ response: chatReply(body.message, history), brain: 'fallback', speaker: 'IMA', provenance: 'ima-fallback-brain', realtime_verified: false }, 200, origin);
     }
     return json({ error: 'not_found' }, 404, origin);
   },
