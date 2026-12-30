@@ -31,6 +31,8 @@ const ENGINES=[
  ['ozz-animation','animation','adapter stub: until rigged model','adapter'],
  ['meshoptimizer','mesh compression','adapter stub: for future GLB','adapter'],
  ['FastNoise Lite','noise','equivalent: JS value-noise for nature/water','running']];
+device.capabilities={screen:w>40&&h>40,tinyScreen:Math.min(w,h)<300,voice:!!(window.SpeechRecognition||window.webkitSpeechRecognition),speech:!!window.speechSynthesis,camera:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),haptics:!!navigator.vibrate,spatial:device.webxr};
+device.formFactor=device.capabilities.tinyScreen?'watch/ring/glasses-class':kind;
 window.IMA_DEVICE=device;window.IMA_ENGINES=ENGINES.map(e=>({name:e[0],role:e[1],web:e[2],status:e[3],device:kind,tier}));
 document.documentElement.dataset.imaDevice=kind;document.documentElement.dataset.imaTier=tier;
 document.documentElement.style.setProperty('--ima-ui-scale',kind==='tv'?'1.35':kind==='phone'?'1':'1.12');
