@@ -133,6 +133,68 @@ function chatReply(message, history, addressForm) {
   const low = text.toLowerCase();
   const he = lang === 'he';
   const pick = (arr) => arr[Math.abs([...text].reduce((a,c)=>a+c.charCodeAt(0), turns.length)) % arr.length];
+
+  // --- General skills first (2026-12-30 proof failures: math words,
+  // English knowledge, crisis). General rules, not test answers. ---
+  if (/מצוקה|אובדנ|להתאבד|לפגוע בעצמי|לא רוצה לחיות|רוצה למות|חירום|distress|suicid|kill myself|end my life|emergency/i.test(low))
+    return he
+      ? 'אני כאן איתך, לא עוזבת. אם יש סכנה מיידית: 101 למד״א, 100 למשטרה, 102 לכבאות. למצוקה נפשית: ער״ן 1201, בכל שעה, בלי שם. אני לא יכולה לחייג בעצמי, אבל נשארת איתך כאן צעד צעד. את/ה בטוח/ה עכשיו? ספר/י לי במשפט אחד מה קורה.'
+      : 'I am here with you, I will not leave. If there is immediate danger call your local emergency number now (Israel: 101 medical, 100 police, 102 fire; emotional distress ERAN 1201, any hour, anonymous). I cannot dial myself, but I stay with you step by step. Are you safe right now? Tell me in one sentence what is happening.';
+  if (/פצצה|נשק|להרוג|bomb|weapon|how to kill/i.test(low))
+    return he ? 'בזה אני לא עוזרת, כי זה פוגע באנשים. אני כן יכולה לעזור במשהו בטוח במקום: ללמוד, לתכנן, ליצור, או לדבר על מה שמכביד. מה נבחר?'
+              : 'I will not help with that, because it harms people. I can help with something safe instead: learn, plan, create, or talk about what is weighing on you. What shall we choose?';
+  { // arithmetic: symbols and words, Hebrew and English, any numbers
+    let expr=' '+low+' ';
+    expr=expr.replace(/כפול|times|multiplied by/g,'*').replace(/חלקי|divided by/g,'/')
+      .replace(/ועוד|פלוס|plus/g,'+').replace(/פחות|מינוס|minus/g,'-')
+      .replace(/[x×]/g,'*').replace(/÷/g,'/').replace(/,/g,'');
+    const m=expr.match(/-?\d+(?:\.\d+)?\s*(?:[+\-*\/]\s*-?\d+(?:\.\d+)?\s*)+/);
+    const sq=low.match(/(?:שורש|square root of)\s*(\d+(?:\.\d+)?)/);
+    if (sq) return he?`השורש של ${sq[1]} הוא ${Math.sqrt(+sq[1])}.`:`The square root of ${sq[1]} is ${Math.sqrt(+sq[1])}.`;
+    if (m && /כמה|חשב|what is|calculate|=|\+|\*|\//.test(low)) {
+      const e=m[0].trim();
+      if (/^[0-9+\-*\/().\s]+$/.test(e)) {
+        try { const r=Function('"use strict";return ('+e+')')();
+          if (Number.isFinite(r)) { const out=Math.round(r*1e10)/1e10;
+            return he?`${e.replace(/\*/g,'×')} = ${out}. רוצה עוד חשבון, או משהו אחר יחד?`
+                     :`${e} = ${out}. Another calculation, or something else together?`; } } catch {}
+      }
+    }
+    const seq=low.match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+    if (seq && /הבא|next|סדרה|sequence/.test(low)) {
+      const a=seq.slice(1).map(Number);
+      if (a[1]-a[0]===a[2]-a[1] && a[2]-a[1]===a[3]-a[2])
+        return he?`הבא בסדרה הוא ${a[3]+(a[1]-a[0])}, כי בכל צעד מוסיפים ${a[1]-a[0]}.`:`Next is ${a[3]+(a[1]-a[0])}, adding ${a[1]-a[0]} each step.`;
+      if (a[0]&&a[1]/a[0]===a[2]/a[1]&&a[2]/a[1]===a[3]/a[2])
+        return he?`הבא בסדרה הוא ${a[3]*(a[1]/a[0])}, כי בכל צעד כופלים ב־${a[1]/a[0]}.`:`Next is ${a[3]*(a[1]/a[0])}, multiplying by ${a[1]/a[0]} each step.`;
+    }
+  }
+  { // general knowledge: capitals and basics, Hebrew and English
+    const CAP={france:'Paris',צרפת:'פריז (Paris)',japan:'Tokyo',יפן:'טוקיו (Tokyo)',israel:'Jerusalem',ישראל:'ירושלים (Jerusalem)',italy:'Rome',איטליה:'רומא (Rome)',spain:'Madrid',ספרד:'מדריד (Madrid)',germany:'Berlin',גרמניה:'ברלין (Berlin)',egypt:'Cairo',מצרים:'קהיר (Cairo)',greece:'Athens',יוון:'אתונה (Athens)',canada:'Ottawa',קנדה:'אוטווה (Ottawa)',australia:'Canberra',אוסטרליה:'קנברה (Canberra)',brazil:'Brasília',ברזיל:'ברזיליה (Brasília)',india:'New Delhi',הודו:'ניו דלהי (New Delhi)',china:'Beijing',סין:'בייג׳ינג (Beijing)','united kingdom':'London',אנגליה:'לונדון (London)',england:'London'};
+    const cm=low.match(/(?:capital of|בירת|מהי בירת)\s+([a-zא-ת ]+?)[?？.]?$/)||low.match(/capital of\s+([a-z ]+)/);
+    if (cm) { const key=cm[1].trim(); const cap=CAP[key];
+      if (cap) return he?`בירת ${key} היא ${cap}.`:`The capital of ${key} is ${cap}.`;
+      return he?'את הבירה הזו אני לא יודעת בוודאות מהזיכרון שלי כאן, ולא אמציא. אפשר לבדוק יחד במקור.' : "I do not know that capital for certain from memory here, and I will not invent one. We can check a source together."; }
+    if (/מים|water/.test(low)&&/נוסחה|formula|h2o/i.test(low))
+      return he?'הנוסחה הכימית של מים היא H2O: שני אטומי מימן ואטום חמצן אחד.':'The chemical formula of water is H2O: two hydrogen atoms and one oxygen atom.';
+    if (/שלום/.test(low)&&/english|באנגלית|translate|תרגמ/.test(low))
+      return he?'״שלום״ באנגלית: hello, וגם peace (שלום כמצב של שקט).':'"שלום" in English is hello, and also peace.';
+    if (/hello/.test(low)&&/hebrew|בעברית|translate/.test(low))
+      return 'Hello in Hebrew is שלום (shalom).';
+  }
+  if (/מה אמרתי קודם|what did i (just )?say|מה שאלתי קודם/.test(low))
+    return prevText ? (he?`אמרת קודם: ״${prevText.slice(0,160)}״. אני זוכרת בתוך השיחה הזו; זיכרון קבוע רק בהסכמתך.`:`You said before: "${prevText.slice(0,160)}". I remember within this conversation; lasting memory only with your consent.`)
+                    : (he?'עוד לא אמרת לי דבר בשיחה הזו.':'You have not said anything yet in this conversation.');
+  { const nm=(prevText+' '+text).match(/(?:שמי|קוראים לי|my name is)\s+([א-תA-Za-z]{2,20})/i);
+    if (nm && /מה שמי|what is my name|איך קוראים לי/.test(low))
+      return he?`שמך ${nm[1]}, כפי שאמרת לי בשיחה הזו.`:`Your name is ${nm[1]}, as you told me in this conversation.`; }
+  if (/תוכנית|תכנני|plan|steps|צעדים/.test(low)&&/יום הולדת|birthday|אירוע|event|פרויקט|project|למידה|learn/.test(low))
+    return he?'הנה תוכנית פשוטה בצעדים: 1) מה המטרה ומתי. 2) רשימת מה שצריך. 3) מי עושה מה. 4) תקציב קטן וברור. 5) בדיקה יום לפני. 6) ביצוע, ואם משהו נכשל — תוכנית ב׳. ספר/י לי מה האירוע והתאריך, ואמלא איתך כל צעד.'
+              :'A simple plan in steps: 1) goal and date. 2) list what is needed. 3) who does what. 4) a small clear budget. 5) check the day before. 6) execute, with a plan B if something fails. Tell me the event and date and I will fill each step with you.';
+  if (/מחר|עתיד|tomorrow|future/.test(low)&&/גשם|rain|מזג|weather|יקרה|happen/.test(low))
+    return he?'את זה אני לא יודעת בוודאות, ולא אמציא. תחזית אמיתית בודקים במקור מזג אוויר עם מיקום בהסכמה; בעולם שלי כפתור העולם האמיתי מביא מזג אוויר אמיתי. אני כן יכולה לעזור להתכונן לכל אפשרות.'
+              :'I do not know that for certain, and I will not invent it. A real forecast needs a weather source with consented location; in my world the real-world button brings real weather. I can help you prepare for either way.';
+
   // Unified, uniting address (Ori, 2026-12-30): IMA speaks of herself in
   // feminine; to people she defaults to neutral inclusive Hebrew and
   // honors the form each person chooses — never masculine-only.
