@@ -750,3 +750,22 @@
 .ima-public.presence-first .header-right .language-select{width:min(154px,44vw)!important;max-width:44vw!important;font-size:15px!important;padding-inline:10px 26px!important}
 .ima-public.presence-first .site-header .brand{overflow:visible!important}
 .ima-public.presence-first .site-header .brand .ima-avatar-wrap{flex:0 0 auto!important}
+
+
+/* Entry arrival in her golden world (Ori 2026-12-30): not a landing
+   page — arriving in her world. Fixes rendered defects: Google G
+   clipped, subtitle over dark wave, sticky language bar overlapping
+   on scroll, hero circle seams/side strips. No overlap ever. */
+.ima-public.presence-first[data-place="gate"] .site-header.presence-header{position:static!important;top:auto!important;z-index:1!important}
+.ima-public.presence-first[data-place="gate"] .entry{position:relative!important;isolation:isolate;background:radial-gradient(ellipse 90% 55% at 50% 18%,rgba(245,197,110,.34),transparent 62%),linear-gradient(180deg,rgba(16,14,38,.06),rgba(16,14,38,.42) 72%,rgba(16,14,38,.72))!important;border-radius:32px!important;margin:8px auto 0!important;width:min(760px,calc(100vw - 16px))!important;box-sizing:border-box!important;padding:22px 16px 28px!important}
+.ima-public.presence-first[data-place="gate"] .entry>*{position:relative!important;z-index:1!important}
+.ima-public.presence-first[data-place="gate"] .entry .presence-greeting{background:rgba(16,14,38,.66)!important;color:#fff8ec!important;padding:10px 20px!important;border-radius:999px!important;max-width:min(92vw,560px)!important;box-sizing:border-box!important;text-shadow:none!important}
+.ima-public.presence-first[data-place="gate"] .entry .presence-sub{background:rgba(16,14,38,.82)!important;color:#fff8ec!important;padding:12px 20px!important;border-radius:20px!important;border:1px solid rgba(245,197,110,.55)!important;max-width:min(92vw,520px)!important;box-sizing:border-box!important;text-shadow:none!important;line-height:1.55!important}
+.ima-public.presence-first[data-place="gate"] .entry .login-wrap{width:min(360px,calc(100vw - 32px))!important;padding:10px 12px!important;background:rgba(255,248,236,.96)!important;border:2px solid rgba(217,164,65,.9)!important;border-radius:999px!important;box-shadow:0 18px 44px rgba(0,0,0,.38)!important;overflow:visible!important}
+.ima-public.presence-first[data-place="gate"] .entry .login-wrap>div{width:100%!important;max-width:100%!important;outline:none!important;background:transparent!important;display:flex!important;justify-content:center!important;overflow:visible!important}
+.ima-public.presence-first[data-place="gate"] .entry .login-wrap iframe{display:block!important;margin:0 auto!important;max-width:100%!important}
+.ima-public.presence-first[data-place="gate"] .entry .ima-lenticular-strips{display:none!important;background:none!important}
+.ima-public.presence-first[data-place="gate"] .entry .ima-avatar-hero{overflow:hidden!important;border-radius:50%!important;background:#1b1638!important}
+.ima-public.presence-first[data-place="gate"] .entry .ima-fullbody{overflow:hidden!important;border-radius:50%!important;background:#1b1638!important}
+.ima-public.presence-first[data-place="gate"] .entry .ima-body-photo,.ima-public.presence-first[data-place="gate"] .entry .ima-depth-canvas{inset:-2%!important;width:104%!important;height:104%!important;object-fit:cover!important;object-position:50% 42%!important;border-radius:50%!important;transform:none!important}
+.ima-public.presence-first[data-place="gate"] .entry .ima-space-backdrop,.ima-public.presence-first[data-place="gate"] .entry .ima-avatar-aura,.ima-public.presence-first[data-place="gate"] .entry .ima-avatar-depth,.ima-public.presence-first[data-place="gate"] .entry .ima-avatar-hairlight{display:none!important}

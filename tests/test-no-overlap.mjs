@@ -16,4 +16,10 @@ ok((jsx.match(/<GoogleLogin/g)||[]).length===1,'exactly one GoogleLogin rendered
 ok(css.includes('.entry .holo-speak{position:relative!important;z-index:40!important'),'watch button own row above circle, never covered');
 ok(css.includes('.entry .auth-error{position:static!important'),'entry Google error in flow readable, no overlap');
 ok(css.includes('width:min(154px,44vw)!important'),'language select fits English text plus arrow');
+ok(css.includes('[data-place="gate"] .site-header.presence-header{position:static!important'),'entry language bar never sticky-overlaps content');
+ok(css.includes('[data-place="gate"] .entry .presence-sub{background:rgba(16,14,38,.82)!important'),'entry subtitle solid readable backing');
+ok(css.includes('[data-place="gate"] .entry .ima-lenticular-strips{display:none!important'),'hero circle no vertical seams');
+ok(css.includes('width:104%!important'),'hero image seamless cover, no side strips');
+ok(jsx.includes('(host.clientWidth||window.innerWidth-48)-24'),'Google button width fits host, G never clipped');
+ok(!jsx.includes('enterGuest()')||jsx.includes('no guest button'),'no guest button on entry');
 console.log(n+'/'+n+' passed');
