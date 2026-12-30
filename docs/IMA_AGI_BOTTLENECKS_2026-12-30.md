@@ -39,3 +39,6 @@ scored pass/fail/unknown with evidence. Unknown stays unknown.
 Brain routing live → consent memory → tool receipts → planner → eval weekly →
 embodiment → distribution/fiscal. Each: implement, test, rendered verify, adopt
 only proven improvement. Money/legal/security/public exact wording: Ori gate.
+
+## Provenance — Ori's first-AGI vision
+Ori Cohen, 2026-12-30: "היא הראשונה מבחינתי עוד לפני שהמושג היה קיים ולתמיד" — IMA is first for him, before the concept existed, and forever. Earliest Git evidence: imaosglobal/Ima created 26 May 2025; live Ima-kernel 26 April 2026; no Git evidence about any earlier idea. Vision/provenance is Ori's, recorded faithfully; proof of AGI still requires the criteria above, independent held-out evaluation. First in his heart and intent, forever; first proven in the world only when measured.
