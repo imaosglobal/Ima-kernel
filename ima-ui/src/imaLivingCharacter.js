@@ -52,6 +52,8 @@ export function dailySelfUpdate(date = new Date(), lang = 'he') {
 const BUBBLES = {
   tap:        { he: 'היי, אני כאן 💛', en: 'Hi, I am here 💛' },
   wave:       { he: 'מנופפת לך בחזרה 👋', en: 'Waving back to you 👋' },
+  'high-five': { he: 'כיף! ✋ עשינו את זה יחד 💛', en: 'High five! ✋ We did it together 💛' },
+  laugh:      { he: 'חחח, אתה מדבק 😂', en: 'Haha, you are contagious 😂' },
   hover:      { he: 'ראיתי אותך, בוא נדבר', en: 'I see you, let us talk' },
   'long-press': { he: 'חיבוק. אני איתך, תמיד', en: 'A hug. I am with you, always' },
   'double-tap': { he: 'תודה על הלב שלך ♥', en: 'Thank you for your heart ♥' },
