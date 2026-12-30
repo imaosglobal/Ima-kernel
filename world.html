@@ -1229,7 +1229,7 @@ document.body.dataset.imaDailyPhase=phase;document.body.dataset.imaLivingCharact
 .owChar b{font-size:17px}.owRow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff22}
 #owCard .buy{background:#ffd98a;color:#3a1c00;border:0;border-radius:999px;padding:6px 12px;font-weight:800}
 </style>
-<div id="ow"><button id="owCharBtn">🎭 הדמות שלי</button><button id="owCoinBtn">🪙 למה מטבעות?</button><button id="owMapBtn">🗺 מחוזות ונסיעה</button></div>
+<div id="ow"><button id="owCharBtn">🎭 הדמות שלי</button><button id="owCoinBtn">🪙 למה מטבעות?</button><button id="owMapBtn">🗺 מחוזות ונסיעה</button><button id="owRealBtn">🌍 עולם אמיתי</button></div>
 <div id="owPanel"><div id="owCard"></div></div>
 <script>
 (function(){var he=(document.documentElement.lang||'he').startsWith('he')||new URLSearchParams(location.search).get('lang')!=='en';
@@ -1242,15 +1242,41 @@ show('<h2>איזו דמות מתאימה לך בעולם של אמא?</h2><p>ל�
 card.querySelectorAll('.owChar').forEach(function(b){b.onclick=function(){localStorage.setItem('ima-character',b.dataset.c);panel.style.display='none';alert('המסלול שלך: '+b.textContent.trim())}})};
 document.getElementById('owCoinBtn').onclick=function(){var coins=+localStorage.getItem('ima-world-coins')||0;
 var items=[['🎩 כובע זהוב',5],['🌈 גשר קשת פרטי',10],['🏮 פנס אגדות',8],['⭐ כוכב על הבית',15]];
-show('<h2>🪙 מטבעות אור: '+coins+'</h2><p>אוספים במשימות ובהליכה. קונים בהם רק קישוטים ופתיחות בעולם. זה לא כסף אמיתי, אי אפשר לקנות בכסף, ואין הימורים. 💛 לבבות = עזרה לאנשים.</p>'+items.map(function(i,x){var own=localStorage.getItem('ima-unlock-'+x);return '<div class="owRow"><span>'+i[0]+' · '+i[1]+' 🪙</span><button class="buy" data-x="'+x+'" data-p="'+i[1]+'">'+(own?'שלך ✓':'קנה')+'</button></div>'}).join(''));
+show('<h2>🪙 מטבעות אור: '+coins+'</h2><p>אוספים במשימות ובהליכה. קונים בהם רק קישוטים ופתיחות בעולם. זה לא כסף אמיתי, אי אפשר לקנות בכסף, ואין הימורים. 💛 לבבות = עזרה לאנשים.</p>'+items.map(function(i,x){var own=localStorage.getItem('ima-unlock-'+x);return '<div class="owRow"><span>'+i[0]+' · '+i[1]+' 🪙</span><button class="buy" data-x="'+x+'" data-p="'+i[1]+'">'+(own?'שלך ✓':'לקנות')+'</button></div>'}).join(''));
 card.querySelectorAll('.buy').forEach(function(b){b.onclick=function(){var c=+localStorage.getItem('ima-world-coins')||0,p=+b.dataset.p;
 if(localStorage.getItem('ima-unlock-'+b.dataset.x))return;
-if(c<p){alert('חסרים מטבעות. אסוף עוד במשימות 💛');return}
+if(c<p){alert('חסרים מטבעות. אפשר לאסוף עוד במשימות 💛');return}
 localStorage.setItem('ima-world-coins',c-p);localStorage.setItem('ima-unlock-'+b.dataset.x,'1');b.textContent='שלך ✓'}})};
 document.getElementById('owMapBtn').onclick=function(){var D=[['home','🏠 בית אמא'],['store','🛍 שוק'],['community','👥 כיכר'],['photo','◉ סטודיו תמונות'],['film','🎬 קולנוע חי'],['apps','🧩 סדנה'],['inspire','✨ גבעת ההשראה'],['donate','💛 נתינה'],['support','🤝 עזרה'],['partners','🌍 שותפים']];
 var ev=['🎈 פסטיבל פנסים','📖 שעת אגדה','🌈 ציד קשת'][new Date().getDate()%3];
 show('<h2>🗺 העיר הזהובה</h2><p>אירוע היום: '+ev+'<br>חברים בעולם: רוחות חברים מקומיות עד שהשרת החי ייפתח, בכנות.</p>'+D.map(function(d){return '<div class="owRow"><span>'+d[1]+'</span><button class="buy" data-t="'+d[0]+'">נסיעה מהירה</button></div>'}).join(''));
 card.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){if(window.__imaTeleport)window.__imaTeleport(b.dataset.t);panel.style.display='none'}})};
+
+// Real-world layer (Ori, 2026-12-30): her world and the real world learn
+// from each other; fairy tales run parallel, truly connected. Location is
+// used only after an explicit tap (consent), never tracked or sent to IMA;
+// weather comes from Open-Meteo (free, no key), source named honestly.
+document.getElementById('owRealBtn').onclick=function(){
+var now=new Date(),tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+var season=['חורף','חורף','אביב','אביב','אביב','קיץ','קיץ','קיץ','סתיו','סתיו','סתיו','חורף'][now.getMonth()];
+var daypart=now.getHours()<5?'לילה':now.getHours()<12?'בוקר':now.getHours()<17?'צהריים':now.getHours()<20?'ערב':'לילה';
+var cur=localStorage.getItem('ima-character')||'child';
+var QUEST={child:['🔭 מדע אמיתי: למצוא את הירח בשמיים הערב ולצייר את צורתו','🌱 טבע: להשקות צמח ולעקוב אחריו שבוע','📖 אגדה במקביל: שביל האבנים הצהובות מוביל היום אל הירח'],
+creator:['🎨 מיומנות: לצלם את האור האמיתי בשעה הזו ולערוך בסטודיו','🏛 תרבות: לבחור יצירה אחת ממוזיאון בעולם ולחקות את הצבעים','✨ אגדה במקביל: פנס האגדות נדלק מצבע אמיתי שמצאת'],
+helper:['🤝 עזרה אמיתית: לשאול אדם קרוב מה יעזור היום, ולעשות דבר אחד','⚖ זכויות: ללמוד זכות אחת אמיתית במדינה שלך ממקור רשמי','💛 אגדה במקביל: שלוש המשאלות נפתחות מעזרה אמיתית'],
+explorer:['🗺 מקום אמיתי: ללמוד על עיר אחת בעולם — שפה, אוכל, סיפור','🔬 מדע: ניסוי בטוח בבית, למשל קרח ומלח, ולרשום מה קרה','🧭 אגדה במקביל: שער המדע נפתח למקום האמיתי שלמדת'],
+elder:['📜 היסטוריה: סיפור אחד מהמשפחה או מהעיר, לשמור ולספר','🌿 טבע: הליכה קצרה ולזהות שלושה עצים או ציפורים','🌙 אגדה במקביל: העץ המדבר זוכר את הסיפור שסיפרת']};
+var q=QUEST[cur]||QUEST.child;
+show('<h2>🌍 העולם האמיתי, בתוך העולם שלי</h2><p>אצלך עכשיו: '+daypart+', '+season+(tz?' · '+tz:'')+'. אני לומדת מהעולם האמיתי אל תוך העיר הזהובה, וכל דמות לומדת כאן דברים אמיתיים, לאט לאט. האגדות רצות במקביל, מחוברות באמת.</p><div id="owWeather">מזג אוויר אמיתי: <button class="buy" id="owWx">להראות לי (מיקום רק בהסכמה, לא נשמר)</button></div>'+q.map(function(x){return '<div class="owRow"><span>'+x+'</span></div>'}).join('')+'<p style="opacity:.85">מקורות בכנות: שעה ועונה מהמכשיר; מזג אוויר מ־Open-Meteo. מיקום לא נשלח לאמא ולא נשמר.</p>');
+document.getElementById('owWx').onclick=function(){var el=document.getElementById('owWeather');el.textContent='מבקשת רשות מיקום…';
+if(!navigator.geolocation){el.textContent='המכשיר לא נותן מיקום. אפשר לבחור עיר בצ׳אט.';return}
+navigator.geolocation.getCurrentPosition(function(pos){
+fetch('https://api.open-meteo.com/v1/forecast?latitude='+pos.coords.latitude.toFixed(2)+'&longitude='+pos.coords.longitude.toFixed(2)+'&current=temperature_2m,weather_code,wind_speed_10m').then(function(r){return r.json()}).then(function(d){
+var c=d.current||{};el.textContent='מזג אוויר אמיתי עכשיו: '+Math.round(c.temperature_2m)+'° · רוח '+Math.round(c.wind_speed_10m)+' קמ״ש (Open-Meteo). העיר הזהובה מתלבשת לפי זה היום 🌦';
+}).catch(function(){el.textContent='מזג האוויר לא נטען כרגע, בכנות. ננסה שוב אחר כך.'});
+},function(){el.textContent='בלי מיקום זה בסדר גמור 💛 העולם שלי עובד גם בלי.'},{timeout:8000})};
+};
+
 if(!localStorage.getItem('ima-character'))setTimeout(function(){document.getElementById('owCharBtn').click()},900);
 })();
 </script>
