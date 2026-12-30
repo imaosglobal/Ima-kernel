@@ -51,3 +51,18 @@ Tab wiring in the main app shell (a 🌍 העולם tab beside chat/shop/
 community) once the entry-overlap slice lands; then a second island
 (seed by day), IMA walking with you between zones, and quest rewards
 that open real chat prompts with her.
+
+## Rendered-defect fixes (2026-12-30, shared-browser check)
+
+- IMA is drawn by a dedicated figure: a woman with long brown hair
+  beside her face and behind her shoulders (never over her chin),
+  a flowing golden dress, rosy cheeks and a teeth smile in golden
+  light, with a 💛 אמא name tag. The earlier orange-shirt/beard read
+  is gone.
+- Hebrew is the default; English only when selected (`?lang=en` or
+  the stored site language). Every string follows the selector,
+  including jump/build/wave buttons and aria labels.
+- Tabs scroll in an LTR container centered by auto margins, so the
+  last tab (app builder) is always reachable and never cut.
+- House labels draw in a final top pass above the roof, clamped
+  inside the canvas, never hidden by characters or coins.

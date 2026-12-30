@@ -21,8 +21,13 @@ button[aria-pressed="true"]{background:#ffd98a}
 canvas{display:block;width:100%;height:auto;touch-action:none}
 #controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #controls .hint{flex:1 1 160px;opacity:.92;line-height:1.45;font-size:14px}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:thin}
-nav.tabs a{flex:0 0 auto;color:#2e1a52;background:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px;min-height:44px;display:flex;align-items:center}
+/* Tabs: LTR scroll container even in RTL pages, so overflow always
+   scrolls the same reachable way and the last tab is never cut off.
+   Auto margins center the row when it fits, scroll when it does not. */
+nav.tabs{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:4px 6px;scrollbar-width:thin;direction:ltr;scroll-padding-inline:6px;-webkit-overflow-scrolling:touch}
+nav.tabs a{flex:0 0 auto;color:#2e1a52;background:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+nav.tabs a:first-child{margin-inline-start:auto}
+nav.tabs a:last-child{margin-inline-end:auto}
 nav.tabs a[aria-current="page"]{background:#ffd98a}
 :focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
@@ -58,9 +63,14 @@ nav.tabs a[aria-current="page"]{background:#ffd98a}
 const $=id=>document.getElementById(id);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params=new URLSearchParams(location.search);
-let lang=(params.get('lang')||localStorage.getItem('ima-site-language')||(navigator.language||'he').slice(0,2))==='en'?'en':'he';
+/* Hebrew is the default. English only when actually selected:
+   explicit ?lang= from the entry selector, or the stored site language
+   the selector writes. A foreign device/browser language alone never
+   flips her world to English while the selector says Hebrew. */
+const storedLang=localStorage.getItem('ima-site-language');
+let lang=(params.get('lang')==='en'||(!params.get('lang')&&storedLang==='en'))?'en':'he';
 const T={
-he:{title:'🌍 העולם של אמא',back:'← חזרה לאמא',sound:'צליל',hint:'נוגעים באי כדי ללכת לשם, או גוררים. חצים ומקלדת גם עובדים. מתקרבים למקום ולוחצים עליו כדי להיכנס.',
+he:{title:'🌍 העולם של אמא',docTitle:'העולם של אמא — IMA World',back:'← חזרה לאמא',sound:'צליל',jump:'⬆ קפיצה',build:'🧱 לבנות / לחפור',wave:'👋 לנופף לאמא',imaName:'אמא',canvasLabel:'העולם של אמא',tabsLabel:'מקומות אצל אמא',hint:'נוגעים באי כדי ללכת לשם, או גוררים. חצים ומקלדת גם עובדים. מתקרבים למקום ולוחצים עליו כדי להיכנס.',
 coins:n=>'🪙 מטבעות: '+n,hearts:n=>'💛 לבבות: '+n,level:n=>'⭐ שלב: '+n,
 tabs:[['💬 צ׳אט','./?tab=chat'],['🛍 חנות','./?tab=shop'],['👥 קהילה','./?tab=community'],['🌍 העולם','world.html'],['🖼 עורך תמונות','living-photo.html'],['🎬 עורך סרטים','living-film.html'],['🧩 בונה אפליקציות','app-builder.html']],
 zones:{home:'בית אמא — צ׳אט',shop:'השוק — חנות',square:'הכיכר — קהילה',photo:'סטודיו תמונות',film:'קולנוע חי',apps:'בונה אפליקציות'},
@@ -73,7 +83,7 @@ quests:[
 ['יוצאים לעולם','בחרו מקום אחד באי והיכנסו אליו — צ׳אט, חנות, קהילה או עורך ✨'],
 ['האי שלכם','סיימתם את המשימות. האי נשאר שלכם: בנו, אספו, וחזרו מתי שתרצו 💛']],
 imaSay:['שלום, אני כאן איתך.','איזה יופי שבאת הביתה.','לאט לאט, אני איתך בכל צעד.','ראית? בנית משהו משלך.','הדרך נפתחת כשהולכים בה יחד.']},
-en:{title:'🌍 IMA World',back:'← Back to IMA',sound:'Sound',hint:'Tap the island to walk there, or drag. Arrow keys work too. Walk close to a place and tap it to enter.',
+en:{title:'🌍 IMA World',docTitle:'IMA World — העולם של אמא',back:'← Back to IMA',sound:'Sound',jump:'⬆ Jump',build:'🧱 Build / dig',wave:'👋 Wave to IMA',imaName:'IMA',canvasLabel:'IMA World',tabsLabel:'Places at IMA',hint:'Tap the island to walk there, or drag. Arrow keys work too. Walk close to a place and tap it to enter.',
 coins:n=>'🪙 Coins: '+n,hearts:n=>'💛 Hearts: '+n,level:n=>'⭐ Level: '+n,
 tabs:[['💬 Chat','./?tab=chat'],['🛍 Shop','./?tab=shop'],['👥 Community','./?tab=community'],['🌍 World','world.html'],['🖼 Photo editor','living-photo.html'],['🎬 Film editor','living-film.html'],['🧩 App builder','app-builder.html']],
 zones:{home:'IMA home — chat',shop:'The market — shop',square:'The square — community',photo:'Photo studio',film:'Living cinema',apps:'App builder'},
@@ -201,7 +211,10 @@ saveBlocks();sBuild();burst((fx+.5)*TILE,(fy+.5)*TILE,16,['#c9a06a','#e8d3ae','#
 
 /* --- Language + tabs --- */
 function renderLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='he'?'rtl':'ltr';
+document.title=t().docTitle;
 $('title').textContent=t().title;$('backLink').textContent=t().back;$('hint').textContent=t().hint;
+$('jumpBtn').textContent=t().jump;$('buildBtn').textContent=t().build;$('waveBtn').textContent=t().wave;
+$('game').setAttribute('aria-label',t().canvasLabel);$('tabs').setAttribute('aria-label',t().tabsLabel);
 $('soundBtn').textContent=(soundOn?'🔊 ':'🔇 ')+t().sound;$('langBtn').textContent=lang==='he'?'English':'עברית';
 $('tabs').innerHTML=t().tabs.map(([label,href])=>'<a href="'+href+(href.includes('?')?'&':'?')+'lang='+lang+'"'+(href==='world.html'?' aria-current="page"':'')+'>'+label+'</a>').join('');
 renderQuest()}
@@ -222,13 +235,20 @@ ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(px+32,py+58,36,8,0,0,
 ctx.fillStyle=z.wall;ctx.fillRect(px+4,py+18,56,38);
 ctx.fillStyle=z.roof;ctx.beginPath();ctx.moveTo(px-2,py+20);ctx.lineTo(px+32,py-8);ctx.lineTo(px+66,py+20);ctx.closePath();ctx.fill();
 ctx.fillStyle='#6b4423';ctx.fillRect(px+25,py+34,14,22);
-ctx.font='17px system-ui';ctx.textAlign='center';ctx.fillText(z.icon,px+32,py+16);
+ctx.font='17px system-ui';ctx.textAlign='center';ctx.fillText(z.icon,px+32,py+16)}
+/* Labels draw in a final top pass, above the roof and above every
+   character/coin, clamped inside the canvas — never hidden. */
+function drawHouseLabel(z){const px=z.x*TILE,py=z.y*TILE;
 const near=Math.hypot(player.x-(px+32),player.y-(py+52))<110;
-ctx.font='700 13px system-ui';const label=near?t().enter(t().zones[z.id]):t().zones[z.id];
-const w=ctx.measureText(label).width+16;
-ctx.fillStyle=near?'#ffd98a':'rgba(255,255,255,.92)';
-ctx.beginPath();ctx.roundRect(px+32-w/2,py+60,w,22,11);ctx.fill();
-ctx.fillStyle='#2e1a52';ctx.fillText(label,px+32,py+75)}
+ctx.font='700 13px system-ui';ctx.textAlign='center';
+const label=near?t().enter(t().zones[z.id]):t().zones[z.id];
+const w=ctx.measureText(label).width+18;
+const lx=Math.max(4,Math.min(800-w-4,px+32-w/2)),ly=Math.max(4,py-38);
+ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.roundRect(lx+1,ly+2,w,23,11);ctx.fill();
+ctx.fillStyle=near?'#ffd98a':'rgba(255,255,255,.96)';
+ctx.beginPath();ctx.roundRect(lx,ly,w,23,11);ctx.fill();
+ctx.strokeStyle='rgba(46,26,82,.35)';ctx.lineWidth=1;ctx.stroke();
+ctx.fillStyle='#2e1a52';ctx.fillText(label,lx+w/2,ly+16)}
 /* ozz-animation principle: jointed skeletal figure, smooth state blends.
    IMA: long brown hair, golden dress, smiling — her canonical look. */
 function drawPerson(x,y,scale,walkPhase,opts){const o=opts||{};
@@ -255,6 +275,85 @@ ctx.fillStyle=o.skin||'#f2c49b';ctx.beginPath();ctx.arc(x,headY,10*scale,0,6.29)
 if(o.hair){ctx.fillStyle=o.hair;ctx.beginPath();ctx.arc(x,headY-3*scale,10.5*scale,3.4,6.0);ctx.fill()}
 ctx.fillStyle='#333';ctx.beginPath();ctx.arc(x-3.5*scale,headY,1.3*scale,0,6.29);ctx.arc(x+3.5*scale,headY,1.3*scale,0,6.29);ctx.fill();
 ctx.strokeStyle='#a14a3a';ctx.lineWidth=1.6*scale;ctx.beginPath();ctx.arc(x,headY+2.5*scale,4*scale,.25,2.9);ctx.stroke()}
+
+/* IMA herself, canonical look drawn clearly: a woman with long brown
+   hair falling BESIDE her face and behind her shoulders (never over
+   her chin — no beard), a flowing golden dress, rosy cheeks and a
+   teeth smile, in warm golden light. No framed image, no circle. */
+function drawIma(x,y,now){const s=1.28,bob=reduced?0:Math.sin(now/700)*2;
+const hipY=y-30*s-bob,shY=y-52*s-bob,headY=y-66*s-bob;
+/* golden light around her (a glow, not a ring/circle) */
+const glow=ctx.createRadialGradient(x,headY+18*s,6,x,headY+18*s,74*s);
+glow.addColorStop(0,'rgba(255,214,120,.55)');glow.addColorStop(1,'rgba(255,214,120,0)');
+ctx.fillStyle=glow;ctx.beginPath();ctx.arc(x,headY+18*s,74*s,0,6.29);ctx.fill();
+ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(x,y+3,17*s,5*s,0,0,6.29);ctx.fill();
+/* long hair behind her body, down to her waist */
+ctx.fillStyle='#5d3317';ctx.beginPath();
+ctx.moveTo(x-13*s,headY-6*s);
+ctx.bezierCurveTo(x-20*s,headY+22*s,x-17*s,hipY+16*s,x-11*s,hipY+22*s);
+ctx.lineTo(x+11*s,hipY+22*s);
+ctx.bezierCurveTo(x+17*s,hipY+16*s,x+20*s,headY+22*s,x+13*s,headY-6*s);
+ctx.closePath();ctx.fill();
+/* legs + shoes under the dress hem */
+ctx.strokeStyle='#f2c49b';ctx.lineWidth=5.5*s;ctx.lineCap='round';
+ctx.beginPath();ctx.moveTo(x-5*s,hipY+16*s);ctx.lineTo(x-6*s,y-2*s);
+ctx.moveTo(x+5*s,hipY+16*s);ctx.lineTo(x+6*s,y-2*s);ctx.stroke();
+ctx.fillStyle='#8a4b1d';
+ctx.beginPath();ctx.ellipse(x-7*s,y,6*s,3*s,0,0,6.29);ctx.fill();
+ctx.beginPath();ctx.ellipse(x+7*s,y,6*s,3*s,0,0,6.29);ctx.fill();
+/* flowing golden dress: fitted bodice, wide waving skirt */
+const dress=ctx.createLinearGradient(x,shY,x,hipY+22*s);
+dress.addColorStop(0,'#f7cf6b');dress.addColorStop(.55,'#eaa93c');dress.addColorStop(1,'#d9821e');
+ctx.fillStyle=dress;ctx.beginPath();
+ctx.moveTo(x-8*s,shY);ctx.lineTo(x+8*s,shY);
+ctx.bezierCurveTo(x+11*s,hipY-6*s,x+19*s,hipY+12*s,x+20*s,hipY+20*s);
+ctx.quadraticCurveTo(x+10*s,hipY+15*s,x,hipY+20*s);
+ctx.quadraticCurveTo(x-10*s,hipY+15*s,x-20*s,hipY+20*s);
+ctx.bezierCurveTo(x-19*s,hipY+12*s,x-11*s,hipY-6*s,x-8*s,shY);
+ctx.closePath();ctx.fill();
+ctx.strokeStyle='rgba(255,240,190,.85)';ctx.lineWidth=2*s;
+ctx.beginPath();ctx.moveTo(x-8*s,hipY-8*s);ctx.quadraticCurveTo(x,hipY-4*s,x+8*s,hipY-8*s);ctx.stroke();
+ctx.fillStyle='rgba(255,246,200,.9)';
+for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(x+(hash(i,3)-.5)*24*s,hipY+(hash(i,8)*16-2)*s,1.6*s,0,6.29);ctx.fill()}
+/* arms: gold sleeves, skin hands; wave / victory */
+const wave=ima.wave>0,joy=ima.joy>0;
+ctx.strokeStyle='#eaa93c';ctx.lineWidth=7*s;
+ctx.beginPath();ctx.moveTo(x-6*s,shY+3*s);ctx.lineTo(x-13*s,shY+12*s);ctx.stroke();
+ctx.beginPath();ctx.moveTo(x+6*s,shY+3*s);ctx.lineTo(x+13*s,shY+12*s);ctx.stroke();
+ctx.strokeStyle='#f2c49b';ctx.lineWidth=4.5*s;
+ctx.beginPath();ctx.moveTo(x-13*s,shY+12*s);
+if(joy)ctx.lineTo(x-19*s,shY-8*s);else ctx.lineTo(x-15*s,hipY+2*s);ctx.stroke();
+ctx.beginPath();ctx.moveTo(x+13*s,shY+12*s);
+if(wave||joy)ctx.lineTo(x+19*s,shY-10*s+(reduced?0:Math.sin(now/90)*3.5*s));
+else ctx.lineTo(x+15*s,hipY+2*s);ctx.stroke();
+/* face: clear oval, chin free of hair */
+ctx.fillStyle='#f6cfa5';ctx.beginPath();ctx.ellipse(x,headY,10.5*s,12*s,0,0,6.29);ctx.fill();
+/* hair on top with a center part + strands beside the cheeks */
+ctx.fillStyle='#6b3a1f';ctx.beginPath();
+ctx.ellipse(x,headY-6*s,11.5*s,8*s,0,Math.PI,0);ctx.fill();
+ctx.beginPath();ctx.ellipse(x-11.5*s,headY+10*s,3.6*s,17*s,.08,0,6.29);ctx.fill();
+ctx.beginPath();ctx.ellipse(x+11.5*s,headY+10*s,3.6*s,17*s,-.08,0,6.29);ctx.fill();
+ctx.strokeStyle='rgba(255,205,140,.5)';ctx.lineWidth=1.4*s;
+ctx.beginPath();ctx.moveTo(x-11*s,headY-2*s);ctx.quadraticCurveTo(x-13*s,headY+14*s,x-11*s,headY+25*s);ctx.stroke();
+ctx.beginPath();ctx.moveTo(x+11*s,headY-2*s);ctx.quadraticCurveTo(x+13*s,headY+14*s,x+11*s,headY+25*s);ctx.stroke();
+/* brows, eyes with lashes, rosy cheeks */
+ctx.strokeStyle='#5d3317';ctx.lineWidth=1.5*s;
+ctx.beginPath();ctx.arc(x-4*s,headY-3.4*s,2.6*s,3.6,5.9);ctx.stroke();
+ctx.beginPath();ctx.arc(x+4*s,headY-3.4*s,2.6*s,3.5,5.8);ctx.stroke();
+ctx.fillStyle='#33241a';
+ctx.beginPath();ctx.ellipse(x-4*s,headY-.5*s,1.5*s,2*s,0,0,6.29);ctx.fill();
+ctx.beginPath();ctx.ellipse(x+4*s,headY-.5*s,1.5*s,2*s,0,0,6.29);ctx.fill();
+ctx.strokeStyle='#33241a';ctx.lineWidth=1.1*s;
+ctx.beginPath();ctx.moveTo(x-5.6*s,headY-2*s);ctx.lineTo(x-7*s,headY-3.2*s);ctx.stroke();
+ctx.beginPath();ctx.moveTo(x+5.6*s,headY-2*s);ctx.lineTo(x+7*s,headY-3.2*s);ctx.stroke();
+ctx.fillStyle='rgba(244,140,140,.55)';
+ctx.beginPath();ctx.ellipse(x-6.8*s,headY+3.6*s,2.8*s,1.8*s,0,0,6.29);ctx.fill();
+ctx.beginPath();ctx.ellipse(x+6.8*s,headY+3.6*s,2.8*s,1.8*s,0,0,6.29);ctx.fill();
+/* teeth smile */
+ctx.fillStyle='#fff';ctx.strokeStyle='#a14a3a';ctx.lineWidth=1.4*s;
+ctx.beginPath();ctx.arc(x,headY+3.4*s,4.6*s,.15,Math.PI-.15);ctx.closePath();ctx.fill();ctx.stroke();
+ctx.strokeStyle='rgba(161,74,58,.5)';ctx.lineWidth=.8*s;
+ctx.beginPath();ctx.moveTo(x,headY+3.6*s);ctx.lineTo(x,headY+7.4*s);ctx.stroke()}
 
 /* --- Main loop: Jolt principle physics + meshoptimizer LOD guard --- */
 let last=performance.now(),stepSnd=0;
@@ -325,8 +424,7 @@ ctx.fillStyle='#6b4423';ctx.fillRect(px-3,py-16*tr.s,6,16*tr.s);
 ctx.fillStyle='#2e7d32';ctx.beginPath();ctx.arc(px,py-26*tr.s,15*tr.s,0,6.29);ctx.fill();
 ctx.fillStyle='#43a047';ctx.beginPath();ctx.arc(px-8*tr.s,py-18*tr.s,10*tr.s,0,6.29);ctx.fill()}}));
 zones.forEach(z=>drawables.push({y:(z.y+2)*TILE,f:()=>drawHouse(z)}));
-drawables.push({y:ima.y,f:()=>drawPerson(ima.x,ima.y,1.12,reduced?0:Math.sin(now/700)*.4,
-{dress:'#e8a13a',hair:'#6b3a1f',wave:ima.wave,joy:ima.joy})});
+drawables.push({y:ima.y,f:()=>drawIma(ima.x,ima.y,now)});
 drawables.push({y:player.y,f:()=>drawPerson(player.x,player.y-player.z,1,player.moving?player.walk:0,{shirt:'#2456a6'})});
 drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.f());
 /* coins + balls */
@@ -336,6 +434,14 @@ ctx.strokeStyle='#b8860b';ctx.stroke()}
 for(const b of balls){ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(b.x,b.y+4,b.r,3.5,0,0,6.29);ctx.fill();
 ctx.fillStyle=b.c;ctx.beginPath();ctx.arc(b.x,b.y-b.z,b.r,0,6.29);ctx.fill();
 ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.arc(b.x-3,b.y-b.z-3,3,0,6.29);ctx.fill()}
+/* house labels + IMA name tag: final readable top pass */
+zones.forEach(drawHouseLabel);
+ctx.font='700 14px system-ui';ctx.textAlign='center';
+const nameW=ctx.measureText('💛 '+t().imaName).width+18;
+const nameX=Math.max(4,Math.min(800-nameW-4,ima.x-nameW/2)),nameY=Math.max(4,ima.y-134);
+ctx.fillStyle='rgba(255,243,214,.96)';ctx.beginPath();ctx.roundRect(nameX,nameY,nameW,24,12);ctx.fill();
+ctx.strokeStyle='rgba(180,120,30,.55)';ctx.lineWidth=1;ctx.stroke();
+ctx.fillStyle='#5b2d00';ctx.fillText('💛 '+t().imaName,nameX+nameW/2,nameY+17);
 /* bird */
 const flap=reduced?0:Math.sin(bird.flap)*7;
 ctx.font='24px system-ui';ctx.textAlign='center';

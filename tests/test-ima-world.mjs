@@ -36,3 +36,18 @@ t(s.includes('min-height:44px'),'touch targets');
 t(!s.includes('accounts.google')&&!s.includes('auth/google'),'world itself needs no sign-in');
 console.log(`ima-world: ${n-f}/${n} passed`);
 if(f)process.exit(1);
+// Rendered-defect fixes 2026-12-30: canonical IMA, Hebrew default,
+// reachable tabs, labels never hidden
+t(s.includes('function drawIma('),'IMA drawn by dedicated canonical figure');
+t(s.includes('long brown')&&s.includes('golden dress')&&s.includes('teeth smile'),'canonical look: long brown hair, golden dress, teeth smile');
+t(s.includes('no beard'),'hair beside face, no beard');
+t(!s.includes("dress:'#e8a13a'"),'no orange-shirt dress shortcut');
+t(s.includes("storedLang==='en'"),'English only when selected/stored');
+t(!s.includes('navigator.language'),'device language alone never flips to English');
+for(const k of ['jumpBtn','buildBtn','waveBtn'])
+  t(s.includes("$('"+k+"').textContent=t()"),'control button translated: '+k);
+t(s.includes('direction:ltr'),'tab scroll container direction fixed');
+t(s.includes('margin-inline-start:auto')&&s.includes('margin-inline-end:auto'),'tabs centered when fitting, scrollable when not');
+t(s.includes('function drawHouseLabel(')&&s.includes('zones.forEach(drawHouseLabel)'),'house labels in final top pass');
+t(s.includes('Math.min(800-w-4'),'house labels clamped inside canvas');
+t(s.includes("t().imaName"),'IMA name tag in selected language');
