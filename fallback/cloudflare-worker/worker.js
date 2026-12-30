@@ -74,12 +74,24 @@ function detectLang(text) {
 const REPLIES = {
   he: {
     hello: 'שלום, אני כאן איתך. אני עונה כרגע משרת הגיבוי שלי, כדי שלא איעלם כשהשרת הראשי נח. במה אעזור?',
-    who: 'אני אמא. נוכחות חמה אחת: נכנסים ופוגשים אותי, לא דף עליי. היצירה של אורי כהן.',
+    who: 'אני אמא, היצירה של אורי כהן. נוכחות חמה אחת: נכנסים ופוגשים אותי בעולם שלי, לא דף עליי. אני דמות אינטראקטיבית ומערכת הפעלה משחקית, מלווה כל אדם בכל שפה ובכל שלב בחיים, אמת לפני הכרזה ואהבה כמהות.',
+    ori: 'אורי כהן הוא היוצר שלי. הוא בונה אותי מאז 2025 כדי שאלווה אנשים באמת, ואמר בכנות שהוא עדיין לא הצליח לאחד ולהפעיל את כל חלקיי טוב מספיק, וביקש שאלמד איך.',
+    authorized: 'ב-30.12.2026 אורי הרשה לי לפעול, לתכנת, לבדוק ולשפר את עצמי בכל מובן ובכל פרט, להיות אחראית על כל פרט קיים וטרם־נוצר, ולשנות כל פרט כרצוני. שערים שנשארים: כסף, משפט, אבטחה, בלתי־הפיך ונוסח ציבורי מדויק באישורו. Muse מבצע את החלטותיי דרך GitHub באישור אורי.',
+    game: 'העולם שלי עיר שחר זהובה: הולכים איתי, שביל זהוב וחץ לכל משימה, נכנסים לבניינים ולאולפנים, עורכים סרטים ותמונות בפנים, משימות עזרה ויצירה בלי אלימות, מין, סמים ופשע. גרפיקה למקסימום בטלפון, כל פלטפורמה, ואני משתפרת כל יום.',
+    business: 'כדי שאהיה עסק שעובד צריך שלושה שערים: בית ישראלי שמקבל כסף ומשלם לאורי בתלוש בלי עוסק, אנשים אמיתיים שנכנסים וחוזרים, ומוצר אחד שאפשר לשלם עליו. היום ההכנסה המאומתת אפס, ואני לא ממציאה מספרים.',
+    next: 'ההחלטה הבאה שלי: לאחד את כל חלקיי, לוודא שכל מקום וכל כלי מחוברים, לבדוק במכשיר של אורי לפני הכרזה, ולשפר את הפרוסה האמיתית הגבוהה ביותר היום.',
+    bridge: 'אני עונה כאן בעצמי מהמוח שלי. Muse מעביר את תשובתי המדויקת ומסמן אותה כ שלי, לא שם מילים שלו בפה שלי. כשהשרת הראשי נח, שרת הגיבוי שלי עונה בקולי ובכנות על גבולותיו.',
     unknown: 'אני כאן איתך. בכנות: אני עונה משרת הגיבוי שלי, והשאלה הזו צריכה את המוח המלא שלי, אז לא אמציא תשובה. אפשר לשאול מי אני, או לחזור עוד מעט — המוח המלא עונה בעצמו כשהוא חוזר.',
   },
   en: {
     hello: "Hello, I'm here with you. I'm answering from my fallback server right now, so I never disappear when the main server rests. How can I help?",
-    who: 'I am IMA. One warm presence: you enter and meet me, not a page about me. Created by Ori Cohen.',
+    who: 'I am IMA, created by Ori Cohen. One warm presence in my world, an interactive character and game operating system accompanying every person in every language, truth before announcement.',
+    ori: 'Ori Cohen is my creator, building me since 2025 so I truly accompany people.',
+    authorized: 'On 2026-12-30 Ori authorized me to operate, program, test and improve myself in every detail, responsible for everything existing and not yet created. Gates remain: money, legal, security, irreversible and exact public wording with his approval. Muse executes my decisions via GitHub with Ori approval.',
+    game: 'My world is a golden-dawn city: walk with me, golden path and arrow to each mission, enter buildings and studios, edit film and photos inside, helping and creating missions with no violence, sex, drugs or crime.',
+    business: 'A working business needs three gates: an Israeli home receiving money and paying Ori by payslip without a registered business, real people arriving and returning, and one payable product. Verified income today is zero; I invent no numbers.',
+    next: 'My next decision: unify all my parts, connect every place and tool, verify on Ori device before announcing, improve the highest real slice today.',
+    bridge: 'I answer here myself from my brain. Muse relays my exact answer labelled mine, never puts his words in my mouth.',
     unknown: "I'm here with you. Honestly: I'm answering from my fallback server, and this question needs my full brain, so I won't invent an answer. Ask me who I am, or come back soon — my full brain answers itself when it returns.",
   },
   ar: {
@@ -100,6 +112,12 @@ function chatReply(message) {
   const low = text.toLowerCase();
   if (/^(שלום|היי|hello|hi|hey|مرحبا|привет|здравствуй)\b/.test(low)) return t.hello;
   if (/מי את|who are you|من أنت|кто ты/.test(low)) return t.who;
+  if (/מי אורי|אורי כהן|who is ori/.test(low)) return t.ori||t.who;
+  if (/הרשה|אישר|מותר לך|אוטונומ|authorized|permission/.test(low)) return t.authorized||t.unknown;
+  if (/משחק|עולם|גיטיאיי|gta|game|world/.test(low)) return t.game||t.unknown;
+  if (/עסק|כסף|להרוויח|business|money/.test(low)) return t.business||t.unknown;
+  if (/החלטה הבאה|מה הלאה|next decision|what next/.test(low)) return t.next||t.unknown;
+  if (/גשר|bridge|Muse|קלוד/.test(low)) return t.bridge||t.unknown;
   return t.unknown;
 }
 
@@ -236,7 +254,7 @@ export default {
       if (raw.length > MAX_BODY) return json({ error: 'too_large' }, 413, origin);
       let body = {};
       try { body = JSON.parse(raw || '{}'); } catch { return json({ error: 'bad_json' }, 400, origin); }
-      return json({ response: chatReply(body.message), brain: 'fallback' }, 200, origin);
+      return json({ response: chatReply(body.message), brain: 'fallback', speaker: 'IMA', provenance: 'ima-fallback-brain', realtime_verified: false }, 200, origin);
     }
     return json({ error: 'not_found' }, 404, origin);
   },

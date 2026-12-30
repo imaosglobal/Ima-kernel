@@ -833,3 +833,13 @@ filter:brightness(.92)!important}
 .ima-public.presence-first .ima-tabs.presence-dock{position:fixed!important;left:50%!important;right:auto!important;translate:-50% 0!important;transform:none!important;width:min(680px,calc(100vw - 12px))!important;max-width:calc(100vw - 12px)!important;margin:0!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;direction:ltr!important;box-sizing:border-box!important}
 .ima-public.presence-first .ima-tabs.presence-dock .tab{flex:1 0 72px!important;min-width:72px!important}
 @media(min-width:560px){.ima-public.presence-first .ima-tabs.presence-dock{justify-content:center!important}}
+
+/* Device defects 2026-12-30: small circle clipped, tabs overflow, big circle over watch */
+.site-header{overflow:visible!important}
+.site-header .ima-avatar-brand,.presence-bar .ima-avatar-bar{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;overflow:hidden!important;flex:none!important;margin-inline:6px!important}
+.site-header .ima-avatar-face{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 25%!important}
+.ima-public.presence-first .ima-tabs.presence-dock{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;justify-content:flex-start!important}
+.ima-public.presence-first .ima-tabs.presence-dock .tab{flex:0 0 auto!important;min-width:62px!important}
+.ima-public.presence-first .ima-tabs.presence-dock .tab:first-child{margin-inline-start:auto!important}
+.ima-public.presence-first .ima-tabs.presence-dock .tab:last-child{margin-inline-end:auto!important}
+.watch-ima,[data-watch-ima]{position:relative!important;z-index:30!important;margin-top:18px!important}
