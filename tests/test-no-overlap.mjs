@@ -22,4 +22,7 @@ ok(css.includes('[data-place="gate"] .entry .ima-lenticular-strips{display:none!
 ok(css.includes('width:104%!important'),'hero image seamless cover, no side strips');
 ok(jsx.includes('(host.clientWidth||window.innerWidth-48)-24'),'Google button width fits host, G never clipped');
 ok(!jsx.includes('enterGuest()')||jsx.includes('no guest button'),'no guest button on entry');
+ok(jsx.includes('account-exit')&&jsx.includes('signOutIma();setUser(null)'),'signed-in exit button clears session to entry');
+ok(css.includes('.brand>span{display:flex!important'),'small IMA circle top visible');
+ok(css.includes('left:50%!important')&&css.includes('translate:-50% 0!important'),'tabs centered relative screen');
 console.log(n+'/'+n+' passed');

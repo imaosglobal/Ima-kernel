@@ -823,3 +823,13 @@ filter:brightness(.92)!important}
 @media (prefers-reduced-motion:reduce){
 .ima-public.presence-first[data-place="gate"] .entry .ima-body-photo,
 .ima-public.presence-first[data-place="gate"] .entry .ima-angle-frame{transform:none!important;transition:none!important}}
+
+/* Ori 2026-12-30 signed-in shell: exit visible, small IMA circle top, tabs centered */
+.ima-public.presence-first .site-header .brand>span{display:flex!important;align-items:center!important}
+.ima-public.presence-first .site-header .brand .ima-avatar-wrap{display:flex!important;flex:0 0 auto!important;visibility:visible!important;opacity:1!important}
+.ima-public.presence-first .site-header .ima-avatar-brand .ima-avatar-face{width:44px!important;height:44px!important;border-radius:50%!important;overflow:hidden!important;display:block!important}
+.ima-public.presence-first .header-right{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
+.ima-public.presence-first .account-exit{flex:0 0 auto!important;white-space:nowrap!important;cursor:pointer!important}
+.ima-public.presence-first .ima-tabs.presence-dock{position:fixed!important;left:50%!important;right:auto!important;translate:-50% 0!important;transform:none!important;width:min(680px,calc(100vw - 12px))!important;max-width:calc(100vw - 12px)!important;margin:0!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;direction:ltr!important;box-sizing:border-box!important}
+.ima-public.presence-first .ima-tabs.presence-dock .tab{flex:1 0 72px!important;min-width:72px!important}
+@media(min-width:560px){.ima-public.presence-first .ima-tabs.presence-dock{justify-content:center!important}}
