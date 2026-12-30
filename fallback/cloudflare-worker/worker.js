@@ -154,7 +154,11 @@ function chatReply(message, history, addressForm) {
     if (m && /כמה|חשב|what is|calculate|=|\+|\*|\//.test(low)) {
       const e=m[0].trim();
       if (/^[0-9+\-*\/().\s]+$/.test(e)) {
-        try { const r=Function('"use strict";return ('+e+')')();
+        try { const toks=e.match(/\d+(?:\.\d+)?|[+\-*\/()]/g)||[]; let i=0;
+          const parseE=()=>{let v=parseT();while(toks[i]==='+'||toks[i]==='-'){const o=toks[i++];const r2=parseT();v=o==='+'?v+r2:v-r2;}return v;};
+          const parseT=()=>{let v=parseF();while(toks[i]==='*'||toks[i]==='/'){const o=toks[i++];const r2=parseF();v=o==='*'?v*r2:v/r2;}return v;};
+          const parseF=()=>{if(toks[i]==='-'){i++;return -parseF();}if(toks[i]==='('){i++;const v=parseE();i++;return v;}return parseFloat(toks[i++]);};
+          const r=parseE();
           if (Number.isFinite(r)) { const out=Math.round(r*1e10)/1e10;
             return he?`${e.replace(/\*/g,'×')} = ${out}. רוצה עוד חשבון, או משהו אחר יחד?`
                      :`${e} = ${out}. Another calculation, or something else together?`; } } catch {}
