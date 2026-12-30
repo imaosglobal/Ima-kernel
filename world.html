@@ -93,11 +93,11 @@ body.photo-mode #joy,body.photo-mode #actions,body.photo-mode nav.tabs{display:n
 #dialogue .bubble{box-shadow:0 0 24px var(--ima-daily-glow,rgba(255,217,138,.45))}
 @media (prefers-reduced-motion:no-preference){#dialogue .bubble{animation:ima-world-breathe 4.8s ease-in-out infinite}}
 @keyframes ima-world-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-#tutorial{display:none}
+#tutorial{display:block}
 nav.tabs{background:rgba(20,12,40,.92)!important;border-radius:18px 18px 0 0;padding:6px}
 #mission{max-width:min(340px,52vw)}
 @media(max-width:560px){#minimap{top:calc(env(safe-area-inset-top,0px) + 190px)}#mission{top:calc(env(safe-area-inset-top,0px) + 96px)}}
-</style>
+nav.tabs a{background:rgba(46,26,82,.92)!important;border-radius:12px;padding:8px 10px}nav.tabs{overflow-x:auto!important;flex-wrap:nowrap!important;justify-content:flex-start!important}nav.tabs a:first-child{margin-inline-start:auto}nav.tabs a:last-child{margin-inline-end:auto}#mission{max-width:46vw!important}#stats{max-width:52vw!important;flex-wrap:wrap!important}</style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2e1a52">
 <script>window.__imaPlatform={webxr:!!navigator.xr,webgpu:!!navigator.gpu,gamepad:'getGamepads'in navigator,touch:matchMedia('(pointer:coarse)').matches,standalone:matchMedia('(display-mode:standalone)').matches};if('serviceWorker'in navigator){navigator.serviceWorker.register('ima-sw.js').catch(()=>{})}</script>
 </head>
@@ -424,7 +424,7 @@ const dx=-Math.sin(base.rotation.y),dz=-Math.cos(base.rotation.y);
 door.position.set(p.x+dx*4.06,3.7,p.z+dz*4.06);door.rotation.y=base.rotation.y+Math.PI;
 scene.add(door);p.doorX=p.x+dx*7;p.doorZ=p.z+dz*7;
 const beam=new THREE.Mesh(new THREE.CylinderGeometry(.9,1.6,42,14,1,true),
-new THREE.MeshBasicMaterial({color:p.color,transparent:true,opacity:.16,
+new THREE.MeshBasicMaterial({color:p.color,transparent:true,opacity:.07,
 blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
 beam.position.set(p.x,26,p.z);scene.add(beam);p.beam=beam;
 p.sign=signSprite(p.icon+' '+t().zones[p.id],'#ffd98a');
@@ -512,13 +512,13 @@ function animatePerson(g,phase,amount){
 const L=g.userData.limbs,s=Math.sin(phase)*amount;
 L.armL.rotation.x=s;L.armR.rotation.x=-s;L.legL.rotation.x=-s;L.legR.rotation.x=s}
 
-const player={mesh:person(0x3f7fd0,0xf2c49b,0x2e1a12),x:-2.6,z:16,y:1.7,vy:0,
+const player={mesh:person(0x3f7fd0,0xf2c49b,0x2e1a12),x:-2.6,z:8,y:1.7,vy:0,
 heading:Math.PI,speed:0,walkPhase:0};
 player.mesh.position.set(player.x,player.y,player.z);scene.add(player.mesh);
 
 /* --- IMA herself: canonical image, feathered into golden light,
    walking beside you. No cartoon, no rectangle poster, no circle. --- */
-const ima={x:2.8,z:15.4,group:new THREE.Group(),wave:0,joy:0,heading:0};/* spawn: IMA front facing camera, separated from player */
+const ima={x:2.8,z:7.4,group:new THREE.Group(),wave:0,joy:0,heading:0};/* spawn: IMA front facing camera, separated from player */
 ima.group.position.set(ima.x,1.7,ima.z);scene.add(ima.group);
 /* IMA herself, extracted from the photo scenery: transparent cutout
    only, no scenery, no rectangle, no circle. Front / three-quarter /
@@ -912,7 +912,7 @@ weatherT+=dt;if(weatherT>46){weatherT=0;petalOn=!petalOn;petals.visible=petalOn}
 
 /* --- main loop --- */
 const clock=new THREE.Clock();let elapsed=0,fpsAcc=0,fpsN=0,qualityT=0;
-const camTarget=new THREE.Vector3(),camPos=new THREE.Vector3(0,8.5,32);/* spawn camera facing IMA front + player + signs */
+const camTarget=new THREE.Vector3(),camPos=new THREE.Vector3(0,9,25);/* spawn camera facing IMA front + player + signs */
 function frame(){
 requestAnimationFrame(frame);
 const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;
