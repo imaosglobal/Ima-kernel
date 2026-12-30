@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אמא · פשוט</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:#fff7ec;color:#33241a;text-align:center;padding:16px}
+  h1{font-size:2rem;margin:.4em 0 .1em}
+  .greet{font-size:1.25rem;margin:.2em 0 1em}
+  .doodle{width:180px;height:180px;margin:8px auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:3.2rem;background:#ffe9c4;border:6px solid #d9a441}
+  .doodle small{font-size:1rem;margin-top:4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:18px auto}
+  a.btn{display:block;padding:22px 10px;border-radius:20px;background:#fff;border:3px solid #d9a441;color:#33241a;text-decoration:none;font-weight:700}
+  a.btn .e{display:block;font-size:2.2rem;margin-bottom:6px}
+  .sizes,.lang{display:flex;gap:10px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+  button{font:inherit;padding:12px 20px;border-radius:999px;border:3px solid #d9a441;background:#fff;cursor:pointer;font-weight:700}
+  button[aria-pressed="true"]{background:#d9a441;color:#fff}
+  body.big{font-size:1.35rem} body.big h1{font-size:2.6rem}
+  body.kid{font-size:1.2rem} body.kid a.btn{border-radius:28px}
+  .note{max-width:560px;margin:16px auto;font-size:1rem;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="שפה / Language">
+  <button id="lang-he" aria-pressed="true">עברית</button>
+  <button id="lang-en" aria-pressed="false">English</button>
+</div>
+<h1 id="title">שלום, אני אמא 💛</h1>
+<p class="greet" id="greet"></p>
+<div class="doodle" id="doodle" aria-label="הדודל של אמא היום"><span id="doodle-emoji">✋</span><small id="doodle-text"></small></div>
+<div class="sizes" role="group" aria-label="גודל אותיות">
+  <button data-size="kid" aria-pressed="false">ילד</button>
+  <button data-size="" aria-pressed="true">מבוגר</button>
+  <button data-size="big" aria-pressed="false">אותיות גדולות</button>
+</div>
+<nav class="grid" id="grid"></nav>
+<p class="note" id="note"></p>
+<script src="ima-doodle-today.js"></script>
+<script>
+var LINKS = {
+  he: [
+    ['💬','לדבר איתי','./?tab=chat'],
+    ['🌍','להיכנס לעולם שלי','world.html?lang=he'],
+    ['🛍️','חנות','./?tab=store'],
+    ['🤝','קהילה','./?tab=community'],
+    ['📷','לערוך תמונה','living-photo.html'],
+    ['🎬','לערוך סרט','living-film.html'],
+    ['✨','השראה','inspire.html'],
+    ['💛','לעזור לי','donate-he.html']
+  ],
+  en: [
+    ['💬','Talk with me','./?tab=chat'],
+    ['🌍','Enter my world','world.html?lang=en'],
+    ['🛍️','Shop','./?tab=store'],
+    ['🤝','Community','./?tab=community'],
+    ['📷','Edit a photo','living-photo.html'],
+    ['🎬','Edit a film','living-film.html'],
+    ['✨','Inspiration','inspire.html'],
+    ['💛','Support me','donate-he.html']
+  ]
+};
+var TEXT = {
+  he: { title:'שלום, אני אמא 💛', dir:'rtl',
+        note:'אני לומדת כל יום, מתאימה את עצמי אליך בהסכמה בלבד, ולא עוזרת בשום דבר שפוגע באנשים. היצירה של אורי כהן.' },
+  en: { title:'Hello, I am IMA 💛', dir:'ltr',
+        note:'I learn every day, adapt to you only with consent, and never help with anything that harms people. Created by Ori Cohen.' }
+};
+var lang = 'he';
+function render() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = TEXT[lang].dir;
+  document.getElementById('title').textContent = TEXT[lang].title;
+  document.getElementById('note').textContent = TEXT[lang].note;
+  var d = window.IMA_DOODLE.today(new Date(), lang);
+  document.getElementById('greet').textContent = d.greeting;
+  document.getElementById('doodle').style.borderColor = d.accent;
+  document.getElementById('doodle-emoji').textContent = d.prop.emoji;
+  document.getElementById('doodle-text').textContent =
+    (lang === 'he' ? 'היום אני ' + d.space.he + ', ' + d.prop.he
+                   : 'Today I am ' + d.space.en + ', ' + d.prop.en);
+  document.getElementById('grid').innerHTML = LINKS[lang].map(function (l) {
+    return '<a class="btn" href="' + l[2] + '"><span class="e">' + l[0] + '</span>' + l[1] + '</a>';
+  }).join('');
+  document.getElementById('lang-he').setAttribute('aria-pressed', lang === 'he');
+  document.getElementById('lang-en').setAttribute('aria-pressed', lang === 'en');
+}
+document.getElementById('lang-he').onclick = function () { lang = 'he'; render(); };
+document.getElementById('lang-en').onclick = function () { lang = 'en'; render(); };
+document.querySelectorAll('[data-size]').forEach(function (b) {
+  b.onclick = function () {
+    document.body.className = b.dataset.size;
+    document.querySelectorAll('[data-size]').forEach(function (x) {
+      x.setAttribute('aria-pressed', x === b);
+    });
+  };
+});
+render();
+</script>
+</body>
+</html>
