@@ -236,14 +236,34 @@ ctx.fillStyle=z.wall;ctx.fillRect(px+4,py+18,56,38);
 ctx.fillStyle=z.roof;ctx.beginPath();ctx.moveTo(px-2,py+20);ctx.lineTo(px+32,py-8);ctx.lineTo(px+66,py+20);ctx.closePath();ctx.fill();
 ctx.fillStyle='#6b4423';ctx.fillRect(px+25,py+34,14,22);
 ctx.font='17px system-ui';ctx.textAlign='center';ctx.fillText(z.icon,px+32,py+16)}
-/* Labels draw in a final top pass, above the roof and above every
-   character/coin, clamped inside the canvas — never hidden. */
+/* Labels draw in a final top pass, above the roof, clamped inside
+   the canvas — never hidden, and never covering a character: every
+   label (and IMA's name tag) is placed with collision avoidance
+   against IMA's and the player's face/body rectangles. The home
+   sign used to sit exactly over the right half of IMA's face. */
+const rectsHit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+function characterRects(){return[
+{x:ima.x-30,y:ima.y-112,w:60,h:116},
+{x:player.x-24,y:player.y-player.z-82,w:48,h:86}]}
+function imaNameRect(){ctx.font='700 14px system-ui';
+const w=ctx.measureText('💛 '+t().imaName).width+18;
+return{x:Math.max(4,Math.min(800-w-4,ima.x-w/2)),y:Math.max(4,ima.y-134),w,h:24}}
+function placeLabel(w,h,baseX,baseY){
+const avoid=[...characterRects(),imaNameRect()];
+const tries=[[0,0],[0,-36],[0,-72],[-120,-36],[120,-36],[-120,0],[120,0],[0,-108],[-170,-72],[170,-72]];
+let best=null,bestHit=1e9;
+for(const[dx,dy]of tries){
+const r={x:Math.max(4,Math.min(800-w-4,baseX+dx)),y:Math.max(4,baseY+dy),w,h};
+let hit=0;for(const a of avoid)if(rectsHit(r,a))
+hit+=Math.min(r.x+r.w,a.x+a.w)-Math.max(r.x,a.x);
+if(hit===0)return r;if(hit<bestHit){bestHit=hit;best=r}}
+return best}
 function drawHouseLabel(z){const px=z.x*TILE,py=z.y*TILE;
 const near=Math.hypot(player.x-(px+32),player.y-(py+52))<110;
 ctx.font='700 13px system-ui';ctx.textAlign='center';
 const label=near?t().enter(t().zones[z.id]):t().zones[z.id];
 const w=ctx.measureText(label).width+18;
-const lx=Math.max(4,Math.min(800-w-4,px+32-w/2)),ly=Math.max(4,py-38);
+const placed=placeLabel(w,23,px+32-w/2,py-38),lx=placed.x,ly=placed.y;
 ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.roundRect(lx+1,ly+2,w,23,11);ctx.fill();
 ctx.fillStyle=near?'#ffd98a':'rgba(255,255,255,.96)';
 ctx.beginPath();ctx.roundRect(lx,ly,w,23,11);ctx.fill();
@@ -437,8 +457,7 @@ ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.arc(b.x-3,b.y-b.z-3,3,
 /* house labels + IMA name tag: final readable top pass */
 zones.forEach(drawHouseLabel);
 ctx.font='700 14px system-ui';ctx.textAlign='center';
-const nameW=ctx.measureText('💛 '+t().imaName).width+18;
-const nameX=Math.max(4,Math.min(800-nameW-4,ima.x-nameW/2)),nameY=Math.max(4,ima.y-134);
+const nameRect=imaNameRect(),nameW=nameRect.w,nameX=nameRect.x,nameY=nameRect.y;
 ctx.fillStyle='rgba(255,243,214,.96)';ctx.beginPath();ctx.roundRect(nameX,nameY,nameW,24,12);ctx.fill();
 ctx.strokeStyle='rgba(180,120,30,.55)';ctx.lineWidth=1;ctx.stroke();
 ctx.fillStyle='#5b2d00';ctx.fillText('💛 '+t().imaName,nameX+nameW/2,nameY+17);
