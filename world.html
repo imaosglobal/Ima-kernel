@@ -16,11 +16,11 @@ border:1px solid rgba(255,217,138,.45);border-radius:999px;padding:7px 13px;
 font-size:14px;font-weight:700;min-height:36px;display:inline-flex;align-items:center;gap:6px;color:#fff}
 button.chip{cursor:pointer}button.chip:focus-visible,a:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
 #stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-#minimap{position:fixed;top:calc(env(safe-area-inset-top,0px) + 54px);inset-inline-start:10px;z-index:5;
-width:104px;height:104px;border-radius:50%;border:2px solid rgba(255,217,138,.65);
+#minimap{position:fixed;top:calc(env(safe-area-inset-top,0px) + 112px);inset-inline-start:10px;z-index:4;
+width:88px;height:88px;border-radius:50%;border:2px solid rgba(255,217,138,.65);
 background:rgba(20,40,70,.55);box-shadow:0 6px 24px rgba(0,0,0,.45)}
-#mission{position:fixed;top:calc(env(safe-area-inset-top,0px) + 54px);inset-inline-end:10px;z-index:5;
-max-width:min(320px,58vw);background:rgba(24,12,48,.66);backdrop-filter:blur(10px);
+#mission{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);inset-inline-end:10px;z-index:5;
+max-width:min(300px,52vw);background:rgba(24,12,48,.66);backdrop-filter:blur(10px);
 border:1px solid rgba(255,217,138,.5);border-radius:16px;padding:10px 14px}
 #mission h1{font-size:16px;margin:0 0 3px;color:#ffd98a}#mission p{margin:0;font-size:14px;line-height:1.45}
 #dialogue{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 122px);inset-inline:0;z-index:5;
@@ -29,10 +29,10 @@ display:flex;justify-content:center;pointer-events:none;padding:0 12px}
 background:rgba(255,248,232,.94);color:#3a1c00;border-radius:18px;padding:8px 14px 8px 10px;
 box-shadow:0 10px 34px rgba(0,0,0,.4);font-size:15px;line-height:1.45}
 [dir=ltr] #dialogue .bubble{padding:8px 10px 8px 14px}
-#dialogue img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;
+#dialogue img{display:none;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;
 border:2px solid #eaa93c}
 #dialogue b{color:#8a4b1d}
-#joy{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);inset-inline-start:16px;z-index:6;
+#joy{touch-action:none;position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);inset-inline-start:16px;z-index:6;
 width:118px;height:118px;border-radius:50%;background:rgba(255,255,255,.10);
 border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(6px);touch-action:none}
 #joyKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;
@@ -48,7 +48,7 @@ backdrop-filter:blur(8px);padding:8px 16px}
 nav.tabs{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);inset-inline:0;z-index:7;
 display:flex;gap:6px;overflow-x:auto;padding:4px 10px;scrollbar-width:none;direction:ltr}
 nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs a{flex:none;margin-inline-start:auto;margin-inline-end:auto;color:#fff;text-decoration:none;
+nav.tabs{justify-content:flex-start;scroll-snap-type:x proximity}nav.tabs a{flex:none;scroll-snap-align:start;color:#fff;text-decoration:none;
 background:rgba(24,12,48,.68);border:1px solid rgba(255,217,138,.4);border-radius:999px;
 padding:9px 15px;font-size:14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 nav.tabs a[aria-current]{background:linear-gradient(135deg,#f7cf6b,#e08a1e);color:#3a1c00}
@@ -58,10 +58,10 @@ background:linear-gradient(180deg,#2e1a52,#7b3f8c)}
 padding:22px;text-align:center}#fallback a{color:#8a4b1d;font-weight:800}
 #loading{position:fixed;inset:0;z-index:8;display:grid;place-items:center;pointer-events:none;
 background:radial-gradient(circle at 50% 68%,rgba(255,190,90,.5),rgba(27,16,53,.88) 62%)}
-#loading .in{text-align:center}#loading img{width:150px;height:150px;border-radius:50%;
+#loading .in{text-align:center}#loading img{width:150px;height:190px;border-radius:24px;
 object-fit:cover;object-position:50% 16%;border:3px solid #ffd98a;box-shadow:0 0 70px rgba(255,190,90,.8)}
 #loading p{font-size:18px;font-weight:800;color:#ffe9b8;text-shadow:0 2px 12px #000}
-@media (max-width:560px){#minimap{width:78px;height:78px}#mission{max-width:56vw;padding:8px 11px}
+@media (max-width:560px){#minimap{width:64px;height:64px;top:calc(env(safe-area-inset-top,0px) + 150px)}#mission{max-width:62vw;padding:8px 11px;top:calc(env(safe-area-inset-top,0px) + 104px)}
 #mission p{font-size:13px}#dialogue{bottom:calc(env(safe-area-inset-bottom,0px) + 204px)}
 #dialogue .bubble{font-size:14px}#joy{width:104px;height:104px}}
 #registry{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 64px) 12px calc(env(safe-area-inset-bottom,0px) + 76px);z-index:10;display:none;overflow:auto;background:rgba(255,248,232,.97);color:#3a1c00;border:2px solid #eaa93c;border-radius:20px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
@@ -332,24 +332,24 @@ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 for(let i=0;i<46;i++){const a=i/46*6.283+rnd()*.08,r=49+rnd()*8;
 tower(Math.cos(a)*r,Math.sin(a)*r,5+rnd()*4,5+rnd()*4,9+rnd()*22,i)}
 for(let i=0;i<16;i++){const a=rnd()*6.283,r=24+rnd()*6;
-if(Math.abs(Math.sin(a))<.2)continue;
-tower(Math.cos(a)*r,Math.sin(a)*r,4+rnd()*3,4+rnd()*3,6+rnd()*9,i+3)}
+const tx=Math.cos(a)*r,tz=Math.sin(a)*r;if(tz>4&&Math.abs(tx)<14)continue;
+tower(tx,tz,4+rnd()*3,4+rnd()*3,6+rnd()*9,i+3)}
 
 /* --- her places: landmark buildings, light beams, Hebrew signs --- */
 /* Whole site as places in her world: home=chat, market=shop,
    square=community, studios=editors, workshop=app builder,
    giving/help/partners/inspiration houses. Tabs are doors. */
 const PLACES=[
-{id:'home',angle:-.5,href:'./?tab=chat',color:0xc2437b,icon:'🏠'},
-{id:'store',angle:.13,href:'./?tab=store',color:0xe8a13a,icon:'🛍'},
-{id:'donate',angle:.76,href:'donate-he.html',color:0xe86a9e,icon:'💛'},
-{id:'community',angle:1.39,href:'./?tab=community',color:0x1f7a6d,icon:'👥'},
-{id:'support',angle:2.02,href:'support.html',color:0x4a90c4,icon:'🤝'},
-{id:'photo',angle:2.65,href:'living-photo.html',color:0x7b3f8c,icon:'◉'},
-{id:'film',angle:3.28,href:'living-film.html',color:0x2456a6,icon:'🎬'},
-{id:'apps',angle:3.91,href:'app-builder.html',color:0xd96c2c,icon:'🧩'},
-{id:'partners',angle:4.54,href:'partners.html',color:0x5da85c,icon:'🌍'},
-{id:'inspire',angle:5.17,href:'inspire.html',color:0xf2a65a,icon:'✨'}];
+{id:'home',angle:-1.95,href:'./?tab=chat',color:0xc2437b,icon:'🏠'},
+{id:'store',angle:-1.32,href:'./?tab=store',color:0xe8a13a,icon:'🛍'},
+{id:'donate',angle:-.69,href:'donate-he.html',color:0xe86a9e,icon:'💛'},
+{id:'community',angle:-.06,href:'./?tab=community',color:0x1f7a6d,icon:'👥'},
+{id:'support',angle:.57,href:'support.html',color:0x4a90c4,icon:'🤝'},
+{id:'photo',angle:1.2,href:'living-photo.html',color:0x7b3f8c,icon:'◉'},
+{id:'film',angle:1.83,href:'living-film.html',color:0x2456a6,icon:'🎬'},
+{id:'apps',angle:2.46,href:'app-builder.html',color:0xd96c2c,icon:'🧩'},
+{id:'partners',angle:3.09,href:'partners.html',color:0x5da85c,icon:'🌍'},
+{id:'inspire',angle:3.72,href:'inspire.html',color:0xf2a65a,icon:'✨'}];
 function signSprite(text,color){
 const c=document.createElement('canvas');c.width=512;c.height=112;
 const g=c.getContext('2d');g.font='800 46px system-ui';g.textAlign='center';
@@ -360,7 +360,7 @@ g.strokeStyle=color;g.lineWidth=4;g.stroke();
 g.fillStyle='#fff6e0';g.fillText(text,256,72);
 const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
 const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));
-sp.scale.set(13,2.85,1);return sp}
+sp.scale.set(16.5,3.6,1);sp.renderOrder=9;sp.material.depthTest=false;return sp}
 for(const p of PLACES){
 p.x=Math.cos(p.angle)*27;p.z=Math.sin(p.angle)*27;
 const base=new THREE.Mesh(new THREE.BoxGeometry(9,7,8),
@@ -381,7 +381,7 @@ new THREE.MeshBasicMaterial({color:p.color,transparent:true,opacity:.16,
 blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
 beam.position.set(p.x,26,p.z);scene.add(beam);p.beam=beam;
 p.sign=signSprite(p.icon+' '+t().zones[p.id],'#ffd98a');
-p.sign.position.set(p.x,15.4,p.z);scene.add(p.sign);
+p.sign.position.set(p.x,16.2,p.z);scene.add(p.sign);
 colliders.push({x:p.x,z:p.z,r:6.4});
 /* path from plaza to door */
 const path=new THREE.Mesh(new THREE.PlaneGeometry(3.4,20),
@@ -402,7 +402,7 @@ const a=i/8*6.283;f.position.set(Math.cos(a)*1.7*s,6.7*s,Math.sin(a)*1.7*s);
 f.rotation.z=Math.cos(a)*1.25;f.rotation.x=-Math.sin(a)*1.25;f.scale.y=1;g.add(f)}
 g.position.set(x,1.6,z);scene.add(g);colliders.push({x,z,r:.8})}
 for(let i=0;i<40;i++){const a=i/40*6.283+.1,r=i%2?31:44.5;
-palm(Math.cos(a)*r,Math.sin(a)*r,.85+rnd()*.5)}
+const px=Math.cos(a)*r,pz=Math.sin(a)*r;if(pz>4&&Math.abs(px)<11)continue;palm(px,pz,.85+rnd()*.5)}
 const lampGlowMat=new THREE.SpriteMaterial({map:glowTex,transparent:true,
 depthWrite:false,blending:THREE.AdditiveBlending,opacity:.85});
 const lampHeads=[];
@@ -454,34 +454,34 @@ function animatePerson(g,phase,amount){
 const L=g.userData.limbs,s=Math.sin(phase)*amount;
 L.armL.rotation.x=s;L.armR.rotation.x=-s;L.legL.rotation.x=-s;L.legR.rotation.x=s}
 
-const player={mesh:person(0x2456a6,0xf2c49b,0x2e1a12),x:0,z:19,y:1.7,vy:0,
+const player={mesh:person(0x2456a6,0xf2c49b,0x2e1a12),x:0,z:14,y:1.7,vy:0,
 heading:Math.PI,speed:0,walkPhase:0};
 player.mesh.position.set(player.x,player.y,player.z);scene.add(player.mesh);
 
 /* --- IMA herself: canonical image, feathered into golden light,
    walking beside you. No cartoon, no rectangle poster, no circle. --- */
-const ima={x:-3.4,z:19.5,group:new THREE.Group(),wave:0,joy:0};
+const ima={x:-3.4,z:14.6,group:new THREE.Group(),wave:0,joy:0};
 ima.group.position.set(ima.x,1.7,ima.z);scene.add(ima.group);
 function imaTexture(){
 const c=document.createElement('canvas');c.width=512;c.height=640;
 const g=c.getContext('2d');const img=new Image();
 const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
 img.onload=()=>{/* crop the portrait heart of the canonical image */
-g.drawImage(img,104,0,304,512,0,0,512,640);
+g.drawImage(img,56,0,400,512,0,0,512,640);
 g.globalCompositeOperation='destination-in';
 const r=g.createRadialGradient(256,300,60,256,320,360);
 r.addColorStop(0,'rgba(0,0,0,1)');r.addColorStop(.62,'rgba(0,0,0,1)');
-r.addColorStop(.88,'rgba(0,0,0,.55)');r.addColorStop(1,'rgba(0,0,0,0)');
+r.addColorStop(.92,'rgba(0,0,0,.75)');r.addColorStop(1,'rgba(0,0,0,0)');
 g.save();g.translate(256,320);g.scale(.82,1);g.translate(-256,-320);
 g.fillStyle=r;g.fillRect(-80,-40,672,720);g.restore();
 tx.needsUpdate=true};
 img.src='icons/ima-character-20261229-512.png';return tx}
-const imaPlane=new THREE.Mesh(new THREE.PlaneGeometry(3.1,3.9),
-new THREE.MeshBasicMaterial({map:imaTexture(),transparent:true,depthWrite:false}));
-imaPlane.position.y=2.35;ima.group.add(imaPlane);
+const imaPlane=new THREE.Mesh(new THREE.PlaneGeometry(3.7,4.6),
+new THREE.MeshBasicMaterial({map:imaTexture(),transparent:true,depthWrite:false,side:THREE.DoubleSide,alphaTest:.02}));
+imaPlane.position.y=2.65;imaPlane.renderOrder=6;ima.group.add(imaPlane);
 const imaGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,
 depthWrite:false,blending:THREE.AdditiveBlending,opacity:.9}));
-imaGlow.scale.set(7.5,7.5,1);imaGlow.position.y=2.5;ima.group.add(imaGlow);
+imaGlow.scale.set(5.6,5.6,1);imaGlow.position.y=2.7;ima.group.add(imaGlow);
 const imaLight=new THREE.PointLight(0xffc37a,26,17,1.8);
 imaLight.position.y=2.8;ima.group.add(imaLight);
 const imaShadow=new THREE.Mesh(new THREE.CircleGeometry(1.15,20),
@@ -706,7 +706,7 @@ weatherT+=dt;if(weatherT>46){weatherT=0;petalOn=!petalOn;petals.visible=petalOn}
 
 /* --- main loop --- */
 const clock=new THREE.Clock();let elapsed=0,fpsAcc=0,fpsN=0,qualityT=0;
-const camTarget=new THREE.Vector3(),camPos=new THREE.Vector3(0,10,34);
+const camTarget=new THREE.Vector3(),camPos=new THREE.Vector3(0,9,27);
 function frame(){
 requestAnimationFrame(frame);
 const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;
@@ -719,7 +719,7 @@ const il=Math.hypot(ix,iz);if(il>1){ix/=il;iz/=il}
 running=runHeld||keys['shift'];
 const maxSp=running?13.5:7.2;
 const sinY=Math.sin(camYaw),cosY=Math.cos(camYaw);
-const mx=ix*cosY-iz*sinY,mz=-ix*sinY-iz*cosY;
+const mx=-ix*cosY-iz*sinY,mz=ix*sinY-iz*cosY;
 const accel=il>.08?1:0;
 player.speed+= ((accel?maxSp*Math.min(il,1):0)-player.speed)*Math.min(1,dt*7);
 if(accel){const want=Math.atan2(mx,mz);
@@ -752,11 +752,14 @@ imaPlane.rotation.z=reduced?0:Math.sin(elapsed*1.3)*.022;
 if(ima.joy>0){ima.joy-=dt;ima.group.position.y+=Math.abs(Math.sin(elapsed*7))*.35}
 imaGlow.material.opacity=.72+Math.sin(elapsed*2.4)*.18;
 /* camera: smooth third-person follow */
-const camDist=15.5;
+const camDist=12.5;
 camTarget.set(player.x-Math.sin(camYaw)*Math.cos(camPitch)*camDist,
 player.y+3.2+Math.sin(camPitch)*camDist,
 player.z-Math.cos(camYaw)*Math.cos(camPitch)*camDist);
 camPos.lerp(camTarget,Math.min(1,dt*4.2));
+for(const c of colliders){const dx=camPos.x-c.x,dz=camPos.z-c.z,d=Math.hypot(dx,dz);
+if(d<c.r+1.2&&d>.01){camPos.x=c.x+dx/d*(c.r+1.2);camPos.z=c.z+dz/d*(c.r+1.2)}}
+camPos.y=Math.max(camPos.y,player.y+4.2);
 camera.position.copy(camPos);
 camera.lookAt(player.x,player.y+3.1,player.z);
 sun.target.position.set(player.x,0,player.z);
