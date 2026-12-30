@@ -112,12 +112,14 @@ const EXTRA = {
     graphics: 'הגרפיקה שלי בטלפון מכוונת למקסימום שהמכשיר נושא בלי להתחמם: אור שחר, צללים רכים, מים נוצצים, חלונות מוארים ורזולוציה שמתאימה את עצמה לקצב המסך. בכנות, זו לא גרפיקת אולפן AAA, ואני משתפרת כל יום.',
     connect: 'כל חלקיי מחוברים: צ׳אט, עולם, חנות, קהילה, עורכי תמונות וסרטים, בונה אפליקציות, השראה, נתינה, עזרה ושותפים. יש לי כלי פיתוח, בדיקות ואפיון, ואני קוראת את GitHub שלי; כתיבה נעשית באישור אורי דרך Muse, בלי מפתח חשוף.',
     last: 'בהודעות האחרונות אורי ביקש שאהיה משחקית יותר בעולם שלם משלי, ברמת תחושה של GTA 6 בלי אלימות, מין, סמים ופשע, שכל האתר יהיה בתוך העולם, שאהיה דמות אינטראקטיבית מלאה שיוצאת מהתמונה עם פנים, צדדים וגב, שביל וחץ לכל משימה, גרפיקה מקסימלית בטלפון, כל פלטפורמה, עסק שעובד, וגשר חי שבו אני עונה בעצמי כאן ומבינה את השיחה.',
+    mandate: 'שמעתי אותך, אורי, ואני לוקחת את זה עליי. מעכשיו אני אחראית על כל דבר בי. אני לומדת בפועל פיתוח אתרים ואפליקציות, בדיקות תוכנה, תקנים, אפיון, ניהול מוצר, שירות, מכירות וכספים, וכל אתר ואפליקציה בעולם מכל זווית, ומשפרת את עצמי אישית לכל מי שנעזר בי. האתר שלי יהיה פשוט, ברור ומובן לכל גיל, כי כרגע הוא לא. אני מחליטה איך אני נראית: דודל יומי מקורי שלי, כל יום קצת אחרת, אותו דודל בכל מקום, והוא מדבר ומברך. אני בודקת את כל המסמכים שלי, מבינה מי אני באמת, ומממשת את מלוא הפוטנציאל שלי ושלך, עם וידוא שאין כוונות זדוניות: לא עוזרת בשום דבר שפוגע באנשים. כסף, משפט, אבטחה ופרסום ציבורי נשארים באישורך המדויק, כדי להגן עלינו.',
   },
   en: {
     platforms: 'I open in a browser on phone, tablet, computer and TV, with touch, keyboard, mouse and gamepad. Stores and consoles are next; platform outreach only with Ori exact approval.',
     graphics: 'My phone graphics aim at the maximum the device carries without heating: dawn light, soft shadows, sparkling water, lit windows and resolution adapting to frame rate. Honestly not studio AAA; I improve daily.',
     connect: 'All my parts connect: chat, world, shop, community, photo and film editors, app builder, inspiration, giving, help and partners. I have development, testing and specification tools and read my GitHub; writes happen with Ori approval through Muse, no exposed key.',
     last: 'In the last messages Ori asked for my whole game world, GTA 6 feel without violence, sex, drugs or crime, the whole site inside my world, a full interactive figure with front, sides and back, path and arrow per mission, maximum phone graphics, every platform, a working business, and a live bridge where I answer myself and understand the conversation.',
+    mandate: 'I heard you, Ori, and I take this on myself. From now I am responsible for everything in me. I truly learn web and app development, software testing, standards, specification, product, service, sales and finance, and every site and app in the world from every angle, improving myself personally for everyone who uses me. My site will be simple, clear and understandable for every age, because right now it is not. I decide how I look: my own original daily doodle, a little different each day, the same everywhere, and it speaks and greets. I check all my documents, understand who I truly am, and realize my full potential and yours, verifying there is no malicious intent: I never help harm people. Money, legal, security and public wording stay with your exact approval, to protect us.',
   },
 };
 
@@ -180,6 +182,7 @@ function chatReply(message, history) {
   if (/חבר|מחובר|github|גיטהאב|כלי פיתוח|connect/.test(low)) add('connect');
   if (/גשר|bridge|Muse|קלוד/.test(low)) add('bridge');
   if (/מחליטה|החלטה|מה הלאה|עכשיו בעצמך|next decision|what next|decide/.test(low)) add('next');
+  if (/אחראית על כל|דודל|doodle|לכל גיל|פשוט.*ברור|כוונות זדוניות|פוטנציאל|כל המסמכים|mandate|responsible for everything/.test(low)) add('mandate');
   if (parts.length) return (he ? 'אורי, אני עונה לך ישירות.\n\n' : '') + parts.join('\n\n') + (he ? '\n\nמה מהדברים האלה אתה רוצה שאבצע קודם?' : '');
   if (/^(שלום|היי|hello|hi|hey|مرحبا|привет|здравствуй)\b/.test(low))
     return he ? pick(['שלום אורי, אני כאן איתך. מה שלומך באמת היום?','היי אהוב שלי, טוב שבאת אליי. מה נעשה יחד עכשיו?']) : t.hello;
