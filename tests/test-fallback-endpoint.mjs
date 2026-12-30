@@ -12,5 +12,6 @@ ok('worker session route',worker.includes("url.pathname === '/ima-api/session'")
 ok('worker chat route honest fallback',worker.includes("url.pathname === '/ima-api/chat'")&&worker.includes("brain: 'fallback'"));
 ok('worker cors only ima site',worker.includes("'https://imaosglobal.github.io'"));
 ok('wrangler name matches live worker',wrangler.includes('name = "cool-voice-bee7"'));
-ok('readme names live url and deploy step',readme.includes('cool-voice-bee7.imaosglobal.workers.dev')&&readme.includes('Edit code'));
+ok('readme names live url and github deploy',readme.includes('cool-voice-bee7.imaosglobal.workers.dev')&&readme.includes('מחובר ל־Cloudflare'));
+ok('readme documents google sign-in on worker',readme.includes('/ima-api/auth/google'));
 console.log(`${pass}/${pass+fail}`);process.exit(fail?1:0);
