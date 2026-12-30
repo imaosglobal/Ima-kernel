@@ -51,3 +51,10 @@ t(s.includes('margin-inline-start:auto')&&s.includes('margin-inline-end:auto'),'
 t(s.includes('function drawHouseLabel(')&&s.includes('zones.forEach(drawHouseLabel)'),'house labels in final top pass');
 t(s.includes('Math.min(800-w-4'),'house labels clamped inside canvas');
 t(s.includes("t().imaName"),'IMA name tag in selected language');
+// Label/face collision avoidance 2026-12-30: home sign covered IMA face
+t(s.includes('function characterRects(')&&s.includes('function placeLabel('),'labels placed with character collision avoidance');
+t(s.includes('never covering a character'),'no-overlap rule documented at label pass');
+t(s.includes('const placed=placeLabel(w,23'),'every house label collision-placed');
+t(s.includes('imaNameRect()'),'name tag reserved in avoidance set');
+console.log(`ima-world total: ${n-f}/${n} passed`);
+if(f)process.exit(1);
