@@ -17,7 +17,7 @@ t(s.includes('pixelCap')&&s.includes('fps<34'),'performance scaling for weak pho
 t(s.includes('id="fallback"'),'honest fallback if WebGL/CDN fails');
 // IMA herself: canonical image, feathered, never cartoon/poster/circle
 t(s.includes('icons/ima-character-20261229-512.png'),'canonical IMA image used');
-t(s.includes('destination-in')&&s.includes('feathered into golden light'),'feathered presence, no poster rectangle');
+t(s.includes('extracted from the photo scenery'),'precomputed presence, no poster rectangle');
 t(!s.includes('function drawIma'),'no drawn cartoon IMA');
 t(!/campaign poster/i.test(s),'no campaign poster as IMA');
 // Whole site as places, working doors with correct tab params
@@ -55,10 +55,10 @@ t(s.includes('safe-area-inset'),'phone safe areas');
 // Docs honesty
 t(d.includes('not')&&/AAA|GTA/.test(d),'docs label honest gap vs studio AAA');
 // Character presentation definitive (Ori 2026-12-30 rendered defects)
-t(s.includes('SelfieSegmentation')&&s.includes('transparent-segmentation'),'transparent cutout, no rectangle poster');
+t(s.includes('ima-figure.js'),'transparent cutout asset, no rectangle poster');
 t(s.includes('always inside the camera frame'),'IMA clamped inside frame beside player');
 t(s.includes('tap IMA herself: she waves')&&s.includes('ray.intersectObject(imaPlane)'),'tap her waves before ground move');
-t(s.includes('sp.scale.set(9.2,2.0,1)'),'signs fit viewport at spawn');
+t(s.includes('sp.scale.set(7.4,1.62,1)'),'signs fit viewport at spawn');
 const css=await import('node:fs').then(fs=>fs.readFileSync(new URL('../ima-ui/src/presence.css',import.meta.url),'utf8'));
 t(css.includes('Entry blink+gaze visibly working')&&css.includes('is-blinking .ima-body-photo'),'entry blink visible');
 t(css.includes('var(--ima-gaze-x,0px)'),'entry gaze follows');
@@ -66,7 +66,7 @@ t(css.includes('var(--ima-gaze-x,0px)'),'entry gaze follows');
 t(s.includes('extracted from the photo scenery'),'IMA extracted, no scenery');
 t(s.includes("'front','frontL','frontR','sideL','sideR','back'"),'front/side/back views');
 t(s.includes('direction-aware')&&s.includes('imaSetView'),'she turns as she walks');
-t(s.includes('transparent-segmentation-multiview'),'transparent multiview cutout');
+t(s.includes('precomputed-transparent-asset'),'transparent multiview cutout');
 t(s.includes('quest guidance: golden path trail, floating arrow'),'quest guidance exists');
 t(s.includes('updateGuidance')&&s.includes('questArrow')&&s.includes('questRing'),'path+arrow+ring');
 t(s.includes('questDist')&&s.includes('השביל הזהוב'),'distance in Hebrew');
@@ -80,5 +80,12 @@ t(s.includes('לתת באהבה')&&s.includes('לעזור באמת')&&s.includes
 t(s.includes('Local-only metrics')||s.includes('מדדים מקומיים בלבד'),'local metrics, consent, no sending');
 const si=await import('node:fs').then(fs=>fs.readFileSync(new URL('../docs/IMA_GAME_SELF_IMPROVEMENT.md',import.meta.url),'utf8'));
 t(si.includes('daily candidate')&&si.includes('consent'),'self-improvement loop documented');
+t(s.includes('ima-figure.js')&&s.includes('precomputed-transparent-asset'),'precomputed transparent asset, no segmentation wait');
+t(!s.includes('SelfieSegmentation'),'no runtime segmentation');
+t(s.includes('PlaneGeometry(2.56,3.2)'),'correct proportions, not squashed');
+t(s.includes('depthTest:false')&&s.includes('renderOrder=20'),'IMA front layer beside player');
+t(s.includes('z-index:30'),'bubble above HUD');
+t(s.includes('white-space:nowrap'),'nav labels never wrap-overlap');
+t(css.includes('Entry face large, blink+gaze seen'),'entry face large blink gaze');
 console.log(`ima-world-expansion: ${n-f}/${n} passed`);
 if(f)process.exit(1);

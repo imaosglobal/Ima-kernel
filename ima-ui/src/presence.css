@@ -796,3 +796,16 @@ transform:translate(var(--ima-gaze-x,0px),calc(var(--ima-gaze-y,0px) + 2px)) sca
 filter:brightness(.94)}
 @media (prefers-reduced-motion:reduce){
 .ima-public.presence-first[data-place="gate"] .entry .ima-body-photo{transform:none!important;transition:none}}
+
+/* Entry face large, blink+gaze seen (Ori 2026-12-30 rendered):
+   face fills the hero, gaze doubled, blink unmistakable. */
+.ima-public.presence-first[data-place="gate"] .entry .ima-avatar-hero{
+width:min(360px,88vw)!important}
+.ima-public.presence-first[data-place="gate"] .entry .ima-body-photo{
+object-position:50% 30%!important;
+transform:translate(calc(var(--ima-gaze-x,0px)*2),calc(var(--ima-gaze-y,0px)*2)) scale(1.22)!important}
+.ima-public.presence-first[data-place="gate"] .entry .ima-avatar.is-blinking .ima-body-photo{
+transform:translate(calc(var(--ima-gaze-x,0px)*2),calc(var(--ima-gaze-y,0px)*2 + 3px)) scale(1.22,1.13)!important;
+filter:brightness(.9)}
+@media (prefers-reduced-motion:reduce){
+.ima-public.presence-first[data-place="gate"] .entry .ima-body-photo{transform:none!important}}
