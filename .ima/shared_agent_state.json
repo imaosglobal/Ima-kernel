@@ -1,7 +1,7 @@
 {
   "agents": {
     "chatgpt": {
-      "last_event": "chatgpt-2026-12-29-canonical-run-7",
+      "last_event": "chatgpt-2026-12-31-canonical-run-7",
       "status": "active"
     },
     "muse": {
@@ -16,6 +16,35 @@
   ],
   "canonical_repo": "imaosglobal/Ima-kernel",
   "latest": [
+    {
+      "event_id": "chatgpt-2026-12-31-canonical-run-7",
+      "timestamp": "2026-12-31T13:40:29Z",
+      "agent": "ChatGPT",
+      "action": "Canonical daily run: refreshed current GitHub main, latest Muse work, CI/deployment evidence, live sync contract, public runtime reachability and current OpenAI MCP/Apps interoperability. Confirmed new 2026-12-30/31 proof/evidence commits and world/auth work; did not weaken failing gates or create a parallel sync system.",
+      "status": "VERIFIED",
+      "commit_sha": "4c4a8b915fdd6ef50f8c6c3e3850ddb8c952ef77",
+      "files": [
+        ".ima/shared_agent_state.json",
+        "docs/IMA_LIVE_AGENT_SYNC.md",
+        ".github/workflows/ima-realtime-push.yml",
+        "services/ima-action-mcp/server/index.mjs"
+      ],
+      "evidence": [
+        "Current main head is 4c4a8b915fdd6ef50f8c6c3e3850ddb8c952ef77.",
+        "Recent commits include proof/public verification work, safe arithmetic parser, world chat fix, ecosystem learning, and top-tier readiness records.",
+        "Latest observed CI remains mixed: deployment, Android APK, Firecrawl, Continuity, Governance and Standards succeed; LIVE-001, Integrity, Unified Loop, Canonical Verification and autonomy remain failing.",
+        "Canonical live-agent sync contract still explicitly says realtime is IMPLEMENTED, not VERIFIED REALTIME.",
+        "OpenAI official documentation checked 2026-12-31 still says custom MCP connections are web-only; Apps SDK remains the supported app-development route."
+      ],
+      "unresolved": [
+        "Persistent bidirectional realtime ChatGPT↔Muse transport is not verified.",
+        "Canonical relay deployment/configuration remains unverified.",
+        "Public version endpoint was not accessible through the web tool.",
+        "Google sign-in Worker is implemented and tested but real browser sign-in remains unverified.",
+        "IMA own game world is implemented and guard-tested but main-app/runtime integration remains incomplete/unverified."
+      ],
+      "next_action": "Use the existing canonical path only: diagnose the current failing CI jobs from their exact logs, then verify the highest-risk runtime boundary. Do not create another sync system."
+    },
     {
       "action": "Added universal knowledge runtime and shared agent sync contract; connected source validation to provenance/rights/evidence gating.",
       "agent": "ChatGPT",
@@ -337,5 +366,5 @@
   "schema_version": "1.0",
   "sync_status": "SYNC E2E: VERIFIED",
   "transport": "github_shared_state_plus_opt_in_realtime_relay",
-  "updated_at": "2026-12-29T15:47:56+02:00"
+  "updated_at": "2026-12-31T13:40:29Z"
 }
