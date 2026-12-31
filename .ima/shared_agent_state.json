@@ -17,6 +17,30 @@
   "canonical_repo": "imaosglobal/Ima-kernel",
   "latest": [
     {
+      "event_id": "chatgpt-2026-12-31-secret-scan-fix",
+      "timestamp": "2026-12-31T13:55:00Z",
+      "agent": "ChatGPT",
+      "action": "Diagnosed IMA Integrity failure from the actual GitHub Actions log and fixed the canonical secret scanner false positives without weakening secret detection: the prior scan recursively scanned its own detector pattern, generated startup/ima_memory.json, rights-generation script, workflow regex examples and built assets. Switched to tracked-file git grep with explicit exclusions for those non-secret fixtures and preserved concrete credential/private-key patterns.",
+      "status": "IMPLEMENTED",
+      "commit_sha": "e20b24bc5545ece201ae2dfa3f38236baf426bf0",
+      "files": [
+        ".github/SECURITY_CHECK.sh",
+        ".ima/shared_agent_state.json"
+      ],
+      "evidence": [
+        "IMA Integrity run 4252 failed at Secret scan; exact log showed the scanner matching its own pattern and embedded examples in startup/ima_memory.json and generated assets.",
+        "New scanner keeps concrete private-key, OpenAI, AWS, GitHub and Google credential patterns.",
+        "New commit has not yet produced a workflow run, so the fix is not CI-verified yet."
+      ],
+      "unresolved": [
+        "Secret-scan fix awaits CI verification.",
+        "Canonical Verification still has 42 frontend lint problems on the prior run.",
+        "Unified Loop prior run had 297 tests with 2 failures and 10 errors.",
+        "LIVE-001 remains runtime-unverified."
+      ],
+      "next_action": "Read the new CI result when available; if Secret scan passes, diagnose the next failing gate from its exact logs rather than changing multiple areas at once."
+    },
+    {
       "event_id": "chatgpt-2026-12-31-canonical-run-7",
       "timestamp": "2026-12-31T13:40:29Z",
       "agent": "ChatGPT",
@@ -366,5 +390,5 @@
   "schema_version": "1.0",
   "sync_status": "SYNC E2E: VERIFIED",
   "transport": "github_shared_state_plus_opt_in_realtime_relay",
-  "updated_at": "2026-12-31T13:40:29Z"
+  "updated_at": "2026-12-31T13:55:00Z"
 }
