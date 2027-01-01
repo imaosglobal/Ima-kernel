@@ -4,7 +4,9 @@
     עיצוב הצ׳אט נראה מיושן... לא תואם יכולות אמת של שנת 2026."
    So: clicking HER opens this chat (not a tab). Inside the conversation
    she actually does things — notes, tasks, reminders, documents, timers,
-   music, tools — on the same on-device workspace as her computer
+   music, a real image editor (upload/paste, filters, draw, text,
+   crop, rotate, download — all on-device, like the chat editors Ori
+   named), tools — on the same on-device workspace as her computer
    (ima-computer-workspace-v1), and answers precisely: one clear answer,
    in the person's language, no lecture. Anything she cannot do locally
    goes to her brain endpoint; if that fails she says so honestly and
@@ -46,8 +48,7 @@
   var TOOLS = [
     ['music', /מוזיקה|שיר|נגני|music|song/, 'music.html', '🎵 מוזיקה'],
     ['cinema', /קולנוע|סרט מיוטיוב|cinema|movie/, 'cinema.html', '🍿 קולנוע חי'],
-    ['photo', /עריכת תמונה|לערוך תמונה|photo editor/, 'living-photo.html', '📷 עורך תמונות עתידני'],
-    ['film', /עריכת סרט|לערוך סרט|film editor/, 'living-film.html', '🎬 עורך סרטים'],
+        ['film', /עריכת סרט|לערוך סרט|film editor/, 'living-film.html', '🎬 עורך סרטים'],
     ['app', /לבנות אפליקציה|אפליקציה חדשה|build an app/, 'app-builder.html', '🧩 בונה אפליקציות'],
     ['world', /לעולם|העולם שלך|your world/, 'world.html', '🌍 העולם שלי'],
     ['design', /ספריית עיצובים|design library/, 'design-library.html', '🎨 ספריית עיצובים']
@@ -95,6 +96,15 @@
     if (/מה יש לי היום|המשימות שלי|מה במחשב|my tasks|what do i have/.test(t)) return { action: 'list' };
     if (/^(ייצוא|export)/.test(t)) return { action: 'export' };
     if (/מה את יודעת לעשות|מה אפשר לבקש|what can you do/.test(t)) return { action: 'help' };
+
+    if (/(ערכי|לערוך|פתחי|תפתחי|העלי|edit|open).*(תמונ\S*|צילום|image|photo)|^(תמונ\S*|צילום|image|photo)$/.test(t)) return { action: 'image' };
+    if (/(שחור.?לבן|grayscale|black and white)/.test(t)) return { action: 'imageEdit', edit: 'gray' };
+    if (/(בהיר יותר|הבהירי|brighter)/.test(t)) return { action: 'imageEdit', edit: 'bright' };
+    if (/(כהה יותר|הכהי|darker)/.test(t)) return { action: 'imageEdit', edit: 'dark' };
+    if (/(יותר צבע|צבעוני|vivid|saturat)/.test(t)) return { action: 'imageEdit', edit: 'vivid' };
+    if (/(סובבי|סיבוב|rotate)/.test(t)) return { action: 'imageEdit', edit: 'rotate' };
+    if (/(הפכי|שקפי|flip|mirror)/.test(t)) return { action: 'imageEdit', edit: 'flip' };
+    if (/(הורידי|שמרי).*(תמונה|צילום)|download.*(image|photo)/.test(t)) return { action: 'imageEdit', edit: 'download' };
 
     for (var i = 0; i < TOOLS.length; i++) {
       if (TOOLS[i][1].test(t) && /(פתחי|תפתחי|בואי|אני רוצה|open|play|נגני|תנגני|שימי)/.test(t)) {
@@ -149,7 +159,16 @@
     '#imaChatForm{display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px)}',
     '#imaChatInput{flex:1;box-sizing:border-box;padding:12px 16px;border-radius:999px;border:1.5px solid rgba(255,217,138,.6);background:rgba(255,255,255,.08);color:#fff8e7;font-size:16px;outline:none}',
     '#imaChatInput:focus{border-color:#ffd98a}',
-    '#imaChatSend{width:48px;height:48px;border-radius:50%;border:0;background:#ffd98a;color:#2e1a52;font-size:20px;cursor:pointer}'
+    '#imaChatSend{width:48px;height:48px;border-radius:50%;border:0;background:#ffd98a;color:#2e1a52;font-size:20px;cursor:pointer;flex:0 0 auto}',
+    '#imaChatAttach{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,217,138,.6);background:rgba(255,255,255,.09);font-size:20px;cursor:pointer;flex:0 0 auto}',
+    '.imaEd canvas{width:100%;height:auto;border-radius:12px;background:#111;touch-action:none;display:block}',
+    '.imaEd .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}',
+    '.imaEd button{background:rgba(255,217,138,.16);color:#fff8e7;border:1px solid rgba(255,217,138,.55);border-radius:999px;padding:7px 11px;font:600 13px system-ui;cursor:pointer}',
+    '.imaEd button.on{background:#ffd98a;color:#2e1a52}',
+    '.imaEd label{font-size:12px;opacity:.9;display:flex;align-items:center;gap:4px}',
+    '.imaEd input[type=range]{width:86px;accent-color:#ffd98a}',
+    '.imaEd input[type=text]{flex:1;min-width:110px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,217,138,.55);background:rgba(255,255,255,.08);color:#fff8e7;font-size:14px}',
+    '.imaEd input[type=color]{width:36px;height:30px;border:0;background:none;padding:0}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -163,7 +182,9 @@
     '<button class="x" aria-label="סגור">✕</button></div>' +
     '<div id="imaChatLog" aria-live="polite"></div>' +
     '<div id="imaChatChips"></div>' +
-    '<form id="imaChatForm"><input id="imaChatInput" autocomplete="off" placeholder="דברו איתי, או בקשו: משימה, תזכורת, מוזיקה…">' +
+    '<form id="imaChatForm"><button type="button" id="imaChatAttach" aria-label="העלו תמונה לעריכה">📷</button>' +
+    '<input type="file" id="imaChatFile" accept="image/*" hidden>' +
+    '<input id="imaChatInput" autocomplete="off" placeholder="דברו איתי, או בקשו: ערכי תמונה, משימה, מוזיקה…">' +
     '<button id="imaChatSend" aria-label="שליחה">↑</button></form>';
   document.body.appendChild(fab); document.body.appendChild(panel);
 
@@ -185,11 +206,11 @@
     return icon + ' ' + i.text + (i.due ? ' · ' + new Date(i.due).toLocaleString('he-IL', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) : '') + (i.done ? ' (בוצע)' : '');
   }
 
-  var CHIPS = ['צרי לי אתר ל', 'כתבי סיפור על ', 'צרי שיר', 'בני טבלת תקציב', 'מה יש לי היום', 'משימה: ', 'פתחי מוזיקה', 'מה אפשר ליצור'];
+  var CHIPS = ['מה יש לי היום', 'משימה: ', 'תזכירי לי מחר ', 'הערה: ', 'ערכי תמונה 📷', 'פתחי מוזיקה', 'כמה זה 7×8', 'מה השעה'];
   var chips = panel.querySelector('#imaChatChips');
   CHIPS.forEach(function (c) {
     var b = document.createElement('button'); b.type = 'button'; b.textContent = c.trim();
-    b.onclick = function () { if (/[:ל ]$/.test(c) && c !== 'מה יש לי היום') { input.value = c; input.focus(); } else send(c); };
+    b.onclick = function () { if (/: $/.test(c) || /מחר $/.test(c)) { input.value = c; input.focus(); } else send(c); };
     chips.appendChild(b);
   });
 
@@ -218,6 +239,173 @@
       '[data-ima-talk], .ima-avatar, #ima, #figure, img[alt*="אמא"], img[src*="ima-character"], img[src*="ima-canonical"]');
     if (el && !panel.contains(e.target)) { open(); }
   }, true);
+
+  /* ---------- real image editor, inside the chat ----------
+     Upload / paste / drop a photo and edit it here: filters, draw,
+     text, crop, rotate, flip, undo, download, share. On-device only;
+     the picture never leaves the phone. Ask in words too:
+     "שחור לבן", "בהיר יותר", "סובבי", "הורידי את התמונה". */
+  var editor = null;
+  function openImagePicker() { panel.querySelector('#imaChatFile').click(); }
+
+  function buildEditor(img) {
+    var maxSide = 1600, scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+    var W = Math.max(1, Math.round(img.naturalWidth * scale)), H = Math.max(1, Math.round(img.naturalHeight * scale));
+    var state = { b: 100, c: 100, s: 100, g: 0, sep: 0, blur: 0, hue: 0, rot: 0, flip: 1, crop: 0 };
+    var undoStack = [];
+    var el = card('<div class="imaEd"><b>📷 עורכת איתך, כאן בשיחה</b>' +
+      '<canvas></canvas>' +
+      '<div class="row" data-r="filters"></div>' +
+      '<div class="row" data-r="tools"></div>' +
+      '<div class="row"><input type="text" placeholder="כתבו טקסט על התמונה…" aria-label="טקסט על התמונה">' +
+      '<input type="color" value="#ffd98a" aria-label="צבע"><button data-a="text">הוסיפי טקסט</button></div>' +
+      '<div class="row" data-r="out"></div></div>');
+    var cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
+    var baseCv = document.createElement('canvas'); baseCv.width = W; baseCv.height = H;
+    baseCv.getContext('2d').drawImage(img, 0, 0, W, H);
+    var drawCv = document.createElement('canvas'); drawCv.width = W; drawCv.height = H;
+
+    function snapshot() {
+      undoStack.push({ base: baseCv.toDataURL(), draw: drawCv.toDataURL(), state: JSON.parse(JSON.stringify(state)) });
+      if (undoStack.length > 12) undoStack.shift();
+    }
+    function render() {
+      var rot = ((state.rot % 360) + 360) % 360, swap = rot === 90 || rot === 270;
+      var cw = W, ch = H;
+      if (state.crop) { var r = state.crop; if (W / H > r) cw = Math.round(H * r); else ch = Math.round(W / r); }
+      cv.width = swap ? ch : cw; cv.height = swap ? cw : ch;
+      ctx.save();
+      ctx.translate(cv.width / 2, cv.height / 2); ctx.rotate(rot * Math.PI / 180); ctx.scale(state.flip, 1);
+      ctx.filter = 'brightness(' + state.b + '%) contrast(' + state.c + '%) saturate(' + state.s +
+        '%) grayscale(' + state.g + '%) sepia(' + state.sep + '%) blur(' + state.blur + 'px) hue-rotate(' + state.hue + 'deg)';
+      var sx = (W - cw) / 2, sy = (H - ch) / 2;
+      ctx.drawImage(baseCv, sx, sy, cw, ch, -cw / 2, -ch / 2, cw, ch);
+      ctx.filter = 'none';
+      ctx.drawImage(drawCv, sx, sy, cw, ch, -cw / 2, -ch / 2, cw, ch);
+      ctx.restore();
+    }
+    function slider(label, key, min, max) {
+      var l = document.createElement('label'); l.textContent = label;
+      var i = document.createElement('input'); i.type = 'range'; i.min = min; i.max = max; i.value = state[key];
+      i.setAttribute('aria-label', label);
+      i.oninput = function () { state[key] = +i.value; render(); };
+      l.appendChild(i); el.querySelector('[data-r=filters]').appendChild(l); return i;
+    }
+    var sliders = { b: slider('בהירות', 'b', 40, 180), c: slider('ניגוד', 'c', 40, 180),
+      s: slider('צבע', 's', 0, 220), g: slider('שחור־לבן', 'g', 0, 100),
+      sep: slider('חם', 'sep', 0, 100), blur: slider('טשטוש', 'blur', 0, 8), hue: slider('גוון', 'hue', -180, 180) };
+    function syncSliders() { for (var k in sliders) sliders[k].value = state[k]; }
+
+    var drawing = false, brush = false, last = null;
+    function btn(row, label, fn) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = fn;
+      el.querySelector('[data-r=' + row + ']').appendChild(b); return b;
+    }
+    var brushBtn = btn('tools', '✏️ ציור', function () { brush = !brush; brushBtn.classList.toggle('on', brush); });
+    btn('tools', '↻ סיבוב', function () { state.rot = (state.rot + 90) % 360; render(); });
+    btn('tools', '⇋ הפיכה', function () { state.flip *= -1; render(); });
+    [['חיתוך: מלא', 0], ['ריבוע', 1], ['4:5', 0.8], ['16:9', 16 / 9]].forEach(function (c) {
+      btn('tools', c[0], function () { state.crop = c[1]; render(); });
+    });
+    btn('tools', '↩ ביטול', function () {
+      var u = undoStack.pop(); if (!u) return;
+      state = u.state; syncSliders();
+      var i1 = new Image(), i2 = new Image(), done = 0;
+      function fin() { if (++done === 2) render(); }
+      i1.onload = function () { baseCv.getContext('2d').clearRect(0, 0, W, H); baseCv.getContext('2d').drawImage(i1, 0, 0); fin(); };
+      i2.onload = function () { drawCv.getContext('2d').clearRect(0, 0, W, H); drawCv.getContext('2d').drawImage(i2, 0, 0); fin(); };
+      i1.src = u.base; i2.src = u.draw;
+    });
+    btn('tools', 'איפוס', function () {
+      snapshot(); state = { b: 100, c: 100, s: 100, g: 0, sep: 0, blur: 0, hue: 0, rot: 0, flip: 1, crop: 0 };
+      drawCv.getContext('2d').clearRect(0, 0, W, H); syncSliders(); render();
+    });
+    el.querySelector('[data-a=text]').onclick = function () {
+      var t = el.querySelector('input[type=text]').value.trim(); if (!t) return;
+      snapshot();
+      var d = drawCv.getContext('2d');
+      d.font = '700 ' + Math.max(28, Math.round(W / 14)) + 'px system-ui';
+      d.textAlign = 'center'; d.lineWidth = Math.max(3, W / 160); d.strokeStyle = 'rgba(20,10,40,.75)';
+      d.fillStyle = el.querySelector('input[type=color]').value;
+      d.strokeText(t, W / 2, H - Math.max(36, H / 14)); d.fillText(t, W / 2, H - Math.max(36, H / 14));
+      el.querySelector('input[type=text]').value = ''; render();
+    };
+    function pos(e) {
+      var r = cv.getBoundingClientRect();
+      return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
+    }
+    cv.addEventListener('pointerdown', function (e) {
+      if (!brush) return; snapshot(); drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId);
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (!drawing) return; var p = pos(e), d = drawCv.getContext('2d');
+      d.strokeStyle = el.querySelector('input[type=color]').value;
+      d.lineWidth = Math.max(3, W / 90); d.lineCap = 'round'; d.lineJoin = 'round';
+      d.beginPath(); d.moveTo(last.x, last.y); d.lineTo(p.x, p.y); d.stroke(); last = p; render();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (ev) { cv.addEventListener(ev, function () { drawing = false; }); });
+
+    function download() {
+      render();
+      cv.toBlob(function (blob) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'ima-image.png'; a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        say('הנה התמונה שלך 💛 ירדה למכשיר.');
+      }, 'image/png');
+    }
+    btn('out', '⬇ הורידי PNG', download);
+    btn('out', '⬇ JPG', function () {
+      render(); cv.toBlob(function (blob) {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+        a.download = 'ima-image.jpg'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      }, 'image/jpeg', 0.92);
+    });
+    if (navigator.share) btn('out', 'שיתוף', function () {
+      render(); cv.toBlob(function (blob) {
+        var f = new File([blob], 'ima-image.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).catch(function () {});
+        else download();
+      }, 'image/png');
+    });
+    btn('out', '📷 תמונה אחרת', openImagePicker);
+
+    editor = { state: state, render: render, syncSliders: syncSliders, download: download,
+      apply: function (edit) {
+        if (edit === 'gray') state.g = 100;
+        else if (edit === 'bright') state.b = Math.min(180, state.b + 25);
+        else if (edit === 'dark') state.b = Math.max(40, state.b - 25);
+        else if (edit === 'vivid') state.s = Math.min(220, state.s + 50);
+        else if (edit === 'rotate') state.rot = (state.rot + 90) % 360;
+        else if (edit === 'flip') state.flip *= -1;
+        else if (edit === 'download') { download(); return; }
+        syncSliders(); render();
+      } };
+    render();
+    say('הנה היא 💛 אפשר להזיז בהירות וצבע, לצייר, להוסיף טקסט, לחתוך — או פשוט לבקש ממני במילים: "שחור לבן", "בהיר יותר", "סובבי".');
+  }
+
+  function loadImageFile(file) {
+    if (!file || !/^image\//.test(file.type)) { say('זה לא קובץ תמונה 💛 נסו תמונה מהגלריה.'); return; }
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () { buildEditor(img); };
+    img.onerror = function () { say('לא הצלחתי לפתוח את התמונה הזו 💛 נסו אחרת.'); };
+    img.src = url;
+  }
+  panel.querySelector('#imaChatFile').addEventListener('change', function (e) {
+    if (e.target.files[0]) loadImageFile(e.target.files[0]); e.target.value = '';
+  });
+  panel.querySelector('#imaChatAttach').onclick = function () { open(); openImagePicker(); };
+  document.addEventListener('paste', function (e) {
+    var items = (e.clipboardData || {}).files;
+    if (items && items[0] && /^image\//.test(items[0].type)) { open(); loadImageFile(items[0]); }
+  });
+  panel.addEventListener('dragover', function (e) { e.preventDefault(); });
+  panel.addEventListener('drop', function (e) {
+    e.preventDefault();
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) loadImageFile(f);
+  });
 
   function run(cmd, raw) {
     var items, found;
@@ -263,7 +451,15 @@
         say('הנה הכול, יורד למכשיר שלך 💛'); return true;
       }
       case 'help':
-        say('אני עושה ויוצרת כאן, בשיחה: "צרי אתר ל…", "כתבי סיפור על…", "צרי שיר", "בני משחק", "משימה: …", "תזכירי לי מחר …", "מה יש לי היום". וגם פשוט לדבר איתי 💛');
+        say('אני עושה כאן, בשיחה: "משימה: …", "תזכירי לי מחר …", "הערה: …", "מה יש לי היום", "סיימתי …", "כמה זה 7×8", "טיימר 5 דקות", "ערכי תמונה" (או 📷), "פתחי מוזיקה". וגם פשוט לדבר איתי 💛');
+        return true;
+      case 'image':
+        say('בשמחה 📷 בחרו תמונה — ואערוך אותה איתכם כאן, בלי לצאת מהשיחה.');
+        openImagePicker(); return true;
+      case 'imageEdit':
+        if (!editor) { say('קודם תמונה 📷 בחרו אחת — ואז אעשה בדיוק את זה.'); openImagePicker(); return true; }
+        editor.apply(cmd.edit);
+        if (cmd.edit !== 'download') say('עשיתי 💛 עוד משהו? אפשר גם "הורידי את התמונה".');
         return true;
       case 'tool':
         say(cmd.label + ' — פה בפנים, בלי לצאת מהשיחה 💛');
@@ -297,7 +493,7 @@
       typing.textContent = reply || 'אני כאן 💛 לא הצלחתי לענות על זה עכשיו — נסו לנסח אחרת, או בקשו ממני לעשות משהו כאן.';
       history.push({ role: 'ima', text: typing.textContent });
     }).catch(function () {
-      typing.textContent = 'אני כאן איתך 💛 המוח שלי לא ענה הרגע, ולא אמציא תשובה. בינתיים אני כן יכולה לעשות כאן: משימה, תזכורת, חישוב, מוזיקה.';
+      typing.textContent = 'אני כאן איתך 💛 המוח שלי לא ענה הרגע, ולא אמציא תשובה. בינתיים אני כן יכולה לעשות כאן: משימה, תזכורת, חישוב, מוזיקה, עריכת תמונה.';
     }).finally(function () { log.scrollTop = log.scrollHeight; });
   }
 
@@ -306,8 +502,6 @@
     say(text, 'you'); history.push({ role: 'user', text: text });
     var cmd = parseCommand(text);
     if (cmd && run(cmd, text)) return;
-    /* Creation lives in the conversation, not in tabs (Ori, 2027-01-01):
-       "צרי אתר / כתבי סיפור / בני משחק" opens the right editor here. */
     if (window.IMACreate) {
       var created = window.IMACreate.route(text);
       if (created && window.IMACreate.render(created, { card: card, say: say, base: base })) return;
