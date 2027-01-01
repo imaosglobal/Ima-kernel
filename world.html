@@ -68,7 +68,7 @@ padding:22px;text-align:center}#fallback a{color:#8a4b1d;font-weight:800}
 @media (max-width:560px){.hud{flex-wrap:nowrap}.hud>div:first-child{flex-wrap:wrap;max-width:58vw}#stats{position:fixed;top:calc(env(safe-area-inset-top,0px) + 96px);inset-inline-start:8px;max-width:96vw;flex-wrap:nowrap;justify-content:flex-start;z-index:6}#minimap{width:58px;height:58px;top:calc(env(safe-area-inset-top,0px) + 140px)}#mission{max-width:52vw;padding:8px 11px;top:calc(env(safe-area-inset-top,0px) + 140px)}
 #mission p{font-size:13px}#dialogue{bottom:calc(env(safe-area-inset-bottom,0px) + 204px)}
 #dialogue .bubble{font-size:14px}#joy{width:104px;height:104px}}
-#questDist{display:inline-block;margin-top:6px;background:rgba(255,217,138,.92);color:#3a1c00;
+#questMeta{font-size:12px!important;line-height:1.45!important;margin:4px 0 0!important;opacity:.95}#zoneLabel{display:inline-block;margin-top:6px;margin-inline-start:6px;background:rgba(20,12,40,.85);color:#ffe9b8;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}#questDist{display:inline-block;margin-top:6px;background:rgba(255,217,138,.92);color:#3a1c00;
 border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
 #tutorial{position:fixed;top:calc(env(safe-area-inset-top,0px) + 54px);inset-inline:12px;z-index:55;
 display:none;justify-content:center;pointer-events:none}
@@ -166,7 +166,7 @@ body.ima-chat-open #imaTap,body.ima-chat-open #dialogue,body.ima-chat-open #tuto
 </header>
 
 <canvas id="minimap" width="208" height="208" aria-label="מפה"></canvas>
-<section id="mission" aria-live="polite"><h1 id="questTitle"></h1><p id="questText"></p><span id="questDist"></span></section>
+<section id="mission" aria-live="polite"><h1 id="questTitle"></h1><p id="questText"></p><p id="questMeta"></p><span id="questDist"></span><span id="zoneLabel"></span></section>
 
 <div id="tutorial"><div class="card"><b id="tutTitle"></b><div id="tutText"></div>
 <button id="tutClose" type="button"></button></div></div>
@@ -221,7 +221,7 @@ quests:[['בוקר טוב, הגעת הביתה','לך עם הג׳ויסטיק א
 ['לעזור באמת','הדרך אל בית העזרה. שם עוזרים לאנשים בזכויות ובחיים.'],
 ['השראה','עלה לגבעת ההשראה וקבל רעיון חדש.'],
 ['העיר שלך','העולם נשאר שלך: סע, שוט, חזור מתי שתרצה 💛']],
-wave:'שלום אהוב, אני כאן איתך 💛',dist:m=>'🧭 '+m+' מ׳ · עקוב אחרי שביל האבנים הצהובות 🧱💛',
+qmeta:[['🎁 +2💛 · נפתח שביל האור','➡️ אחר כך: מטבעות'],['🎁 +2💛 · השוק מתעורר','➡️ אחר כך: בית אמא'],['🎁 +2💛 · הצ׳אט בבית נפתח','➡️ אחר כך: השוק'],['🎁 +2💛 · דוכנים נדלקים','➡️ אחר כך: הכיכר'],['🎁 +2💛 · אנשים נפגשים','➡️ אחר כך: ליצור'],['🎁 +2💛 · סטודיו וקולנוע','➡️ אחר כך: לתת'],['🎁 +2💛 · לב הנתינה','➡️ אחר כך: לעזור'],['🎁 +2💛 · דלת העזרה','➡️ אחר כך: השראה'],['🎁 +2💛 · רעיון חדש + חוף שקט','➡️ אחר כך: חקר חופשי'],['🏖 חוף שקט, גילויים וסודות','🧭 חפש צדפים, עץ מדבר, פנסים']],done:'הושלם',changed:'מה השתנה',next:'הבא',zone:'אזור',disc:'גילוי חדש',wave:'שלום אהוב, אני כאן איתך 💛',dist:m=>'🧭 '+m+' מ׳ · עקוב אחרי שביל האבנים הצהובות 🧱💛',
 arrived:'הגעת 💛',tutT:'הדקה הראשונה עם אמא',
 tut:'1) זוז עם הג׳ויסטיק או הקש על הקרקע. 2) עקוב אחרי שביל האבנים הצהובות 🧱💛 והחץ — הם מובילים למשימה. 3) הקש על אמא, היא מנופפת. 4) ליד דלת מופיע כפתור כניסה.',
 tutB:'נתחיל יחד 💛',photo:'רגע נשמר 💛',quality:'איכות',say:['הולכים יחד, אראה לך את העיר שלנו בשחר.','האור הזה? בשבילך.','כאן אני תמיד עונה לך בעצמי.',
@@ -246,7 +246,7 @@ quests:[['Good morning, you are home','Walk with the joystick or WASD. You are I
 ['Truly help','Go to the House of Help, where people get rights and life help.'],
 ['Inspiration','Climb Inspiration Hill for a new idea.'],
 ['Your city','The world stays yours: ride, sail, return whenever you like 💛']],
-wave:'Hello beloved, I am here with you 💛',dist:m=>'🧭 '+m+' m · follow the yellow brick road 🧱💛',
+qmeta:[['🎁 +2💛 · light path opens','➡️ Next: coins'],['🎁 +2💛 · market wakes','➡️ Next: IMA home'],['🎁 +2💛 · home chat opens','➡️ Next: market'],['🎁 +2💛 · stalls light up','➡️ Next: square'],['🎁 +2💛 · people meet','➡️ Next: create'],['🎁 +2💛 · studio & cinema','➡️ Next: give'],['🎁 +2💛 · giving heart','➡️ Next: help'],['🎁 +2💛 · help door','➡️ Next: inspiration'],['🎁 +2💛 · new idea + quiet beach','➡️ Next: free discovery'],['🏖 Quiet beach, discoveries','🧭 Find shells, talking tree, lanterns']],done:'Done',changed:'What changed',next:'Next',zone:'Zone',disc:'New discovery',wave:'Hello beloved, I am here with you 💛',dist:m=>'🧭 '+m+' m · follow the yellow brick road 🧱💛',
 arrived:'You arrived 💛',tutT:'Your first minute with IMA',
 tut:'1) Move with the joystick or tap the ground. 2) Follow the yellow brick road and arrow to the quest. 3) Tap IMA, she waves. 4) Near a door, an enter button appears.',
 tutB:'Let us begin 💛',photo:'Moment saved 💛',quality:'Quality',say:['Come, let me show you our city at dawn.','This light? It is for you.',
@@ -579,6 +579,69 @@ for(let j=0;j<5;j++){const cr=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.62),
 new THREE.MeshBasicMaterial({color:0xffffff}));
 cr.rotation.x=-Math.PI/2;cr.rotation.z=-a+Math.PI/2;
 const rr=34.8+j*1.35;cr.position.set(Math.cos(a)*rr,1.745,Math.sin(a)*rr);scene.add(cr)}}
+
+
+/* --- CITY, not a closed circle (Ori 2027-01-01): straight avenues,
+   rectangular blocks, and a quiet beach at the south end. --- */
+const ZONES={he:{beach:'🏖 חוף שקט',avenue:'🏙 שדרה',market:'🛍 רחוב השוק',square:'👥 כיכר',hill:'✨ גבעת ההשראה',prom:'🌅 טיילת',create:'🎬 רובע היצירה'},
+en:{beach:'🏖 Quiet beach',avenue:'🏙 Avenue',market:'🛍 Market street',square:'👥 Square',hill:'✨ Inspiration hill',prom:'🌅 Promenade',create:'🎬 Creation district'}};
+function zoneAt(x,z){
+ if(z>58)return'beach';
+ const ip=PLACES.find(v=>v.id==='inspire');if(ip&&Math.hypot(x-ip.x,z-ip.z)<15)return'hill';
+ const st=PLACES.find(v=>v.id==='store');if(st&&Math.hypot(x-st.x,z-st.z)<16)return'market';
+ const cm=PLACES.find(v=>v.id==='community');if(cm&&Math.hypot(x-cm.x,z-cm.z)<16)return'square';
+ if(Math.abs(x)<9&&z>18)return'avenue';
+ if(Math.hypot(x,z)>43)return'prom';
+ return'create'}
+function surfaceAt(x,z){
+ const ip=PLACES.find(v=>v.id==='inspire');
+ if(ip){const d=Math.hypot(x-ip.x,z-ip.z);if(d<11)return{y:1.7+Math.max(0,(11-d)/11)*6.4,kind:'hill',speed:.72}}
+ if(z>72)return{y:1.18,kind:'sand',speed:.62};
+ if(z>58)return{y:1.78,kind:'boardwalk',speed:1};
+ if(Math.hypot(x,z)<15)return{y:1.72,kind:'stone',speed:1};
+ if(Math.abs(Math.hypot(x,z)-37.5)<4.5)return{y:1.7,kind:'road',speed:1.05};
+ return{y:1.68,kind:'grass',speed:.92}}
+{/* south avenue: straight street from plaza to beach, blocks both sides */
+ const ave=new THREE.Mesh(new THREE.PlaneGeometry(11,58),new THREE.MeshStandardMaterial({map:asphaltTex,roughness:.94}));
+ ave.rotation.x=-Math.PI/2;ave.position.set(0,1.69,48);ave.receiveShadow=true;scene.add(ave);
+ for(const sx of[-7.5,7.5]){const walk=new THREE.Mesh(new THREE.PlaneGeometry(4,58),new THREE.MeshStandardMaterial({map:concreteTex,roughness:1}));
+ walk.rotation.x=-Math.PI/2;walk.position.set(sx,1.72,48);walk.receiveShadow=true;scene.add(walk)}
+ for(let i=0;i<12;i++){const dash=new THREE.Mesh(new THREE.PlaneGeometry(.35,2.6),dashMat);
+ dash.rotation.x=-Math.PI/2;dash.position.set(0,1.74,24+i*4.6);scene.add(dash)}
+ /* rectangular city blocks flanking the avenue (gaps = side streets) */
+ for(let row=0;row<4;row++)for(const sx of[-17,17])for(let k=0;k<2;k++){
+  const bx=sx+(k?9.5:-9.5)*(sx<0?-1:1)*0+ (k? (sx<0?-10:10):0), bz=34+row*13;
+  if(Math.hypot(bx,bz)<46&&row<1)continue;
+  tower(bx,bz,7.5,8,10+((row*3+k)%5)*3.4,row+k)}
+ /* quiet beach: sand, boardwalk, umbrellas, lifeguard hut, shells */
+ const bsand=new THREE.Mesh(new THREE.PlaneGeometry(76,30),new THREE.MeshStandardMaterial({map:sandTex,roughness:1}));
+ bsand.rotation.x=-Math.PI/2;bsand.position.set(0,1.16,82);bsand.receiveShadow=true;scene.add(bsand);
+ const board=new THREE.Mesh(new THREE.PlaneGeometry(64,7),new THREE.MeshStandardMaterial({color:0xb98a56,roughness:.9}));
+ board.rotation.x=-Math.PI/2;board.position.set(0,1.76,64);board.receiveShadow=true;scene.add(board);
+ for(let i=0;i<22;i++){const plank=new THREE.Mesh(new THREE.PlaneGeometry(.22,7),new THREE.MeshBasicMaterial({color:0x8a6238}));
+ plank.rotation.x=-Math.PI/2;plank.position.set(-31+i*3,1.78,64);scene.add(plank)}
+ for(let i=0;i<9;i++){const ux=-28+i*7,uz=76+(i%3)*5;
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,3.4,7),new THREE.MeshStandardMaterial({color:0x8a6a4a,roughness:1}));pole.position.set(ux,2.8,uz);scene.add(pole);
+  const um=new THREE.Mesh(new THREE.ConeGeometry(2.5,1,10),new THREE.MeshStandardMaterial({color:[0xff8a7a,0xffd94d,0x7ac8e8,0xff9ec4][i%4],roughness:.8}));
+  um.position.set(ux,4.6,uz);um.castShadow=true;scene.add(um);
+  const towel=new THREE.Mesh(new THREE.PlaneGeometry(2.6,4),new THREE.MeshStandardMaterial({color:[0xfff3d6,0xbfe8ff,0xffd6e0][i%3],roughness:1}));
+  towel.rotation.x=-Math.PI/2;towel.position.set(ux+1.8,1.22,uz+2);scene.add(towel)}
+ const hut=new THREE.Group();const hb=new THREE.Mesh(new THREE.BoxGeometry(4,3,3.4),new THREE.MeshStandardMaterial({color:0xfff6e0,roughness:.8}));
+ hb.position.y=2.6;hb.castShadow=true;hut.add(hb);
+ const hr=new THREE.Mesh(new THREE.ConeGeometry(3.4,1.8,4),new THREE.MeshStandardMaterial({color:0xe85a4a,roughness:.8}));
+ hr.position.y=5;hr.rotation.y=Math.PI/4;hut.add(hr);hut.position.set(14,1.2,70);scene.add(hut);
+ colliders.push({x:14,z:70,r:3});
+ fairySign(lang==='he'?'🏖 החוף השקט של אמא · שב, נשום, גלה':'🏖 IMA quiet beach · sit, breathe, discover',0,9,74);
+ fairySign(lang==='he'?'🏙 שדרת השחר → החוף':'🏙 Dawn avenue → beach',0,10,44);
+}
+const DISCOVERIES=[
+ {id:'shell',x:-12,z:84,he:'🐚 צדף ששר את הים',en:'🐚 A shell that sings the sea'},
+ {id:'tree',x:-16,z:-14,he:'🌳 העץ המדבר לחש סוד',en:'🌳 The talking tree whispered'},
+ {id:'rainbow',x:0,z:-38,he:'🌈 מתחת לגשר הקשת',en:'🌈 Under the rainbow bridge'},
+ {id:'lantern',x:0,z:47,he:'🏮 יער הפנסים נדלק',en:'🏮 Lantern forest lit up'},
+ {id:'mail',x:6,z:12,he:'💌 רעיון חדש בתיבה',en:'💌 A new idea in the mailbox'},
+ {id:'beachhut',x:14,z:70,he:'🛟 סוכת המציל של אמא',en:'🛟 IMA lifeguard hut'}];
+let foundDisc=new Set(JSON.parse(localStorage.getItem('ima-world-disc')||'[]'));
 
 /* Inspiration Hill: real hill, spiral path, viewpoint */
 {const ip=PLACES.find(v=>v.id==='inspire');const hill=new THREE.Mesh(new THREE.ConeGeometry(11,7,36),new THREE.MeshStandardMaterial({color:0x4d9a5f,roughness:1}));hill.position.set(ip.x,5.1,ip.z);hill.castShadow=true;hill.receiveShadow=true;scene.add(hill);
@@ -954,8 +1017,7 @@ const npcs=[];
 for(let i=0;i<16;i++){const m=person(npcCols[i%7],[0xf2c49b,0xc98a5e,0x8a5a3a][i%3],
 [0x2e1a12,0x5d3317,0x111111,0x8a8a8a][i%4]);
 m.scale.setScalar(.92+((i*37)%10)/60);scene.add(m);
-npcs.push({mesh:m,a:rnd()*6.283,r:i%3?29.5:12.5,speed:(.014+rnd()*.012)*(i%2?1:-1),
-phase:rnd()*6})}
+npcs.push({mesh:m,a:rnd()*6.283,r:i%3?29.5:12.5,speed:(.014+rnd()*.012)*(i%2?1:-1),phase:rnd()*6,mode:i%5===4?'avenue':i%5===3?'beach':'ring',t:rnd()*6.283})}
 function car(color){
 const g=new THREE.Group();
 const bodyM=new THREE.MeshStandardMaterial({color,roughness:.32,metalness:.55});
@@ -1037,7 +1099,7 @@ let coinsGot=+(localStorage.getItem('ima-world-coins')||0);
 let nearPlace=null,questCoins=0;
 function renderQuest(){
 const q=t().quests[quest];$('questTitle').textContent='✨ '+q[0];
-$('questText').textContent=q[1];$('imaSay').textContent=t().say[quest%t().say.length];
+$('questText').textContent=q[1]+(quest===1?' ('+Math.min(questCoins,5)+'/5)':'');$('questMeta').textContent=(t().qmeta[quest]||[]).join(' · ');$('imaSay').textContent=t().say[quest%t().say.length];
 $('coins').textContent='🪙 '+coinsGot;$('hearts').textContent='💛 '+hearts;
 $('level').textContent='⭐ '+(1+Math.floor(hearts/2));
 PLACES.forEach(p=>{if(p.beam)p.beam.material.opacity=
@@ -1046,7 +1108,7 @@ function advance(){
 if(quest>=9)return;quest++;hearts+=2;
 localStorage.setItem('ima-world-quest',quest);
 localStorage.setItem('ima-world-hearts',hearts);
-ima.joy=2.2;burst(ima.x,4.6,ima.z,0xffd98a,42);
+ima.joy=2.2;burst(ima.x,4.6,ima.z,0xffd98a,42);showToast('✅ '+t().done+' +2💛 · '+t().changed+': '+(t().qmeta[quest-1]?.[0]||'')+' · '+t().next+': '+t().quests[quest][0]);
 burst(player.x,3.6,player.z,0xff9ec4,30);sSuccess();renderQuest()}
 function checkQuest(){
 if(quest===0&&Math.hypot(player.x-ima.x,player.z-ima.z)<7&&player.speed>1)advance();
@@ -1174,11 +1236,10 @@ const tg=questTarget();if(!tg){trail.forEach(m=>m.visible=false);
 questArrow.visible=false;questRing.visible=false;questRibbon.visible=false;bricks.forEach(b=>b.visible=false);$('questDist').textContent='';
 questDistM=null;return}
 const dx=tg.x-player.x,dz=tg.z-player.z,dist=Math.hypot(dx,dz);
-questDistM=Math.round(dist);/* refined below once routed */
-$('questDist').textContent=dist<4?t().arrived:t().dist(questDistM);
+questDistM=Math.round(dist);
 /* golden path routed between buildings, never through them */
 const routePts=questRoute(tg);
-const routeTotal=routeLength(routePts);
+const routeTotal=routeLength(routePts);questDistM=Math.round(routeTotal);$('questDist').textContent=dist<4?t().arrived:t().dist(questDistM);
 const routeAt=u=>{let want=u*routeTotal;
 for(let i=1;i<routePts.length;i++){const d=Math.hypot(routePts[i].x-routePts[i-1].x,routePts[i].z-routePts[i-1].z);
 if(want<=d){const f=d?want/d:0;return{x:routePts[i-1].x+(routePts[i].x-routePts[i-1].x)*f,z:routePts[i-1].z+(routePts[i].z-routePts[i-1].z)*f,tx:routePts[i].x-routePts[i-1].x,tz:routePts[i].z-routePts[i-1].z}}want-=d}
@@ -1211,17 +1272,34 @@ g.gain.setValueAtTime(vol||.1,n);g.gain.exponentialRampToValueAtTime(.0001,n+dur
 o.connect(g).connect(audio.destination);o.start(n);o.stop(n+dur)}
 const sCoin=()=>{tone(990,1320,.12,'sine',.11);tone(1320,1760,.18,'sine',.09,.07)};
 const sSuccess=()=>[523,659,784,1046].forEach((f,i)=>tone(f,f,.4,'triangle',.1,i*.11));
-const sStep=()=>tone(150,105,.06,'triangle',.022);
+const sStep=()=>{const k=surfaceAt(player.x,player.z).kind;tone(k==='sand'?90:k==='boardwalk'?240:k==='road'?170:140,80,.07,'triangle',k==='sand'?.012:.026)};
+let zoneNow='create',zoneGain=null,zoneSrc=null;
+function zoneNoise(){if(!audio||zoneSrc)return;
+ const len=audio.sampleRate*2,buf=audio.createBuffer(1,len,audio.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+ zoneSrc=audio.createBufferSource();zoneSrc.buffer=buf;zoneSrc.loop=true;
+ const f=audio.createBiquadFilter();f.type='lowpass';f.frequency.value=500;
+ zoneGain=audio.createGain();zoneGain.gain.value=0;
+ zoneSrc.connect(f).connect(zoneGain).connect(audio.destination);zoneSrc.start();zoneSrc._f=f}
 function bgChord(){if(!soundOn)return;
-const chords=[[262,330,392],[220,262,330],[175,220,262],[196,247,294]];
-const c=chords[Math.floor(Math.random()*4)];
-c.forEach((f,i)=>tone(f,f*1.001,3.8,'sine',.02,i*.35));
-tone(c[0]*2,c[0]*2,1.4,'triangle',.014,1.2)}
+ const scales={beach:[262,330,392,494],avenue:[220,262,330,392],market:[294,370,440,554],square:[247,311,370,466],hill:[330,415,494,659],prom:[262,349,440,523],create:[196,247,294,392]};
+ const sc=scales[zoneNow]||scales.create;
+ sc.slice(0,3).forEach((f,i)=>tone(f,f*1.001,3.8,'sine',zoneNow==='beach'?.012:.02,i*.35));
+ if(zoneNow==='market'||zoneNow==='avenue'){for(let i=0;i<5;i++)tone(600+Math.random()*500,500,.09,'sine',.008,i*.5+Math.random()*.3)}
+ if(zoneNow==='hill')tone(1568,2093,.5,'sine',.012,.8);
+ if(zoneNow==='square')tone(880,1320,.8,'sine',.01,.6)}
+function updateZoneAudio(){const z=zoneAt(player.x,player.z);
+ if(z!==zoneNow){zoneNow=z;$('zoneLabel').textContent=ZONES[lang][z];
+  if(localStorage.getItem('ima-world-tutorial-v2'))showToast(ZONES[lang][z])}
+ if(soundOn&&audio){zoneNoise();
+  const target={beach:.055,prom:.03,hill:.018,market:.02,avenue:.016,square:.012,create:.008}[z]||.01;
+  zoneGain.gain.setTargetAtTime(target,audio.currentTime,.8);
+  zoneSrc._f.frequency.setTargetAtTime(z==='beach'?420:z==='hill'?900:650,audio.currentTime,.8)}}
 $('soundBtn').onclick=()=>{soundOn=!soundOn;
 $('soundBtn').setAttribute('aria-pressed',soundOn);
 $('soundBtn').firstChild.textContent=soundOn?'🔊 ':'🔇 ';
-if(soundOn){ensureAudio();bgChord();bgTimer=setInterval(bgChord,4200)}
-else clearInterval(bgTimer)};
+if(soundOn){ensureAudio();zoneNoise();bgChord();bgTimer=setInterval(bgChord,4200)}
+else{clearInterval(bgTimer);if(zoneGain)zoneGain.gain.value=0}};
 
 /* Visible feedback toast: photo, wave, tutorial actions */
 let toastTimer=null;
@@ -1235,7 +1313,7 @@ addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;
 if(e.key===' '){jump();e.preventDefault()}
 if(e.key.toLowerCase()==='e')enterNear()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-function jump(){if(player.y<=1.71){player.vy=7.6;tone(300,700,.18,'sine',.04)}}
+function jump(){if(player.y<=surfaceAt(player.x,player.z).y+.05){player.vy=7.6;tone(300,700,.18,'sine',.04)}}
 $('jumpBtn').onclick=jump;
 let runHeld=false;
 $('runBtn').addEventListener('pointerdown',()=>runHeld=true);
@@ -1353,7 +1431,7 @@ try{const gp=navigator.getGamepads&&[...navigator.getGamepads()].find(Boolean);i
 if(keys['w']||keys['arrowup'])iz-=1;if(keys['s']||keys['arrowdown'])iz+=1;
 const il=Math.hypot(ix,iz);if(il>1){ix/=il;iz/=il}
 running=runHeld||keys['shift'];
-const maxSp=running?15:8.6;
+const surf=surfaceAt(player.x,player.z);const maxSp=(running?15:8.6)*surf.speed;
 const sinY=Math.sin(camYaw),cosY=Math.cos(camYaw);
 if(walkTarget&&il<=.08){const tx=walkTarget.x-player.x,tz=walkTarget.z-player.z,td=Math.hypot(tx,tz);
 if(td<.8)walkTarget=null;else{const wx=tx/td,wz=tz/td;ix=-(wx*cosY-wz*sinY);iz=-(wx*sinY+wz*cosY)}}
@@ -1368,11 +1446,15 @@ player.x+=Math.sin(player.heading)*player.speed*dt;
 player.z+=Math.cos(player.heading)*player.speed*dt;
 /* island edge + building push-out */
 const pr=Math.hypot(player.x,player.z);
-if(pr>ISLAND_R-4){player.x*= (ISLAND_R-4)/pr;player.z*=(ISLAND_R-4)/pr}
+const inBeach=player.z>40&&Math.abs(player.x)<36;
+if(inBeach){player.x=Math.max(-34,Math.min(34,player.x));player.z=Math.min(92,player.z)}
+else if(pr>ISLAND_R-4&&!(player.z>34&&Math.abs(player.x)<10)){player.x*=(ISLAND_R-4)/pr;player.z*=(ISLAND_R-4)/pr}
 for(const c of colliders){const dx=player.x-c.x,dz=player.z-c.z,d=Math.hypot(dx,dz);
 if(d<c.r&&d>.01){player.x=c.x+dx/d*c.r;player.z=c.z+dz/d*c.r}}
-if(player.y>1.7||player.vy>0){player.y+=player.vy*dt;player.vy-=21*dt;
-if(player.y<=1.7){player.y=1.7;player.vy=0;burst(player.x,2,player.z,0xffffff,10)}}
+const groundY=surf.y;
+if(player.y>groundY||player.vy>0){player.y+=player.vy*dt;player.vy-=21*dt;
+if(player.y<=groundY){player.y=groundY;player.vy=0;burst(player.x,groundY+.3,player.z,0xffffff,10)}}
+else player.y+=(groundY-player.y)*Math.min(1,dt*8);
 player.walkPhase+=dt*(2+player.speed*1.15);
 player.mesh.position.set(player.x,player.y+(reduced?0:Math.abs(Math.sin(player.walkPhase))*.09),player.z);
 player.mesh.rotation.y=player.heading;
@@ -1383,7 +1465,7 @@ if(player.speed>2&&(stepT+=dt)>.34){stepT=0;sStep()}
    forward shows her back; turning shows side, then her face. */
 ima.x=player.x;ima.z=player.z;ima.heading=player.heading;
 const imaBob=reduced?0:Math.abs(Math.sin(player.walkPhase))*.12*Math.min(1,player.speed/6);
-ima.group.position.set(ima.x,1.7+imaBob,ima.z);
+ima.group.position.set(ima.x,player.y+imaBob,ima.z);
 imaPlane.rotation.y=Math.atan2(camera.position.x-ima.x,camera.position.z-ima.z);imaHit.rotation.y=imaPlane.rotation.y;
 {const toCam=Math.atan2(camera.position.x-ima.x,camera.position.z-ima.z);
 let rel=(ima.heading||0)-toCam;
@@ -1414,10 +1496,15 @@ camera.position.copy(camPos);
 camera.lookAt(player.x,player.y+3.0,player.z-2);
 sun.target.position.set(player.x,0,player.z);
 /* ambient life */
-for(const n of npcs){n.a+=n.speed*dt*3.2;n.phase+=dt*7;
-n.mesh.position.set(Math.cos(n.a)*n.r,1.7,Math.sin(n.a)*n.r);
-n.mesh.rotation.y=-n.a+(n.speed>0?0:Math.PI);
-animatePerson(n.mesh,n.phase,.55)}
+for(const n of npcs){n.phase+=dt*7;
+ if(n.mode==='avenue'){n.t+=dt*.14;const zz=30+((Math.sin(n.t)*.5+.5)*38);
+  n.mesh.position.set(Math.cos(n.t)>0?-7.5:7.5,surfaceAt(0,zz).y,zz);
+  n.mesh.rotation.y=Math.cos(n.t)>0?0:Math.PI}
+ else if(n.mode==='beach'){n.t+=dt*.1;const xx=Math.sin(n.t)*26,zz=80+Math.cos(n.t*1.7)*5;
+  n.mesh.position.set(xx,surfaceAt(xx,zz).y,zz);n.mesh.rotation.y=Math.atan2(Math.cos(n.t),0)}
+ else{n.a+=n.speed*dt*3.2;const nx=Math.cos(n.a)*n.r,nz=Math.sin(n.a)*n.r;
+  n.mesh.position.set(nx,surfaceAt(nx,nz).y,nz);n.mesh.rotation.y=-n.a+(n.speed>0?0:Math.PI)}
+ animatePerson(n.mesh,n.phase,n.mode==='beach'?.35:.55)}
 for(const c of cars){c.a+=c.speed*dt;
 c.mesh.position.set(Math.cos(c.a)*c.lane,1.7,Math.sin(c.a)*c.lane);
 c.mesh.rotation.y=-c.a+(c.speed>0?0:Math.PI);
@@ -1457,7 +1544,12 @@ const eb=$('enterBtn');
 if(nearPlace){eb.style.display='block';eb.textContent='🚪 '+t().enter(t().zones[nearPlace.id])}
 else eb.style.display='none';
 {for(const p of PLACES){if(p.sign){const sd=Math.hypot(player.x-p.x,player.z-p.z);p.sign.visible=sd<58;p.sign.material.opacity=sd<34?1:Math.max(.25,1-(sd-34)/30)}}const v=new THREE.Vector3(ima.x,3.9,ima.z).project(camera);const b=$('imaTap');b.style.left=((v.x*.5+.5)*innerWidth)+'px';b.style.top=((-v.y*.5+.5)*innerHeight)+'px';b.style.display=(v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05)?'block':'none'}
-checkQuest();updateGuidance();updateDistrict(dt);drawMinimap();
+checkQuest();updateGuidance();updateDistrict(dt);drawMinimap();updateZoneAudio();
+for(const d of DISCOVERIES){if(!foundDisc.has(d.id)&&Math.hypot(player.x-d.x,player.z-d.z)<4){
+ foundDisc.add(d.id);localStorage.setItem('ima-world-disc',JSON.stringify([...foundDisc]));
+ hearts+=1;localStorage.setItem('ima-world-hearts',hearts);renderQuest();
+ showToast('✨ '+t().disc+' +1💛 ('+foundDisc.size+'/'+DISCOVERIES.length+') · '+(lang==='he'?d.he:d.en));
+ burst(player.x,player.y+3,player.z,0xffd94d,36);sSuccess()}}
 /* performance scaling for weak phones */
 fpsAcc+=dt;fpsN++;qualityT+=dt;
 if(qualityT>3){const fps=fpsN/Math.max(fpsAcc,.01);window.__imaGraphics.fps=Math.round(fps);const qb=$('qualityBtn');if(qb)qb.title='FPS '+Math.round(fps);fpsAcc=0;fpsN=0;qualityT=0;
@@ -1505,8 +1597,8 @@ renderer.setPixelRatio(pixelCap);renderer.shadowMap.enabled=true}
 else if(mode==='low'){pixelCap=1;renderer.setPixelRatio(1);
 renderer.shadowMap.enabled=false}
 localStorage.setItem('ima-world-quality',mode)};
-const DISTRICTS={he:['🌅 רובע השחר','🛍 רובע השוק','👥 רובע הכיכר','🎬 רובע היצירה'],
-en:['🌅 Dawn district','🛍 Market district','👥 Square district','🎬 Creation district']};
+const DISTRICTS={he:['🌅 רובע השחר','🛍 רובע השוק','👥 רובע הכיכר','🎬 רובע היצירה','🏖 חוף שקט'],
+en:['🌅 Dawn district','🛍 Market district','👥 Square district','🎬 Creation district','🏖 Quiet beach']};
 let district=-1,districtT=0;
 function updateDistrict(dt){districtT+=dt;if(districtT<2.5)return;districtT=0;
 if(Math.hypot(player.x,player.z)<16)return;
