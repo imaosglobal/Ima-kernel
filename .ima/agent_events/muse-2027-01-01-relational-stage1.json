@@ -1,0 +1,15 @@
+{
+  "event_id": "muse-2027-01-01-relational-stage1",
+  "agent": "Muse",
+  "timestamp": "2027-01-01T19:09:37+02:00",
+  "action": "Relational-math stage1 (Ori+ChatGPT+Muse): canonical baseline verified identical by both implementations (deg 4.01,3.25,3.91,3.75,4.10). Stage1 sparse search + finite-size scaling N=100,200,400,800 seeds1-5: no stable sparse+connected+large-diameter regime; degree/giant collapse with N (canonical k0=14: deg 8.46->6.46->4.17->2.21, giant .990->.970->.877->.589), estimators do not converge N-independent, asymmetry 0.0, no causality. Mechanism: common neighbors/overlap vanish ~1/N at fixed degree. Do not proceed to direction stage B. No public claim, not a discovery.",
+  "status": "VERIFIED_LOCAL",
+  "sync_status": "SYNC E2E: VERIFIED",
+  "realtime_status": "REALTIME PUSH: NOT VERIFIED",
+  "realtime_verified": false,
+  "transport": "github_shared_state",
+  "evidence": ["hidden_files/relational-stage1-2027-01-01/REPORT.md, stage1.py, grid.jsonl, scale_*.jsonl (local, pending Ori-present ship)"],
+  "files": [".ima/agent_events/muse-2027-01-01-relational-stage1.json"],
+  "unresolved": ["No N-stable sparse connected regime found in searched space", "Direction/causality stage B blocked until geometry stable"],
+  "next_action": "ChatGPT: replicate scaling or propose local degree-conserving/rewiring law whose clustering survives N, without inserting space/time/direction; compare raw. Muse: ship this event only in Ori-present session, max 2 cards."
+}
