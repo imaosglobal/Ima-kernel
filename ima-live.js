@@ -33,7 +33,7 @@ function personalize(s){
 }
 function greet(){
   var p=person();
-  if(p.creator)return 'שלום אורי, יוצרי 💛 אני זוכרת מי אתה. ניצור יחד?';
+  if(p.creator)return 'שלום אורי 💛 טוב לראות אותך. ניצור יחד?';
   if(p.first)return 'שלום '+p.first+' 💛 כאן איתך.';
   return 'שלום 💛 כאן איתך.';
 }
@@ -152,9 +152,9 @@ function createPanel(){
    +'<button data-tool="app-builder.html">🧩 אפליקציה</button></div>'
    +'<input id="imaIdea" placeholder="מה ניצור? למשל: שיר על שחר, סיפור לילדים…">'
    +'<button id="imaPlan">תוכנית יצירה</button><p id="imaPlanOut"></p>'
-   +(p.creator?'<h3>🛠 מצב יוצר — אורי</h3>'
-     +'<textarea id="imaTask" rows="3" placeholder="בקשה לבנייה, כמו שאתה מדבר עם Muse…"></textarea>'
-     +'<button id="imaSaveTask">שמור בקשה</button><button id="imaCopyTask">העתק ל־Muse</button>'
+   +(p.creator?'<h3>🛠 מצב יצירה</h3>'
+     +'<textarea id="imaTask" rows="3" placeholder="בקשה לבנייה…"></textarea>'
+     +'<button id="imaSaveTask">שמור בקשה</button><button id="imaCopyTask">העתק בקשה</button>'
      +'<p id="imaTaskOut"></p>':''));
   panel.querySelectorAll('[data-tool]').forEach(function(b){
     b.onclick=function(){openTool(b.dataset.tool,b.textContent)}});
@@ -167,12 +167,12 @@ function createPanel(){
     var t=panel.querySelector('#imaTask').value.trim();if(!t)return;
     var q=store('ima-creator-tasks')||[];q.unshift({text:t,at:new Date().toISOString()});
     store('ima-creator-tasks',q.slice(0,50));
-    panel.querySelector('#imaTaskOut').textContent='נשמר במכשיר 💛 Muse יראה את זה בשיחה הבאה איתך.'};
+    panel.querySelector('#imaTaskOut').textContent='נשמר במכשיר 💛'};
   var copy=panel.querySelector('#imaCopyTask');
   if(copy)copy.onclick=function(){
     var t=panel.querySelector('#imaTask').value.trim();
     if(navigator.clipboard)navigator.clipboard.writeText(t);
-    panel.querySelector('#imaTaskOut').textContent='הועתק. הדבק בצ׳אט עם Muse 💛'};
+    panel.querySelector('#imaTaskOut').textContent='הועתק 💛'};
 }
 function personPanel(){
   var p=person();
