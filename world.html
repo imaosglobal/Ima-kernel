@@ -275,19 +275,86 @@ tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;return tx}
 const glowTex=canvasTex(128,128,(g)=>{const r=g.createRadialGradient(64,64,2,64,64,64);
 r.addColorStop(0,'rgba(255,230,170,1)');r.addColorStop(.35,'rgba(255,190,90,.55)');
 r.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=r;g.fillRect(0,0,128,128)});
-function buildingTex(base,win){return canvasTex(128,256,(g,w,h)=>{
-g.fillStyle=base;g.fillRect(0,0,w,h);
-for(let y=12;y<h-14;y+=22)for(let x=10;x<w-12;x+=20){
-g.fillStyle=Math.random()<.55?win:'rgba(30,40,70,.75)';
-g.globalAlpha=.75+Math.random()*.25;g.fillRect(x,y,12,14);g.globalAlpha=1}})}
-const asphaltTex=canvasTex(128,128,(g,w,h)=>{g.fillStyle='#3d4152';g.fillRect(0,0,w,h);
-for(let i=0;i<500;i++){g.fillStyle='rgba(255,255,255,'+(Math.random()*.07)+')';
-g.fillRect(Math.random()*w,Math.random()*h,2,2)}});
+/* Realer background (Ori 2027-01-01): facades with window frames,
+   mullions, balconies, AC units and a lit ground floor; asphalt with
+   aggregate, cracks and patches; grass with worn patches and blades.
+   All procedural and original — no copied assets. Still stylised,
+   honestly not photoreal GTA/Sims yet; refined a slice every day. */
+function buildingTex(base,win){return canvasTex(256,512,(g,w,h)=>{
+const grad=g.createLinearGradient(0,0,0,h);grad.addColorStop(0,base);
+grad.addColorStop(1,'rgba(40,30,60,.55)');g.fillStyle=base;g.fillRect(0,0,w,h);
+g.fillStyle=grad;g.globalAlpha=.35;g.fillRect(0,0,w,h);g.globalAlpha=1;
+/* subtle concrete panel seams + grime streaks */
+g.strokeStyle='rgba(0,0,0,.14)';g.lineWidth=1;
+for(let y=0;y<h;y+=64){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+for(let i=0;i<26;i++){g.fillStyle='rgba(30,25,40,'+(.04+Math.random()*.08)+')';
+g.fillRect(Math.random()*w,Math.random()*h*.7,3+Math.random()*7,40+Math.random()*120)}
+for(let y=16;y<h-70;y+=44)for(let x=14;x<w-30;x+=42){
+const lit=Math.random()<.5;
+/* frame + sill */
+g.fillStyle='rgba(245,240,228,.92)';g.fillRect(x-3,y-3,32,38);
+g.fillStyle=lit?win:'rgba(28,42,72,.88)';g.fillRect(x,y,26,32);
+/* glass reflection diagonal + mullions */
+g.fillStyle='rgba(255,255,255,'+(lit?.14:.3)+')';
+g.beginPath();g.moveTo(x,y+32);g.lineTo(x+15,y);g.lineTo(x+26,y);g.lineTo(x+11,y+32);g.fill();
+g.strokeStyle='rgba(40,35,55,.65)';g.lineWidth=2;
+g.beginPath();g.moveTo(x+13,y);g.lineTo(x+13,y+32);g.moveTo(x,y+16);g.lineTo(x+26,y+16);g.stroke();
+/* balcony slab + railing on some, AC box on others */
+if(Math.random()<.42){g.fillStyle='rgba(60,50,80,.85)';g.fillRect(x-6,y+35,38,5);
+g.strokeStyle='rgba(30,28,45,.8)';g.lineWidth=1.6;
+for(let bx=x-5;bx<x+31;bx+=6){g.beginPath();g.moveTo(bx,y+24);g.lineTo(bx,y+35);g.stroke()}
+g.beginPath();g.moveTo(x-6,y+24);g.lineTo(x+32,y+24);g.stroke()}
+else if(Math.random()<.4){g.fillStyle='rgba(215,220,228,.95)';g.fillRect(x+3,y+36,20,13);
+g.strokeStyle='rgba(90,100,120,.8)';g.lineWidth=1;
+for(let ay=y+39;ay<y+48;ay+=3){g.beginPath();g.moveTo(x+5,ay);g.lineTo(x+21,ay);g.stroke()}}}
+/* ground floor: shopfront glass + awning stripe */
+g.fillStyle='rgba(35,30,55,.92)';g.fillRect(0,h-58,w,58);
+for(let x=10;x<w-40;x+=52){g.fillStyle=Math.random()<.75?win:'rgba(90,140,190,.8)';
+g.globalAlpha=.9;g.fillRect(x,h-46,42,40);g.globalAlpha=1;
+g.fillStyle='rgba(255,255,255,.28)';g.fillRect(x+4,h-46,9,40)}
+g.fillStyle='rgba(194,67,123,.9)';g.fillRect(0,h-62,w,7)})}
+const asphaltTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#3a3e4e';g.fillRect(0,0,w,h);
+for(let i=0;i<5200;i++){g.fillStyle='rgba('+(Math.random()<.5?'255,255,255':'10,10,18')+','+(Math.random()*.1)+')';
+g.fillRect(Math.random()*w,Math.random()*h,2,2)}
+/* tar patches + cracks */
+for(let i=0;i<7;i++){g.fillStyle='rgba(22,24,34,.5)';
+g.fillRect(Math.random()*w,Math.random()*h,30+Math.random()*70,16+Math.random()*40)}
+g.strokeStyle='rgba(15,16,24,.55)';g.lineWidth=1.4;
+for(let i=0;i<9;i++){let x=Math.random()*w,y=Math.random()*h;g.beginPath();g.moveTo(x,y);
+for(let j=0;j<6;j++){x+=(Math.random()-.5)*46;y+=(Math.random()-.5)*46;g.lineTo(x,y)}g.stroke()}});
 asphaltTex.wrapS=asphaltTex.wrapT=THREE.RepeatWrapping;asphaltTex.repeat.set(24,2);
-const grassTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#5da85c';g.fillRect(0,0,w,h);
-for(let i=0;i<2600;i++){g.fillStyle=['#6fbf67','#4c944e','#83cc72'][i%3];
-g.fillRect(Math.random()*w,Math.random()*h,2,4)}});
+const grassTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#549e52';g.fillRect(0,0,w,h);
+for(let i=0;i<34;i++){const r=18+Math.random()*46,x=Math.random()*w,y=Math.random()*h;
+const rg=g.createRadialGradient(x,y,2,x,y,r);
+rg.addColorStop(0,['rgba(122,178,84,.5)','rgba(70,130,66,.5)','rgba(150,170,90,.38)'][i%3]);
+rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.beginPath();g.arc(x,y,r,0,6.29);g.fill()}
+for(let i=0;i<5200;i++){g.strokeStyle=['#6fbf67','#478c46','#8fd17a','#3d7d40'][i%4];
+g.globalAlpha=.55+Math.random()*.45;const x=Math.random()*w,y=Math.random()*h;
+g.beginPath();g.moveTo(x,y);g.lineTo(x+(Math.random()-.5)*3,y-3-Math.random()*4);g.stroke()}
+g.globalAlpha=1});
 grassTex.wrapS=grassTex.wrapT=THREE.RepeatWrapping;grassTex.repeat.set(16,16);
+const sandTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#e6cc97';g.fillRect(0,0,w,h);
+for(let i=0;i<4200;i++){g.fillStyle=['rgba(255,244,205,.5)','rgba(190,155,95,.45)','rgba(160,125,75,.35)'][i%3];
+g.fillRect(Math.random()*w,Math.random()*h,2,2)}
+for(let i=0;i<26;i++){g.strokeStyle='rgba(185,150,95,.35)';g.lineWidth=2;
+g.beginPath();g.arc(Math.random()*w,Math.random()*h,14+Math.random()*30,0,3.2);g.stroke()}});
+sandTex.wrapS=sandTex.wrapT=THREE.RepeatWrapping;sandTex.repeat.set(10,2);
+const stoneTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#d8c5a2';g.fillRect(0,0,w,h);
+for(let y=0;y<h;y+=64)for(let x=0;x<w;x+=64){
+g.fillStyle='rgba('+(190+Math.random()*40|0)+','+(165+Math.random()*30|0)+','+(120+Math.random()*26|0)+',.55)';
+g.fillRect(x+2,y+2,60,60)}
+g.strokeStyle='rgba(120,100,70,.65)';g.lineWidth=3;
+for(let i=0;i<=w;i+=64){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.stroke();
+g.beginPath();g.moveTo(0,i);g.lineTo(w,i);g.stroke()}
+for(let i=0;i<1800;i++){g.fillStyle='rgba(90,75,50,'+(Math.random()*.12)+')';
+g.fillRect(Math.random()*w,Math.random()*h,2,2)}});
+stoneTex.wrapS=stoneTex.wrapT=THREE.RepeatWrapping;stoneTex.repeat.set(9,9);
+const concreteTex=canvasTex(128,128,(g,w,h)=>{g.fillStyle='#c9c2b2';g.fillRect(0,0,w,h);
+for(let i=0;i<2200;i++){g.fillStyle='rgba('+(Math.random()<.5?'255,255,255':'80,78,70')+','+(Math.random()*.1)+')';
+g.fillRect(Math.random()*w,Math.random()*h,2,2)}
+g.strokeStyle='rgba(105,100,88,.7)';g.lineWidth=2;
+g.strokeRect(1,1,w-2,h-2)});
+concreteTex.wrapS=concreteTex.wrapT=THREE.RepeatWrapping;concreteTex.repeat.set(40,2);
 
 /* --- sky dome + sun sprite: dynamic dawn --- */
 const skyUni={top:{value:new THREE.Color(0x2e4a8a)},mid:{value:new THREE.Color(0xe88ca0)},
@@ -336,7 +403,7 @@ water.rotation.x=-Math.PI/2;water.position.y=-.6;scene.add(water);
 /* --- island: sand rim, grass, promenade ring road, plaza --- */
 const ISLAND_R=62;
 const sand=new THREE.Mesh(new THREE.CylinderGeometry(ISLAND_R,ISLAND_R-6,4,56),
-new THREE.MeshStandardMaterial({color:0xe8cf9e,roughness:1}));
+new THREE.MeshStandardMaterial({map:sandTex,roughness:1}));
 sand.position.y=-.4;sand.receiveShadow=true;scene.add(sand);
 const grass=new THREE.Mesh(new THREE.CircleGeometry(ISLAND_R-3,56),
 new THREE.MeshStandardMaterial({map:grassTex,roughness:1}));
@@ -345,7 +412,7 @@ const road=new THREE.Mesh(new THREE.RingGeometry(33,42,72),
 new THREE.MeshStandardMaterial({map:asphaltTex,roughness:.92}));
 road.rotation.x=-Math.PI/2;road.position.y=1.68;road.receiveShadow=true;scene.add(road);
 const plaza=new THREE.Mesh(new THREE.CircleGeometry(15,44),
-new THREE.MeshStandardMaterial({color:0xd9c4a3,roughness:.95}));
+new THREE.MeshStandardMaterial({map:stoneTex,roughness:.95}));
 plaza.rotation.x=-Math.PI/2;plaza.position.y=1.7;plaza.receiveShadow=true;scene.add(plaza);
 /* road dashes + promenade edge lights */
 const dashMat=new THREE.MeshBasicMaterial({color:0xffe9b8});
@@ -456,7 +523,7 @@ path.receiveShadow=true;scene.add(path)}
 for(let i=0;i<42;i++){const a=i/42*12.56,r=10-i/42*7.5;const st=new THREE.Mesh(new THREE.CircleGeometry(1.05,14),new THREE.MeshStandardMaterial({color:0xe4d2ae,roughness:1}));st.rotation.x=-Math.PI/2;st.position.set(ip.x+Math.cos(a)*r,2.2+i/42*6.2,ip.z+Math.sin(a)*r);scene.add(st)}
 const deck=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.8,.5,24),new THREE.MeshStandardMaterial({color:0xa9743f,roughness:.85}));deck.position.set(ip.x,8.8,ip.z);scene.add(deck)}
 /* city streets: ring road, sidewalks, crossings */
-for(const [r,w,c] of [[37.5,7,0x3d4356],[32.2,2.4,0xd8cdb4],[20,2,0xd8cdb4]]){const ring=new THREE.Mesh(new THREE.RingGeometry(r-w/2,r+w/2,96),new THREE.MeshStandardMaterial({color:c,roughness:1}));ring.rotation.x=-Math.PI/2;ring.position.y=1.68;ring.receiveShadow=true;scene.add(ring)}
+for(const [r,w,c] of [[37.5,7,0x3d4356],[32.2,2.4,0xd8cdb4],[20,2,0xd8cdb4]]){const ring=new THREE.Mesh(new THREE.RingGeometry(r-w/2,r+w/2,96),new THREE.MeshStandardMaterial(c===0x3d4356?{map:asphaltTex,roughness:.94}:{map:concreteTex,roughness:1}));ring.rotation.x=-Math.PI/2;ring.position.y=1.68;ring.receiveShadow=true;scene.add(ring)}
 for(let i=0;i<10;i++){const a=i/10*6.283;for(let j=0;j<5;j++){const cr=new THREE.Mesh(new THREE.PlaneGeometry(.55,3.4),new THREE.MeshBasicMaterial({color:0xffffff}));cr.rotation.x=-Math.PI/2;cr.rotation.z=-a;cr.position.set(Math.cos(a)*(34.6+j*1.45),1.74,Math.sin(a)*(34.6+j*1.45));scene.add(cr)}}
 
 /* --- fairy-tale touches, all original (Ori 2026-12-30) --- */
@@ -557,6 +624,110 @@ b.position.set(Math.cos(a)*11,2.1,Math.sin(a)*11);b.rotation.y=-a;b.castShadow=t
 const fl=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.7,.6,14),
 new THREE.MeshStandardMaterial({color:[0xe86a9e,0xf2a65a,0xb48ae8][i%3],roughness:1}));
 fl.position.set(Math.cos(a+.31)*13,1.95,Math.sin(a+.31)*13);scene.add(fl)}
+
+/* --- realer background layer (Ori 2027-01-01): drifting clouds,
+   distant mountains + far skyline across the bay, shoreline foam,
+   broadleaf trees, bushes, rooftop details, contact shadows.
+   Modest counts + shared materials for phone performance. --- */
+window.__imaBgAnim=[];
+{/* clouds: soft procedural puffs, warm-lit undersides at dawn */
+const cloudTex=canvasTex(256,128,(g,w,h)=>{g.clearRect(0,0,w,h);
+for(let i=0;i<26;i++){const x=34+Math.random()*(w-68),y=44+Math.random()*38,r=17+Math.random()*30;
+const rg=g.createRadialGradient(x,y-r*.35,2,x,y,r);
+rg.addColorStop(0,'rgba(255,250,242,.92)');rg.addColorStop(.65,'rgba(255,224,205,.55)');
+rg.addColorStop(1,'rgba(255,205,190,0)');g.fillStyle=rg;
+g.beginPath();g.arc(x,y,r,0,6.29);g.fill()}});
+const clouds=[];
+for(let i=0;i<22;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,
+transparent:true,depthWrite:false,fog:false,opacity:.42+Math.random()*.3}));
+const a=Math.random()*6.283,r=300+Math.random()*300;
+sp.position.set(Math.cos(a)*r,105+Math.random()*95,Math.sin(a)*r);
+const sc=150+Math.random()*190;sp.scale.set(sc,sc*.36,1);
+scene.add(sp);clouds.push({sp,a,r,speed:.0016+Math.random()*.0022,y:sp.position.y})}
+window.__imaBgAnim.push((t,dt)=>{for(const c of clouds){c.a+=c.speed*dt;
+c.sp.position.set(Math.cos(c.a)*c.r,c.y+Math.sin(t*.05+c.r)*2.5,Math.sin(c.a)*c.r)}});
+/* distant mountains: layered hazy ridges on the horizon */
+const ridgeMat=new THREE.MeshBasicMaterial({color:0x6a6fa8,transparent:true,opacity:.42,fog:false});
+const ridgeMat2=new THREE.MeshBasicMaterial({color:0x8a7fae,transparent:true,opacity:.3,fog:false});
+for(let i=0;i<15;i++){const a=i/15*6.283+rnd()*.25,r=470+rnd()*90;
+const m=new THREE.Mesh(new THREE.ConeGeometry(95+rnd()*80,52+rnd()*58,7),i%2?ridgeMat:ridgeMat2);
+m.position.set(Math.cos(a)*r,4,Math.sin(a)*r);m.rotation.y=rnd()*3;scene.add(m)}
+/* far skyline across the bay: fogged silhouettes with tiny lit windows */
+const farTex=buildingTex('#5a6488','#ffd98a');
+for(let i=0;i<34;i++){const a=i/34*6.283+rnd()*.1,r=265+rnd()*70,h=26+rnd()*52;
+const t=new THREE.Mesh(new THREE.BoxGeometry(13+rnd()*12,h,13),
+new THREE.MeshBasicMaterial({map:farTex,transparent:true,opacity:.55,fog:false}));
+t.position.set(Math.cos(a)*r,h/2-2,Math.sin(a)*r);t.rotation.y=Math.atan2(t.position.x,t.position.z);
+scene.add(t)}
+/* shoreline foam: two breathing rings where sea meets sand */
+const foamMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5,depthWrite:false});
+const foam1=new THREE.Mesh(new THREE.RingGeometry(ISLAND_R-1.6,ISLAND_R+.7,80),foamMat);
+foam1.rotation.x=-Math.PI/2;foam1.position.y=.28;scene.add(foam1);
+const foam2=new THREE.Mesh(new THREE.RingGeometry(ISLAND_R+.4,ISLAND_R+2.6,80),
+foamMat.clone());foam2.rotation.x=-Math.PI/2;foam2.position.y=.18;scene.add(foam2);
+window.__imaBgAnim.push(t=>{const s=1+Math.sin(t*.7)*.006;foam1.scale.set(s,s,1);
+foamMat.opacity=.38+Math.sin(t*.7)*.16;foam2.material.opacity=.22+Math.cos(t*.55)*.1});
+/* broadleaf trees: branched trunks, layered varied-green canopies */
+const barkMat=new THREE.MeshStandardMaterial({color:0x6e4f33,roughness:1});
+const leafMats=[0x2f7d3e,0x3c9148,0x57a653,0x2a6e4a].map(c=>
+new THREE.MeshStandardMaterial({color:c,roughness:.95,flatShading:true}));
+function broadleaf(x,z,s){const g=new THREE.Group();
+const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.3*s,.52*s,4.6*s,8),barkMat);
+trunk.position.y=2.3*s;trunk.castShadow=true;g.add(trunk);
+for(let i=0;i<4;i++){const a=i/4*6.283+rnd();
+const br=new THREE.Mesh(new THREE.CylinderGeometry(.1*s,.2*s,2.6*s,6),barkMat);
+br.position.set(Math.cos(a)*.8*s,4.9*s,Math.sin(a)*.8*s);
+br.rotation.z=Math.cos(a)*.75;br.rotation.x=-Math.sin(a)*.75;g.add(br)}
+for(let i=0;i<7;i++){const a=rnd()*6.283,rr=rnd()*1.9*s;
+const blob=new THREE.Mesh(new THREE.IcosahedronGeometry((1.5+rnd()*1.15)*s,1),
+leafMats[i%4]);blob.position.set(Math.cos(a)*rr,(6+rnd()*1.9)*s,Math.sin(a)*rr);
+blob.scale.y=.82;blob.castShadow=true;g.add(blob)}
+g.position.set(x,1.6,z);g.rotation.y=rnd()*6.283;
+g.traverse(o=>{if(o.material){o.material=o.material.clone();o.material.transparent=true}});
+scene.add(g);trees.push(g);colliders.push({x,z,r:.9})}
+for(let i=0;i<30;i++){const a=rnd()*6.283,r=17+rnd()*26;
+const x=Math.cos(a)*r,z=Math.sin(a)*r;
+if(z>4&&Math.abs(x)<12)continue; /* keep the entry view clear */
+if(PLACES.some(p=>Math.hypot(p.x-x,p.z-z)<9))continue;
+broadleaf(x,z,.8+rnd()*.55)}
+/* bushes + flower dots along paths and plaza edge */
+const bushGeo=new THREE.IcosahedronGeometry(.85,1);
+for(let i=0;i<64;i++){const a=rnd()*6.283,r=13.5+rnd()*31;
+const x=Math.cos(a)*r,z=Math.sin(a)*r;if(z>4&&Math.abs(x)<10)continue;
+const b=new THREE.Mesh(bushGeo,leafMats[i%4]);
+b.position.set(x,2.05,z);b.scale.set(1+rnd()*.8,.72+rnd()*.4,1+rnd()*.8);
+b.castShadow=true;scene.add(b);
+if(i%2===0)for(let j=0;j<4;j++){const f=new THREE.Mesh(new THREE.SphereGeometry(.13,8,6),
+new THREE.MeshBasicMaterial({color:[0xff8ab5,0xffd94d,0xffffff,0xc39aff][j%4]}));
+f.position.set(x+(rnd()-.5)*1.5,2.55+rnd()*.35,z+(rnd()-.5)*1.5);scene.add(f)}}
+/* shop awnings + window boxes on her places, street-level detail */
+for(const p of PLACES){const dx=-Math.sin(Math.atan2(p.x,p.z)+Math.PI),dz=-Math.cos(Math.atan2(p.x,p.z)+Math.PI);
+const aw=new THREE.Mesh(new THREE.BoxGeometry(5.6,.22,2.2),
+new THREE.MeshStandardMaterial({color:p.color,roughness:.85}));
+aw.position.set(p.x+dx*4.7,5.6,p.z+dz*4.7);aw.rotation.y=Math.atan2(p.x,p.z)+Math.PI;
+aw.rotation.x=.32;aw.castShadow=true;scene.add(aw);
+for(const off of[-3.1,3.1]){const px=-dz*off,pz=dx*off;
+const win=new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.1),
+new THREE.MeshBasicMaterial({color:0xffe6ae}));
+win.position.set(p.x+dx*4.06+px,4.6,p.z+dz*4.06+pz);
+win.rotation.y=Math.atan2(p.x,p.z);scene.add(win)}}
+/* soft contact-shadow discs under places so buildings sit on ground */
+const contactTex=canvasTex(128,128,(g)=>{const rg=g.createRadialGradient(64,64,8,64,64,64);
+rg.addColorStop(0,'rgba(25,18,40,.5)');rg.addColorStop(1,'rgba(25,18,40,0)');
+g.fillStyle=rg;g.fillRect(0,0,128,128)});
+for(const p of PLACES){const d=new THREE.Mesh(new THREE.PlaneGeometry(17,15),
+new THREE.MeshBasicMaterial({map:contactTex,transparent:true,depthWrite:false}));
+d.rotation.x=-Math.PI/2;d.position.set(p.x,1.73,p.z);scene.add(d)}
+/* warm light pools under promenade lamps at dawn */
+for(let i=0;i<24;i+=2){const a=i/24*6.283;
+const pool=new THREE.Mesh(new THREE.CircleGeometry(3.4,20),
+new THREE.MeshBasicMaterial({map:glowTex,transparent:true,opacity:.3,
+blending:THREE.AdditiveBlending,depthWrite:false}));
+pool.rotation.x=-Math.PI/2;
+pool.position.set(Math.cos(a)*32.2,1.75,Math.sin(a)*32.2);scene.add(pool)}
+/* gentler shadow edge + slightly warmer sun for depth */
+sun.shadow.radius=4;hemi.intensity=.82;
+}
 
 /* --- people: human proportions, not Lego (Ori 2027-01-01) ---
    Head ~1/7 of height, neck, tapered torso, elbows and knees that
@@ -1111,6 +1282,7 @@ b.mesh.rotation.y=-b.a;
 const flap=reduced?0:Math.sin(elapsed*9+b.phase)*.65;
 b.mesh.userData.w1.rotation.z=flap;b.mesh.userData.w2.rotation.z=-flap}
 spray.rotation.y+=dt*.7;fwater.position.y=1.02+Math.sin(elapsed*2.4)*.05;
+if(window.__imaBgAnim)for(const f of window.__imaBgAnim)f(elapsed,dt);
 if(petals.visible){petals.rotation.y+=dt*.018;
 petals.position.y=Math.sin(elapsed*.4)*.8}
 /* coins */
@@ -1332,5 +1504,5 @@ document.getElementById('imaChatBtn').onclick=function(){if(window.imaWave)imaWa
 $('imaChatClose').onclick=()=>panel.classList.remove('open');
 $('imaChatSend').onclick=send;input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 })();
-</script><script src="ima-inside.js" defer></script></body>
+</script></body>
 </html>
