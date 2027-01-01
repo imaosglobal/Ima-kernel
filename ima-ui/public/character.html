@@ -4,28 +4,35 @@
 <title>אמא — דמות אינטראקטיבית</title>
 <meta name="description" content="אמא עצמה, מבודדת מהרקע, דמות אינטראקטיבית חיה.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(120% 90% at 50% 0%,#3a2b5c,#171233 60%,#0d0a24);color:#fff7e8;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:16px}
-h1{font-size:22px;margin:6px 0 2px}.sub{opacity:.85;margin:0 0 8px;text-align:center}
-#stage{position:relative;width:min(92vw,420px);height:min(62dvh,560px);display:flex;align-items:flex-end;justify-content:center;touch-action:none}
-#glow{position:absolute;bottom:6%;width:70%;height:18%;background:radial-gradient(50% 50% at 50% 50%,rgba(245,200,107,.55),transparent 70%);border-radius:50%}
-#ima{position:relative;border:0;background:none;cursor:pointer;padding:0;max-height:100%;transition:transform .35s}
-#ima img,#ima canvas{max-height:min(62dvh,560px);width:auto;max-width:92vw;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
-.breathing{animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.012)}}
-.waving{animation:wave 1.1s ease-in-out}@keyframes wave{0%,100%{rotate:0}25%{rotate:-4deg}60%{rotate:4deg}}
-.blink{animation:blink .22s ease-in-out}@keyframes blink{50%{transform:scaleY(.985)}}
-#caption{margin-top:4px;background:rgba(20,14,48,.72);border:1px solid rgba(245,200,107,.5);border-radius:999px;padding:8px 18px;font-size:17px;text-align:center}
-.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.row button,.row a{background:#f5c86b;color:#2a1c00;border:0;border-radius:999px;padding:12px 20px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(120% 90% at 50% 0%,#3a2b5c,#171233 60%,#0d0a24);color:#fff7e8;min-height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto auto;justify-items:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom));overflow-x:hidden}
+h1{font-size:22px;line-height:1.2;margin:2px 0;text-align:center}
+.sub{opacity:.88;margin:0;text-align:center;line-height:1.35;max-width:34rem}
+#stage{position:relative;width:min(94vw,440px);min-height:0;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#shadow{position:absolute;left:50%;bottom:6.2%;width:44%;height:4.5%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(245,200,107,.42),transparent 72%);border-radius:50%;pointer-events:none}
+#ima{position:relative;z-index:2;border:0;background:none;cursor:grab;padding:0;height:100%;max-height:100%;max-width:94vw;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+#ima:active{cursor:grabbing}
+#turn{height:100%;display:flex;align-items:center;justify-content:center;transform-origin:50% 58%;will-change:transform,filter}
+#ima img{height:100%;max-height:100%;width:auto;max-width:94vw;object-fit:contain;display:block;filter:drop-shadow(0 14px 20px rgba(0,0,0,.42));pointer-events:none;user-select:none;-webkit-user-drag:none}
+.breathing{animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.01)}}
+.waving{animation:wave 1.1s ease-in-out}
+@keyframes wave{0%,100%{rotate:0}25%{rotate:-4deg}60%{rotate:4deg}}
+.blink{animation:blink .22s ease-in-out}
+@keyframes blink{50%{transform:scaleY(.985)}}
+#caption{position:relative;z-index:3;margin-top:2px;background:rgba(20,14,48,.78);border:1px solid rgba(245,200,107,.5);border-radius:999px;padding:7px 18px;font-size:17px;line-height:1.3;text-align:center;max-width:94vw;pointer-events:none}
+.row{position:relative;z-index:5;display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:11px;max-width:94vw;pointer-events:auto}
+.row button,.row a{background:#f5c86b;color:#2a1c00;border:0;border-radius:999px;padding:11px 18px;font-size:16px;line-height:1.2;font-weight:700;text-decoration:none;cursor:pointer;pointer-events:auto}
 .row .ghost{background:transparent;color:#ffe9bd;border:1px solid rgba(245,200,107,.7)}
-#view{opacity:.8;font-size:14px;margin-top:10px;text-align:center}
+#view{opacity:.84;font-size:14px;line-height:1.45;margin:9px 0 0;text-align:center;max-width:36rem;overflow-wrap:anywhere}
+@media(max-height:640px){h1{font-size:19px}.sub{font-size:14px}.row button,.row a{padding:9px 14px;font-size:15px}#view{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.breathing,.waving,.blink{animation:none}}
 </style></head><body>
 <h1>אמא עצמה 💛</h1>
 <p class="sub">מבודדת מהרקע. געו בה, גררו לסובב, לחצו לדבר איתה.</p>
-<div id="stage"><div id="glow"></div>
-<button id="ima" class="breathing" aria-label="אמא — לחצו לדבר איתה">
-<canvas id="cut" width="512" height="640" hidden></canvas>
-<img id="fallback" alt="אמא" hidden>
+<div id="stage"><div id="shadow" aria-hidden="true"></div>
+<button id="ima" aria-label="אמא — גררו לסובב, לחצו לדבר איתה">
+<span id="turn"><img id="figure" class="breathing" alt="אמא, מבודדת מהרקע" hidden></span>
 </button></div>
 <div id="caption" aria-live="polite">כאן איתך 💛</div>
 <div class="row">
@@ -37,38 +44,47 @@ h1{font-size:22px;margin:6px 0 2px}.sub{opacity:.85;margin:0 0 8px;text-align:ce
 <p id="view">מבט: חזית · גרירה מסובבת לצדדים ולגב (קירוב כן, לא מודל תלת־ממדי מרוגג)</p>
 <script src="ima-figure.js"></script>
 <script>
-// Isolate IMA from her background in the browser (Ori 2027-01-01).
-// Precomputed transparent figure, extracted from her canonical image.
-// Never poster/logo, never scenery, never a circle frame.
-const btn=document.getElementById('ima'),cap=document.getElementById('caption'),
-view=document.getElementById('view'),img=document.getElementById('fallback'),
-cut=document.getElementById('cut');
-let yaw=0;
+// Clean transparent cutout only: never poster/logo/scenery/circle.
+const btn=document.getElementById('ima'),turn=document.getElementById('turn'),
+cap=document.getElementById('caption'),view=document.getElementById('view'),
+img=document.getElementById('figure');
+let yaw=0,drag=null,moved=false;
 function say(t){cap.textContent=t}
-if(window.IMA_FIGURE){img.src=window.IMA_FIGURE;img.hidden=false;img.alt='אמא, מבודדת מהרקע';say('הנה אני, בלי הרקע 💛');document.body.dataset.isolated='figure-cutout'}
-function segment(){
- // Her transparent cutout (ima-figure.js) is the isolated character.
- // No poster/logo fallback is ever shown as her.
- if(!window.IMA_FIGURE){document.body.dataset.isolated='unavailable';say('אני נטענת… 💛')}
-}
-segment();
-// Gaze: she leans gently toward the pointer; blink on a human rhythm.
-addEventListener('pointermove',e=>{
- const r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
- const dx=Math.max(-1,Math.min(1,(e.clientX-cx)/300)),dy=Math.max(-1,Math.min(1,(e.clientY-cy)/300));
- btn.style.translate=`${dx*8}px ${dy*5}px`;btn.style.rotate=`${dx*2}deg`;
-},{passive:true});
-(function blink(){setTimeout(()=>{btn.classList.add('blink');setTimeout(()=>btn.classList.remove('blink'),240);blink()},2600+Math.random()*2600)})();
-function wave(){btn.classList.remove('waving');void btn.offsetWidth;btn.classList.add('waving');say('מנופפת לך בחזרה 👋')}
-document.getElementById('waveBtn').onclick=wave;
-document.getElementById('fiveBtn').onclick=()=>{wave();say('כיף! ✋ עשינו את זה יחד 💛')};
-// Drag turns her: front / side / back, honest approximation.
-let drag=null,moved=false;
-btn.addEventListener('pointerdown',e=>{drag={x:e.clientX,yaw};moved=false;btn.setPointerCapture(e.pointerId)});
-btn.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;if(Math.abs(d)>8)moved=true;
- yaw=((drag.yaw+d)%360+360)%360;const flip=yaw>90&&yaw<270;
- btn.style.transform=`perspective(700px) rotateY(${Math.sin(yaw*Math.PI/180)*38}deg) scaleX(${flip?-1:1})`;
- view.textContent='מבט: '+(flip?'גב':(yaw>45&&yaw<315?'צד':'חזית'))+' · קירוב כן, לא מודל תלת־ממדי מרוגג';});
-btn.addEventListener('pointerup',()=>{drag=null});
-btn.addEventListener('click',()=>{if(moved){moved=false;return}wave();setTimeout(()=>location.href='./?tab=chat',650)});
+if(window.IMA_FIGURE){img.src=window.IMA_FIGURE;img.hidden=false;
+say('הנה אני, בלי הרקע 💛');document.body.dataset.isolated='clean-figure-cutout';}
+else{document.body.dataset.isolated='unavailable';say('אני נטענת… 💛');}
+// Separate layers: gaze on button, breathing on image, turning on
+// #turn — no animation can override drag rotation again.
+addEventListener('pointermove',e=>{if(drag)return;
+const r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+const dx=Math.max(-1,Math.min(1,(e.clientX-cx)/320)),
+dy=Math.max(-1,Math.min(1,(e.clientY-cy)/320));
+btn.style.translate=`${dx*7}px ${dy*4}px`;btn.style.rotate=`${dx*1.6}deg`;},{passive:true});
+(function blink(){setTimeout(()=>{img.classList.add('blink');
+setTimeout(()=>img.classList.remove('blink'),240);blink();},2600+Math.random()*2600)})();
+function wave(){turn.classList.remove('waving');void turn.offsetWidth;
+turn.classList.add('waving');say('מנופפת לך בחזרה 👋');}
+document.getElementById('waveBtn').addEventListener('click',wave);
+document.getElementById('fiveBtn').addEventListener('click',()=>{wave();
+say('כיף! ✋ עשינו את זה יחד 💛');});
+// Drag really turns her: silhouette narrows to a side near 90/270
+// degrees and mirrors with darker light at the back. Honest
+// approximation from one image, not a rigged 3D model.
+function renderTurn(){const rad=yaw*Math.PI/180,cos=Math.cos(rad),sin=Math.sin(rad);
+const side=Math.max(.16,Math.abs(cos)),flip=cos<0?-1:1;
+turn.style.transform=`perspective(760px) rotateY(${sin*52}deg) scaleX(${flip*side})`;
+turn.style.filter=`brightness(${.72+.28*Math.abs(cos)})`;
+const label=Math.abs(cos)>.72?(cos>0?'חזית':'גב'):'צד';
+view.textContent='מבט: '+label+' · גרירה מסובבת לצדדים ולגב (קירוב כן, לא מודל תלת־ממדי מרוגג)';
+document.body.dataset.yaw=String(Math.round(yaw));document.body.dataset.view=label;}
+btn.addEventListener('pointerdown',e=>{drag={x:e.clientX,yaw};moved=false;
+btn.setPointerCapture(e.pointerId);});
+btn.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;
+if(Math.abs(d)>7)moved=true;yaw=((drag.yaw+d*1.15)%360+360)%360;renderTurn();});
+function endDrag(){drag=null}
+btn.addEventListener('pointerup',endDrag);
+btn.addEventListener('pointercancel',endDrag);
+btn.addEventListener('click',()=>{if(moved){moved=false;return}
+wave();setTimeout(()=>location.href='./?tab=chat',650);});
+renderTurn();
 </script></body></html>
