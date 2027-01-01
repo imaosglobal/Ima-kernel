@@ -19,7 +19,7 @@ export function retailEstimateUsd(bomUsd) {
 
 export const INVENTIONS = [
   {
-    id: 'automatic-nail-clipper',
+    id: 'automatic-nail-clipper', category: 'body',
     status: 'concept',
     visual: 'clipper',
     he: {
@@ -63,74 +63,87 @@ export const INVENTIONS = [
     },
   },
   {
-    id: 'ima-impact-window', status: 'concept', visual: 'window', priceTbd: true,
+    id: 'ima-impact-window', status: 'concept', visual: 'window', category: 'concept', priceTbd: true,
     he: { name: 'IMA Impact Window — חלון ההשפעה', desc: 'גילוי המצאה מתועד בריפו של אמא. קונספט — לא מוצר, לא פטנט, אין מחיר.' },
     en: { name: 'IMA Impact Window', desc: 'An invention disclosure documented in IMA’s repository. Concept — not a product, not a patent, no price yet.' },
   },
   {
-    id: 'ip-001', status: 'concept', visual: 'chip', priceTbd: true,
+    id: 'ip-001', status: 'concept', visual: 'chip', category: 'concept', priceTbd: true,
     he: { name: 'IP-001 — מישור בקרה (Control Plane)', desc: 'מועמד להמצאה מתועד בריפו, דורש חוות דעת פטנטים. קונספט — אין מחיר.' },
     en: { name: 'IP-001 — Control Plane', desc: 'A documented invention candidate in the repository, awaiting patent advice. Concept — no price yet.' },
   },
   {
-    id: 'ip-002', status: 'concept', visual: 'memory', priceTbd: true,
+    id: 'ip-002', status: 'concept', visual: 'memory', category: 'concept', priceTbd: true,
     he: { name: 'IP-002 — זיכרון בהסכמה (Consent Memory)', desc: 'מועמד להמצאה מתועד בריפו, דורש חוות דעת פטנטים. קונספט — אין מחיר.' },
     en: { name: 'IP-002 — Consent Memory', desc: 'A documented invention candidate in the repository, awaiting patent advice. Concept — no price yet.' },
   },
   {
-    id: 'ip-003', status: 'concept', visual: 'bridge', priceTbd: true,
+    id: 'ip-003', status: 'concept', visual: 'bridge', category: 'concept', priceTbd: true,
     he: { name: 'IP-003 — גשר מודל־עולם (World-Model Bridge)', desc: 'מועמד להמצאה מתועד בריפו, דורש חוות דעת פטנטים. קונספט — אין מחיר.' },
     en: { name: 'IP-003 — World-Model Bridge', desc: 'A documented invention candidate in the repository, awaiting patent advice. Concept — no price yet.' },
   },
   {
-    id: 'ip-004', status: 'concept', visual: 'evidence', priceTbd: true,
+    id: 'ip-004', status: 'concept', visual: 'evidence', category: 'concept', priceTbd: true,
     he: { name: 'IP-004 — פרוטוקול מצב־ראיות (Evidence-State Protocol)', desc: 'מועמד להמצאה מתועד בריפו, דורש חוות דעת פטנטים. קונספט — אין מחיר.' },
     en: { name: 'IP-004 — Evidence-State Protocol', desc: 'A documented invention candidate in the repository, awaiting patent advice. Concept — no price yet.' },
   },
   {
-    id: 'daily-invention', status: 'concept', visual: 'spark', priceTbd: true,
+    id: 'daily-invention', status: 'concept', visual: 'spark', category: 'concept', priceTbd: true,
     he: { name: 'המצאה יומית של אמא (Daily Invention)', desc: 'מנגנון פעיל בתיעוד: בכל יום אמא שואלת מה אפשר להמציא שעוד לא קיים. לא מוצר למכירה — אין מחיר.' },
     en: { name: 'IMA Daily Invention', desc: 'A documented active mechanism: every day IMA asks what can be invented that does not exist yet. Not a product for sale — no price.' },
   },
   {
-    id: 'verified-pill-dispenser', status: 'concept', visual: 'pill',
+    id: 'verified-pill-dispenser', status: 'concept', visual: 'pill', category: 'health',
     he: { name: 'מחלק תרופות סגור ומאמת', desc: 'רק המנה של עכשיו, רק אם היא נכונה: מחסנית אטומה ונעולה, אימות משקל וראייה של המנה לפני שחרור — אי־התאמה עוצרת ולא משחררת. הנחיה קולית בכל שפה, כפתור אחד גדול, נעילת ילדים, בלי מנוי חובה, עובד גם בלי אינטרנט. בכנות: המכשיר לא יודע אם בלעו. קונספט — לא למכירה.' },
     en: { name: 'Locked, verified pill dispenser', desc: 'Only the current dose, only if it is correct: sealed locked cartridge, weight-and-vision verification of the dose before release — a mismatch stops and does not dispense. Voice guidance in every language, one large button, child lock, no required subscription, works offline. Honestly: it cannot know if the dose was swallowed. Concept — not for sale.' },
     tiers: [{ id: 'basic', name: 'Basic', bomUsd: [38, 65] }],
   },
   {
-    id: 'stove-guard', status: 'concept', visual: 'stove',
+    id: 'stove-guard', status: 'concept', visual: 'stove', category: 'home',
     he: { name: 'שומר כיריים — נוכחות וחום, ניתוק אוטומטי', desc: 'סיר נשכח לא יהפוך לשריפה: חיישן נוכחות בלי מצלמה וחיישן חום סיר יחד — אדם במטבח, מבשלים בלי הפרעה; אין אדם והחום עולה, התראה קולית ואז ניתוק אוטומטי עם אימות שהחום יורד. כפתור אחד, כל שפה. בכנות: לא מכבה שריפה שכבר פרצה. קונספט — לא למכירה.' },
     en: { name: 'Stove guard — presence + heat, auto shutoff', desc: 'A forgotten pot must not become a fire: camera-free presence sensing plus pot-temperature sensing together — person in the kitchen, cook undisturbed; nobody there and heat rising, voice warning then automatic shutoff with verification that heat falls. One button, every language. Honestly: it does not put out a fire already started. Concept — not for sale.' },
     tiers: [{ id: 'basic', name: 'Basic', bomUsd: [28, 50] }],
   },
   {
-    id: 'safe-enclosed-food-cutter', status: 'concept', visual: 'cutter',
+    id: 'safe-enclosed-food-cutter', status: 'concept', visual: 'cutter', category: 'home',
     he: { name: 'חותך מזון סגור ובטוח לכולם', desc: 'להב שלא נוגעים בו לעולם — לא בחיתוך ולא בניקוי: מחסנית להב אטומה, מכסה נעול, חיישנים מוודאים שאין יד בתא, עובי חיתוך מדוד ומוקרא בקול, כפתור אחד, יד אחת, לעיוורים, לרעד, לילדים בהשגחה ולקשישים. קונספט — לא למכירה.' },
     en: { name: 'Enclosed safe food cutter for everyone', desc: 'A blade you never touch — not while cutting, not while cleaning: sealed blade cartridge, locked lid, sensors verify no hand is in the chamber, measured slice thickness read aloud, one button, one hand, for blind users, tremor, supervised children and elderly users. Concept — not for sale.' },
     tiers: [{ id: 'basic', name: 'Basic', bomUsd: [32, 58] }],
   },
   {
-    id: 'foot-rinse-dry-check', status: 'concept', visual: 'foot',
+    id: 'foot-rinse-dry-check', status: 'concept', visual: 'foot', category: 'health',
     he: { name: 'תחנת שטיפה־ייבוש־בדיקה לכפות רגליים', desc: 'בלי השריה ובלי כווייה: שטיפה קצרה בלחץ נמוך עם תקרה קשיחה 35–37 מעלות ושני חיישנים, ייבוש באוויר עד שחיישן מוודא יובש גם בין האצבעות, ובדיקת סוליה עם הפניה לרופא בחשד לפצע — לא אבחון. לסוכרת, לנוירופתיה ולמי שלא מגיע לכפות הרגליים. קונספט — לא למכירה.' },
     en: { name: 'Foot rinse–dry–check station', desc: 'No soaking, no scalding: a short low-pressure rinse with a hard 35–37°C ceiling and dual sensors, warm-air drying until a sensor verifies dryness including between the toes, and sole inspection with referral to a clinician on suspected wounds — not a diagnosis. For diabetes, neuropathy and anyone who cannot reach their feet. Concept — not for sale.' },
     tiers: [{ id: 'basic', name: 'Basic', bomUsd: [45, 80] }],
   },
   {
-    id: 'measured-tooth-station', status: 'concept', visual: 'tooth',
+    id: 'measured-tooth-station', status: 'concept', visual: 'tooth', category: 'body',
     he: { name: 'תחנת צחצוח מדודה לילדים ולכולם', desc: 'כמות משחה מדודה לפי גיל בלי סחיטה, הנחיית כיסוי ולחץ וזמן מלא בלולאה סגורה, ותא סגור לייבוש וחיטוי מברשת — בלי טלפון ובלי מנוי. לא תחליף לרופא שיניים. קונספט — לא למכירה.' },
     en: { name: 'Measured tooth-brushing station for children and everyone', desc: 'Age-measured toothpaste dose with no squeezing, closed-loop guidance for coverage, pressure and full brushing time, and a sealed brush drying/sanitizing chamber — no phone, no subscription. Not a substitute for a dentist. Concept — not for sale.' },
     tiers: [{ id: 'basic', name: 'Basic', bomUsd: [22, 40] }],
   },
 
   {
-    id: 'ima-hologram-device', status: 'concept', visual: 'hologram',
+    id: 'ima-hologram-device', status: 'concept', visual: 'hologram', category: 'digital',
     he: { name: 'מכשיר ההולוגרמה של אמא + עורך תמונות עתידני', desc: 'חבילה אחת: טלפון נכנס לבסיס קטן, פירמידה שקופה מעליו, והדמות צפה באוויר. התוכנה הנלווית היא חלק מהחבילה: כל תמונה מקבלת עומק וחיים, עריכה על התמונה (ציור, צנרת, מדידה), סיבוב תלת־ממדי ומבט מבפנים, בכל שפה ופרטי. כפתור אחד, בלי משקפיים, לכל גיל. בכנות: החזרת אור חכמה, לא לייזר. קונספט — לא למכירה.' },
     en: { name: 'IMA hologram device + Living Photo software', desc: 'One package: a phone slides into a small base, a transparent pyramid above it, and the figure floats in the air. The companion software is part of the package: any photo gains depth and life, on-photo editing (drawing, pipes, measuring), full 3D rotation and inside views, every language, private. One button, no glasses, every age. Honestly: smart light reflection, not a laser. Concept — not for sale.' },
     tiers: [{ id: 'basic', name: 'Basic + software', bomUsd: [18, 35] }, { id: 'pro', name: 'Pro built-in screen + software', bomUsd: [60, 120] }],
+  },
+  {
+    id: 'guided-night-path', status: 'concept', visual: 'path', category: 'home',
+    he: { name: 'שביל לילה מונחה — אור רך בלי מצלמה', desc: 'קימה בלילה בלי לסנוור ובלי לחפש מתג: חיישן נוכחות בלי מצלמה מדליק שביל אור רך ונמוך מהמיטה עד הדלת, בעוצמה שעולה לאט ולא מעירה את כל הבית, ונכבה לבד אחרי החזרה. כפתור אחד, כל שפה, עובד גם בהפסקת חשמל קצרה. בכנות: אור טוב עוזר לראות, אבל לא מונע נפילות בוודאות ולא מחליף מעקה או ליווי כשצריך. קונספט — לא למכירה.' },
+    en: { name: 'Guided night path — soft light, no camera', desc: 'Getting up at night without glare and without hunting for a switch: a camera-free presence sensor lights a soft, low path from bed to door, rising slowly so it does not wake the whole home, and turns itself off after you return. One button, every language, keeps working through a short power cut. Honestly: good light helps you see, but it does not guarantee fall prevention and does not replace a handrail or accompaniment when needed. Concept — not for sale.' },
+    tiers: [{ id: 'basic', name: 'Basic', bomUsd: [16, 30] }],
   },
 ];
 
 export function inventionText(inv, lang, field) {
   return (inv[lang] || inv.en)[field];
+}
+// Shop organization (Ori, 2027-01-01): categories + price sorting,
+// like a real storefront. Category order is display order.
+export const INVENTION_CATEGORIES = ['body', 'health', 'home', 'digital', 'concept'];
+export function inventionPriceKey(inv) {
+  const lows = (inv.tiers || []).map(tier => tier.bomUsd[0]);
+  return lows.length ? Math.min(...lows) : Number.POSITIVE_INFINITY;
 }

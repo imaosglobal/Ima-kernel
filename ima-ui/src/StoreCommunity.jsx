@@ -27,13 +27,43 @@ const VISUAL_SHAPES = {
   blanket:'M20 26 Q40 16 60 26 Q80 36 100 26 L100 84 Q80 94 60 84 Q40 74 20 84 Z',
   book:'M32 16 Q46 8 60 16 Q74 8 88 16 L88 90 Q74 82 60 90 Q46 82 32 90 Z M60 16 L60 90',
 };
+// Product presentation (Ori, 2027-01-01): each item shown like a
+// product in a dawn scene, organized by category and sortable by
+// price, the way the clipper mockup was shown to him. Still a mockup.
+const PRODUCT_CATEGORY_LABELS = {
+  he: { all: 'הכול', apparel: 'ביגוד', kids: 'ילדים', home: 'בית', accessories: 'אביזרים', paper: 'נייר וכתיבה' },
+  en: { all: 'All', apparel: 'Apparel', kids: 'Kids', home: 'Home', accessories: 'Accessories', paper: 'Paper & writing' },
+};
+const PRODUCT_SORT_LABELS = {
+  he: { label: 'מיון', featured: 'מומלץ', low: 'מחיר: מהנמוך לגבוה', high: 'מחיר: מהגבוה לנמוך' },
+  en: { label: 'Sort', featured: 'Featured', low: 'Price: low to high', high: 'Price: high to low' },
+};
+const categoryChipStyle = active => ({
+  minHeight: 44, padding: '8px 16px', borderRadius: 999, cursor: 'pointer',
+  font: 'inherit', fontWeight: 800, border: '2px solid rgba(91,62,168,.45)',
+  background: active ? 'linear-gradient(135deg,#5b3ea8,#7c4a9e)' : 'rgba(255,255,255,.9)',
+  color: active ? '#fff' : '#2e1a52',
+});
 function ProductVisual({ product, name, mockupLabel }) {
   const shape = VISUAL_SHAPES[product.visual] || VISUAL_SHAPES.poster;
   const clipId = 'pv-' + product.id;
   return <div className="product-visual" data-product-visual={product.visual}>
     <svg viewBox="0 0 120 108" role="img" aria-label={name} style={{width:'100%',height:'auto',display:'block'}}>
-      <defs><clipPath id={clipId}><path d={shape}/></clipPath></defs>
-      <path d={shape} fill={product.color || '#7c5cbf'} stroke="rgba(46,26,82,.35)" strokeWidth="2"/>
+      <defs>
+        <clipPath id={clipId}><path d={shape}/></clipPath>
+        <linearGradient id={clipId + '-sky'} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2e1a52" /><stop offset="0.55" stopColor="#7c4a9e" />
+          <stop offset="1" stopColor="#f4a259" />
+        </linearGradient>
+        <radialGradient id={clipId + '-sun'} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#ffe9b0" /><stop offset="1" stopColor="#ffe9b0" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect x="0" y="0" width="120" height="108" fill={`url(#${clipId}-sky)`} />
+      <circle cx="94" cy="28" r="24" fill={`url(#${clipId}-sun)`} />
+      <circle cx="94" cy="28" r="8" fill="#ffd97a" />
+      <ellipse cx="60" cy="99" rx="40" ry="5.5" fill="#1d1038" opacity="0.45" />
+      <path d={shape} fill={product.color || '#7c5cbf'} stroke="rgba(255,233,176,.75)" strokeWidth="2"/>
       <image href={IMA_IMG} x="38" y="26" width="44" height="52" preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clipId})`} opacity="0.95"/>
       <text x="60" y="92" textAnchor="middle" fontSize="11" fontWeight="900" fill="#fff">IMA</text>
     </svg><small>{mockupLabel}</small></div>;
@@ -59,6 +89,8 @@ function productText(t, product, field) {
 export function StoreTab({ lang, user, onAsk }) {
   const t = translator(lang);
   const [shopView, setShopView] = useState('products'); // products | inventions
+  const [productCategory, setProductCategory] = useState('all');
+  const [productSort, setProductSort] = useState('featured');
   const [open, setOpen] = useState(null);
   const [variant, setVariant] = useState('');
   const [qty, setQty] = useState(1);
@@ -107,13 +139,38 @@ export function StoreTab({ lang, user, onAsk }) {
       ? <InventionsSection lang={lang} user={user} currency={currency} localeTag={localeTag} onAsk={onAsk} />
       : <>
     {!STORE_PROVIDER.connected && <p className="honest-note">{t('honest')}</p>}
+    <div style={{display:'flex',flexWrap:'wrap',gap:8,justifyContent:'center',margin:'14px auto 4px'}}
+      role="group" aria-label={(PRODUCT_CATEGORY_LABELS[lang] || PRODUCT_CATEGORY_LABELS.en).all}>
+      {['all', ...new Set(IMA_PRODUCTS.map(p => p.category))].map(cat =>
+        <button key={cat} type="button" aria-pressed={productCategory === cat}
+          style={categoryChipStyle(productCategory === cat)} onClick={() => setProductCategory(cat)}>
+          {(PRODUCT_CATEGORY_LABELS[lang] || PRODUCT_CATEGORY_LABELS.en)[cat] || cat} ({cat === 'all'
+            ? IMA_PRODUCTS.length : IMA_PRODUCTS.filter(p => p.category === cat).length})
+        </button>)}
+    </div>
+    <label style={{display:'flex',gap:10,alignItems:'center',justifyContent:'center',margin:'10px auto 4px',fontWeight:700}}>
+      {(PRODUCT_SORT_LABELS[lang] || PRODUCT_SORT_LABELS.en).label}
+      <select value={productSort} onChange={e => setProductSort(e.target.value)}
+        aria-label={(PRODUCT_SORT_LABELS[lang] || PRODUCT_SORT_LABELS.en).label}
+        style={{minHeight:44,padding:'8px 12px',borderRadius:12,font:'inherit',maxWidth:'100%'}}>
+        <option value="featured">{(PRODUCT_SORT_LABELS[lang] || PRODUCT_SORT_LABELS.en).featured}</option>
+        <option value="low">{(PRODUCT_SORT_LABELS[lang] || PRODUCT_SORT_LABELS.en).low}</option>
+        <option value="high">{(PRODUCT_SORT_LABELS[lang] || PRODUCT_SORT_LABELS.en).high}</option>
+      </select>
+    </label>
     <div className="product-grid">
-      {IMA_PRODUCTS.map(p => {
+      {IMA_PRODUCTS
+        .filter(p => productCategory === 'all' || p.category === productCategory)
+        .slice()
+        .sort((a, b) => productSort === 'low' ? a.priceUsd - b.priceUsd
+          : productSort === 'high' ? b.priceUsd - a.priceUsd : 0)
+        .map(p => {
         const price = formatPrice(p.priceUsd, { language: lang, locale: localeTag, currency });
         const name = productText(t, p, 'name');
         return <article key={p.id} className="product-card">
           <ProductVisual product={p} name={name} mockupLabel={t('mockup')} />
           <h3>{name}</h3>
+          <span className="invention-status">{(PRODUCT_CATEGORY_LABELS[lang] || PRODUCT_CATEGORY_LABELS.en)[p.category] || p.category}</span>
           <div className="product-price"><bdi>{price.text}</bdi></div>
           <button className="secondary" aria-expanded={open === p.id} onClick={() => { setOpen(open === p.id ? null : p.id); setVariant(p.variants[0]); setState(''); }}>{open === p.id ? t('close') : t('details')}</button>
           {open === p.id && <div className="product-detail">
