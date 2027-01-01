@@ -50,4 +50,4 @@ IMADesign.load().then(d=>{D=d;document.getElementById('ver').textContent=d.versi
  show('all');document.querySelectorAll('[data-year]').forEach(b=>b.onclick=()=>show(b.dataset.year))})});
 document.getElementById('q').oninput=render;
 document.getElementById('theme').onclick=()=>IMADesign.applyTheme(document.documentElement.dataset.imaTheme==='night'?'day':'night');
-</script></body></html>
+</script><script src="/Ima-kernel/ima-doodle-today.js" defer></script></body></html>

@@ -47,4 +47,4 @@ function report(){return 'IMA external examination\nDate: '+new Date().toISOStri
 document.getElementById('copy').onclick=()=>{const r=report();document.getElementById('report').textContent=r;navigator.clipboard&&navigator.clipboard.writeText(r);
 document.getElementById('mail').href='mailto:imaosglobal@gmail.com?subject='+encodeURIComponent('IMA external examination')+'&body='+encodeURIComponent(r.slice(0,1800));};
 render();
-</script></body></html>
+</script><script src="/Ima-kernel/ima-doodle-today.js" defer></script></body></html>

@@ -19,4 +19,4 @@ const url='https://imaosglobal.github.io/Ima-kernel/parallax.html';
 document.getElementById('share').onclick=async()=>{const d={title:'אמא — פרלקסה מלאה',text:'אמא, מכל זווית. המצאה של אורי כהן.',url};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(url);msg('הקישור הועתק');}}catch(e){}};
 document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('snippet').textContent);msg('שורת ההטמעה הועתקה');}catch(e){msg('לא הצלחנו להעתיק — סמנו והעתיקו ידנית');}};
 function msg(t){document.getElementById('msg').textContent=t;}
-</script></body></html>
+</script><script src="/Ima-kernel/ima-doodle-today.js" defer></script></body></html>
