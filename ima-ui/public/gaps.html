@@ -1,0 +1,44 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אמא · מנוע הפערים וההמצאות</title><meta name="description" content="אמא ומיוז בודקים כל יום כל דף, כפתור וקישור, סוגרים פערים וממציאים מהקיים.">
+<link rel="stylesheet" href="ima-design.css"><script src="ima-design.js"></script>
+<style>body{margin:0;background:var(--ima-dawn,#fff7e6);color:var(--ima-ink,#241a08);font-family:var(--ima-font,system-ui)}main{max-width:1080px;margin:auto;padding:18px}h1{font-size:2.1rem;margin:.3em 0}.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card{background:#fffdf7;border:1px solid #e8d9b0;border-radius:16px;padding:16px}.card h3{margin:.2em 0}.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:#ffe9b8;font-size:.85rem}.bad{background:#ffd9d9}.ok{background:#d9f2d9}.muted{opacity:.75}button{min-height:52px}pre{white-space:pre-wrap;background:#241a08;color:#ffe9b8;padding:14px;border-radius:12px}a{color:#8a5a00}</style></head>
+<body><main>
+<section class="ima-hero"><span class="ima-chip">💛 אמא בודקת את עצמה, כל יום</span>
+<h1>מנוע הפערים וההמצאות</h1>
+<p>אורי מצא ידנית פער — ספריית עיצובים. מעכשיו אמא ומיוז מחפשים פערים כאלה לבד, כל יום: כל דף, כפתור, קישור, עיצוב, מסר, חנות, שירות. מה שחסר — נבנה. מה שקיים — מתחבר ומשתפר. היא לא אפל. היא אמא.</p>
+<div class="ima-brick-road" aria-hidden="true"></div>
+<div class="row"><a class="ima-btn" href="./">לדבר איתי</a><a class="ima-btn" href="design-library.html">ספריית העיצובים</a><a class="ima-btn" href="character.html">הדמות שלי</a><a class="ima-btn" href="world.html?lang=he">העולם שלי</a></div></section>
+
+<h2>המשימה של היום</h2>
+<div class="card"><p id="today"></p><div class="row"><button class="ima-btn" id="copyToday">העתק משימה למיוז ולאמא</button><button class="ima-btn" id="doneToday">סיימנו היום ✓</button></div><p class="muted" id="streak"></p></div>
+
+<h2>ביקורת כל המשטחים</h2>
+<p class="muted">מצב כן: ירוק = נבדק ועובד · צהוב = קיים, עוד לא מושלם · אדום = פער פתוח. לא מסמנים ירוק בלי בדיקה בעין.</p>
+<div class="grid" id="surfaces"></div>
+
+<h2>רעיונות קרובים ורחוקים</h2>
+<div class="grid" id="ideas"></div>
+
+<h2>המצאה מהקיים</h2>
+<div class="card"><p>אמא מחברת שני דברים שכבר יש בה ויוצרת דבר חדש ומדויק. לחיצה — המצאה חדשה.</p>
+<p id="invention" style="font-size:1.15rem"></p>
+<div class="row"><button class="ima-btn" id="newInv">המציאי עוד</button><button class="ima-btn" id="copyInv">העתק המצאה</button></div></div>
+
+<h2>ללמוד מכולם, לעשות טוב יותר</h2>
+<div class="grid" id="learn"></div>
+<p class="muted">כלל: לומדים רעיון, לא מעתיקים נכס, שם או קוד סגור. סגור — רק תיעוד ציבורי, ממשק מורשה או שותפות. כל שיפור נמדד לפני שמכריזים.</p>
+</main>
+<script src="ima-gaps.js"></script>
+<script>
+const $=id=>document.getElementById(id),G=window.IMAGaps;
+const t=G.today();$('today').textContent=t.text;
+$('streak').textContent=G.streakText();
+$('copyToday').onclick=async e=>{await navigator.clipboard.writeText(t.prompt);e.target.textContent='הועתק ✓'};
+$('doneToday').onclick=()=>{G.markDone();$('streak').textContent=G.streakText()};
+$('surfaces').innerHTML=G.surfaces.map(s=>`<article class="card"><span class="tag ${s.state==='open'?'bad':s.state==='ok'?'ok':''}">${s.label}</span><h3>${s.name}</h3><p>${s.note}</p><p><b>הצעד הבא:</b> ${s.next}</p>${s.href?`<a href="${s.href}">לפתוח ולבדוק</a>`:''}</article>`).join('');
+$('ideas').innerHTML=G.ideas.map(i=>`<article class="card"><span class="tag">${i.kind}</span><h3>${i.name}</h3><p>${i.note}</p></article>`).join('');
+$('learn').innerHTML=G.learn.map(i=>`<article class="card"><h3>${i.from}</h3><p><b>לוקחים:</b> ${i.take}</p><p><b>אמא עושה טוב יותר:</b> ${i.better}</p></article>`).join('');
+let inv=G.invent();$('invention').textContent=inv;
+$('newInv').onclick=()=>{inv=G.invent(Math.random());$('invention').textContent=inv};
+$('copyInv').onclick=async e=>{await navigator.clipboard.writeText(inv);e.target.textContent='הועתק ✓'};
+</script></body></html>
