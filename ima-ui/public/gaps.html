@@ -41,4 +41,4 @@ $('learn').innerHTML=G.learn.map(i=>`<article class="card"><h3>${i.from}</h3><p>
 let inv=G.invent();$('invention').textContent=inv;
 $('newInv').onclick=()=>{inv=G.invent(Math.random());$('invention').textContent=inv};
 $('copyInv').onclick=async e=>{await navigator.clipboard.writeText(inv);e.target.textContent='הועתק ✓'};
-</script></body></html>
+</script><script src="/Ima-kernel/ima-doodle-today.js" defer></script></body></html>

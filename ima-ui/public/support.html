@@ -4,4 +4,4 @@ const names={he:'עברית',en:'English',ar:'العربية',es:'Español',fr:'
 const base=(navigator.language||'en').toLowerCase().split('-')[0],saved=localStorage.getItem('ima-site-language');let lang=L[saved]?saved:(L[base]?base:'en');const sel=document.getElementById('lang');Object.entries(names).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v;sel.appendChild(o)});sel.value=lang;
 function render(){const t=L[lang]||L.en;document.documentElement.lang=lang;document.documentElement.dir=['he','ar'].includes(lang)?'rtl':'ltr';document.title=t.title;document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t[e.dataset.k]||e.textContent)}
 sel.onchange=()=>{lang=sel.value;localStorage.setItem('ima-site-language',lang);render()};render();
-</script></body></html>
+</script><script src="/Ima-kernel/ima-doodle-today.js" defer></script></body></html>
