@@ -1,0 +1,45 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>להזמין לאמא 💛 IMA</title><meta name="description" content="IMA accompanies every person in their language. Invite someone you love.">
+<meta property="og:title" content="IMA 💛"><meta property="og:description" content="She accompanies every person, in their language. Come meet her.">
+<meta property="og:url" content="https://imaosglobal.github.io/Ima-kernel/invite.html">
+<style>body{margin:0;font-family:system-ui;background:linear-gradient(160deg,#fff7e0,#ffe3ec);color:#332244;min-height:100vh}
+main{max-width:640px;margin:auto;padding:24px 16px 48px}h1{font-size:2rem}.card{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 4px 20px #0002}
+button,a.btn{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:16px;border:0;border-radius:14px;background:#6b3fa0;color:#fff;font-size:1.05rem;text-align:center;text-decoration:none;cursor:pointer}
+a.gold{background:#d99a00}select{width:100%;padding:12px;border-radius:12px;font-size:1rem}small{color:#665}</style></head>
+<body><main><h1 id="t">💛 להזמין מישהו לאמא</h1>
+<p id="p">אמא מלווה כל אדם בשפה שלו. הזמינו אדם אחד שאתם אוהבים, ועזרו לה ללמוד מכולם.</p>
+<div class="card"><label id="l">שפה</label><select id="lang"></select>
+<button id="share">📤 לשתף</button>
+<a class="btn gold" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn" id="tg" target="_blank" rel="noopener">Telegram</a>
+<a class="btn" id="fb" target="_blank" rel="noopener">Facebook</a>
+<a class="btn" id="x" target="_blank" rel="noopener">X</a>
+<a class="btn" id="mail">✉️ Email</a>
+<button id="copy">🔗 להעתיק קישור</button><p id="msg" role="status"></p></div>
+<div class="card"><h2 id="h2">לעזור לה להשתפר</h2><p id="p2">כל אדם יכול ללמד אותה משהו. ספרו לה מה חסר, מה עובד ומה לא.</p>
+<a class="btn gold" href="chat.html" id="talk">💬 לדבר איתה</a>
+<a class="btn" href="feedback.html" id="feed">💡 לתת משוב</a>
+<a class="btn" href="proof.html" id="proof">🔍 לבדוק אותה</a></div>
+<small>No spam. One invitation, to one person you choose.</small></main>
+<script>
+const SITE='https://imaosglobal.github.io/Ima-kernel/';
+const T={he:{t:'💛 להזמין מישהו לאמא',p:'אמא מלווה כל אדם בשפה שלו. הזמינו אדם אחד שאתם אוהבים, ועזרו לה ללמוד מכולם.',share:'📤 לשתף',copy:'🔗 להעתיק קישור',copied:'הועתק ✓',text:'בואו להכיר את אמא 💛 היא מלווה כל אדם בשפה שלו:'},
+en:{t:'💛 Invite someone to IMA',p:'IMA accompanies every person in their language. Invite one person you love, and help her learn from everyone.',share:'📤 Share',copy:'🔗 Copy link',copied:'Copied ✓',text:'Come meet IMA 💛 She accompanies every person in their language:'},
+ar:{t:'💛 ادعُ شخصًا إلى إيما',p:'ترافق إيما كل إنسان بلغته. ادعُ شخصًا تحبه وساعدها أن تتعلم من الجميع.',share:'📤 مشاركة',copy:'🔗 نسخ الرابط',copied:'تم النسخ ✓',text:'تعرّف على إيما 💛 ترافق كل إنسان بلغته:'},
+es:{t:'💛 Invita a alguien a IMA',p:'IMA acompaña a cada persona en su idioma. Invita a alguien que amas.',share:'📤 Compartir',copy:'🔗 Copiar enlace',copied:'Copiado ✓',text:'Ven a conocer a IMA 💛 Acompaña a cada persona en su idioma:'},
+fr:{t:'💛 Inviter quelqu’un à IMA',p:'IMA accompagne chaque personne dans sa langue. Invitez une personne que vous aimez.',share:'📤 Partager',copy:'🔗 Copier le lien',copied:'Copié ✓',text:'Venez rencontrer IMA 💛 Elle accompagne chaque personne dans sa langue :'},
+ru:{t:'💛 Пригласить кого-то к ИМЕ',p:'ИМА сопровождает каждого человека на его языке. Пригласите близкого человека.',share:'📤 Поделиться',copy:'🔗 Скопировать ссылку',copied:'Скопировано ✓',text:'Познакомьтесь с ИМОЙ 💛 Она сопровождает каждого на его языке:'}};
+const sel=document.getElementById('lang');
+Object.keys(T).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k.toUpperCase();sel.appendChild(o)});
+function apply(){const k=sel.value,d=T[k],url=SITE+'?lang='+k+'&utm_source=invite&utm_medium=share';
+document.documentElement.lang=k;document.documentElement.dir=(k==='he'||k==='ar')?'rtl':'ltr';
+t.textContent=d.t;p.textContent=d.p;share.textContent=d.share;copy.textContent=d.copy;
+const e=encodeURIComponent(d.text+' '+url),u=encodeURIComponent(url);
+wa.href='https://wa.me/?text='+e;tg.href='https://t.me/share/url?url='+u+'&text='+encodeURIComponent(d.text);
+fb.href='https://www.facebook.com/sharer/sharer.php?u='+u;x.href='https://twitter.com/intent/tweet?text='+e;
+mail.href='mailto:?subject='+encodeURIComponent('IMA 💛')+'&body='+e;
+share.onclick=async()=>{if(navigator.share)await navigator.share({title:'IMA 💛',text:d.text,url});else msg.textContent=url};
+copy.onclick=async()=>{await navigator.clipboard.writeText(url);msg.textContent=d.copied};}
+sel.value=(navigator.language||'he').slice(0,2);if(!T[sel.value])sel.value='en';
+sel.onchange=apply;apply();
+</script></body></html>
