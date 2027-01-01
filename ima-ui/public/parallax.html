@@ -13,3 +13,4 @@ const a=document.getElementById('angle');a.oninput=render;
 function render(){[...box.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===cur));let v=+a.value,i=Math.min(3,Math.max(0,Math.floor((v+60)/30)));document.getElementById('ball').style.transform=`rotateY(${v}deg) rotateX(${-v/2}deg)`;document.getElementById('ball').textContent=cur;document.getElementById('view').textContent=`זווית ${D[cur][i]}. כל הזוויות יחד: ${D[cur].join(' · ')}. מה שלא ידוע מסומן, לא מומצא.`}
 render();
 </script></html>
+<script src="/Ima-kernel/ima-doodle-today.js" defer></script>

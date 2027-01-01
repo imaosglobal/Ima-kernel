@@ -68,5 +68,5 @@ $('click').onclick=async()=>{try{await api('/click',{target_id:selected,selector
 document.querySelectorAll('[data-key]').forEach(b=>b.onclick=async()=>{try{await api('/key',{target_id:selected,key:b.dataset.key});await refreshShot()}catch(e){log(e.message)}});
 refreshTabs();setInterval(()=>deviceMode?refreshDeviceScreen():refreshShot(),1500);
 </script>
-</body>
+<script src="/Ima-kernel/ima-doodle-today.js" defer></script></body>
 </html>
