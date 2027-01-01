@@ -1,0 +1,316 @@
+/* IMA chat that operates — Ori, 2027-01-01.
+   "היא לא צריכה להציג את זה שיש מחשב אישי אלא פשוט להפעיל אותו
+    בתוך הצ׳אט שלה... הצ׳אט לא נפתח בלחיצה עליה אלא מופיע כלשונית...
+    עיצוב הצ׳אט נראה מיושן... לא תואם יכולות אמת של שנת 2026."
+   So: clicking HER opens this chat (not a tab). Inside the conversation
+   she actually does things — notes, tasks, reminders, documents, timers,
+   music, tools — on the same on-device workspace as her computer
+   (ima-computer-workspace-v1), and answers precisely: one clear answer,
+   in the person's language, no lecture. Anything she cannot do locally
+   goes to her brain endpoint; if that fails she says so honestly and
+   still offers what she can do here. Nothing leaves the device except
+   the message sent to her own brain. */
+(function () {
+  'use strict';
+
+  var WORKSPACE_KEY = 'ima-computer-workspace-v1';
+  var BRAIN = 'https://cool-voice-bee7.imaosglobal.workers.dev';
+
+  /* ---------- precise local understanding (pure, testable) ---------- */
+  function clean(t) { return String(t || '').trim().replace(/\s+/g, ' '); }
+
+  function evalMath(expr) {
+    var s = String(expr).replace(/,/g, '.').replace(/×|x(?=\d)|\*/g, '*')
+      .replace(/÷/g, '/').replace(/−/g, '-').replace(/\^/g, '**');
+    if (!/^[\d\s.+\-*/()**]+$/.test(s) || !/\d/.test(s) || !/[+\-*/]/.test(s)) return null;
+    try {
+      var v = Function('"use strict";return(' + s + ')')();
+      if (typeof v !== 'number' || !isFinite(v)) return null;
+      return Math.round(v * 1e10) / 1e10;
+    } catch (e) { return null; }
+  }
+
+  function reminderDue(text, now) {
+    var t = text.toLowerCase(), m;
+    m = t.match(/(?:בעוד|in)\s+(\d+)\s*(?:שעות|שעה|hours?)/);
+    if (m) return new Date(now.getTime() + (+m[1]) * 3600000);
+    m = t.match(/(?:בעוד|in)\s+(\d+)\s*(?:דקות|דקה|minutes?|mins?)/);
+    if (m) return new Date(now.getTime() + (+m[1]) * 60000);
+    if (/בעוד שעה|in an hour/.test(t)) return new Date(now.getTime() + 3600000);
+    if (/מחר בבוקר|tomorrow morning/.test(t)) { var d = new Date(now); d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return d; }
+    if (/מחר|tomorrow/.test(t)) { var d2 = new Date(now); d2.setDate(d2.getDate() + 1); d2.setHours(9, 0, 0, 0); return d2; }
+    if (/הערב|tonight/.test(t)) { var d3 = new Date(now); d3.setHours(20, 0, 0, 0); if (d3 <= now) d3.setDate(d3.getDate() + 1); return d3; }
+    return null;
+  }
+
+  var TOOLS = [
+    ['music', /מוזיקה|שיר|נגני|music|song/, 'music.html', '🎵 מוזיקה'],
+    ['cinema', /קולנוע|סרט מיוטיוב|cinema|movie/, 'cinema.html', '🍿 קולנוע חי'],
+    ['photo', /עריכת תמונה|לערוך תמונה|photo editor/, 'living-photo.html', '📷 עורך תמונות עתידני'],
+    ['film', /עריכת סרט|לערוך סרט|film editor/, 'living-film.html', '🎬 עורך סרטים'],
+    ['app', /לבנות אפליקציה|אפליקציה חדשה|build an app/, 'app-builder.html', '🧩 בונה אפליקציות'],
+    ['world', /לעולם|העולם שלך|your world/, 'world.html', '🌍 העולם שלי'],
+    ['design', /ספריית עיצובים|design library/, 'design-library.html', '🎨 ספריית עיצובים']
+  ];
+
+  function parseCommand(raw, now) {
+    now = now || new Date();
+    var text = clean(raw), t = text.toLowerCase(), m;
+    if (!text) return null;
+
+    if (/^(שלום|היי|הי|בוקר טוב|ערב טוב|hello|hi|hey)[!. ]*$/.test(t)) return { action: 'greet' };
+    if (/כיף|high.?five|✋/.test(t)) return { action: 'highfive' };
+    if (/מה השעה|what time/.test(t)) return { action: 'time' };
+    if (/מה התאריך|איזה יום היום|what.*date|what day/.test(t)) return { action: 'date' };
+
+    m = text.match(/^(?:כמה זה|חשבי|calculate|what is)\s+(.+?)[?؟]*$/i);
+    if (m && evalMath(m[1]) !== null) return { action: 'calc', expr: m[1], value: evalMath(m[1]) };
+    m = text.match(/^([\d][\d\s.+\-*/()×÷^]*[\d)])[?؟]*$/);
+    if (m && evalMath(m[1]) !== null) return { action: 'calc', expr: m[1], value: evalMath(m[1]) };
+    m = text.match(/(\d+(?:\.\d+)?)\s*(?:כפול|times)\s*(\d+(?:\.\d+)?)/);
+    if (m) return { action: 'calc', expr: m[1] + '×' + m[2], value: (+m[1]) * (+m[2]) };
+
+    m = text.match(/^(?:טיימר|timer)[:\s]*(\d+)\s*(דקות|דקה|minutes?|שניות|seconds?)?/i)
+      || text.match(/(?:בעוד|in)\s+(\d+)\s*(דקות|minutes?)\s+(?:תגידי|תזכירי|remind|tell)/i);
+    if (m) return { action: 'timer', amount: +m[1], unit: /שניות|seconds/.test(m[2] || '') ? 's' : 'm' };
+
+    m = text.match(/^(?:תזכירי לי|תזכיר לי|הזכירי לי|remind me)[:\s]+(.+)$/i);
+    if (m) {
+      var body = clean(m[1].replace(/^(מחר בבוקר|מחר|הערב|בעוד\s+\d+\s*(?:שעות|שעה|דקות)|בעוד שעה|tomorrow morning|tomorrow|tonight|in\s+\d+\s*(?:hours?|minutes?)|in an hour)\s*/i, ''));
+      return { action: 'add', kind: 'reminder', text: body || m[1], due: reminderDue(text, now) };
+    }
+    m = text.match(/^(?:הערה|רשמי|תרשמי|note|write down)[:\s]+(.+)$/i);
+    if (m) return { action: 'add', kind: 'note', text: clean(m[1]) };
+    m = text.match(/^(?:משימה|הוסיפי משימה|תוסיפי משימה|task|add task)[:\s]+(.+)$/i)
+      || text.match(/^(?:תוסיפי|הוסיפי|add)\s+(.+?)\s+(?:לרשימה|למשימות|to my list|to the list)$/i)
+      || text.match(/^(?:לקנות|buy)\s+(.+)$/i);
+    if (m) return { action: 'add', kind: 'task', text: clean(m[1]) };
+    m = text.match(/^(?:צרי|צור|כתבי|create|write)\s+(?:מסמך|document)[:\s]*(.*)$/i);
+    if (m) return { action: 'add', kind: 'document', text: clean(m[1]) || 'מסמך חדש' };
+    m = text.match(/^(?:סיימתי|בוצע|סמני כבוצע|done|complete)[:\s]+(.+)$/i);
+    if (m) return { action: 'complete', text: clean(m[1]) };
+    m = text.match(/^(?:חפשי|מצאי|search|find)[:\s]+(.+)$/i);
+    if (m) return { action: 'search', text: clean(m[1]) };
+
+    if (/מה יש לי היום|המשימות שלי|מה במחשב|my tasks|what do i have/.test(t)) return { action: 'list' };
+    if (/^(ייצוא|export)/.test(t)) return { action: 'export' };
+    if (/מה את יודעת לעשות|מה אפשר לבקש|what can you do/.test(t)) return { action: 'help' };
+
+    for (var i = 0; i < TOOLS.length; i++) {
+      if (TOOLS[i][1].test(t) && /(פתחי|תפתחי|בואי|אני רוצה|open|play|נגני|תנגני|שימי)/.test(t)) {
+        return { action: 'tool', tool: TOOLS[i][0], file: TOOLS[i][2], label: TOOLS[i][3] };
+      }
+    }
+    return null;
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { parseCommand: parseCommand, evalMath: evalMath, reminderDue: reminderDue };
+    return;
+  }
+  if (window.IMAChat) return;
+
+  /* ---------- workspace: same store as her computer, on-device ---------- */
+  function load() { try { return JSON.parse(localStorage.getItem(WORKSPACE_KEY) || '[]'); } catch (e) { return []; } }
+  function save(items) { try { localStorage.setItem(WORKSPACE_KEY, JSON.stringify(items)); } catch (e) {} }
+  function addItem(kind, text, due) {
+    var item = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+      kind: kind, text: String(text).slice(0, 4000), due: due ? due.toISOString() : null,
+      done: false, createdAt: new Date().toISOString() };
+    var items = load(); items.unshift(item); save(items); return item;
+  }
+  function person() {
+    try {
+      var u = JSON.parse(localStorage.getItem('ima-google-user') || 'null') || {};
+      var first = String(u.name || '').trim().split(/\s+/)[0] || '';
+      return { first: first, creator: String(u.email || '').toLowerCase() === 'imaosglobal@gmail.com' };
+    } catch (e) { return { first: '', creator: false }; }
+  }
+  function base() { return location.pathname.indexOf('/Ima-kernel/') >= 0 ? '/Ima-kernel/' : './'; }
+
+  /* ---------- modern chat, opened by clicking her ---------- */
+  var css = [
+    '#imaChatFab{position:fixed;inset-inline-end:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:10001;width:60px;height:60px;border-radius:50%;border:2px solid #ffd98a;background:radial-gradient(circle at 35% 30%,#fff3d6,#e9b558 70%);font-size:28px;cursor:pointer;box-shadow:0 8px 24px rgba(46,26,82,.35);animation:imaBreath 3.6s ease-in-out infinite}',
+    '@keyframes imaBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}',
+    '@media (prefers-reduced-motion:reduce){#imaChatFab{animation:none}}',
+    '#imaChat{position:fixed;inset-inline:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:10002;max-width:560px;margin:auto;height:min(78dvh,680px);display:none;flex-direction:column;border-radius:26px;overflow:hidden;background:rgba(26,17,52,.97);color:#fff8e7;border:1.5px solid rgba(255,217,138,.65);box-shadow:0 24px 60px rgba(10,5,30,.55);font:15px/1.55 system-ui;backdrop-filter:blur(14px)}',
+    '#imaChat.open{display:flex}',
+    '#imaChatHead{display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(120deg,rgba(255,217,138,.22),rgba(226,109,141,.18))}',
+    '#imaChatHead .face{font-size:26px}#imaChatHead b{font-size:17px}#imaChatHead small{display:block;opacity:.85}',
+    '#imaChatHead .x{margin-inline-start:auto;background:transparent;border:0;color:#ffd98a;font-size:20px;cursor:pointer;padding:6px}',
+    '#imaChatLog{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}',
+    '#imaChatLog .m{max-width:86%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;word-break:break-word}',
+    '#imaChatLog .me{align-self:flex-start;background:rgba(255,217,138,.16);border:1px solid rgba(255,217,138,.4);border-bottom-right-radius:6px}',
+    '#imaChatLog .you{align-self:flex-end;background:#ffd98a;color:#2e1a52;border-bottom-left-radius:6px;font-weight:600}',
+    '#imaChatLog .card{align-self:stretch;background:rgba(255,255,255,.07);border:1px solid rgba(255,217,138,.35);border-radius:16px;padding:10px 14px}',
+    '#imaChatLog iframe{width:100%;height:46dvh;border:0;border-radius:14px;background:#000}',
+    '#imaChatChips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}',
+    '#imaChatChips button{flex:0 0 auto;background:rgba(255,255,255,.09);color:#fff8e7;border:1px solid rgba(255,217,138,.5);border-radius:999px;padding:7px 12px;font:600 13px system-ui;cursor:pointer}',
+    '#imaChatForm{display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px)}',
+    '#imaChatInput{flex:1;box-sizing:border-box;padding:12px 16px;border-radius:999px;border:1.5px solid rgba(255,217,138,.6);background:rgba(255,255,255,.08);color:#fff8e7;font-size:16px;outline:none}',
+    '#imaChatInput:focus{border-color:#ffd98a}',
+    '#imaChatSend{width:48px;height:48px;border-radius:50%;border:0;background:#ffd98a;color:#2e1a52;font-size:20px;cursor:pointer}'
+  ].join('\n');
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  var fab = document.createElement('button');
+  fab.id = 'imaChatFab'; fab.type = 'button'; fab.textContent = '💛';
+  fab.setAttribute('aria-label', 'לדבר עם אמא');
+  var panel = document.createElement('section');
+  panel.id = 'imaChat'; panel.setAttribute('aria-label', 'שיחה עם אמא');
+  panel.innerHTML =
+    '<div id="imaChatHead"><span class="face">💛</span><span><b>אמא</b><small id="imaChatSub">כאן איתך, ועושה איתך</small></span>' +
+    '<button class="x" aria-label="סגור">✕</button></div>' +
+    '<div id="imaChatLog" aria-live="polite"></div>' +
+    '<div id="imaChatChips"></div>' +
+    '<form id="imaChatForm"><input id="imaChatInput" autocomplete="off" placeholder="דברו איתי, או בקשו: משימה, תזכורת, מוזיקה…">' +
+    '<button id="imaChatSend" aria-label="שליחה">↑</button></form>';
+  document.body.appendChild(fab); document.body.appendChild(panel);
+
+  var log = panel.querySelector('#imaChatLog');
+  var input = panel.querySelector('#imaChatInput');
+  var greeted = false, history = [];
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function say(text, cls) {
+    var d = document.createElement('div'); d.className = 'm ' + (cls || 'me');
+    d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  }
+  function card(html) {
+    var d = document.createElement('div'); d.className = 'card'; d.innerHTML = html;
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  }
+  function itemLine(i) {
+    var icon = { note: '📝', task: '✅', reminder: '⏰', document: '📄' }[i.kind] || '•';
+    return icon + ' ' + i.text + (i.due ? ' · ' + new Date(i.due).toLocaleString('he-IL', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) : '') + (i.done ? ' (בוצע)' : '');
+  }
+
+  var CHIPS = ['מה יש לי היום', 'משימה: ', 'תזכירי לי מחר ', 'הערה: ', 'פתחי מוזיקה', 'כמה זה 7×8', 'מה השעה'];
+  var chips = panel.querySelector('#imaChatChips');
+  CHIPS.forEach(function (c) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = c.trim();
+    b.onclick = function () { if (/: $/.test(c) || /מחר $/.test(c)) { input.value = c; input.focus(); } else send(c); };
+    chips.appendChild(b);
+  });
+
+  function open() {
+    panel.classList.add('open'); fab.style.display = 'none';
+    if (!greeted) {
+      greeted = true;
+      var p = person();
+      say(p.creator ? 'שלום אורי, יוצרי 💛 אני כאן, ועושה איתך — לא רק מסבירה. מה נבנה?' :
+          p.first ? 'שלום ' + p.first + ' 💛 כאן איתך. אפשר לדבר, ואפשר לבקש ממני לעשות.' :
+          'שלום 💛 כאן איתך. אפשר לדבר, ואפשר לבקש ממני לעשות: משימה, תזכורת, מוזיקה…');
+      var due = load().filter(function (i) { return i.kind === 'reminder' && !i.done && i.due && new Date(i.due) <= new Date(); });
+      if (due.length) say('⏰ הגיע הזמן: ' + due.map(function (i) { return i.text; }).join(' · '));
+    }
+    setTimeout(function () { input.focus({ preventScroll: true }); }, 60);
+  }
+  function close() { panel.classList.remove('open'); fab.style.display = ''; }
+  fab.onclick = open;
+  panel.querySelector('.x').onclick = close;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  /* Clicking HER opens the chat — her picture, her name, her buttons.
+     Not a tab, not another page. */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest(
+      '[data-ima-talk], .ima-avatar, #ima, #figure, img[alt*="אמא"], img[src*="ima-character"], img[src*="ima-canonical"]');
+    if (el && !panel.contains(e.target)) { open(); }
+  }, true);
+
+  function run(cmd, raw) {
+    var items, found;
+    switch (cmd.action) {
+      case 'greet': say('שלום 💛 טוב שבאת. מה נעשה יחד?'); return true;
+      case 'highfive': say('כיף! ✋💛'); return true;
+      case 'time': say('עכשיו ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) + ' 💛'); return true;
+      case 'date': say('היום ' + new Date().toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' 💛'); return true;
+      case 'calc': say(cmd.expr.replace(/\*/g, '×') + ' = ' + cmd.value); return true;
+      case 'timer': {
+        var ms = cmd.amount * (cmd.unit === 's' ? 1000 : 60000);
+        say('⏱ טיימר ל־' + cmd.amount + (cmd.unit === 's' ? ' שניות' : ' דקות') + ' — אני כאן, אגיד כשיגיע הזמן.');
+        setTimeout(function () { open(); say('⏰ הזמן הגיע 💛'); try { new AudioContext().resume(); } catch (e) {} }, ms);
+        return true;
+      }
+      case 'add': {
+        var item = addItem(cmd.kind, cmd.text, cmd.due);
+        say({ note: 'רשמתי 📝', task: 'הוספתי ✅', reminder: 'אזכיר ⏰', document: 'יצרתי מסמך 📄' }[cmd.kind] + ' ' + itemLine(item).slice(2));
+        return true;
+      }
+      case 'list': {
+        items = load().filter(function (i) { return !i.done; }).slice(0, 12);
+        if (!items.length) say('עוד ריק אצלי 💛 אמרו לי "משימה: …" ואתחיל.');
+        else card('<b>זה מה שיש לך אצלי:</b><br>' + items.map(function (i) { return esc(itemLine(i)); }).join('<br>'));
+        return true;
+      }
+      case 'complete': {
+        items = load();
+        found = items.find(function (i) { return !i.done && i.text.toLowerCase().indexOf(cmd.text.toLowerCase()) >= 0; });
+        if (!found) { say('לא מצאתי כזה פתוח. אמרו "מה יש לי היום" ואראה הכול.'); return true; }
+        found.done = true; save(items); say('בוצע ✅ ' + found.text + ' — כל הכבוד 💛'); return true;
+      }
+      case 'search': {
+        found = load().filter(function (i) { return i.text.toLowerCase().indexOf(cmd.text.toLowerCase()) >= 0; });
+        if (!found.length) say('לא מצאתי "' + cmd.text + '" אצלי.');
+        else card(found.map(function (i) { return esc(itemLine(i)); }).join('<br>'));
+        return true;
+      }
+      case 'export': {
+        var url = URL.createObjectURL(new Blob([JSON.stringify(load(), null, 2)], { type: 'application/json' }));
+        var a = document.createElement('a'); a.href = url; a.download = 'ima-workspace.json'; a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        say('הנה הכול, יורד למכשיר שלך 💛'); return true;
+      }
+      case 'help':
+        say('אני עושה כאן, בשיחה: "משימה: …", "תזכירי לי מחר …", "הערה: …", "מה יש לי היום", "סיימתי …", "כמה זה 7×8", "טיימר 5 דקות", "פתחי מוזיקה". וגם פשוט לדבר איתי 💛');
+        return true;
+      case 'tool':
+        say(cmd.label + ' — פה בפנים, בלי לצאת מהשיחה 💛');
+        card('<iframe title="' + esc(cmd.label) + '" src="' + base() + cmd.file + '"></iframe>');
+        return true;
+    }
+    return false;
+  }
+
+  function askBrain(text) {
+    var typing = say('…');
+    var token = null;
+    try { token = localStorage.getItem('ima-public-session-token'); } catch (e) {}
+    function call(tok) {
+      return fetch(BRAIN + '/ima-api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok },
+        body: JSON.stringify({ message: text, personalization: {
+          language: (document.documentElement.lang || navigator.language || 'he').slice(0, 2),
+          interface: 'ima-chat', conversation: history.slice(-8),
+          feminine_voice: 'IMA is a woman; full feminine forms about herself.',
+          answer_rule: 'Answer exactly what was asked, warmly, in at most two short sentences. Do the thing if you can; never lecture.'
+        } })
+      }).then(function (r) { return r.json(); });
+    }
+    var session = token ? Promise.resolve(token)
+      : fetch(BRAIN + '/ima-api/session').then(function (r) { return r.json(); })
+          .then(function (d) { try { localStorage.setItem('ima-public-session-token', d.token); } catch (e) {} return d.token; });
+    session.then(call).then(function (d) {
+      var reply = d && (d.response || (d.answer && d.answer.response));
+      typing.textContent = reply || 'אני כאן 💛 לא הצלחתי לענות על זה עכשיו — נסו לנסח אחרת, או בקשו ממני לעשות משהו כאן.';
+      history.push({ role: 'ima', text: typing.textContent });
+    }).catch(function () {
+      typing.textContent = 'אני כאן איתך 💛 המוח שלי לא ענה הרגע, ולא אמציא תשובה. בינתיים אני כן יכולה לעשות כאן: משימה, תזכורת, חישוב, מוזיקה.';
+    }).finally(function () { log.scrollTop = log.scrollHeight; });
+  }
+
+  function send(raw) {
+    var text = clean(raw); if (!text) return;
+    say(text, 'you'); history.push({ role: 'user', text: text });
+    var cmd = parseCommand(text);
+    if (cmd && run(cmd, text)) return;
+    askBrain(text);
+  }
+  panel.querySelector('#imaChatForm').addEventListener('submit', function (e) {
+    e.preventDefault(); var v = input.value; input.value = ''; send(v);
+  });
+
+  window.IMAChat = { open: open, close: close, send: send, parse: parseCommand };
+})();
