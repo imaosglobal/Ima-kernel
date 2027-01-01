@@ -48,7 +48,7 @@ backdrop-filter:blur(8px);padding:8px 16px}
 nav.tabs{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);inset-inline:0;z-index:7;height:56px;flex-wrap:nowrap!important;
 display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:4px 10px;scrollbar-width:none;direction:ltr;touch-action:pan-x;cursor:grab;-webkit-overflow-scrolling:touch}
 nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs{justify-content:safe center;nav.tabs a:first-child{margin-inline-start:auto}nav.tabs a:last-child{margin-inline-end:auto}nav.tabs{scroll-snap-type:x proximity}nav.tabs a{flex:none;white-space:nowrap;scroll-snap-align:start;color:#fff!important;text-decoration:none;text-shadow:0 1px 6px #000;
+nav.tabs{justify-content:flex-start;scroll-snap-type:x proximity}nav.tabs a{flex:none;white-space:nowrap;scroll-snap-align:start;color:#fff!important;text-decoration:none;text-shadow:0 1px 6px #000;
 background:rgba(18,8,38,.88);border:1px solid rgba(255,217,138,.4);border-radius:999px;
 padding:9px 15px;font-size:14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 nav.tabs a[aria-current]{background:linear-gradient(135deg,#f7cf6b,#e08a1e);color:#3a1c00}
@@ -113,6 +113,38 @@ nav.tabs a{background:rgba(46,26,82,.92)!important;border-radius:12px;padding:8p
 #imaTap{z-index:50!important;pointer-events:auto!important}
 #imaChat{z-index:95!important}
 @media(max-width:560px){#imaChatBtn{bottom:calc(env(safe-area-inset-bottom,0px) + 188px)}#ow{display:none!important}}
+</style>
+<style id="ima-world-defects-fix">
+/* Verified-defects fix 2027-01-01: no overlap, chat visible, tabs styled */
+.hud{top:calc(env(safe-area-inset-top,0px) + 6px)!important;inset-inline:6px!important;flex-wrap:nowrap!important;z-index:40!important}
+.hud>div:first-child{display:flex!important;gap:5px!important;flex-wrap:nowrap!important;overflow-x:auto!important;max-width:64vw!important;scrollbar-width:none;padding-bottom:2px}
+.hud>div:first-child::-webkit-scrollbar{display:none}
+.chip{flex:none!important;padding:5px 9px!important;font-size:12px!important;min-height:34px!important;white-space:nowrap!important}
+#stats{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 48px)!important;inset-inline-end:6px!important;max-width:96vw!important;flex-wrap:nowrap!important;z-index:41!important}
+#minimap{top:calc(env(safe-area-inset-top,0px) + 92px)!important;inset-inline-start:8px!important;width:64px!important;height:64px!important;z-index:30!important}
+#mission{top:calc(env(safe-area-inset-top,0px) + 92px)!important;inset-inline-end:8px!important;max-width:min(300px,52vw)!important;z-index:31!important;padding:8px 11px!important}
+#mission h1{font-size:14px!important}#mission p{font-size:12.5px!important;line-height:1.4!important}
+#tutorial{display:none;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 206px)!important;inset-inline:12px!important;z-index:65!important}
+#dialogue{bottom:calc(env(safe-area-inset-bottom,0px) + 252px)!important;z-index:32!important}
+nav.tabs{bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;inset-inline:6px!important;height:60px!important;z-index:85!important;background:rgba(20,12,40,.94)!important;border:1px solid rgba(255,217,138,.45)!important;border-radius:18px!important;padding:6px!important;overflow-x:auto!important;overflow-y:hidden!important}
+nav.tabs a,nav.tabs a:link,nav.tabs a:visited{color:#fff!important;text-decoration:none!important;background:rgba(46,26,82,.95)!important;border:1px solid rgba(255,217,138,.4)!important;border-radius:999px!important;padding:8px 13px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;white-space:nowrap!important;flex:none!important;font-size:14px!important;font-weight:700!important}
+nav.tabs a[aria-current],nav.tabs a[aria-current]:link,nav.tabs a[aria-current]:visited{background:linear-gradient(135deg,#f7cf6b,#e08a1e)!important;color:#3a1c00!important}
+#joy{bottom:calc(env(safe-area-inset-bottom,0px) + 78px)!important;inset-inline-start:12px!important;width:104px!important;height:104px!important;z-index:70!important}
+#actions{bottom:calc(env(safe-area-inset-bottom,0px) + 78px)!important;inset-inline-end:12px!important;z-index:71!important;gap:8px!important}
+.act{min-height:44px!important;min-width:58px!important;padding:7px 13px!important;font-size:14px!important}
+#imaChatBtn{bottom:calc(env(safe-area-inset-bottom,0px) + 196px)!important;inset-inline-end:12px!important;z-index:72!important;min-height:48px!important}
+#imaConnectBtn{bottom:calc(env(safe-area-inset-bottom,0px) + 256px)!important;inset-inline-end:12px!important;z-index:73!important}
+#imaConnectPanel{bottom:calc(env(safe-area-inset-bottom,0px) + 316px)!important;z-index:210!important;max-height:56vh!important}
+#ow{inset:auto auto calc(env(safe-area-inset-bottom,0px) + 194px) 8px!important;align-items:flex-start!important;z-index:60!important}
+#ow button{font-size:12.5px!important;padding:6px 10px!important}
+#imaTap{width:100px!important;height:130px!important;margin:-65px 0 0 -50px!important;z-index:35!important}
+#imaChat{display:none!important;pointer-events:none!important;bottom:calc(env(safe-area-inset-bottom,0px) + 74px)!important;inset-inline:10px!important;z-index:200!important;max-height:min(62vh,520px)!important}
+#imaChat.open{display:flex!important;flex-direction:column!important;pointer-events:auto!important}
+#imaChatLog{flex:1!important;min-height:90px!important;max-height:none!important}
+body.ima-chat-open #imaTap,body.ima-chat-open #dialogue,body.ima-chat-open #tutorial,body.ima-chat-open #ow,body.ima-chat-open #imaConnectBtn{display:none!important}
+#registry{z-index:205!important;top:calc(env(safe-area-inset-top,0px) + 52px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 74px)!important}
+#owPanel{z-index:220!important}
+@media(max-width:560px){#ow{display:flex!important}#mission{max-width:50vw!important}#dialogue{bottom:calc(env(safe-area-inset-bottom,0px) + 330px)!important}}
 </style></head>
 <body>
 <div id="stage" aria-label="העולם של אמא"></div>
@@ -480,15 +512,15 @@ const PLACES=[
 {id:'inspire',angle:3.72,href:'inspire.html',color:0xf2a65a,icon:'✨'}];
 function signSprite(text,color){
 const c=document.createElement('canvas');c.width=512;c.height=112;
-const g=c.getContext('2d');g.font='800 46px system-ui';g.textAlign='center';
+const g=c.getContext('2d');let fs=46;g.font='800 '+fs+'px system-ui';while(g.measureText(text).width>440&&fs>24){fs-=2;g.font='800 '+fs+'px system-ui'}g.textAlign='center';g.textBaseline='middle';
 const w=Math.min(500,g.measureText(text).width+56);
 g.fillStyle='rgba(24,12,48,.78)';
 g.beginPath();g.roundRect((512-w)/2,14,w,84,42);g.fill();
 g.strokeStyle=color;g.lineWidth=4;g.stroke();
-g.fillStyle='#fff6e0';g.fillText(text,256,72);
+g.fillStyle='#fff6e0';g.fillText(text,256,58);
 const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;
 const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));
-sp.scale.set(10.5,2.3,1);sp.renderOrder=9;sp.material.depthTest=false;return sp}
+sp.scale.set(8.4,1.84,1);sp.renderOrder=9;sp.material.depthTest=true;return sp}
 for(const p of PLACES){
 p.x=Math.cos(p.angle)*27;p.z=Math.sin(p.angle)*27;
 const base=new THREE.Mesh(new THREE.BoxGeometry(9,7,8),
@@ -528,7 +560,7 @@ for(let i=0;i<10;i++){const a=i/10*6.283;for(let j=0;j<5;j++){const cr=new THREE
 
 /* --- fairy-tale touches, all original (Ori 2026-12-30) --- */
 const fairySigns=[];
-function fairySign(text,x,y,z){const sp=signSprite(text,'#ffe27a');sp.scale.set(7.5,1.65,1);sp.position.set(x,y,z);scene.add(sp);fairySigns.push(sp);return sp}
+function fairySign(text,x,y,z){const sp=signSprite(text,'#ffe27a');sp.scale.set(6.2,1.36,1);sp.position.set(x,y,z);scene.add(sp);fairySigns.push(sp);return sp}
 /* wishing fountain: golden hearts above plaza fountain */
 for(let i=0;i<3;i++){const h=new THREE.Mesh(new THREE.SphereGeometry(.55,14,12),new THREE.MeshBasicMaterial({color:0xffd94d}));h.scale.set(1,1.15,.55);const a=i/3*6.283;h.position.set(Math.cos(a)*2.2,7.6+i*.7,Math.sin(a)*2.2);scene.add(h)}
 fairySign(lang==='he'?'⛲ מזרקת המשאלות · שלוש משאלות לב':'⛲ Wishing fountain · three heart wishes',0,10.2,0);
@@ -1017,7 +1049,7 @@ flat.rotation.x=-Math.PI/2;flat.renderOrder=7;questArrow.add(flat);
 const edge=new THREE.Mesh(new THREE.ShapeGeometry(sh),
 new THREE.MeshBasicMaterial({color:0x8a5a00,transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide}));
 edge.rotation.x=-Math.PI/2;edge.position.y=-.012;edge.scale.setScalar(1.14);edge.renderOrder=6;questArrow.add(edge)}
-questArrow.scale.setScalar(.85);scene.add(questArrow);
+questArrow.scale.setScalar(.58);scene.add(questArrow);
 const questRing=new THREE.Mesh(new THREE.RingGeometry(2.2,2.9,36),
 new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.9,
 depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
@@ -1047,8 +1079,8 @@ questRing.scale.setScalar(1+Math.sin(elapsed*3.2)*.14);
 questArrow.visible=dist>3.5;
 {const rp3=routeAt(Math.min(.5,3.4/Math.max(dist,1)));
 questArrow.position.set(rp3.x,1.79,rp3.z);
-questArrow.rotation.set(0,Math.atan2(rp3.tx,rp3.tz),0);
-questArrow.scale.setScalar(.85+Math.sin(elapsed*4)*.05)}}
+questArrow.rotation.set(0,Math.atan2(rp3.tx,rp3.tz)+Math.PI,0);
+questArrow.scale.setScalar(.58+Math.sin(elapsed*4)*.03)}}
 
 /* --- original procedural sound/music, off until asked --- */
 let audio=null,soundOn=false,bgTimer=null,stepT=0;
@@ -1307,7 +1339,7 @@ if(d<best){best=d;nearPlace=p}}
 const eb=$('enterBtn');
 if(nearPlace){eb.style.display='block';eb.textContent='🚪 '+t().enter(t().zones[nearPlace.id])}
 else eb.style.display='none';
-{const v=new THREE.Vector3(ima.x,3.9,ima.z).project(camera);const b=$('imaTap');b.style.left=((v.x*.5+.5)*innerWidth)+'px';b.style.top=((-v.y*.5+.5)*innerHeight)+'px';b.style.display=(v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05)?'block':'none'}
+{for(const p of PLACES){if(p.sign){const sd=Math.hypot(player.x-p.x,player.z-p.z);p.sign.visible=sd<58;p.sign.material.opacity=sd<34?1:Math.max(.25,1-(sd-34)/30)}}const v=new THREE.Vector3(ima.x,3.9,ima.z).project(camera);const b=$('imaTap');b.style.left=((v.x*.5+.5)*innerWidth)+'px';b.style.top=((-v.y*.5+.5)*innerHeight)+'px';b.style.display=(v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05)?'block':'none'}
 checkQuest();updateGuidance();updateDistrict(dt);drawMinimap();
 /* performance scaling for weak phones */
 fpsAcc+=dt;fpsN++;qualityT+=dt;
@@ -1500,8 +1532,8 @@ async function send(){const q=input.value.trim();if(!q)return;input.value='';add
  if(!ans)ans=localReply(q);add('assistant',ans);hist.push({role:'assistant',content:ans});hist=hist.slice(-24);
  try{localStorage.setItem('ima-world-chat',JSON.stringify(hist))}catch(e){}
  $('imaSay').textContent=ans.slice(0,120)}
-document.getElementById('imaChatBtn').onclick=function(){if(window.imaWave)imaWave();openImaChat()};window.openImaChat=function(){panel.classList.add('open');setTimeout(()=>input.focus(),50)};
-$('imaChatClose').onclick=()=>panel.classList.remove('open');
+document.getElementById('imaChatBtn').onclick=function(){if(window.imaWave)imaWave();openImaChat()};window.openImaChat=function(){panel.classList.add('open');document.body.classList.add('ima-chat-open');setTimeout(()=>input.focus(),50)};
+$('imaChatClose').onclick=()=>{panel.classList.remove('open');document.body.classList.remove('ima-chat-open')};document.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.classList.remove('open');document.body.classList.remove('ima-chat-open')}});
 $('imaChatSend').onclick=send;input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 })();
 </script></body>
