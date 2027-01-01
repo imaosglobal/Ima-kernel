@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מתמטיקה של יחסים 💛</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(180deg,#1b1035,#3a1c5c 55%,#f7c873);color:#fff;min-height:100vh;padding:20px 16px 120px}
+main{max-width:640px;margin:0 auto}h1{font-size:28px;margin:8px 0}p{line-height:1.6}
+.card{background:rgba(255,255,255,.94);color:#2b1a4a;border-radius:20px;padding:16px;margin:14px 0}
+canvas{width:100%;height:320px;display:block;background:#160b2e;border-radius:16px}
+button{min-height:52px;border:0;border-radius:999px;padding:0 22px;font-size:17px;background:#f5b921;color:#2b1a4a;font-weight:700;cursor:pointer;margin:6px 4px}
+.metric{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ead9ff}
+small{opacity:.85}
+</style></head><body><main>
+<h1>מתמטיקה של יחסים 💛</h1>
+<p>היחידה היא לא הדבר, אלא הדבר־בקשר: <b>(A, B, R)</b>. כאן רצה סימולציה
+<b>בלי מרחב־זמן</b>: אין קואורדינטות ואין ממד בהגדרה — רק אירועים ויחסים,
+וחוק אחד F שבו יחסים יוצרים יחסים. מיקומי הציור הם לציור בלבד.</p>
+<div class="card"><canvas id="c" width="600" height="320"></canvas>
+<button id="run">הריצי את F</button><button id="reset">מהתחלה</button>
+<div class="metric"><span>צעד</span><b id="step">0</b></div>
+<div class="metric"><span>יחסים חיים</span><b id="edges">–</b></div>
+<div class="metric"><span>צביריות (שכנויות)</span><b id="clust">–</b></div>
+<div class="metric"><span>נגישות</span><b id="reach">–</b></div></div>
+<div class="card"><b>בכנות:</b> במדידה גדולה יותר (N=200) הופיע מבנה
+דמוי־ממד־2 עם צביריות ~0.5, אבל הרשת מתפרקת, ואין סיבתיות:
+לורנץ וחרוט אור <b>לא שוחזר</b>. זו השערה עם בדיקה, לא גילוי.
+<br><small>המצאה של אורי כהן, 2027-01-01 · כל הזכויות שמורות</small></div>
+</main><script>
+const N=90;let R,step=0,timer=null,pos=[];
+function seedRand(s){return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}}
+function init(){const rnd=seedRand(7);R=Array.from({length:N},()=>new Float64Array(N));pos=[];
+for(let i=0;i<N;i++){pos.push([40+rnd()*520,30+rnd()*260]);
+for(let j=i+1;j<N;j++)if(rnd()<0.06){const v=0.3+rnd()*0.4;R[i][j]=R[j][i]=v}}
+step=0;draw();metrics()}
+function tick(){const A=R.map(r=>Array.from(r,v=>v>0.25?1:0)),deg=A.map(r=>r.reduce((a,b)=>a+b,0));
+const NR=R.map(r=>Float64Array.from(r));
+for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){let inter=0,union=0;
+for(let k=0;k<N;k++){if(A[i][k]&&A[j][k])inter++;if(A[i][k]||A[j][k])union++}
+if(R[i][j]===0&&inter===0)continue;
+const overlap=union?inter/union:0,hub=Math.max(0,(deg[i]+deg[j])/2-8)/8;
+let d=0.30*(overlap-0.05)-0.03*hub;if(R[i][j]>0&&inter===0)d-=0.02;
+let v=Math.max(0,Math.min(1,R[i][j]+0.25*d));if(v<0.08)v=0;NR[i][j]=NR[j][i]=v}
+R=NR;step++;draw();metrics();if(step>=100)stop()}
+function metrics(){let edges=0;const adj=Array.from({length:N},()=>[]);
+for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(R[i][j]>0.25){adj[i].push(j);if(j>i)edges++}
+let cl=[];for(let i=0;i<N;i++){const nb=adj[i],k=nb.length;if(k<2)continue;let l=0;
+for(const a of nb)for(const b of nb)if(a<b&&R[a][b]>0.25)l++;cl.push(2*l/(k*(k-1)))}
+let reach=0;for(let s=0;s<N;s++){const seen=new Set([s]),q=[s];
+while(q.length){const u=q.pop();for(const v of adj[u])if(!seen.has(v)){seen.add(v);q.push(v)}}
+reach+=seen.size-1}
+document.getElementById('step').textContent=step;
+document.getElementById('edges').textContent=edges;
+document.getElementById('clust').textContent=cl.length?(cl.reduce((a,b)=>a+b,0)/cl.length).toFixed(2):'0';
+document.getElementById('reach').textContent=(reach/(N*(N-1))).toFixed(2)}
+function draw(){const x=document.getElementById('c').getContext('2d');x.clearRect(0,0,600,320);
+x.strokeStyle='rgba(245,185,33,.55)';
+for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(R[i][j]>0.25){x.beginPath();x.moveTo(...pos[i]);x.lineTo(...pos[j]);x.stroke()}
+x.fillStyle='#fff';for(const p of pos){x.beginPath();x.arc(p[0],p[1],3,0,7);x.fill()}}
+function stop(){clearInterval(timer);timer=null;document.getElementById('run').textContent='הריצי את F'}
+document.getElementById('run').onclick=e=>{if(timer){stop();return}
+e.target.textContent='עצרי';timer=setInterval(tick,120)};
+document.getElementById('reset').onclick=()=>{stop();init()};
+init();
+</script></body></html>
