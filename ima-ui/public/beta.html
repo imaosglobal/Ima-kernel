@@ -1,0 +1,179 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אמא בטא 💛</title>
+<meta name="description" content="אמא בטא: ניהול, לקוחות, כספים ועיצוב — ברקע, לפני פרודקשן.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff7e8;color:#2b2118}
+main{max-width:1040px;margin:auto;padding:14px 14px 40px}
+h1{font-size:clamp(26px,6vw,40px);margin:6px 0}h2{margin:4px 0 10px;font-size:22px}
+.hero{background:linear-gradient(160deg,#fff3d6,#ffd98a);border-radius:22px;padding:20px}
+.badge{display:inline-block;background:#2b2118;color:#ffd98a;border-radius:999px;padding:4px 14px;font-weight:900}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button,input,select,textarea{font:inherit}
+button{min-height:52px;border-radius:999px;border:2px solid #d99a2b;background:#fff;padding:8px 18px;font-weight:800;cursor:pointer}
+button[aria-pressed="true"]{background:#ffd98a}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d99a2b;outline-offset:2px}
+section{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{border:1px solid #f0dcae;border-radius:16px;padding:14px;background:#fffdf6}
+.big{font-size:30px;font-weight:900}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+input,select,textarea{min-height:52px;border:2px solid #e5cf9e;border-radius:14px;padding:8px 12px;background:#fff;max-width:100%}
+ul{margin:8px 0;padding-inline-start:20px}li{margin:6px 0;overflow-wrap:anywhere}
+.muted{color:#6b5a43}.ok{color:#1d7a3a;font-weight:900}.warn{color:#b36b00;font-weight:900}
+.swatch{width:64px;height:52px;border-radius:14px;border:2px solid #0003;padding:0}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #f0dcae;padding:8px;text-align:start;vertical-align:top}
+progress{width:100%;height:20px}
+@media(max-width:520px){button{padding:8px 12px}section{padding:14px}}
+</style></head><body><main>
+<div class="hero">
+<span class="badge">בטא · ברקע · לא פרודקשן</span>
+<h1>אמא בטא 💛</h1>
+<p>הכול כאן עובד במכשיר הזה בלבד. שום דבר לא עולה לפרודקשן בלי בדיקה ואישור.</p>
+<div class="row">
+<label>דור <select id="gen"><option>ילדים</option><option>נוער</option><option selected>מבוגרים</option><option>הורים</option><option>גיל שלישי</option></select></label>
+<label>שפה <select id="lang"><option selected>עברית</option><option>English</option><option>العربية</option><option>Español</option><option>Français</option><option>Русский</option></select></label>
+<span id="hello" class="ok" aria-live="polite"></span>
+</div></div>
+
+<nav aria-label="חלקי הבטא">
+<button data-go="crm">🤝 לקוחות</button><button data-go="erp">🏭 תפעול</button>
+<button data-go="fin">💰 כספים</button><button data-go="design">🎨 עיצוב</button>
+<button data-go="env">🧪 סביבות</button><button data-go="learn">🌍 למידה</button>
+</nav>
+
+<section id="crm"><h2>🤝 לקוחות (CRM)</h2>
+<div class="grid">
+<div class="card"><div class="big" id="crmCount">0</div>אנשים בטיפול</div>
+<div class="card"><div class="big" id="crmNext">—</div>הצעד הבא</div>
+</div>
+<div class="row"><input id="crmName" placeholder="שם" aria-label="שם לקוח">
+<select id="crmStage" aria-label="שלב"><option>חדש</option><option>בשיחה</option><option>מחכה לתשובה</option><option>הושלם</option></select>
+<button id="crmAdd">הוסיפו</button></div>
+<ul id="crmList"></ul>
+<p class="muted">בלי שליחה החוצה. בלי הבטחות כסף.</p></section>
+
+<section id="erp"><h2>🏭 תפעול (ERP)</h2>
+<div class="grid">
+<div class="card"><div class="big" id="erpOpen">0</div>משימות פתוחות</div>
+<div class="card"><div class="big" id="erpStock">0</div>פריטים במלאי</div>
+</div>
+<div class="row"><input id="erpTask" placeholder="משימה" aria-label="משימה"><button id="erpAddTask">הוסיפו משימה</button></div>
+<ul id="erpTasks"></ul>
+<div class="row"><input id="erpItem" placeholder="פריט" aria-label="פריט מלאי">
+<input id="erpQty" type="number" min="1" value="1" aria-label="כמות" style="width:90px">
+<button id="erpAddItem">הוסיפו למלאי</button></div>
+<ul id="erpItems"></ul></section>
+
+<section id="fin"><h2>💰 כספים</h2>
+<div class="grid">
+<div class="card"><div class="big" id="finIn">₪0</div>נכנס</div>
+<div class="card"><div class="big" id="finOut">₪0</div>יצא</div>
+<div class="card"><div class="big" id="finBal">₪0</div>יתרה</div>
+</div>
+<div class="row"><input id="finWhat" placeholder="מה זה" aria-label="תיאור">
+<input id="finAmt" type="number" min="0" step="0.01" placeholder="₪" aria-label="סכום" style="width:110px">
+<select id="finKind" aria-label="סוג"><option value="in">נכנס</option><option value="out">יצא</option></select>
+<button id="finAdd">רשמו</button></div>
+<ul id="finList"></ul>
+<p class="warn">הכנה בלבד — לא הוגש, לא חשבונית, לא קופה. כסף אמיתי רק דרך בית פיסקלי חתום.</p></section>
+
+<section id="design"><h2>🎨 עיצוב</h2>
+<div class="row" id="swatches">
+<button class="swatch" data-c="#ffd98a" style="background:#ffd98a" aria-label="זהב"></button>
+<button class="swatch" data-c="#7fb3c8" style="background:#7fb3c8" aria-label="חוף"></button>
+<button class="swatch" data-c="#f4b8a0" style="background:#f4b8a0" aria-label="ורוד חם"></button>
+<button class="swatch" data-c="#5b2a6e" style="background:#5b2a6e" aria-label="לילה"></button>
+</div>
+<div class="card" id="designPreview"><div class="big">אמא 💛</div><span id="designName">שחר זהוב</span></div>
+<div class="row"><button id="designCopy">העתיקו צבע</button><span id="designMsg" aria-live="polite"></span></div>
+<p><a href="design-library.html">ספריית העיצובים והארכיון הנצחי</a> · <a href="character.html">הדמות החיה</a></p></section>
+
+<section id="env"><h2>🧪 סביבות: בטא לפני פרודקשן</h2>
+<label><input type="checkbox" class="gate"> נבדק במכשיר, בלי חפיפות</label><br>
+<label><input type="checkbox" class="gate"> עובד באמת, לא רק כתוב</label><br>
+<label><input type="checkbox" class="gate"> שפה ומטבע מקומיים</label><br>
+<label><input type="checkbox" class="gate"> אורי ראה ואישר</label>
+<progress id="gateBar" value="0" max="4"></progress>
+<p id="gateMsg" aria-live="polite">עדיין בבטא.</p>
+<table><tr><th>כלי</th><th>מה טוב שם</th><th>מה אמא עושה קל יותר</th></tr>
+<tr><td>עורכי תמונה/וידאו</td><td>עוצמה</td><td>דיבור רגיל, בלי ללמוד תוכנה</td></tr>
+<tr><td>צ׳אטים</td><td>מהירות</td><td>זוכרת בהסכמה, מלווה, פועלת</td></tr>
+<tr><td>משחקים</td><td>עולם חי</td><td>עזרה ויצירה, בלי אלימות</td></tr>
+<tr><td>CRM/ERP/כספים</td><td>סדר</td><td>שאלה אחת במקום טפסים</td></tr></table></section>
+
+<section id="learn"><h2>🌍 למידה, משוב ומשברים</h2>
+<div class="row"><input id="fbText" placeholder="מה לא עבד? מה חסר?" aria-label="משוב" style="flex:1;min-width:200px">
+<button id="fbAdd">שמרו משוב</button></div>
+<ul id="fbList"></ul>
+<ul>
+<li><b>חברות שנעלמו:</b> לא הקשיבו, נגמר הכסף, נתקעו בעבר. אמא: מקשיבה, חינם־קודם, מתעדכנת יומית.</li>
+<li><b>משבר:</b> קודם אמת קצרה, אחר כך תיקון, אחר כך בדיקה בעין. בלי הבטחות שווא.</li>
+<li><b>כל דור, כל שפה, כל אירוע:</b> אותה אמא, בקצב של האדם.</li>
+</ul></section>
+
+<p><a href="./">חזרה לאמא</a> · <a href="world.html">העולם</a> · <a href="uses.html">מה עובד היום</a> · <a href="gaps.html">פערים</a></p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("ima-beta-"+k))??d}catch(e){return d}},
+set(k,v){try{localStorage.setItem("ima-beta-"+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView({behavior:"smooth"}));
+function hello(){$("hello").textContent="איתך, "+$("gen").value+" · "+$("lang").value+" 💛";
+store.set("who",{g:$("gen").value,l:$("lang").value});}
+$("gen").onchange=hello;$("lang").onchange=hello;
+const who=store.get("who",null);if(who){$("gen").value=who.g;$("lang").value=who.l;}hello();
+
+let crm=store.get("crm",[]);
+function drawCrm(){$("crmCount").textContent=crm.filter(x=>x.s!=="הושלם").length;
+const n=crm.find(x=>x.s!=="הושלם");$("crmNext").textContent=n?n.n+" · "+n.s:"—";
+$("crmList").innerHTML=crm.map((x,i)=>"<li>"+esc(x.n)+" — "+esc(x.s)+
+' <button data-crm="'+i+'">קדמו שלב</button></li>').join("");
+document.querySelectorAll("[data-crm]").forEach(b=>b.onclick=()=>{const stages=["חדש","בשיחה","מחכה לתשובה","הושלם"];
+const x=crm[+b.dataset.crm];x.s=stages[Math.min(3,stages.indexOf(x.s)+1)];store.set("crm",crm);drawCrm();});}
+$("crmAdd").onclick=()=>{const n=$("crmName").value.trim();if(!n)return;
+crm.push({n,s:$("crmStage").value});$("crmName").value="";store.set("crm",crm);drawCrm();};drawCrm();
+
+let tasks=store.get("tasks",[]),items=store.get("items",[]);
+function drawErp(){$("erpOpen").textContent=tasks.filter(t=>!t.done).length;
+$("erpStock").textContent=items.reduce((a,x)=>a+x.q,0);
+$("erpTasks").innerHTML=tasks.map((t,i)=>"<li>"+(t.done?"✅ ":"⬜ ")+esc(t.t)+
+' <button data-task="'+i+'">'+(t.done?"פתחו":"סיימו")+"</button></li>").join("");
+$("erpItems").innerHTML=items.map(x=>"<li>"+esc(x.n)+" × "+x.q+"</li>").join("");
+document.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>{tasks[+b.dataset.task].done=!tasks[+b.dataset.task].done;
+store.set("tasks",tasks);drawErp();});}
+$("erpAddTask").onclick=()=>{const t=$("erpTask").value.trim();if(!t)return;
+tasks.push({t,done:false});$("erpTask").value="";store.set("tasks",tasks);drawErp();};
+$("erpAddItem").onclick=()=>{const n=$("erpItem").value.trim(),q=Math.max(1,+$("erpQty").value||1);if(!n)return;
+const x=items.find(i=>i.n===n);if(x)x.q+=q;else items.push({n,q});
+$("erpItem").value="";store.set("items",items);drawErp();};drawErp();
+
+let fin=store.get("fin",[]);const ils=v=>"₪"+v.toLocaleString("he-IL",{maximumFractionDigits:2});
+function drawFin(){const inn=fin.filter(x=>x.k==="in").reduce((a,x)=>a+x.a,0);
+const out=fin.filter(x=>x.k==="out").reduce((a,x)=>a+x.a,0);
+$("finIn").textContent=ils(inn);$("finOut").textContent=ils(out);$("finBal").textContent=ils(inn-out);
+$("finList").innerHTML=fin.map(x=>"<li>"+(x.k==="in"?"➕ ":"➖ ")+esc(x.w)+" · "+ils(x.a)+"</li>").join("");}
+$("finAdd").onclick=()=>{const w=$("finWhat").value.trim(),a=+$("finAmt").value;
+if(!w||!(a>0))return;fin.push({w,a,k:$("finKind").value});
+$("finWhat").value="";$("finAmt").value="";store.set("fin",fin);drawFin();};drawFin();
+
+let color=store.get("color","#ffd98a");
+const names={"#ffd98a":"שחר זהוב","#7fb3c8":"חוף","#f4b8a0":"ורוד חם","#5b2a6e":"לילה"};
+function drawDesign(){$("designPreview").style.background=color;
+$("designPreview").style.color=color==="#5b2a6e"?"#fff8e8":"#2b2118";
+$("designName").textContent=names[color]||color;}
+document.querySelectorAll(".swatch").forEach(b=>b.onclick=()=>{color=b.dataset.c;store.set("color",color);drawDesign();});
+$("designCopy").onclick=async()=>{try{await navigator.clipboard.writeText(color);$("designMsg").textContent="הועתק ✓ "+color;}
+catch(e){$("designMsg").textContent=color;}};drawDesign();
+
+function drawGate(){const n=document.querySelectorAll(".gate:checked").length;
+$("gateBar").value=n;$("gateMsg").textContent=n===4?"מוכן לבדיקת אורי לפני פרודקשן 💛":"עדיין בבטא ("+n+"/4).";}
+document.querySelectorAll(".gate").forEach(c=>c.onchange=drawGate);drawGate();
+
+let fb=store.get("fb",[]);
+function drawFb(){$("fbList").innerHTML=fb.map(x=>"<li>💬 "+esc(x)+"</li>").join("");}
+$("fbAdd").onclick=()=>{const t=$("fbText").value.trim();if(!t)return;
+fb.unshift(t);$("fbText").value="";store.set("fb",fb);drawFb();};drawFb();
+</script></body></html>
