@@ -156,7 +156,9 @@ export function CommunityTab({ lang, user, onShare, onAsk }) {
   }
   return <section className="tab-panel community-panel" role="tabpanel" aria-label={t('communityTitle')}>
     <div className="message-row ima"><ImaAvatar lang={lang} state="idle" size="chat" /><div className="message ima">{t('communitySub')}{onAsk && <div className="chat-card-actions"><button type="button" onClick={() => onAsk(lang === 'he' ? 'הקהילה' : 'community')}>{t('communityTitle')}</button></div>}</div></div>
-    <p className="photo-banner"><a className="primary link-button" href={(location.pathname.includes('/Ima-kernel/')?'/Ima-kernel/living-photo.html':'./living-photo.html')+'?lang='+lang}>◉ {t('tabPhoto')}</a> {t('photoSub')}</p><p className="community-rules">{t('rules')}</p>
+    {/* Community is community only (Ori 2027-01-01): no photo-editor
+        banner here - the editor lives in its own dock tab. */}
+    <p className="community-rules">{t('rules')}</p>
     <div className="community-links">
       <a className="primary link-button" href={YOUTUBE_URL} target="_blank" rel="noreferrer">{t('youtube')} ↗</a>
       <a className="secondary link-button" href={GITHUB_URL} target="_blank" rel="noreferrer">{t('github')} ↗</a>
