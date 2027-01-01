@@ -145,11 +145,48 @@ body.ima-chat-open #imaTap,body.ima-chat-open #dialogue,body.ima-chat-open #tuto
 #registry{z-index:205!important;top:calc(env(safe-area-inset-top,0px) + 52px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 74px)!important}
 #owPanel{z-index:220!important}
 @media(max-width:560px){#ow{display:flex!important}#mission{max-width:50vw!important}#dialogue{bottom:calc(env(safe-area-inset-bottom,0px) + 330px)!important}}
+</style><style id="ima-world-overlaps-fix">
+/* Overlaps fix 2027-01-01: reserved zones. Top bar scrolls in its own
+   row; stats/minimap/mission stack below it without touching; bottom
+   tabs own the last 66px; joystick/actions/chat/connect sit in side
+   columns above tabs; the extra-tools stack collapses to one button. */
+.hud{inset-inline:6px!important}
+.hud>div:first-child{max-width:100%!important;width:100%}
+#stats{top:calc(env(safe-area-inset-top,0px) + 50px)!important}
+#minimap{top:calc(env(safe-area-inset-top,0px) + 94px)!important;width:56px!important;height:56px!important}
+#mission{top:calc(env(safe-area-inset-top,0px) + 94px)!important;max-height:34vh;overflow-y:auto}
+#dialogue{bottom:calc(env(safe-area-inset-bottom,0px) + 196px)!important;padding-inline:128px 128px}
+#dialogue .bubble{max-width:100%}
+#tutorial{bottom:calc(env(safe-area-inset-bottom,0px) + 262px)!important}
+#ow{inset:auto auto calc(env(safe-area-inset-bottom,0px) + 78px) 50%!important;transform:translateX(-50%);align-items:center!important;z-index:74!important}
+#ow button{white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#ow:not(.open) button:not(#owToggle){display:none!important}
+#ow.open{background:rgba(20,12,40,.88);border:1px solid rgba(255,217,138,.5);border-radius:18px;padding:8px}
+#imaChatBtn{bottom:calc(env(safe-area-inset-bottom,0px) + 190px)!important}
+#imaConnectBtn{bottom:calc(env(safe-area-inset-bottom,0px) + 248px)!important;z-index:73!important}
+#imaConnectPanel{bottom:calc(env(safe-area-inset-bottom,0px) + 306px)!important;max-height:52vh!important}
+#loading{bottom:auto!important;top:calc(env(safe-area-inset-top,0px) + 158px)!important;z-index:66!important}
+nav.tabs{scroll-padding-inline:8px}
+@media(max-width:560px){
+ #dialogue{bottom:calc(env(safe-area-inset-bottom,0px) + 196px)!important;padding-inline:122px 122px}
+ #dialogue .bubble{font-size:13px!important;padding:7px 10px!important}
+ #mission{max-width:54vw!important}
+ #ow{bottom:calc(env(safe-area-inset-bottom,0px) + 76px)!important}
+ #owToggle{padding:8px 12px!important;font-size:13px!important}
+}
+@media(max-height:560px){#dialogue{display:none!important}#mission{max-height:26vh}}
 </style></head>
 <body>
 <div id="stage" aria-label="העולם של אמא"></div>
 <div id="loading" role="status"><div class="in"><span class="spin" aria-hidden="true"></span>
 <p id="loadingText">אמא פותחת את העולם…</p></div></div>
+<script>/* loading watchdog (Ori 2027-01-01): spinner can never stick */
+setTimeout(function(){var l=document.getElementById('loading');if(l)l.style.display='none';
+if(!document.querySelector('#stage canvas')){var f=document.getElementById('fallback');
+if(f)f.style.display='grid'}},7000);
+window.addEventListener('error',function(){var l=document.getElementById('loading');
+if(l&&!document.querySelector('#stage canvas')){l.style.display='none';
+var f=document.getElementById('fallback');if(f)f.style.display='grid'}},true);</script>
 
 <header class="hud">
 <div style="display:flex;gap:6px;pointer-events:auto">
@@ -263,7 +300,7 @@ $('loadingText').textContent=t().loading;$('langBtn').textContent=lang==='he'?'E
 $('runBtn').textContent='🏃 '+t().run;$('jumpBtn').textContent='⬆ '+t().jump;
 $('fbTitle').textContent=t().fbT;$('fbText').textContent=t().fb;
 $('tabs').innerHTML=t().tabs.map(([label,href])=>'<a href="'+href+(href.includes('?')?'&':'?')+
-'lang='+lang+'"'+(href==='world.html'?' aria-current="page"':'')+'>'+label+'</a>').join('')}
+'lang='+lang+'"'+(href==='world.html'?' aria-current="page"':'')+'>'+label+'</a>').join('');const cur=$('tabs').querySelector('[aria-current]');if(cur)cur.scrollIntoView({inline:'center',block:'nearest'})}
 $('langBtn').onclick=()=>{lang=lang==='he'?'en':'he';
 localStorage.setItem('ima-site-language',lang);renderChrome();if(window.__imaWorld)__imaWorld.relabel()};
 renderChrome();
@@ -1133,7 +1170,7 @@ if(quest===0)return{x:ima.x,z:ima.z};
 if(quest===1){let best=null,bd=1e9;for(const c of coins){if(c.taken)continue;
 const d=Math.hypot(player.x-c.mesh.position.x,player.z-c.mesh.position.z);
 if(d<bd){bd=d;best={x:c.mesh.position.x,z:c.mesh.position.z}}}return best}
-const id=questTargetPlace()||'inspire';
+if(quest>=9)return{x:0,z:72};const id=questTargetPlace()||'inspire';
 const p=PLACES.find(v=>v.id===id);return p?{x:p.doorX,z:p.doorZ}:null}
 /* Continuous golden ribbon trail, not sparse dots */
 const RIBBON_SEG=64;
@@ -1188,29 +1225,29 @@ const targetId=questTargetPlace();
 const key=targetId+'|'+Math.round(tg.x)+','+Math.round(tg.z);
 if(routeCache&&routeCache.key===key&&
 Math.hypot(player.x-routeCache.sx,player.z-routeCache.sz)<4)return routeCache.pts;
-const STEP=2,MIN=-52,N=53;
-const idx=(i,j)=>j*N+i;
+const STEP=2,MIN=-52,NX=53,NZ=69;
+const idx=(i,j)=>j*NX+i;
 const cell=i=>MIN+i*STEP;
-const si=Math.max(0,Math.min(N-1,Math.round((player.x-MIN)/STEP)));
-const sj=Math.max(0,Math.min(N-1,Math.round((player.z-MIN)/STEP)));
-const ti=Math.max(0,Math.min(N-1,Math.round((tg.x-MIN)/STEP)));
-const tj=Math.max(0,Math.min(N-1,Math.round((tg.z-MIN)/STEP)));
-const blocked=new Uint8Array(N*N);
-for(let j=0;j<N;j++)for(let i=0;i<N;i++)
+const si=Math.max(0,Math.min(NX-1,Math.round((player.x-MIN)/STEP)));
+const sj=Math.max(0,Math.min(NZ-1,Math.round((player.z-MIN)/STEP)));
+const ti=Math.max(0,Math.min(NX-1,Math.round((tg.x-MIN)/STEP)));
+const tj=Math.max(0,Math.min(NZ-1,Math.round((tg.z-MIN)/STEP)));
+const blocked=new Uint8Array(NX*NZ);
+for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++)
 blocked[idx(i,j)]=routeBlocked(cell(i),cell(j),1.15,targetId)?1:0;
 blocked[idx(si,sj)]=0;blocked[idx(ti,tj)]=0;
-const gScore=new Float32Array(N*N).fill(1e9),came=new Int32Array(N*N).fill(-1);
+const gScore=new Float32Array(NX*NZ).fill(1e9),came=new Int32Array(NX*NZ).fill(-1);
 const open=[idx(si,sj)];gScore[idx(si,sj)]=0;const inOpen=new Set(open);
 const h=(i,j)=>Math.hypot(i-ti,j-tj);
 let found=false,guard=0;
 while(open.length&&guard++<6000){
 let bi=0;for(let k=1;k<open.length;k++)
-if(gScore[open[k]]+h(open[k]%N,(open[k]/N)|0)<gScore[open[bi]]+h(open[bi]%N,(open[bi]/N)|0))bi=k;
+if(gScore[open[k]]+h(open[k]%NX,(open[k]/NX)|0)<gScore[open[bi]]+h(open[bi]%NX,(open[bi]/NX)|0))bi=k;
 const cur=open.splice(bi,1)[0];inOpen.delete(cur);
-const ci=cur%N,cj=(cur/N)|0;
+const ci=cur%NX,cj=(cur/NX)|0;
 if(ci===ti&&cj===tj){found=true;break}
 for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;
-const ni=ci+di,nj=cj+dj;if(ni<0||nj<0||ni>=N||nj>=N)continue;
+const ni=ci+di,nj=cj+dj;if(ni<0||nj<0||ni>=NX||nj>=NZ)continue;
 if(blocked[idx(ni,nj)])continue;
 if(di&&dj&&(blocked[idx(ci+di,cj)]||blocked[idx(ci,cj+dj)]))continue;
 const ng=gScore[cur]+Math.hypot(di,dj);
@@ -1218,7 +1255,7 @@ if(ng<gScore[idx(ni,nj)]){gScore[idx(ni,nj)]=ng;came[idx(ni,nj)]=cur;
 if(!inOpen.has(idx(ni,nj))){open.push(idx(ni,nj));inOpen.add(idx(ni,nj))}}}}
 let pts=[];
 if(found){let cur=idx(ti,tj);const rev=[];
-while(cur!==-1){rev.push({x:cell(cur%N),z:cell((cur/N)|0)});cur=came[cur]}
+while(cur!==-1){rev.push({x:cell(cur%NX),z:cell((cur/NX)|0)});cur=came[cur]}
 pts=rev.reverse()}
 pts=[{x:player.x,z:player.z},...pts,{x:tg.x,z:tg.z}];
 /* smooth: keep only points with clear line of sight */
@@ -1423,8 +1460,10 @@ weatherT+=dt;if(weatherT>46){weatherT=0;petalOn=!petalOn;petals.visible=petalOn}
 /* --- main loop --- */
 const clock=new THREE.Clock();let elapsed=0,fpsAcc=0,fpsN=0,qualityT=0;
 const camTarget=new THREE.Vector3(),camPos=new THREE.Vector3(0,9,25);/* spawn camera facing IMA front + player + signs */
+let __imaFirstFrame=true;
 function frame(){
 requestAnimationFrame(frame);
+if(__imaFirstFrame){__imaFirstFrame=false;const l=$('loading');if(l)l.style.display='none'}
 const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;
 waterUni.time.value=elapsed;updateSky(reduced?0:dt);
 /* movement input, camera-relative */
@@ -1490,12 +1529,23 @@ const camDist=innerWidth<560?17:13.5;
 camTarget.set(player.x-Math.sin(camYaw)*Math.cos(camPitch)*camDist,
 player.y+3.2+Math.sin(camPitch)*camDist,
 player.z-Math.cos(camYaw)*Math.cos(camPitch)*camDist);
-camPos.lerp(camTarget,Math.min(1,dt*4.2));
-for(const c of colliders){const dx=camPos.x-c.x,dz=camPos.z-c.z,d=Math.hypot(dx,dz);
-if(d<c.r+1.2&&d>.01){camPos.x=c.x+dx/d*(c.r+1.2);camPos.z=c.z+dz/d*(c.r+1.2)}}
-camPos.y=Math.max(camPos.y,player.y+4.2);
+/* camera boom collision: walk from her head to desired camera and
+   stop before the first building, so view is never inside a wall */
+{const hx=player.x,hy=player.y+3.4,hz=player.z;
+let f=1;const steps=24;
+for(let k=1;k<=steps;k++){const u=k/steps;
+const px=hx+(camTarget.x-hx)*u,pz=hz+(camTarget.z-hz)*u;
+let hit=false;
+for(const c of colliders){if(c.r<1.2)continue;
+if(Math.hypot(px-c.x,pz-c.z)<c.r+.7){hit=true;break}}
+if(hit){f=Math.max(.22,(k-1)/steps);break}}
+camTarget.set(hx+(camTarget.x-hx)*f,
+Math.max(hy+(camTarget.y-hy)*f,player.y+3.6),
+hz+(camTarget.z-hz)*f)}
+camPos.lerp(camTarget,Math.min(1,dt*7));
+camPos.y=Math.max(camPos.y,player.y+3.6);
 camera.position.copy(camPos);
-camera.lookAt(player.x,player.y+3.0,player.z-2);
+camera.lookAt(player.x,player.y+2.9,player.z);
 sun.target.position.set(player.x,0,player.z);
 /* ambient life */
 for(const n of npcs){n.phase+=dt*7;
@@ -1565,7 +1615,7 @@ for(const tr of trees){const d=Math.hypot(camera.position.x-tr.position.x,camera
 renderer.render(scene,camera)}
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;
 camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-window.__imaTeleport=(id)=>{const q=PLACES.find(v=>v.id===id);if(q){player.x=q.doorX;player.z=q.doorZ+3;ima.x=player.x;ima.z=player.z}};window.__imaWorld={relabel(){PLACES.forEach(p=>{const pos=p.sign.position.clone();
+window.__imaTeleport=(id)=>{if(id==='beach'){player.x=0;player.z=66;ima.x=0;ima.z=66;camYaw=Math.PI;return}const q=PLACES.find(v=>v.id===id);if(q){player.x=q.doorX;player.z=q.doorZ+3;ima.x=player.x;ima.z=player.z}};window.__imaWorld={relabel(){PLACES.forEach(p=>{const pos=p.sign.position.clone();
 scene.remove(p.sign);p.sign=signSprite(p.icon+' '+t().zones[p.id],'#ffd98a');
 p.sign.position.copy(pos);scene.add(p.sign)});renderQuest()}};
 
@@ -1673,12 +1723,17 @@ document.body.dataset.imaDailyPhase=phase;document.body.dataset.imaLivingCharact
 .owChar b{font-size:17px}.owRow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff22}
 #owCard .buy{background:#ffd98a;color:#3a1c00;border:0;border-radius:999px;padding:6px 12px;font-weight:800}
 </style>
-<div id="ow"><button id="owCharBtn">🎭 הדמות שלי</button><button id="owCoinBtn">🪙 למה מטבעות?</button><button id="owMapBtn">🗺 מחוזות ונסיעה</button><button id="owRealBtn">🌍 עולם אמיתי</button></div>
+<div id="ow"><button id="owToggle" type="button" aria-expanded="false">🧭 עוד</button><button id="owCharBtn">🎭 הדמות שלי</button><button id="owCoinBtn">🪙 למה מטבעות?</button><button id="owMapBtn">🗺 מחוזות ונסיעה</button><button id="owRealBtn">🌍 עולם אמיתי</button></div>
 <div id="owPanel"><div id="owCard"></div></div>
 <script>
 (function(){var he=(document.documentElement.lang||'he').startsWith('he')||new URLSearchParams(location.search).get('lang')!=='en';
 var CH=[['child','🧒','סקרנות','משימות גילוי ומשחק'],['creator','🎨','יצירה','תמונות, סרטים ובנייה'],['helper','🤝','עזרה','עזרה לאנשים וזכויות'],['explorer','🧭','חקר','מקומות, אגדות ומדע'],['elder','🌿','חוכמה','סיפורים, רוגע והשראה']];
 var panel=document.getElementById('owPanel'),card=document.getElementById('owCard');
+var owBox=document.getElementById('ow'),owT=document.getElementById('owToggle');
+owT.onclick=function(){var open=owBox.classList.toggle('open');
+owT.setAttribute('aria-expanded',open?'true':'false')};
+owBox.addEventListener('click',function(e){if(e.target!==owT&&e.target.tagName==='BUTTON'){
+owBox.classList.remove('open');owT.setAttribute('aria-expanded','false')}});
 function show(h){card.innerHTML=h;panel.style.display='flex'}
 panel.onclick=function(e){if(e.target===panel)panel.style.display='none'};
 document.getElementById('owCharBtn').onclick=function(){var cur=localStorage.getItem('ima-character')||'';
@@ -1691,7 +1746,7 @@ card.querySelectorAll('.buy').forEach(function(b){b.onclick=function(){var c=+lo
 if(localStorage.getItem('ima-unlock-'+b.dataset.x))return;
 if(c<p){alert('חסרים מטבעות. אפשר לאסוף עוד במשימות 💛');return}
 localStorage.setItem('ima-world-coins',c-p);localStorage.setItem('ima-unlock-'+b.dataset.x,'1');b.textContent='שלך ✓'}})};
-document.getElementById('owMapBtn').onclick=function(){var D=[['home','🏠 בית אמא'],['store','🛍 שוק'],['community','👥 כיכר'],['photo','◉ סטודיו תמונות'],['film','🎬 קולנוע חי'],['apps','🧩 סדנה'],['inspire','✨ גבעת ההשראה'],['donate','💛 נתינה'],['support','🤝 עזרה'],['partners','🌍 שותפים']];
+document.getElementById('owMapBtn').onclick=function(){var D=[['home','🏠 בית אמא'],['store','🛍 שוק'],['community','👥 כיכר'],['photo','◉ סטודיו תמונות'],['film','🎬 קולנוע חי'],['apps','🧩 סדנה'],['inspire','✨ גבעת ההשראה'],['donate','💛 נתינה'],['support','🤝 עזרה'],['partners','🌍 שותפים'],['beach','🏖 חוף שקט']];
 var ev=['🎈 פסטיבל פנסים','📖 שעת אגדה','🌈 ציד קשת'][new Date().getDate()%3];
 show('<h2>🗺 העיר הזהובה</h2><p>אירוע היום: '+ev+'<br>חברים בעולם: רוחות חברים מקומיות עד שהשרת החי ייפתח, בכנות.</p>'+D.map(function(d){return '<div class="owRow"><span>'+d[1]+'</span><button class="buy" data-t="'+d[0]+'">נסיעה מהירה</button></div>'}).join(''));
 card.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){if(window.__imaTeleport)window.__imaTeleport(b.dataset.t);panel.style.display='none'}})};
@@ -1747,5 +1802,5 @@ document.getElementById('imaChatBtn').onclick=function(){if(window.imaWave)imaWa
 $('imaChatClose').onclick=()=>{panel.classList.remove('open');document.body.classList.remove('ima-chat-open')};document.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.classList.remove('open');document.body.classList.remove('ima-chat-open')}});
 $('imaChatSend').onclick=send;input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 })();
-</script><script src="/Ima-kernel/ima-doodle-today.js" defer></script></body>
+</script><script src="ima-doodle-today.js" defer></script></body>
 </html>
