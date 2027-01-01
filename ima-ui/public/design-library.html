@@ -16,13 +16,18 @@
 <div class="row" id="cats"></div>
 <p class="muted" id="count"></p><div class="ima-grid" id="grid"></div>
 
+<h2>הארכיון הנצחי · לפי שנים</h2>
+<p class="muted">אמא נצחית: שום עיצוב לא נמחק. כל שנה מחוברת לבאה אחריה, והספרייה של היום היא הסמל הטוב, היפה והנכון ביותר של כל העבר.</p>
+<div class="ima-brick-road" aria-hidden="true"></div>
+<div class="row" id="years"></div><div class="ima-grid" id="archive"></div>
+<p><a href="ima-design-archive.json">ima-design-archive.json</a> — הארכיון שאמא קוראת, מחובר לספרייה, ל־Figma ולגיט.</p>
 <h2>תבניות שלמות</h2><div class="ima-grid" id="tpl"></div>
 
 <h2>איך משתמשים?</h2><div class="ima-card">
 <p>1. בוחרים עיצוב. 2. לוחצים «העתק קוד» או «העתק הנחיה ל־AI». 3. מדביקים בפרויקט.</p>
 <p>למפתחים ולאמא עצמה: <a href="ima-design.css">ima-design.css</a> · <a href="ima-design.js">ima-design.js</a> · <a href="ima-design.json">ima-design.json</a> (הרשימה שאמא קוראת).</p>
 <p class="muted">כללים: בלי חפיפות, כפתור לפחות 52px, ניגודיות קריאה, כבוד לפחות־תנועה, הפנים הקנוניות של אמא בלבד. עיצובים מקוריים בלבד — לא מעתיקים מספריות אחרות.</p>
-<p>נוצר על ידי אורי כהן, יוצרה של אמא. גרסה <span id="ver">1.0.0</span> · מתעדכנת תמיד לטובה.</p></div>
+<p>נוצר על ידי אורי כהן, יוצרה של אמא. גרסה <span id="ver">1.1.0</span> · מתעדכנת תמיד לטובה.</p></div>
 </main><script>
 let D=null,cat='all';
 const cats={all:'הכול',buttons:'כפתורים',cards:'כרטיסים',forms:'טפסים',sections:'אזורים'};
@@ -34,9 +39,15 @@ function render(){const q=document.getElementById('q').value.trim();
  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{b.textContent=await IMADesign.copy(b.dataset.copy)?'הועתק ✓':'העתקה נכשלה';setTimeout(()=>location.reload,1200)});}
 IMADesign.load().then(d=>{D=d;document.getElementById('ver').textContent=d.version;
  document.getElementById('cats').innerHTML=Object.entries(cats).map(([k,v])=>`<button class="ima-chip" data-cat="${k}">${v}</button>`).join('');
- document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});
+ document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render();IMADesign.archive().then(a=>{const yrs=[...a.years].sort((x,y)=>y.year-x.year);
+ document.getElementById('years').innerHTML='<button class="ima-chip" data-year="all">כל השנים</button>'+yrs.map(y=>`<button class="ima-chip" data-year="${y.year}">${y.year} · ${y.he}</button>`).join('');
+ const show=f=>{document.getElementById('archive').innerHTML=yrs.filter(y=>f==='all'||y.year==f).map(y=>`<article class="ima-card"><span class="ima-badge">${y.year}</span><h3>${y.he}</h3><p>${y.note}</p><p>${y.designs.map(x=>x.he+' ('+x.status+')').join(' · ')}</p></article>`).join('')};
+ show('all');document.querySelectorAll('[data-year]').forEach(b=>b.onclick=()=>show(b.dataset.year))})});
  document.getElementById('tpl').innerHTML=d.templates.map(t=>`<div class="ima-card"><h3>${t.he}</h3><p>${t.note}</p></div>`).join('');
- render()});
+ render();IMADesign.archive().then(a=>{const yrs=[...a.years].sort((x,y)=>y.year-x.year);
+ document.getElementById('years').innerHTML='<button class="ima-chip" data-year="all">כל השנים</button>'+yrs.map(y=>`<button class="ima-chip" data-year="${y.year}">${y.year} · ${y.he}</button>`).join('');
+ const show=f=>{document.getElementById('archive').innerHTML=yrs.filter(y=>f==='all'||y.year==f).map(y=>`<article class="ima-card"><span class="ima-badge">${y.year}</span><h3>${y.he}</h3><p>${y.note}</p><p>${y.designs.map(x=>x.he+' ('+x.status+')').join(' · ')}</p></article>`).join('')};
+ show('all');document.querySelectorAll('[data-year]').forEach(b=>b.onclick=()=>show(b.dataset.year))})});
 document.getElementById('q').oninput=render;
 document.getElementById('theme').onclick=()=>IMADesign.applyTheme(document.documentElement.dataset.imaTheme==='night'?'day':'night');
 </script></body></html>
