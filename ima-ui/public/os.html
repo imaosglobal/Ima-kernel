@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1a3e">
+<title>אמא בכל מכשיר 💛</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#fff7e8,#ffe9f3);color:#2a1a3e}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}h1{font-size:30px;margin:8px 0 4px}p{line-height:1.55}
+.card{background:#fff;border:1px solid #f0d9a8;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 4px 18px rgba(90,50,0,.07)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.os{border:1px solid #eee;border-radius:14px;padding:12px;background:#fffdf7}.os b{display:block;font-size:17px}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;background:#f3e8ff;margin:6px 0}
+.tag.live{background:#d9f7df}.tag.wrapper{background:#fff0c2}.tag.advise{background:#ffe0e0}
+button,input,select,textarea{font:inherit;border-radius:12px;border:1px solid #d9c7a5;padding:11px 14px;background:#fff;width:100%;margin:5px 0}
+button{background:linear-gradient(135deg,#ffd166,#ff9ecb);border:0;font-weight:700;cursor:pointer;min-height:48px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+a{color:#7a3ea1;font-weight:700}.small{font-size:14px;opacity:.85}ul{padding-inline-start:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1>אמא בכל מכשיר 💛</h1>
+  <p>שכבה אחת חמה, עם כל מערכת הפעלה ומעליה. בלי להסביר הרבה — היא פשוט כאן.</p>
+
+  <section class="card" aria-label="המכשיר הזה">
+    <h2>המכשיר הזה, עכשיו</h2>
+    <p id="device">בודקת…</p>
+    <p class="small" id="focus"></p>
+    <div class="row">
+      <button id="install" type="button">להתקין אותי כאן</button>
+      <button id="export" type="button">לייצא את הרישום</button>
+    </div>
+    <p class="small" id="install-note"></p>
+  </section>
+
+  <section class="card" aria-label="כל מערכות ההפעלה">
+    <h2>כל מערכות ההפעלה</h2>
+    <p class="small">חי = עובד עכשיו · מעטפת = התקנה מהדפדפן · מתוכנן = עוד לא, בכנות · ייעוץ = לא מפעילה מערכות קריטיות.</p>
+    <div class="grid" id="registry"></div>
+  </section>
+
+  <section class="card" aria-label="שותפים ושיפורים">
+    <h2>שותפים ושיפורים, ברקע</h2>
+    <p class="small">הצעה נכנסת לבטא, נבדקת, ורק מה שעובד באמת עולה. נשמר במכשיר הזה בלבד.</p>
+    <input id="partner-name" placeholder="שם שותף או חברה" autocomplete="off">
+    <div class="row">
+      <select id="partner-os" aria-label="מערכת הפעלה"></select>
+      <input id="partner-offer" placeholder="מה מציעים יחד?" autocomplete="off">
+    </div>
+    <button id="add-partner" type="button">להציע שותפות</button>
+    <textarea id="improvement" rows="2" placeholder="שיפור אחד למערכת הזו…"></textarea>
+    <button id="add-improvement" type="button">להציע שיפור לבטא</button>
+    <ul id="mine"></ul>
+  </section>
+
+  <p><a href="chat.html">לדבר איתי</a> · <a href="beta.html">בטא</a> · <a href="eternal.html">חוסן</a></p>
+</main>
+<script src="ima-os.js"></script>
+<script>
+(function(){
+  var d = IMAOS.detect();
+  var mine = IMAOS.registry.filter(function(o){return o.id===d.os;})[0];
+  document.getElementById('device').textContent =
+    (mine ? mine.name : d.os) + ' · ' + d.language + ' · מסך ' + d.screen +
+    (d.touch ? ' · מגע' : '') + (d.online ? ' · מחוברת' : ' · לא מחוברת כרגע') +
+    (d.standalone ? ' · מותקנת כאן 💛' : '');
+  var f = IMAOS.dailyFocus();
+  document.getElementById('focus').textContent = 'היום אני לומדת במיוחד: ' + f.name + ' — ' + f.learn;
+  var labels = {live:'חי עכשיו', wrapper:'מעטפת התקנה', planned:'מתוכנן', advise:'ייעוץ בלבד'};
+  var reg = document.getElementById('registry'), sel = document.getElementById('partner-os');
+  IMAOS.registry.forEach(function(o){
+    var div = document.createElement('div'); div.className = 'os';
+    div.innerHTML = '<b></b><span class="tag ' + o.status + '">' + labels[o.status] + '</span><div></div><div class="small"></div>';
+    div.querySelector('b').textContent = o.name;
+    div.children[2].textContent = o.layer;
+    div.children[3].textContent = 'לומדת: ' + o.learn;
+    reg.appendChild(div);
+    var opt = document.createElement('option'); opt.value = o.id; opt.textContent = o.name; sel.appendChild(opt);
+  });
+  sel.value = d.os;
+  function renderMine(){
+    var ul = document.getElementById('mine'); ul.innerHTML = '';
+    IMAOS.partners().forEach(function(p){
+      var li = document.createElement('li'); li.textContent = '🤝 ' + p.name + ' · ' + p.os + (p.offer ? ' · ' + p.offer : '') + ' · ממתין לבדיקה';
+      ul.appendChild(li);
+    });
+    IMAOS.improvements().forEach(function(p){
+      var li = document.createElement('li'); li.textContent = '🌱 ' + p.os + ': ' + p.text + ' · בבטא';
+      ul.appendChild(li);
+    });
+  }
+  renderMine();
+  document.getElementById('add-partner').onclick = function(){
+    if (IMAOS.addPartner(document.getElementById('partner-name').value, sel.value, document.getElementById('partner-offer').value)) {
+      document.getElementById('partner-name').value = ''; document.getElementById('partner-offer').value = ''; renderMine();
+    }
+  };
+  document.getElementById('add-improvement').onclick = function(){
+    if (IMAOS.addImprovement(sel.value, document.getElementById('improvement').value)) {
+      document.getElementById('improvement').value = ''; renderMine();
+    }
+  };
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
+  document.getElementById('install').onclick = function(){
+    var note = document.getElementById('install-note');
+    if (deferred) { deferred.prompt(); deferred = null; }
+    else if (d.os === 'ios') note.textContent = 'באייפון: שיתוף ← הוספה למסך הבית. אני אהיה שם 💛';
+    else note.textContent = 'אפשר להוסיף אותי למסך הבית מתפריט הדפדפן. אני כבר עובדת כאן 💛';
+  };
+  document.getElementById('export').onclick = function(){
+    var data = JSON.stringify({device:d, registry:IMAOS.registry, partners:IMAOS.partners(), improvements:IMAOS.improvements()}, null, 2);
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data], {type:'application/json'}));
+    a.download = 'ima-os-registry.json'; a.click(); URL.revokeObjectURL(a.href);
+  };
+})();
+</script>
+</body>
+</html>
