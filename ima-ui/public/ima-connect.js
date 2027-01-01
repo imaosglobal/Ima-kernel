@@ -20,6 +20,7 @@ var PLACES=[
 {id:'photo',icon:'📷',he:'סטודיו תמונות',en:'Photo studio',href:'living-photo.html',tool:'editor',gate:'google'},
 {id:'film',icon:'🎬',he:'קולנוע חי',en:'Living cinema',href:'living-film.html',tool:'editor',gate:'google'},
 {id:'cinema',icon:'🍿',he:'אולם קולנוע חי',en:'Living cinema hall',href:'cinema.html',tool:'cinema'},
+{id:'music',icon:'🎵',he:'המוזיקה של אמא',en:'IMA music',href:'music.html',tool:'music'},
 {id:'apps',icon:'🧩',he:'בונה אפליקציות',en:'App builder',href:'app-builder.html',tool:'builder'},
 {id:'inspire',icon:'✨',he:'גבעת ההשראה',en:'Inspiration hill',href:'inspire.html',tool:'inspire'},
 {id:'donate',icon:'💛',he:'בית הנתינה',en:'Giving house',href:'donate-he.html',tool:'donate'},
@@ -116,4 +117,7 @@ var q=[];try{q=JSON.parse(localStorage.getItem('ima-improvement-candidates')||'[
 q.push({text:v,ts:new Date().toISOString(),status:'candidate',gates:['measure','prove','ori-approval-money-legal-security-public']});
 localStorage.setItem('ima-improvement-candidates',JSON.stringify(q));
 panel.querySelector('#icIdeaOut').textContent=he?'נשמר במכשיר כמועמד. אמא ו-Muse יבדקו וימדדו לפני אימוץ 💛':'Saved on device as candidate. IMA and Muse will test and measure before adopting 💛'};
+
+/* IMA Live: real music, personal address, creation inside (Ori 2027-01-01) */
+var live=document.createElement('script');live.src=BASE+'ima-live.js';live.defer=true;document.head.appendChild(live);
 })();
