@@ -76,3 +76,9 @@ a.style.display=(!q||a.textContent.toLowerCase().indexOf(q)>=0)?'':'none'})});
 /* IMA Live: real music, personal address, creation inside (Ori 2027-01-01) */
 var live=document.createElement('script');live.src=BASE+'ima-live.js';live.defer=true;document.head.appendChild(live);
 })();
+
+/* Warm real-world layer (Ori, 2027-01-01): she is connected to the real
+   world inside the conversation and her world, not mechanical. Loaded
+   once, quietly; it adds no floating UI and overlaps nothing. */
+(function(){if(window.IMAReal||document.querySelector('script[src$="ima-real.js"]'))return;
+var s=document.createElement('script');s.src=(location.pathname.indexOf('/Ima-kernel/')>=0?'/Ima-kernel/':'./')+'ima-real.js';s.defer=true;document.head.appendChild(s)})();
