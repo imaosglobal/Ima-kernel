@@ -61,6 +61,30 @@ export const INVENTIONS = [
         desc: 'Animals get a completely separate variant and head — the human device is never used on animals. The pet head is designed for dog and cat claws, with a sensor that detects the blood vessel (the “quick”) so it never cuts into it, quiet fast action to reduce stress, no painful restraint, and referral to a veterinarian whenever there is doubt, injury or an ingrown claw. Concept only — not for sale.',
       },
     },
+    // Generations (Ori, 2027-01-01): every product carries its next
+    // generations, up to generation 1000 and beyond. Prices reuse the
+    // existing BOM tiers above; generation 1000 has no invented price.
+    productPage: 'clipper-gen1000.html',
+    generations: [
+      { id: 'gen1', bomUsd: [45, 80],
+        he: { name: 'דור 1 — שיוף בלבד, בטוח ורגיש', desc: 'עריסת חמש, שיוף עדין לתינוק ולרגיש, בלי גילוח. חישה לכל ציפורן, עצירה באי־ודאות.' },
+        en: { name: 'Generation 1 — filing only, safe and gentle', desc: 'Five-cradle, gentle filing for babies and sensitive nails, no shaving. Sensing per nail, stop on uncertainty.' } },
+      { id: 'gen2', bomUsd: [88, 170],
+        he: { name: 'דור 2 — גילוח מוגן, יד ורגל', desc: 'להב סגור שלא נחשף, מדידה לפני ואחרי, סבילות ±0.2 מ״מ, שאיבת שבבים לתא אטום.' },
+        en: { name: 'Generation 2 — protected shaving, hand and foot', desc: 'Enclosed blade, never exposed; measure before and after, ±0.2mm tolerance, debris suction into a sealed chamber.' } },
+      { id: 'gen3', bomUsd: [88, 170],
+        he: { name: 'דור 3 — פרופיל אישי שלומד', desc: 'זוכר כל ציפורן, קצב גדילה ורגישות, מתריע בהסכמה. המידע נשאר במכשיר.' },
+        en: { name: 'Generation 3 — a personal profile that learns', desc: 'Remembers each nail, growth rate and sensitivity, reminds with consent. Data stays on the device.' } },
+      { id: 'gen4', bomUsd: [180, 300],
+        he: { name: 'דור 4 — קליניקה ומשפחה', desc: 'תוספות רבות, חיטוי מתקדם, יומן מקצועי. אותה בטיחות ליבה, לא פרימיום.' },
+        en: { name: 'Generation 4 — clinic and family', desc: 'Many inserts, advanced sanitation, professional log. Same core safety, never premium.' } },
+      { id: 'gen1000', priceTbd: true,
+        he: { name: 'דור 1000 — יד שמחזיקה יד', desc: 'חזון: אין קופסה ואין תעלות. משטח רך וחם כמו כף יד של אמא, מרגיש חמש ציפורניים, עור, רעד וכאב לפני שהוא קורה, ומקצר בשקט ובדיוק. קונספט חזון — לא מוצר, לא למכירה, אין מחיר.' },
+        en: { name: 'Generation 1000 — a hand holding a hand', desc: 'Vision: no box, no channels. A soft warm surface like a mother’s palm, sensing five nails, skin, tremor and pain before it happens, shortening quietly and precisely. Vision concept — not a product, not for sale, no price.' } },
+      { id: 'beyond', priceTbd: true,
+        he: { name: 'וממנו הלאה', desc: 'כל דור נבדק בעין, ורק מה שעובד באמת עולה. הבטיחות היא הבסיס, לכולם, תמיד.' },
+        en: { name: 'And beyond', desc: 'Every generation is eye-verified, and only what truly works ships. Safety is the base, for everyone, always.' } },
+    ],
   },
   {
     id: 'ima-impact-window', status: 'concept', visual: 'window', category: 'concept', priceTbd: true,

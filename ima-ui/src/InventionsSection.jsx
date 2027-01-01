@@ -249,6 +249,20 @@ export function InventionsSection({ lang, user, currency, localeTag, onAsk }) {
             <p>{inventionText(inv.petVariant, lang, 'desc')}</p>
             <div className="product-price"><bdi>{rangeText(inv.petVariant.bomUsd)}</bdi></div>
           </div>}
+          {inv.generations && <div className="invention-design">
+            <h4>{lang === 'he' ? 'דורות — עד דור 1000 וממנו הלאה' : 'Generations — to generation 1000 and beyond'}</h4>
+            <ul className="invention-tiers">
+              {inv.generations.map(gen => <li key={gen.id}>
+                <b>{inventionText(gen, lang, 'name')}</b>
+                {gen.bomUsd && <> <bdi>{rangeText(gen.bomUsd)}</bdi></>}
+                {gen.priceTbd && <> — {t('inventionPriceTbd')}</>}
+                <div>{inventionText(gen, lang, 'desc')}</div>
+              </li>)}
+            </ul>
+            {inv.productPage && <p><a href={inv.productPage}>
+              {lang === 'he' ? 'לראות את דור 1000 כמוצר' : 'See generation 1000 as a product'}
+            </a></p>}
+          </div>}
           {inv.priceTbd && <div className="product-price">{t('inventionPriceTbd')}</div>}
           {(inv.tiers || inv.designModule) && <p className="price-note">{t('inventionEstimateNote')}</p>}
           <button className="primary" disabled={st === 'busy' || st === 'sent' || !email.includes('@')}
