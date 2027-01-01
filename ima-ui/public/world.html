@@ -968,10 +968,12 @@ const tg=tmp.getContext('2d'),id=tg.getImageData(0,0,512,640),d=id.data;
 for(let y=0;y<640;y++)for(let x=0;x<512;x++){const i=(y*512+x)*4;
 if(d[i+3]<12)continue;const cx=Math.abs(x-256),v=y/640;
 /* hair mass: wide at head/shoulders, tapering to mid-back */
-const hairHalf=v<.12?72+v*160:v<.34?92+Math.sin((v-.12)/.22*Math.PI)*26:118-(v-.34)*190;
-const inHair=v<.46&&cx<hairHalf;
+/* Back v5 (Ori, fifth remark): hair flows to waist, wavy tapered
+   ends - never a horizontal cut at mid-back, never face/ears. */
+const hairHalf=v<.12?74+v*150:v<.34?92+Math.sin((v-.12)/.22*Math.PI)*28:Math.max(0,120-(v-.34)*330+Math.sin(y*.09)*7);
+const inHair=v<.60&&cx<hairHalf;
 const dark=d[i]<120&&d[i+1]<90&&d[i+2]<70;
-if(inHair||(dark&&v<.55)){const strand=.82+.18*Math.sin(x*.55+y*.012)+.1*Math.sin(x*1.7);
+if(inHair||(dark&&v<.62)){const strand=.82+.18*Math.sin(x*.55+y*.012)+.1*Math.sin(x*1.7);
 const t2=Math.min(1,v*1.9);
 d[i]=(166-(166-92)*t2)*strand;d[i+1]=(108-(108-58)*t2)*strand;d[i+2]=(54-(54-28)*t2)*strand}
 else{/* dress/arms from her front, a shade deeper from behind */
@@ -982,7 +984,7 @@ tg.putImageData(id,0,0);g.drawImage(tmp,0,0);
 g.globalCompositeOperation='source-atop';
 for(let i=-7;i<=7;i++){g.strokeStyle=i%2?'rgba(70,40,16,.4)':'rgba(196,138,74,.35)';
 g.lineWidth=3.4;g.beginPath();g.moveTo(256+i*13,26);
-g.quadraticCurveTo(256+i*19,170,256+i*15,292);g.stroke()}
+g.quadraticCurveTo(256+i*20,210,256+i*13,372);g.stroke()}
 g.strokeStyle='rgba(120,72,18,.4)';g.lineWidth=3;
 for(let i=-4;i<=4;i++){if(!i)continue;g.beginPath();g.moveTo(256+i*20,300);
 g.quadraticCurveTo(256+i*30,470,256+i*38,636);g.stroke()}
