@@ -46,6 +46,19 @@ var css='#imaConnectBtn{position:fixed;inset-inline-end:12px;bottom:92px;z-index
 +'.ic-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ic-grid a{background:#3b2670;color:#fff;text-decoration:none;padding:11px;border-radius:13px;font-weight:650}'
 +'.ic-sec{margin-top:16px;border-top:1px solid #6b559e;padding-top:10px}.ic-sec a{color:#ffd97a}'
 +'.ic-small{font-size:13px;opacity:.92}.ic-btn{background:#f2c14e;color:#2e1a52;border:0;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer;margin:4px 2px}';
+
+/* IMA-TABS-GUARD (Ori 2027-01-01): bottom tabs are never bare links.
+   One shared guard for every tab surface: the main dock (chat/store/
+   community/world/editors) and the world dock load this same file, so
+   moving to any tab can never drop tab styling again. Appearance only;
+   layout/centering stays with each surface. */
+var tabsCss='nav.tabs{background:rgba(20,12,40,.94)!important;border:1px solid rgba(255,217,138,.45)!important;border-radius:18px!important;box-shadow:0 14px 40px rgba(0,0,0,.45)!important}'
++'nav.tabs a,nav.tabs a:link,nav.tabs a:visited{color:#fff!important;text-decoration:none!important;background:rgba(46,26,82,.92)!important;border:1px solid rgba(255,217,138,.4)!important;border-radius:999px!important;padding:8px 14px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font:700 14px system-ui,-apple-system,"Segoe UI",sans-serif!important;white-space:nowrap!important;flex:none!important}'
++'nav.tabs a[aria-current],nav.tabs a[aria-current]:link,nav.tabs a[aria-current]:visited{background:linear-gradient(135deg,#f7cf6b,#e08a1e)!important;color:#3a1c00!important;border-color:transparent!important}'
++'.ima-tabs.presence-dock .tab,.ima-tabs.presence-dock a.tab:link,.ima-tabs.presence-dock a.tab:visited{color:#e8dcff!important;text-decoration:none!important;border-radius:999px!important;font-weight:900!important}'
++'.ima-tabs.presence-dock .tab.active,.ima-tabs.presence-dock a.tab.active:link,.ima-tabs.presence-dock a.tab.active:visited{background:linear-gradient(135deg,#ffd9a0,#ffb37a)!important;color:#3a2410!important}'
++'nav.tabs a:focus-visible,.ima-tabs.presence-dock .tab:focus-visible{outline:3px solid #ffd98a!important;outline-offset:2px!important}';
+var tabsStyle=document.createElement('style');tabsStyle.id='ima-tabs-guard';tabsStyle.textContent=tabsCss;document.head.appendChild(tabsStyle);
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var btn=document.createElement('button');btn.id='imaConnectBtn';btn.type='button';
 btn.textContent='💛 '+(he?'אמא מחברת הכול':'IMA connects all');
