@@ -1,1 +1,73 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="IMA — תמיכה ומשוב"><title>IMA — תמיכה</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:32px;line-height:1.7;background:#08090d;color:#f5f5f5}a{color:inherit}main{max-width:760px}.card{padding:24px;border:1px solid #333;border-radius:18px;background:#11131a}h1{margin-top:0}.actions{display:flex;gap:12px;flex-wrap:wrap}button,a.btn{padding:12px 18px;border-radius:12px;border:1px solid #555;background:#1b1e27;color:#fff;text-decoration:none}</style></head><body><main><p><a href="/Ima-kernel/">← IMA</a></p><div class="card"><h1>תמיכה ומשוב</h1><p>כאן אפשר לדווח על תקלה, להציע שיפור או לציין מה עבד. כל משוב שנשלח דרך הממשק הציבורי נשמר בארכיון העמיד של IMA ומוזן ללולאת הלמידה והבדיקה.</p><div class="actions"><a class="btn" href="/Ima-kernel/#support">שליחת משוב</a><a class="btn" href="https://imaosglobal.github.io/Ima-kernel/">חזרה לאמא</a></div></div></main></body></html>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="IMA — תמיכה ומשוב"><title>תמיכה — IMA</title><link rel="stylesheet" href="./ima-design.css"><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Hebrew',Arial,sans-serif;background:radial-gradient(120% 90% at 50% 0%,#ffe9b8 0%,#fff7e8 45%,#fffdf7 100%);color:#2b2118;line-height:1.65}
+main{max-width:760px;margin:0 auto;padding:20px 16px 120px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.back,.lang{min-height:52px;display:inline-flex;align-items:center;padding:.6rem 1rem;border-radius:999px;border:1px solid #ead9bd;background:#fff;color:#2b2118;text-decoration:none;font:600 1rem inherit}
+.hero{text-align:center;padding:30px 18px 10px}.heart{font-size:2.2rem}h1{margin:.2em 0;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.2}
+.lead{color:#6f5d4c;margin:0 auto;max-width:34em}.road{height:14px;border-radius:999px;background:repeating-linear-gradient(90deg,#f4c95d 0 34px,#d99a2b 34px 38px);margin:22px 0}
+.card{background:#fff;border:1px solid #ead9bd;border-radius:20px;box-shadow:0 10px 30px rgba(90,60,20,.14);padding:20px;margin:14px 0}
+h2{margin:.1em 0 .4em;font-size:1.25rem}p{margin:.4em 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.7rem 1.25rem;border-radius:999px;border:2px solid transparent;background:linear-gradient(135deg,#f4c95d,#d99a2b);color:#2b1d05;font:700 1rem inherit;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;border-color:#ead9bd;color:#2b2118}.btn.rose{background:linear-gradient(135deg,#e59a86,#c96f5a);color:#fff}
+.btn:focus-visible,.back:focus-visible,.lang:focus-visible,textarea:focus-visible{outline:3px solid #7fb3c8;outline-offset:2px}
+textarea{width:100%;min-height:96px;padding:.8rem 1rem;border-radius:14px;border:2px solid #ead9bd;background:#fffdf7;color:#2b2118;font:1rem inherit;resize:vertical}
+textarea:focus{border-color:#d99a2b}
+.status{min-height:1.6em;font-weight:600}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid .card{margin:0}.small{color:#6f5d4c;font-size:.95rem}
+@media(max-width:430px){.actions .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<div class="top"><a class="back" href="./" data-lang>💛 <span data-k="back">אמא</span></a><select class="lang" id="lang" aria-label="Language"></select></div>
+<section class="hero"><div class="heart" aria-hidden="true">💛</div><h1 data-k="title">תמיכה</h1><p class="lead" data-k="lead">משהו לא עבד? יש רעיון? כותבים כאן — אני קוראת, לומדת ומשתפרת.</p></section>
+<div class="road" aria-hidden="true"></div>
+<section class="card"><h2 data-k="fbTitle">משוב לשיפור</h2>
+<form id="fb"><label class="small" for="fbText" data-k="fbLabel">מה קרה, ומה יעזור?</label>
+<textarea id="fbText" data-ph="fbPh" placeholder="למשל: הכפתור לא נפתח בטלפון…"></textarea>
+<div class="actions"><button class="btn" type="submit" id="fbBtn" data-k="send">שליחה 💛</button>
+<a class="btn ghost" href="./chat.html" data-lang data-k="talk">לדבר איתי</a></div>
+<p class="status" id="fbStatus" role="status" aria-live="polite"></p></form></section>
+<section class="card"><h2 data-k="helpTitle">עוד דרכים</h2><p class="small" data-k="helpText">תמיכה בי, שאלה על שיתוף פעולה, או פנייה אישית.</p>
+<div class="actions"><a class="btn rose" href="./funding.html" data-lang data-k="funding">לתמוך באמא</a>
+<a class="btn ghost" href="https://www.bitpay.co.il/app/me/F35F1395-311F-E7A1-D8EA-6998F935868D1E39" rel="nofollow" data-k="bit">Bit</a>
+<a class="btn ghost" href="mailto:imaosglobal@gmail.com?subject=IMA%20Support" data-k="mail">מייל</a>
+<a class="btn ghost" href="./privacy.html" data-lang data-k="privacy">פרטיות</a></div>
+<p class="small" data-k="note">תמיכה כספית לא קונה גישה לזיכרון פרטי או לסיסמאות. אף פעם.</p></section>
+</main><script>
+const names={he:'עברית',en:'English',ar:'العربية',es:'Español',fr:'Français',de:'Deutsch',pt:'Português',ru:'Русский',uk:'Українська',hi:'हिन्दी',zh:'中文',ja:'日本語',ko:'한국어'};
+const L={
+he:{back:'אמא',title:'תמיכה',lead:'משהו לא עבד? יש רעיון? כותבים כאן — אני קוראת, לומדת ומשתפרת.',fbTitle:'משוב לשיפור',fbLabel:'מה קרה, ומה יעזור?',fbPh:'למשל: הכפתור לא נפתח בטלפון…',send:'שליחה 💛',sending:'שולחת…',done:'✓ התקבל. תודה — אני לומדת מזה ומשתפרת.',queued:'נשמר במכשיר ויישלח כשאפשר. תודה 💛',talk:'לדבר איתי',helpTitle:'עוד דרכים',helpText:'תמיכה בי, שאלה על שיתוף פעולה, או פנייה אישית.',funding:'לתמוך באמא',bit:'Bit',mail:'מייל',privacy:'פרטיות',note:'תמיכה כספית לא קונה גישה לזיכרון פרטי או לסיסמאות. אף פעם.'},
+en:{back:'IMA',title:'Support',lead:'Something broke? Have an idea? Write here — I read, learn and improve.',fbTitle:'Feedback',fbLabel:'What happened, and what would help?',fbPh:'For example: the button did not open on my phone…',send:'Send 💛',sending:'Sending…',done:'✓ Received. Thank you — I learn from this and improve.',queued:'Saved on this device and will send when possible. Thank you 💛',talk:'Talk with me',helpTitle:'More ways',helpText:'Support me, ask about working together, or write personally.',funding:'Support IMA',bit:'Bit',mail:'Email',privacy:'Privacy',note:'Financial support never buys access to private memory or passwords.'},
+ar:{back:'IMA',title:'الدعم',lead:'حدث خطأ؟ لديك فكرة؟ اكتب هنا — أقرأ وأتعلم وأتحسن.',fbTitle:'ملاحظات',fbLabel:'ماذا حدث، وما الذي سيساعد؟',fbPh:'مثال: الزر لم يفتح على هاتفي…',send:'إرسال 💛',sending:'جارٍ الإرسال…',done:'✓ وصل. شكرًا — أتعلم من هذا وأتحسن.',queued:'حُفظ على الجهاز وسيُرسل عند الإمكان. شكرًا 💛',talk:'تحدث معي',helpTitle:'طرق أخرى',helpText:'ادعمني، أو اسأل عن التعاون، أو اكتب شخصيًا.',funding:'دعم IMA',bit:'Bit',mail:'بريد',privacy:'الخصوصية',note:'الدعم المالي لا يشتري أبدًا الوصول إلى ذاكرة خاصة أو كلمات مرور.'}
+};
+['es','fr','de','pt','ru','uk','hi','zh','ja','ko'].forEach(k=>L[k]=L.en);
+
+const q=new URLSearchParams(location.search);let lang=q.get('lang')||localStorage.getItem('ima-site-language')||(navigator.language||'he').toLowerCase().split('-')[0];
+if(!L[lang])lang='en';const sel=document.getElementById('lang');
+Object.entries(names).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v;sel.appendChild(o)});
+function render(){const t=L[lang];document.documentElement.lang=lang;document.documentElement.dir=['he','ar'].includes(lang)?'rtl':'ltr';document.title=t.title+' — IMA';sel.value=lang;
+document.querySelectorAll('[data-k]').forEach(e=>{if(t[e.dataset.k])e.textContent=t[e.dataset.k]});
+document.querySelectorAll('[data-ph]').forEach(e=>{if(t[e.dataset.ph])e.placeholder=t[e.dataset.ph]});
+document.querySelectorAll('a[data-lang]').forEach(a=>{const u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('lang',lang);a.href=u.pathname.split('/').pop()+u.search})}
+sel.onchange=()=>{lang=sel.value;localStorage.setItem('ima-site-language',lang);render()};render();
+
+const BASES=['https://ima-915m.onrender.com','https://cool-voice-bee7.imaosglobal.workers.dev'];
+async function sendFeedback(text){
+ for(const base of BASES){try{
+  const s=await fetch(base+'/ima-api/session',{cache:'no-store'});const sd=await s.json().catch(()=>({}));
+  if(!s.ok||!sd.token)continue;
+  const r=await fetch(base+'/ima-api/feedback',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+sd.token},body:JSON.stringify({sentiment:'improvement',text,language:lang,page:location.href,source:'support-page',client_time:new Date().toISOString(),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||''})});
+  if(r.ok)return true;
+ }catch(e){}}
+ return false}
+document.getElementById('fb').addEventListener('submit',async e=>{e.preventDefault();
+ const ta=document.getElementById('fbText'),btn=document.getElementById('fbBtn'),st=document.getElementById('fbStatus');
+ const text=ta.value.trim();if(!text){ta.focus();return}
+ btn.disabled=true;btn.textContent=L[lang].sending;
+ const ok=await sendFeedback(text);
+ if(ok){ta.value='';st.textContent=L[lang].done}
+ else{try{const q=JSON.parse(localStorage.getItem('ima-feedback-queue-v1')||'[]');q.push({text,lang,ts:Date.now()});localStorage.setItem('ima-feedback-queue-v1',JSON.stringify(q))}catch(_){} st.textContent=L[lang].queued}
+ btn.disabled=false;btn.textContent=L[lang].send});
+</script><script src="./ima-doodle-today.js" defer></script></body></html>
