@@ -198,7 +198,7 @@
     if (!greeted) {
       greeted = true;
       var p = person();
-      say(p.creator ? 'שלום אורי, יוצרי 💛 אני כאן, ועושה איתך — לא רק מסבירה. מה נבנה?' :
+      say(p.creator ? 'שלום אורי 💛 אני כאן, ועושה איתך — לא רק מסבירה. מה נבנה?' :
           p.first ? 'שלום ' + p.first + ' 💛 כאן איתך. אפשר לדבר, ואפשר לבקש ממני לעשות.' :
           'שלום 💛 כאן איתך. אפשר לדבר, ואפשר לבקש ממני לעשות: משימה, תזכורת, מוזיקה…');
       var due = load().filter(function (i) { return i.kind === 'reminder' && !i.done && i.due && new Date(i.due) <= new Date(); });

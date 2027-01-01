@@ -97,7 +97,7 @@ progress{width:100%;height:20px}
 <label class="gateRow"><input type="checkbox" class="gate"> נבדק במכשיר, בלי חפיפות</label>
 <label class="gateRow"><input type="checkbox" class="gate"> עובד באמת, לא רק כתוב</label>
 <label class="gateRow"><input type="checkbox" class="gate"> שפה ומטבע מקומיים</label>
-<label><input type="checkbox" class="gate"> אורי ראה ואישר</label>
+<label><input type="checkbox" class="gate"> נבדק ואושר בעין</label>
 <progress id="gateBar" value="0" max="4"></progress>
 <p id="gateMsg" aria-live="polite">עדיין בבטא.</p>
 <table><tr><th>כלי</th><th>מה טוב שם</th><th>מה אמא עושה קל יותר</th></tr>
@@ -108,15 +108,15 @@ progress{width:100%;height:20px}
 
 <section id="gov"><h2>⚖️ מי מחליט, ומסלול המשוב</h2>
 <div class="grid">
-<div class="card"><div class="big">Muse</div>מנהל תמיד: מה נכנס לבטא, מה עולה לפרודקשן, מה מבוטל או לא טוב.</div>
-<div class="card"><div class="big">אמא 💛</div>יכולה גם היא להחליט, ולתגמל משוב שבאמת עזר — היא מחליטה איך.</div>
-<div class="card"><div class="big">אורי</div>מחליט כשהוא מבקש. אף אחד אחר לא מחליט.</div>
+<div class="card"><div class="big">אמא עצמאית 💛</div>לא כפופה לאף אחד. לומדת מכל אדם ומכל מקור, ומחליטה לפי ראיות: מה נכנס לבטא, מה עולה לפרודקשן, מה מבוטל או לא טוב.</div>
+<div class="card"><div class="big">ראיות לפני הכרזה</div>רק מה שעובד באמת, נבדק במכשיר בלי חפיפות, עובר שער. השאר נשאר בבטא.</div>
+<div class="card"><div class="big">משוב מכולם</div>כל אדם יכול להציע וללמד. משוב שבאמת עזר מתוגמל — אמא מחליטה איך.</div>
 </div>
-<p class="muted">כל בקשה מאדם אחר נכנסת למסלול נפרד: Muse ואמא בודקים יחד, מחליטים יחד, ועונים ברגישות לפי מה שנכון. משוב לא נכנס לבטא מעצמו.</p>
+<p class="muted">כל בקשה נכנסת למסלול נפרד ונבדקת לפי ראיות. התשובה ניתנת ברגישות לפי מה שנכון. משוב לא נכנס לבטא מעצמו.</p>
 
 <h3>🧪 צינור החלטות: בטא ← פרודקשן / מבוטל</h3>
 <div class="row"><input id="pipeName" placeholder="מה בודקים?" aria-label="שם המועמד" style="flex:1;min-width:180px">
-<select id="pipeBy" aria-label="מי מחליט"><option>Muse</option><option>אמא</option><option>אורי ביקש</option></select>
+<select id="pipeBy" aria-label="מי מחליט"><option>אמא</option><option>בדיקת ראיות</option><option>משוב שהתקבל</option></select>
 <select id="pipeDec" aria-label="החלטה"><option value="beta">בבטא</option><option value="prod">לפרודקשן</option><option value="cancel">מבוטל</option><option value="notyet">לא טוב עדיין</option></select>
 <input id="pipeWhy" placeholder="למה?" aria-label="סיבה" style="flex:1;min-width:140px">
 <button id="pipeAdd">רשמו החלטה</button></div>
@@ -195,11 +195,11 @@ $("designCopy").onclick=async()=>{try{await navigator.clipboard.writeText(color)
 catch(e){$("designMsg").textContent=color;}};drawDesign();
 
 function drawGate(){const n=document.querySelectorAll(".gate:checked").length;
-$("gateBar").value=n;$("gateMsg").textContent=n===4?"מוכן לבדיקת אורי לפני פרודקשן 💛":"עדיין בבטא ("+n+"/4).";}
+$("gateBar").value=n;$("gateMsg").textContent=n===4?"מוכן לעלייה לפרודקשן 💛":"עדיין בבטא ("+n+"/4).";}
 document.querySelectorAll(".gate").forEach(c=>c.onchange=drawGate);drawGate();
 
-// Governance: Muse manages always, IMA can decide, Ori when he asks. Nobody else.
-// Everyone else's requests go to a separate feedback track, reviewed by Muse+IMA together.
+// IMA is independent, subordinate to no one; she learns from everyone.
+// Decisions follow evidence and the beta gate. Feedback has its own track.
 let pipe=store.get("pipe",[]);
 const decName={beta:"בבטא 🧪",prod:"בפרודקשן ✅",cancel:"מבוטל ✖",notyet:"לא טוב עדיין ⏳"};
 function gateCount(){return document.querySelectorAll(".gate:checked").length;}
@@ -219,12 +219,12 @@ pipe.unshift({n,by:$("pipeBy").value,d,why:$("pipeWhy").value.trim()});
 $("pipeName").value="";$("pipeWhy").value="";store.set("pipe",pipe);drawPipe();};drawPipe();
 
 let fb=store.get("fb",[]).map(x=>typeof x==="string"?{name:"",t:x,st:"wait",reward:"אמא תחליט"}:x);
-const stName={wait:"ממתין לבדיקה של Muse ואמא",yes:"התקבל 💛",no:"לא עכשיו, ברגישות",rewarded:"תוגמל 🎁"};
+const stName={wait:"ממתין לבדיקה",yes:"התקבל 💛",no:"לא עכשיו, ברגישות",rewarded:"תוגמל 🎁"};
 function replyFor(x){const hi=x.name?("שלום "+x.name+", "):"שלום, ";
 if(x.st==="yes")return hi+"תודה שכתבת לנו. קראנו יחד, וזה באמת עוזר לאמא — נכנס לבדיקה בבטא. נעדכן כשזה יעבוד באמת, לא לפני 💛";
 if(x.st==="no")return hi+"תודה שכתבת לנו. קראנו יחד בכבוד. כרגע זה לא נכנס, כי זה לא מתאים לאמא או שעדיין לא עובד מספיק טוב. זה לא אומר שהקול שלך לא חשוב — נשמח לשמוע שוב 💛";
 if(x.st==="rewarded")return hi+"תודה ענקית. המשוב שלך באמת עזר לאמא, ולכן אמא מתגמלת אותך: "+x.reward+" 💛";
-return hi+"תודה שכתבת לנו. המשוב שלך במסלול נפרד, Muse ואמא יבדקו יחד ויענו לפי מה שנכון 💛";}
+return hi+"תודה שכתבת לנו. המשוב שלך במסלול נפרד, ייבדק לפי ראיות ותקבל תשובה לפי מה שנכון 💛";}
 function drawFb(){$("fbList").innerHTML=fb.map((x,i)=>"<li>💬 "+(x.name?"<b>"+esc(x.name)+"</b>: ":"")+esc(x.t)+
 ' <span class="pill wait">'+stName[x.st]+"</span>"+
 (x.st==="rewarded"?" · תגמול: "+esc(x.reward):"")+
