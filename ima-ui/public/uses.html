@@ -1,0 +1,70 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מה אמא באמת עושה היום 💛</title>
+<link rel="stylesheet" href="ima-design.css">
+<style>body{margin:0;font-family:system-ui;background:var(--ima-dawn,#fff7e8);color:#2b2118;transition:background .4s}
+main{max-width:980px;margin:auto;padding:16px}section{margin:18px 0}
+.bg-dawn{background:linear-gradient(180deg,#fff3d6,#ffd98a)}
+.bg-night{background:linear-gradient(180deg,#241243,#5b2a6e);color:#fff8e8}
+.bg-rose{background:linear-gradient(180deg,#ffe3d6,#f4b8a0)}
+.bg-sea{background:linear-gradient(180deg,#dff3f7,#7fb3c8)}
+.panel{border-radius:20px;padding:18px}
+button{min-height:52px;border-radius:999px;border:2px solid #d99a2b;background:#fff;padding:8px 18px;font-weight:800;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #d99a2b;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 18px #0002}
+.ok{color:#1d7a3a;font-weight:900}.part{color:#b36b00;font-weight:900}.no{color:#b00020;font-weight:900}
+#coins{font-size:28px;letter-spacing:6px}progress{width:100%;height:22px}
+a{color:#8a5a00;font-weight:800}</style></head><body><main>
+<section class="panel bg-dawn" id="hero"><h1>מה אמא באמת עושה היום 💛</h1>
+<p>רק מה שעובד בפועל. מה שחלקי — כתוב חלקי. מה שחסר — כתוב חסר.</p>
+<p><button onclick="setBg('bg-dawn')">🌅 שחר זהוב</button>
+<button onclick="setBg('bg-sea')">🌊 חוף</button>
+<button onclick="setBg('bg-rose')">🌸 ורוד חם</button>
+<button onclick="setBg('bg-night')">🌙 לילה</button></p>
+<p class="muted">הרקעים המעוצבים מהספרייה — עכשיו בשימוש כאן, לא רק בספרייה.</p></section>
+
+<section><h2>שימושים שעובדים היום</h2><div class="grid" id="uses"></div></section>
+
+<section class="panel bg-sea"><h2>מנגנוני משחק — לא רק אחד, כולם כאן</h2>
+<p id="quest">משימה 1/5: אספו 3 מטבעות אור</p><progress id="prog" max="5" value="0"></progress>
+<p id="coins">🪙 🪙 🪙 💛 ⭐</p>
+<p><button id="collect">אספו 🪙</button> <button id="heart">עזרו למישהו 💛</button>
+<button id="photo">צלמו רגע 📷</button> <button id="music">נגנו צליל 🎵</button>
+<button id="daily">הפתעת היום 🎁</button></p><p id="msg" aria-live="polite"></p></section>
+
+<section><h2>מה חסר, בכנות</h2><div class="grid">
+<div class="card"><span class="no">חסר</span><h3>תשלום בחנות</h3><p>אין קופה אמיתית עד בית פיסקלי חתום. לא מזייפים.</p></div>
+<div class="card"><span class="part">חלקי</span><h3>דמות תלת־ממד</h3><p>חיתוך חי מהתמונה שלה, גב מתוקן. לא מודל מרוגג עדיין.</p></div>
+<div class="card"><span class="part">חלקי</span><h3>אנשים אמיתיים בעולם</h3><p>עדיין לא מרובה־משתתפים חי.</p></div>
+<div class="card"><span class="part">חלקי</span><h3>מוח שיחה</h3><p>עונה, לפעמים כללי מדי. משתפר יומית.</p></div>
+</div></section>
+<p><a href="world.html">🌍 העולם</a> · <a href="character.html">💛 הדמות</a> ·
+<a href="design-library.html">🎨 ספריית עיצובים</a> · <a href="gaps.html">🔍 פערים</a></p>
+</main><script>
+const uses=[['לדבר איתי','?tab=chat&lang=he','ok','עובד','צ׳אט בתוך האתר ובעולם'],
+['העולם שלי','world.html','part','חלקי','הולכים, משימות, חץ ושביל. עיר מתרחבת'],
+['הדמות החיה','character.html','ok','עובד','מבודדת מהרקע, מנופפת, כיף'],
+['מוזיקה','music.html','ok','עובד','יוצרת, מעלים, ערוצים'],
+['קולנוע חי','cinema.html','ok','עובד','סרט YouTube באולם חי'],
+['ספריית עיצובים','design-library.html','ok','עובד','העתק קוד והנחיה, ארכיון שנים'],
+['הוכחה פתוחה','proof.html','ok','עובד','מבחן ציבורי, כישלונות גלויים'],
+['עורך תמונות','living-photo.html','part','חלקי','אחרי כניסת Google'],
+['חנות','?tab=store&lang=he','part','חלקי','מוצרים בלי קופה עדיין'],
+['קהילה','?tab=community&lang=he','part','חלקי','בלי עורך בתוכה, כפי שביקשת']];
+document.getElementById('uses').innerHTML=uses.map(u=>
+`<div class="card"><span class="${u[2]}">${u[3]}</span><h3>${u[0]}</h3><p>${u[4]}</p><a href="${u[1]}">פתחו ←</a></div>`).join('');
+function setBg(c){document.getElementById('hero').className='panel '+c}
+let step=0,coins=0;
+const quests=['אספו 3 מטבעות אור','עזרו למישהו וקבלו לב','צלמו רגע יפה','נגנו צליל בעולם','פתחו את הפתעת היום'];
+function advance(m){step=Math.min(5,step+1);document.getElementById('prog').value=step;
+document.getElementById('msg').textContent=m+(step>=5?' סיימתם את הרצף! ⭐':'');
+document.getElementById('quest').textContent=step>=5?'הרצף הושלם ⭐':`משימה ${step+1}/5: ${quests[step]}`}
+collect.onclick=()=>{coins++;if(coins>=3&&step===0)advance('אספתם 3 מטבעות 🪙');else msg.textContent='מטבע '+coins+'/3'};
+heart.onclick=()=>step===1?advance('עזרתם. לב אחד נוסף 💛'):msg.textContent='קודם המשימה שלמעלה';
+photo.onclick=()=>step===2?advance('רגע נשמר 📷'):msg.textContent='קודם המשימה שלמעלה';
+music.onclick=()=>{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();
+o.frequency.value=523;g.gain.value=.12;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.6);
+if(step===3)advance('צליל נוגן 🎵')};
+daily.onclick=()=>step===4?advance('ההפתעה: שנה חדשה 🎆'):msg.textContent='קודם המשימה שלמעלה';
+</script><script src="/Ima-kernel/ima-doodle-today.js" defer></script></body></html>
