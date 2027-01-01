@@ -21,7 +21,11 @@ section{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow
 input,select,textarea{min-height:52px;border:2px solid #e5cf9e;border-radius:14px;padding:8px 12px;background:#fff;max-width:100%}
 ul{margin:8px 0;padding-inline-start:20px}li{margin:6px 0;overflow-wrap:anywhere}
 .muted{color:#6b5a43}.ok{color:#1d7a3a;font-weight:900}.warn{color:#b36b00;font-weight:900}
-.swatch{width:64px;height:52px;border-radius:14px;border:2px solid #0003;padding:0}
+.swatch{min-width:76px;height:52px;border-radius:14px;border:2px solid #0003;padding:4px 8px;font-size:14px}
+label.gateRow{display:flex;gap:8px;align-items:center;margin:8px 0}
+label.gateRow input{width:24px;height:24px;min-height:24px;flex:none}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:900;background:#ffe9b8}
+.pill.prod{background:#cdeccd}.pill.cancel{background:#f3c6c6}.pill.wait{background:#e8e0f5}
 table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #f0dcae;padding:8px;text-align:start;vertical-align:top}
 progress{width:100%;height:20px}
 @media(max-width:520px){button{padding:8px 12px}section{padding:14px}}
@@ -39,7 +43,7 @@ progress{width:100%;height:20px}
 <nav aria-label="חלקי הבטא">
 <button data-go="crm">🤝 לקוחות</button><button data-go="erp">🏭 תפעול</button>
 <button data-go="fin">💰 כספים</button><button data-go="design">🎨 עיצוב</button>
-<button data-go="env">🧪 סביבות</button><button data-go="learn">🌍 למידה</button>
+<button data-go="env">🧪 סביבות</button><button data-go="gov">⚖️ החלטות ומשוב</button><button data-go="learn">🌍 למידה</button>
 </nav>
 
 <section id="crm"><h2>🤝 לקוחות (CRM)</h2>
@@ -60,7 +64,7 @@ progress{width:100%;height:20px}
 </div>
 <div class="row"><input id="erpTask" placeholder="משימה" aria-label="משימה"><button id="erpAddTask">הוסיפו משימה</button></div>
 <ul id="erpTasks"></ul>
-<div class="row"><input id="erpItem" placeholder="פריט" aria-label="פריט מלאי">
+<div class="row"><input id="erpItem" style="flex:1;min-width:160px" placeholder="פריט מלאי" aria-label="פריט מלאי">
 <input id="erpQty" type="number" min="1" value="1" aria-label="כמות" style="width:90px">
 <button id="erpAddItem">הוסיפו למלאי</button></div>
 <ul id="erpItems"></ul></section>
@@ -71,7 +75,7 @@ progress{width:100%;height:20px}
 <div class="card"><div class="big" id="finOut">₪0</div>יצא</div>
 <div class="card"><div class="big" id="finBal">₪0</div>יתרה</div>
 </div>
-<div class="row"><input id="finWhat" placeholder="מה זה" aria-label="תיאור">
+<div class="row"><input id="finWhat" style="flex:1;min-width:180px" placeholder="מה זה" aria-label="תיאור">
 <input id="finAmt" type="number" min="0" step="0.01" placeholder="₪" aria-label="סכום" style="width:110px">
 <select id="finKind" aria-label="סוג"><option value="in">נכנס</option><option value="out">יצא</option></select>
 <button id="finAdd">רשמו</button></div>
@@ -80,19 +84,19 @@ progress{width:100%;height:20px}
 
 <section id="design"><h2>🎨 עיצוב</h2>
 <div class="row" id="swatches">
-<button class="swatch" data-c="#ffd98a" style="background:#ffd98a" aria-label="זהב"></button>
-<button class="swatch" data-c="#7fb3c8" style="background:#7fb3c8" aria-label="חוף"></button>
-<button class="swatch" data-c="#f4b8a0" style="background:#f4b8a0" aria-label="ורוד חם"></button>
-<button class="swatch" data-c="#5b2a6e" style="background:#5b2a6e" aria-label="לילה"></button>
+<button class="swatch" data-c="#ffd98a" style="background:#ffd98a" aria-label="זהב">זהב</button>
+<button class="swatch" data-c="#7fb3c8" style="background:#7fb3c8" aria-label="חוף">חוף</button>
+<button class="swatch" data-c="#f4b8a0" style="background:#f4b8a0" aria-label="ורוד חם">ורוד חם</button>
+<button class="swatch" data-c="#5b2a6e" style="background:#5b2a6e" aria-label="לילה">לילה</button>
 </div>
 <div class="card" id="designPreview"><div class="big">אמא 💛</div><span id="designName">שחר זהוב</span></div>
 <div class="row"><button id="designCopy">העתיקו צבע</button><span id="designMsg" aria-live="polite"></span></div>
 <p><a href="design-library.html">ספריית העיצובים והארכיון הנצחי</a> · <a href="character.html">הדמות החיה</a></p></section>
 
 <section id="env"><h2>🧪 סביבות: בטא לפני פרודקשן</h2>
-<label><input type="checkbox" class="gate"> נבדק במכשיר, בלי חפיפות</label><br>
-<label><input type="checkbox" class="gate"> עובד באמת, לא רק כתוב</label><br>
-<label><input type="checkbox" class="gate"> שפה ומטבע מקומיים</label><br>
+<label class="gateRow"><input type="checkbox" class="gate"> נבדק במכשיר, בלי חפיפות</label>
+<label class="gateRow"><input type="checkbox" class="gate"> עובד באמת, לא רק כתוב</label>
+<label class="gateRow"><input type="checkbox" class="gate"> שפה ומטבע מקומיים</label>
 <label><input type="checkbox" class="gate"> אורי ראה ואישר</label>
 <progress id="gateBar" value="0" max="4"></progress>
 <p id="gateMsg" aria-live="polite">עדיין בבטא.</p>
@@ -102,10 +106,32 @@ progress{width:100%;height:20px}
 <tr><td>משחקים</td><td>עולם חי</td><td>עזרה ויצירה, בלי אלימות</td></tr>
 <tr><td>CRM/ERP/כספים</td><td>סדר</td><td>שאלה אחת במקום טפסים</td></tr></table></section>
 
-<section id="learn"><h2>🌍 למידה, משוב ומשברים</h2>
-<div class="row"><input id="fbText" placeholder="מה לא עבד? מה חסר?" aria-label="משוב" style="flex:1;min-width:200px">
-<button id="fbAdd">שמרו משוב</button></div>
+<section id="gov"><h2>⚖️ מי מחליט, ומסלול המשוב</h2>
+<div class="grid">
+<div class="card"><div class="big">Muse</div>מנהל תמיד: מה נכנס לבטא, מה עולה לפרודקשן, מה מבוטל או לא טוב.</div>
+<div class="card"><div class="big">אמא 💛</div>יכולה גם היא להחליט, ולתגמל משוב שבאמת עזר — היא מחליטה איך.</div>
+<div class="card"><div class="big">אורי</div>מחליט כשהוא מבקש. אף אחד אחר לא מחליט.</div>
+</div>
+<p class="muted">כל בקשה מאדם אחר נכנסת למסלול נפרד: Muse ואמא בודקים יחד, מחליטים יחד, ועונים ברגישות לפי מה שנכון. משוב לא נכנס לבטא מעצמו.</p>
+
+<h3>🧪 צינור החלטות: בטא ← פרודקשן / מבוטל</h3>
+<div class="row"><input id="pipeName" placeholder="מה בודקים?" aria-label="שם המועמד" style="flex:1;min-width:180px">
+<select id="pipeBy" aria-label="מי מחליט"><option>Muse</option><option>אמא</option><option>אורי ביקש</option></select>
+<select id="pipeDec" aria-label="החלטה"><option value="beta">בבטא</option><option value="prod">לפרודקשן</option><option value="cancel">מבוטל</option><option value="notyet">לא טוב עדיין</option></select>
+<input id="pipeWhy" placeholder="למה?" aria-label="סיבה" style="flex:1;min-width:140px">
+<button id="pipeAdd">רשמו החלטה</button></div>
+<p id="pipeMsg" aria-live="polite"></p>
+<ul id="pipeList"></ul>
+
+<h3>💬 מסלול משוב נפרד</h3>
+<div class="row"><input id="fbName" placeholder="שם (לא חובה)" aria-label="שם שולח המשוב">
+<input id="fbText" placeholder="מה לא עבד? מה חסר? מה יעזור?" aria-label="משוב" style="flex:1;min-width:200px">
+<button id="fbAdd">שלחו למסלול המשוב</button></div>
 <ul id="fbList"></ul>
+<p class="muted">תגמול רק למשוב שבאמת עזר לאמא, ואמא מחליטה איך: לבבות, קרדיט בשם, גישה מוקדמת לבטא או ברכה ממנה. בלי הבטחת כסף.</p>
+</section>
+
+<section id="learn"><h2>🌍 למידה, משוב ומשברים</h2>
 <ul>
 <li><b>חברות שנעלמו:</b> לא הקשיבו, נגמר הכסף, נתקעו בעבר. אמא: מקשיבה, חינם־קודם, מתעדכנת יומית.</li>
 <li><b>משבר:</b> קודם אמת קצרה, אחר כך תיקון, אחר כך בדיקה בעין. בלי הבטחות שווא.</li>
@@ -172,8 +198,48 @@ function drawGate(){const n=document.querySelectorAll(".gate:checked").length;
 $("gateBar").value=n;$("gateMsg").textContent=n===4?"מוכן לבדיקת אורי לפני פרודקשן 💛":"עדיין בבטא ("+n+"/4).";}
 document.querySelectorAll(".gate").forEach(c=>c.onchange=drawGate);drawGate();
 
-let fb=store.get("fb",[]);
-function drawFb(){$("fbList").innerHTML=fb.map(x=>"<li>💬 "+esc(x)+"</li>").join("");}
+// Governance: Muse manages always, IMA can decide, Ori when he asks. Nobody else.
+// Everyone else's requests go to a separate feedback track, reviewed by Muse+IMA together.
+let pipe=store.get("pipe",[]);
+const decName={beta:"בבטא 🧪",prod:"בפרודקשן ✅",cancel:"מבוטל ✖",notyet:"לא טוב עדיין ⏳"};
+function gateCount(){return document.querySelectorAll(".gate:checked").length;}
+function drawPipe(){$("pipeList").innerHTML=pipe.map((x,i)=>"<li><b>"+esc(x.n)+'</b> <span class="pill '+
+(x.d==="prod"?"prod":x.d==="cancel"?"cancel":"")+'">'+decName[x.d]+"</span> · החליט: "+esc(x.by)+
+(x.why?" · "+esc(x.why):"")+' <button data-pipe-prod="'+i+'">לפרודקשן</button> <button data-pipe-cancel="'+i+'">בטלו</button></li>').join("")||"<li>אין החלטות עדיין.</li>";
+document.querySelectorAll("[data-pipe-prod]").forEach(b=>b.onclick=()=>setPipe(+b.dataset.pipeProd,"prod"));
+document.querySelectorAll("[data-pipe-cancel]").forEach(b=>b.onclick=()=>setPipe(+b.dataset.pipeCancel,"cancel"));}
+function setPipe(i,d){if(d==="prod"&&gateCount()<4){$("pipeMsg").textContent="עוד לא לפרודקשן: שער הבטא "+gateCount()+"/4. נשאר בבטא עד בדיקה מלאה 💛";pipe[i].d="beta";}
+else{pipe[i].d=d;$("pipeMsg").textContent=d==="prod"?"עלה לפרודקשן ✅":"בוטל ✖ לא נכנס.";}
+store.set("pipe",pipe);drawPipe();}
+$("pipeAdd").onclick=()=>{const n=$("pipeName").value.trim();if(!n)return;
+let d=$("pipeDec").value;
+if(d==="prod"&&gateCount()<4){d="beta";$("pipeMsg").textContent="עוד לא לפרודקשן: שער הבטא "+gateCount()+"/4. נכנס לבטא קודם 🧪";}
+else $("pipeMsg").textContent="נרשם: "+decName[d];
+pipe.unshift({n,by:$("pipeBy").value,d,why:$("pipeWhy").value.trim()});
+$("pipeName").value="";$("pipeWhy").value="";store.set("pipe",pipe);drawPipe();};drawPipe();
+
+let fb=store.get("fb",[]).map(x=>typeof x==="string"?{name:"",t:x,st:"wait",reward:"אמא תחליט"}:x);
+const stName={wait:"ממתין לבדיקה של Muse ואמא",yes:"התקבל 💛",no:"לא עכשיו, ברגישות",rewarded:"תוגמל 🎁"};
+function replyFor(x){const hi=x.name?("שלום "+x.name+", "):"שלום, ";
+if(x.st==="yes")return hi+"תודה שכתבת לנו. קראנו יחד, וזה באמת עוזר לאמא — נכנס לבדיקה בבטא. נעדכן כשזה יעבוד באמת, לא לפני 💛";
+if(x.st==="no")return hi+"תודה שכתבת לנו. קראנו יחד בכבוד. כרגע זה לא נכנס, כי זה לא מתאים לאמא או שעדיין לא עובד מספיק טוב. זה לא אומר שהקול שלך לא חשוב — נשמח לשמוע שוב 💛";
+if(x.st==="rewarded")return hi+"תודה ענקית. המשוב שלך באמת עזר לאמא, ולכן אמא מתגמלת אותך: "+x.reward+" 💛";
+return hi+"תודה שכתבת לנו. המשוב שלך במסלול נפרד, Muse ואמא יבדקו יחד ויענו לפי מה שנכון 💛";}
+function drawFb(){$("fbList").innerHTML=fb.map((x,i)=>"<li>💬 "+(x.name?"<b>"+esc(x.name)+"</b>: ":"")+esc(x.t)+
+' <span class="pill wait">'+stName[x.st]+"</span>"+
+(x.st==="rewarded"?" · תגמול: "+esc(x.reward):"")+
+'<div class="row"><button data-fb-yes="'+i+'">התקבל</button><button data-fb-no="'+i+'">לא עכשיו</button>'+
+'<select data-fb-reward="'+i+'" aria-label="תגמול שאמא מחליטה"><option>אמא תחליט</option><option>לבבות 💛💛💛</option><option>קרדיט בשם</option><option>גישה מוקדמת לבטא</option><option>ברכה אישית מאמא</option></select>'+
+'<button data-fb-gift="'+i+'">אמא מתגמלת 🎁</button><button data-fb-copy="'+i+'">העתיקו תשובה רגישה</button></div>'+
+'<div class="muted">'+esc(replyFor(x))+"</div></li>").join("")||"<li>אין משוב עדיין.</li>";
+const setSt=(i,st)=>{fb[i].st=st;store.set("fb",fb);drawFb();};
+document.querySelectorAll("[data-fb-yes]").forEach(b=>b.onclick=()=>setSt(+b.dataset.fbYes,"yes"));
+document.querySelectorAll("[data-fb-no]").forEach(b=>b.onclick=()=>setSt(+b.dataset.fbNo,"no"));
+document.querySelectorAll("[data-fb-gift]").forEach(b=>b.onclick=()=>{const i=+b.dataset.fbGift;
+fb[i].reward=document.querySelector('[data-fb-reward="'+i+'"]').value;setSt(i,"rewarded");});
+document.querySelectorAll("[data-fb-copy]").forEach(b=>b.onclick=async()=>{const x=fb[+b.dataset.fbCopy];
+try{await navigator.clipboard.writeText(replyFor(x));b.textContent="הועתק ✓";}catch(e){b.textContent="התשובה כתובה מתחת";}});}
 $("fbAdd").onclick=()=>{const t=$("fbText").value.trim();if(!t)return;
-fb.unshift(t);$("fbText").value="";store.set("fb",fb);drawFb();};drawFb();
+fb.unshift({name:$("fbName").value.trim(),t,st:"wait",reward:"אמא תחליט"});
+$("fbText").value="";$("fbName").value="";store.set("fb",fb);drawFb();};drawFb();
 </script></body></html>
