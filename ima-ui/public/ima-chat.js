@@ -185,11 +185,11 @@
     return icon + ' ' + i.text + (i.due ? ' · ' + new Date(i.due).toLocaleString('he-IL', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) : '') + (i.done ? ' (בוצע)' : '');
   }
 
-  var CHIPS = ['מה יש לי היום', 'משימה: ', 'תזכירי לי מחר ', 'הערה: ', 'פתחי מוזיקה', 'כמה זה 7×8', 'מה השעה'];
+  var CHIPS = ['צרי לי אתר ל', 'כתבי סיפור על ', 'צרי שיר', 'בני טבלת תקציב', 'מה יש לי היום', 'משימה: ', 'פתחי מוזיקה', 'מה אפשר ליצור'];
   var chips = panel.querySelector('#imaChatChips');
   CHIPS.forEach(function (c) {
     var b = document.createElement('button'); b.type = 'button'; b.textContent = c.trim();
-    b.onclick = function () { if (/: $/.test(c) || /מחר $/.test(c)) { input.value = c; input.focus(); } else send(c); };
+    b.onclick = function () { if (/[:ל ]$/.test(c) && c !== 'מה יש לי היום') { input.value = c; input.focus(); } else send(c); };
     chips.appendChild(b);
   });
 
@@ -263,7 +263,7 @@
         say('הנה הכול, יורד למכשיר שלך 💛'); return true;
       }
       case 'help':
-        say('אני עושה כאן, בשיחה: "משימה: …", "תזכירי לי מחר …", "הערה: …", "מה יש לי היום", "סיימתי …", "כמה זה 7×8", "טיימר 5 דקות", "פתחי מוזיקה". וגם פשוט לדבר איתי 💛');
+        say('אני עושה ויוצרת כאן, בשיחה: "צרי אתר ל…", "כתבי סיפור על…", "צרי שיר", "בני משחק", "משימה: …", "תזכירי לי מחר …", "מה יש לי היום". וגם פשוט לדבר איתי 💛');
         return true;
       case 'tool':
         say(cmd.label + ' — פה בפנים, בלי לצאת מהשיחה 💛');
@@ -306,6 +306,12 @@
     say(text, 'you'); history.push({ role: 'user', text: text });
     var cmd = parseCommand(text);
     if (cmd && run(cmd, text)) return;
+    /* Creation lives in the conversation, not in tabs (Ori, 2027-01-01):
+       "צרי אתר / כתבי סיפור / בני משחק" opens the right editor here. */
+    if (window.IMACreate) {
+      var created = window.IMACreate.route(text);
+      if (created && window.IMACreate.render(created, { card: card, say: say, base: base })) return;
+    }
     askBrain(text);
   }
   panel.querySelector('#imaChatForm').addEventListener('submit', function (e) {
