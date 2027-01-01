@@ -1,1 +1,64 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="IMA — פרטיות וזיכרון"><title>IMA — פרטיות</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:32px;line-height:1.7;background:#08090d;color:#f5f5f5}a{color:inherit}main{max-width:760px}.card{padding:24px;border:1px solid #333;border-radius:18px;background:#11131a}</style></head><body><main><p><a href="https://imaosglobal.github.io/Ima-kernel/">← IMA</a></p><div class="card"><h1>פרטיות, זיכרון ושליטה</h1><p>מידע אישי נשאר תחת שליטת האדם. זיכרון אישי דורש הסכמה, והמערכת אינה מציגה יכולת חיה ללא אימות. משוב ציבורי נשמר לצורך תפעול, בדיקה ולמידה בהתאם למנגנון המשוב של IMA.</p><p>כניסה באמצעות Google משתמשת בזהות שהתקבלה מספק האימות לצורך יצירת סשן IMA; אין צורך לחשוף את כתובת הדוא״ל בתוך מנגנון הלמידה הציבורי.</p><p><a href="https://imaosglobal.github.io/Ima-kernel/support.html">תמיכה ומשוב</a> · <a href="https://imaosglobal.github.io/Ima-kernel/">חזרה לאמא</a></p></div></main></body></html>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="IMA — פרטיות"><title>פרטיות — IMA</title><link rel="stylesheet" href="./ima-design.css"><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Hebrew',Arial,sans-serif;background:radial-gradient(120% 90% at 50% 0%,#ffe9b8 0%,#fff7e8 45%,#fffdf7 100%);color:#2b2118;line-height:1.65}
+main{max-width:760px;margin:0 auto;padding:20px 16px 120px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.back,.lang{min-height:52px;display:inline-flex;align-items:center;padding:.6rem 1rem;border-radius:999px;border:1px solid #ead9bd;background:#fff;color:#2b2118;text-decoration:none;font:600 1rem inherit}
+.hero{text-align:center;padding:30px 18px 10px}.heart{font-size:2.2rem}h1{margin:.2em 0;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.2}
+.lead{color:#6f5d4c;margin:0 auto;max-width:34em}.road{height:14px;border-radius:999px;background:repeating-linear-gradient(90deg,#f4c95d 0 34px,#d99a2b 34px 38px);margin:22px 0}
+.card{background:#fff;border:1px solid #ead9bd;border-radius:20px;box-shadow:0 10px 30px rgba(90,60,20,.14);padding:20px;margin:14px 0}
+h2{margin:.1em 0 .4em;font-size:1.25rem}p{margin:.4em 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.7rem 1.25rem;border-radius:999px;border:2px solid transparent;background:linear-gradient(135deg,#f4c95d,#d99a2b);color:#2b1d05;font:700 1rem inherit;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;border-color:#ead9bd;color:#2b2118}.btn.rose{background:linear-gradient(135deg,#e59a86,#c96f5a);color:#fff}
+.btn:focus-visible,.back:focus-visible,.lang:focus-visible,textarea:focus-visible{outline:3px solid #7fb3c8;outline-offset:2px}
+textarea{width:100%;min-height:96px;padding:.8rem 1rem;border-radius:14px;border:2px solid #ead9bd;background:#fffdf7;color:#2b2118;font:1rem inherit;resize:vertical}
+textarea:focus{border-color:#d99a2b}
+.status{min-height:1.6em;font-weight:600}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid .card{margin:0}.small{color:#6f5d4c;font-size:.95rem}
+@media(max-width:430px){.actions .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<div class="top"><a class="back" href="./" data-lang>💛 <span data-k="back">אמא</span></a><select class="lang" id="lang" aria-label="Language"></select></div>
+<section class="hero"><div class="heart" aria-hidden="true">💛</div><h1 data-k="title">פרטיות</h1><p class="lead" data-k="lead">מה שלך — שלך. אני זוכרת רק בהסכמה, ומוחקת כשמבקשים.</p></section>
+<div class="road" aria-hidden="true"></div>
+<div class="grid">
+<section class="card"><h2 data-k="keepT">מה נשמר</h2><p data-k="keep">העדפות במכשיר הזה, ומשוב שנשלח אליי כדי להשתפר. זיכרון אישי — רק בהסכמה מפורשת.</p></section>
+<section class="card"><h2 data-k="neverT">מה לא</h2><p data-k="never">לא מוכרת מידע. לא מציגה זיכרון פרטי לאחרים. כניסה עם Google לא חושפת את המייל במשוב ציבורי.</p></section>
+<section class="card"><h2 data-k="ctrlT">שליטה</h2><p data-k="ctrl">אפשר להוריד את מה ששמור במכשיר, או למחוק אותו עכשיו. בלי הסברים ובלי טפסים.</p></section>
+</div>
+<section class="card"><h2 data-k="actT">המידע במכשיר הזה</h2>
+<div class="actions"><button class="btn" id="exportBtn" data-k="export">הורדת המידע שלי</button>
+<button class="btn rose" id="deleteBtn" data-k="del">מחיקה מהמכשיר</button>
+<a class="btn ghost" href="./chat.html" data-lang data-k="talk">לדבר איתי על זה</a>
+<a class="btn ghost" href="./support.html" data-lang data-k="support">תמיכה ומשוב</a></div>
+<p class="status" id="pStatus" role="status" aria-live="polite"></p>
+<p class="small" data-k="note">מחיקה כאן מוחקת את המכשיר הזה. לבקשת מחיקה מהשרת — כותבים לי בתמיכה, ואני מטפלת.</p></section>
+</main><script>
+const names={he:'עברית',en:'English',ar:'العربية',es:'Español',fr:'Français',de:'Deutsch',pt:'Português',ru:'Русский',uk:'Українська',hi:'हिन्दी',zh:'中文',ja:'日本語',ko:'한국어'};
+const L={
+he:{back:'אמא',title:'פרטיות',lead:'מה שלך — שלך. אני זוכרת רק בהסכמה, ומוחקת כשמבקשים.',keepT:'מה נשמר',keep:'העדפות במכשיר הזה, ומשוב שנשלח אליי כדי להשתפר. זיכרון אישי — רק בהסכמה מפורשת.',neverT:'מה לא',never:'לא מוכרת מידע. לא מציגה זיכרון פרטי לאחרים. כניסה עם Google לא חושפת את המייל במשוב ציבורי.',ctrlT:'שליטה',ctrl:'אפשר להוריד את מה ששמור במכשיר, או למחוק אותו עכשיו. בלי הסברים ובלי טפסים.',actT:'המידע במכשיר הזה',export:'הורדת המידע שלי',del:'מחיקה מהמכשיר',talk:'לדבר איתי על זה',support:'תמיכה ומשוב',note:'מחיקה כאן מוחקת את המכשיר הזה. לבקשת מחיקה מהשרת — כותבים לי בתמיכה, ואני מטפלת.',confirm:'למחוק את כל המידע של אמא מהמכשיר הזה?',deleted:'✓ נמחק מהמכשיר הזה.',exported:'✓ הקובץ ירד למכשיר.'},
+en:{back:'IMA',title:'Privacy',lead:'What is yours stays yours. I remember only with consent, and delete when asked.',keepT:'What is kept',keep:'Preferences on this device, and feedback sent to me so I improve. Personal memory — only with explicit consent.',neverT:'What never happens',never:'I do not sell data. I do not show private memory to others. Google sign-in does not expose your email in public feedback.',ctrlT:'Control',ctrl:'Download what is stored on this device, or delete it now. No forms, no explanations.',actT:'Data on this device',export:'Download my data',del:'Delete from device',talk:'Talk with me about it',support:'Support & feedback',note:'Delete here clears this device. For server deletion, write to me in Support and I will handle it.',confirm:'Delete all IMA data from this device?',deleted:'✓ Deleted from this device.',exported:'✓ File downloaded.'},
+ar:{back:'IMA',title:'الخصوصية',lead:'ما هو لك يبقى لك. أتذكر فقط بموافقة، وأحذف عند الطلب.',keepT:'ما يُحفظ',keep:'تفضيلات على هذا الجهاز، وملاحظات تُرسل إليّ لأتحسن. الذاكرة الشخصية — بموافقة صريحة فقط.',neverT:'ما لا يحدث أبدًا',never:'لا أبيع البيانات. لا أعرض ذاكرة خاصة للآخرين. تسجيل Google لا يكشف بريدك في الملاحظات العامة.',ctrlT:'التحكم',ctrl:'حمّل ما هو محفوظ على الجهاز، أو احذفه الآن. بلا نماذج.',actT:'البيانات على هذا الجهاز',export:'تحميل بياناتي',del:'حذف من الجهاز',talk:'تحدث معي عن ذلك',support:'الدعم والملاحظات',note:'الحذف هنا يمسح هذا الجهاز. لحذف الخادم، اكتب إليّ في الدعم.',confirm:'حذف كل بيانات IMA من هذا الجهاز؟',deleted:'✓ حُذف من هذا الجهاز.',exported:'✓ نزل الملف.'}
+};
+['es','fr','de','pt','ru','uk','hi','zh','ja','ko'].forEach(k=>L[k]=L.en);
+
+const q=new URLSearchParams(location.search);let lang=q.get('lang')||localStorage.getItem('ima-site-language')||(navigator.language||'he').toLowerCase().split('-')[0];
+if(!L[lang])lang='en';const sel=document.getElementById('lang');
+Object.entries(names).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v;sel.appendChild(o)});
+function render(){const t=L[lang];document.documentElement.lang=lang;document.documentElement.dir=['he','ar'].includes(lang)?'rtl':'ltr';document.title=t.title+' — IMA';sel.value=lang;
+document.querySelectorAll('[data-k]').forEach(e=>{if(t[e.dataset.k])e.textContent=t[e.dataset.k]});
+document.querySelectorAll('[data-ph]').forEach(e=>{if(t[e.dataset.ph])e.placeholder=t[e.dataset.ph]});
+document.querySelectorAll('a[data-lang]').forEach(a=>{const u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('lang',lang);a.href=u.pathname.split('/').pop()+u.search})}
+sel.onchange=()=>{lang=sel.value;localStorage.setItem('ima-site-language',lang);render()};render();
+
+function imaKeys(){const out=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.toLowerCase().includes('ima'))out.push(k)}return out}
+document.getElementById('exportBtn').onclick=()=>{const data={};imaKeys().forEach(k=>data[k]=localStorage.getItem(k));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='ima-my-data.json';a.click();URL.revokeObjectURL(a.href);
+ document.getElementById('pStatus').textContent=L[lang].exported};
+document.getElementById('deleteBtn').onclick=()=>{if(!confirm(L[lang].confirm))return;
+ imaKeys().forEach(k=>localStorage.removeItem(k));
+ document.cookie.split(';').forEach(c=>{const n=c.split('=')[0].trim();if(n.toLowerCase().includes('ima'))document.cookie=n+'=; Max-Age=0; Path=/; SameSite=Lax'});
+ document.getElementById('pStatus').textContent=L[lang].deleted};
+</script><script src="./ima-doodle-today.js" defer></script></body></html>
