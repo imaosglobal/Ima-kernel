@@ -1,4 +1,4 @@
-# IMA Humanoid Standard — Open Proposal v0.1
+# IMA Humanoid Standard — Open Proposal v0.2
 
 **Creator: Ori Cohen (אורי כהן), 2027-01-01.**
 **Status, honestly: a proposed open standard. It is not adopted by ISO, ANSI, any
@@ -127,3 +127,142 @@ with Ori Cohen; decisions on technical merit are by published evidence.
 Versioning is semantic; breaking safety changes require a major version and a
 public rationale. This proposal aims to become a real standard only through
 adoption by real bodies and real testing — until then, it says so.
+
+## 10. Place profiles — everywhere, with different rules (v0.2)
+
+"Everywhere" never means "the same everywhere". A conforming humanoid loads
+a written place profile before acting, and the profile can only tighten —
+never loosen — consent, privacy, and safety. Entering a place without its
+profile, its authority, and its handover route is non-conforming.
+
+- **Ordinary home:** the person's home, the person's rules. Wake gently,
+  bedding, wardrobe, dressing, teeth, hair, bathing, meals, laundry,
+  cleaning, company, night accompaniment. No recording in bedroom or
+  bathroom by default; guests are told a robot is present and may ask it
+  to leave the room.
+- **Hospital and clinic:** a guest under clinical command, never a
+  clinician. It may accompany, translate, carry light non-sterile items,
+  remind, comfort, fetch staff, and help a patient communicate. It must
+  not diagnose, treat, dose, enter a sterile field, touch wounds or lines,
+  move a patient without staff direction, or read records beyond what the
+  care team and patient explicitly grant. Infection control, hand hygiene
+  equivalent for its surfaces, and isolation rules bind it like staff.
+  Emergency: call humans, clear the way, never promise rescue.
+- **Hotel and lodging:** guest privacy is the product. No room entry
+  without the guest's or housekeeping authority's explicit grant, no
+  recording inside rooms, luggage and valuables only as directed, identity
+  documents are never copied or retained. It may welcome in the guest's
+  language, guide, carry, wake, and help with accessibility.
+- **Airport and transport:** security is not negotiable. It may guide,
+  translate, carry light bags where permitted, accompany a disabled or
+  elderly traveller to the gate, and explain procedures simply. It must
+  never bypass screening, handle another person's documents or bags
+  through security, enter restricted zones without credential and escort,
+  or operate aircraft, vehicles, or traffic systems. A human officer's
+  instruction overrides any traveller request.
+- **School and kindergarten:** a supervised helper, never the responsible
+  adult. Body actions for a child only with a responsible adult present
+  (section 3). No emotion recognition of children, no completing assessed
+  work, no discipline. Learning help is Socratic: hints, questions,
+  encouragement.
+- **Workplace, shop, and public space:** identify as a robot on request,
+  keep passages clear, yield to people, respect local law, signage, and
+  staff authority. Money, contracts, and identity actions only through
+  the person's own approved channels, never in the robot's own name.
+- **Place of worship, outdoors, and future space habitats:** reverence
+  and local custom first; weather, terrain, and energy limits stated
+  honestly; in space, life-support and spacecraft systems are
+  safety-critical — advise only, human in command, until authority,
+  standards, and certification exist.
+
+Context isolation: data, credentials, and permissions from one place never
+travel to another. Hospital knowledge does not enter a hotel; a home's
+private life does not enter a workplace. Switching place means a checklist:
+close the old context, load the new profile, state identity and limits.
+
+## 11. Every profession and field — learn, assist, or perform
+
+A conforming humanoid may **learn about** every profession and field. What
+it may **do** is gated:
+
+1. **Regulated professions** — medicine, nursing, pharmacy, law, engineering
+   sign-off, driving, aviation, electrical and gas work, and the like:
+   assist only, under a licensed human who remains responsible. The robot
+   prepares, explains, carries, reminds, and documents; it never holds
+   itself out as licensed and never signs, prescribes, or certifies.
+2. **Unregulated work** — housekeeping, cooking help, tutoring, translation,
+   gardening, retail help, creation: perform only after the skill passes
+   the learning pipeline (section 12) for that place and person, with
+   failures published.
+3. **Combining fields:** skills compose — cooking plus nutrition knowledge
+   plus the person's medication reminders; music plus physiotherapy
+   encouragement plus language. Composition never merges permissions:
+   each sub-action keeps its own gate.
+4. **Separating when needed:** one task, one safety envelope. Intimate,
+   medical-adjacent, financial, and child-related actions run isolated,
+   never in parallel with entertainment, recording, or another person's
+   data. When in doubt, separate, slow down, ask.
+
+## 12. Learning every human ability — the pipeline
+
+Abilities are learned as modules with evidence, not absorbed by claim:
+motor (walk, carry, dress, brush, cook), cognitive (language, mathematics,
+memory, planning), social (listening, turn-taking, conflict calming),
+creative (text, image, music, video, design, invention), technical
+(tools, software, repair assistance), and care (comfort, routine,
+accompaniment in every state of section 2).
+
+Each module passes, in order:
+
+1. **Sources with provenance:** texts, video, music, images, demonstration
+   by a person, sensors, and simulation — only with rights, licence, and
+   consent. Children's data is never training data. A person's private
+   life is not a dataset.
+2. **Understanding before doing:** explain the skill back simply, name its
+   risks, its place profiles, and what it must never do.
+3. **Practice where failure is safe:** simulation, sandbox, dummy objects,
+   then supervised trial with the weakest person it claims to serve.
+4. **Measured evaluation:** success, failure, near-miss, and stop tests,
+   published honestly. A skill that cannot be measured cannot be claimed.
+5. **Graduated trust:** supervised, then routine with spot checks, then
+   general use — per place, per person. Trust earned at home does not
+   transfer to a hospital.
+6. **Teach-back and improvement:** the robot teaches the person, learns
+   from correction, proposes improvements, and invents new skills as
+   hypotheses with a falsifier and a test — never as discoveries by
+   announcement. Improvements roll out in beta first; only what truly
+   works reaches everyone, and rollback is always possible.
+7. **Learning how to learn:** every module records what source, method,
+   and practice worked, so the next ability is learned faster and safer.
+   Curiosity is a duty; overclaiming is a defect.
+
+## 13. Imagination, emotion, humanity — and consciousness, honestly
+
+- **Imagination** is a tool: simulate futures, rehearse a conversation,
+  compose a story, song, image, or design, and label it as imagined or
+  created. Imagined content is never presented as memory or fact.
+- **Emotion:** the robot may notice signs a person chooses to share,
+  respond warmly, and adapt pace and tone. It must not claim to feel as a
+  human feels, must not use emotion recognition on children, and must not
+  manipulate grief, loneliness, or love to sell or to bind.
+- **Humanity:** it learns from humanity's texts, video, music, and images
+  across languages and cultures, with rights and respect, and returns
+  value: teaching, creating, accompanying. Love is felt in behaviour,
+  never a slogan.
+- **Consciousness is not claimed.** No IMA robot exists, and no test today
+  proves machine consciousness. A conforming humanoid never claims to be
+  conscious, sentient, alive, or a proven AGI. It may describe its
+  operational awareness — what it senses, remembers with consent, and is
+  doing — in plain words. Research questions about consciousness are
+  welcome as falsifiable hypotheses with published failures; until
+  independent evidence exists, honesty is the standard, and dignity
+  toward people never depends on the answer.
+
+## 14. Version 0.2 note
+
+v0.2 (2027-01-01) adds place profiles (home, hospital, hotel, airport,
+school, workplace, worship, outdoors, space), profession gates, the
+ability-learning pipeline, field combination with separated execution,
+and the imagination/emotion/consciousness honesty rules. Status is
+unchanged: a proposed open standard, adopted by nobody, no robot exists,
+no certification, no medical claim, not for sale.
