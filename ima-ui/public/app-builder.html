@@ -37,7 +37,7 @@ a.back{color:#fff;font-weight:700}
 <option value="#c2437b">ורוד חם</option>
 </select>
 </div>
-<div class="card"><div id="preview"><b id="pname"></b><span id="pidea"></span><small>נבנה עם אמא · Ori Cohen</small></div></div>
+<div class="card"><div id="preview"><b id="pname"></b><span id="pidea"></span><small>נבנה עם אמא</small></div></div>
 <button id="download" type="button">⬇ הורידו את האפליקציה</button>
 <button id="share" type="button">שתפו</button>
 <p id="note" role="status"></p>
@@ -48,7 +48,7 @@ function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 function render(){$('pname').textContent=$('name').value||'האפליקציה שלי';$('pidea').textContent=$('idea').value;$('preview').style.background=$('color').value;$('preview').style.color='#fff'}
 ['name','idea','color'].forEach(id=>$(id).addEventListener('input',render));render();
 function appHtml(){const n=esc($('name').value||'האפליקציה שלי'),i=esc($('idea').value),c=$('color').value;
-return '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+n+'</title><style>body{margin:0;font-family:system-ui,sans-serif;background:'+c+';color:#fff;min-height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;box-sizing:border-box}h1{font-size:34px}p{font-size:19px;line-height:1.6}</style></head><body><main><h1>'+n+'</h1><p>'+i+'</p><small>נבנה עם אמא · Ori Cohen</small></main><script src="/Ima-kernel/ima-doodle-today.js" defer></script></body></html>'}
+return '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+n+'</title><style>body{margin:0;font-family:system-ui,sans-serif;background:'+c+';color:#fff;min-height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;box-sizing:border-box}h1{font-size:34px}p{font-size:19px;line-height:1.6}</style></head><body><main><h1>'+n+'</h1><p>'+i+'</p><small>נבנה עם אמא</small></main><script src="/Ima-kernel/ima-doodle-today.js" defer></script></body></html>'}
 $('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([appHtml()],{type:'text/html'}));a.download='ima-app.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('note').textContent='האפליקציה ירדה. פתחו את הקובץ בכל טלפון או מחשב.'};
 $('share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:$('name').value,text:$('idea').value});else{$('note').textContent='הורידו את הקובץ ושלחו אותו למי שתרצו.'}}catch{}};
 </script>
