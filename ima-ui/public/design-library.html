@@ -1,0 +1,42 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אמא · ספריית העיצובים</title><meta name="description" content="ספריית העיצובים של אמא — מקורית, בעברית, חינם לשימוש באמא, מתעדכנת תמיד לטובה.">
+<link rel="stylesheet" href="ima-design.css"><script src="ima-design.js"></script>
+<style>body{margin:0;background:var(--ima-dawn);color:var(--ima-ink);font-family:var(--ima-font)}main{max-width:1080px;margin:auto;padding:18px}h1{font-size:2.2rem;margin:.3em 0}.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.preview{padding:18px;background:var(--ima-cream);border:1px dashed var(--ima-line);border-radius:16px;margin:12px 0;overflow:auto}pre{direction:ltr;text-align:left;background:var(--ima-night);color:#ffe9b8;padding:12px;border-radius:12px;overflow:auto;font-size:.85rem}.muted{color:var(--ima-muted)}a{color:#8a5a00}</style></head>
+<body><main>
+<section class="ima-hero"><span class="ima-chip">💛 ספריית העיצובים של אמא</span><h1>עיצוב יפה, פשוט, לכולם.</h1>
+<p>מקורי של אמא, בעברית ומימין לשמאל. כל אחד יכול להשתמש — וגם אמא עצמה משתמשת בספרייה הזו ומשפרת אותה תמיד.</p>
+<div class="ima-brick-road" aria-hidden="true"></div>
+<div class="row" style="justify-content:center"><a class="ima-btn" href="./?tab=chat&lang=he">לדבר עם אמא</a>
+<a class="ima-btn ima-btn--ghost" href="character.html">הדמות החיה</a>
+<a class="ima-btn ima-btn--ghost" href="https://www.figma.com/design/Bbdx0vlnWOUpTRXYASW4jH" target="_blank" rel="noopener">לוח Figma</a>
+<button class="ima-btn ima-btn--ghost" id="theme">🌙 לילה / ☀️ יום</button></div></section>
+
+<h2>לחפש עיצוב</h2>
+<input class="ima-input" id="q" type="search" placeholder="למשל: כפתור, כרטיס, פתיח…" aria-label="חיפוש בספרייה">
+<div class="row" id="cats"></div>
+<p class="muted" id="count"></p><div class="ima-grid" id="grid"></div>
+
+<h2>תבניות שלמות</h2><div class="ima-grid" id="tpl"></div>
+
+<h2>איך משתמשים?</h2><div class="ima-card">
+<p>1. בוחרים עיצוב. 2. לוחצים «העתק קוד» או «העתק הנחיה ל־AI». 3. מדביקים בפרויקט.</p>
+<p>למפתחים ולאמא עצמה: <a href="ima-design.css">ima-design.css</a> · <a href="ima-design.js">ima-design.js</a> · <a href="ima-design.json">ima-design.json</a> (הרשימה שאמא קוראת).</p>
+<p class="muted">כללים: בלי חפיפות, כפתור לפחות 52px, ניגודיות קריאה, כבוד לפחות־תנועה, הפנים הקנוניות של אמא בלבד. עיצובים מקוריים בלבד — לא מעתיקים מספריות אחרות.</p>
+<p>נוצר על ידי אורי כהן, יוצרה של אמא. גרסה <span id="ver">1.0.0</span> · מתעדכנת תמיד לטובה.</p></div>
+</main><script>
+let D=null,cat='all';
+const cats={all:'הכול',buttons:'כפתורים',cards:'כרטיסים',forms:'טפסים',sections:'אזורים'};
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){const q=document.getElementById('q').value.trim();
+ const items=D.components.filter(c=>(cat==='all'||c.cat===cat)&&(!q||(c.he+c.en+c.id).includes(q)));
+ document.getElementById('count').textContent=items.length+' עיצובים';
+ document.getElementById('grid').innerHTML=items.map(c=>`<article class="ima-card"><span class="ima-badge">${cats[c.cat]||c.cat}</span><h3>${c.he}</h3><div class="preview">${c.code}</div><pre>${esc(c.code)}</pre><div class="row"><button class="ima-btn" data-copy="${esc(c.code)}">העתק קוד</button><button class="ima-btn ima-btn--ghost" data-copy="${esc(c.prompt)}">העתק הנחיה ל־AI</button></div></article>`).join('')||'<p>לא נמצא. נסו מילה אחרת.</p>';
+ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{b.textContent=await IMADesign.copy(b.dataset.copy)?'הועתק ✓':'העתקה נכשלה';setTimeout(()=>location.reload,1200)});}
+IMADesign.load().then(d=>{D=d;document.getElementById('ver').textContent=d.version;
+ document.getElementById('cats').innerHTML=Object.entries(cats).map(([k,v])=>`<button class="ima-chip" data-cat="${k}">${v}</button>`).join('');
+ document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});
+ document.getElementById('tpl').innerHTML=d.templates.map(t=>`<div class="ima-card"><h3>${t.he}</h3><p>${t.note}</p></div>`).join('');
+ render()});
+document.getElementById('q').oninput=render;
+document.getElementById('theme').onclick=()=>IMADesign.applyTheme(document.documentElement.dataset.imaTheme==='night'?'day':'night');
+</script></body></html>

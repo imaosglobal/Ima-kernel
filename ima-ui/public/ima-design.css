@@ -1,0 +1,23 @@
+/* IMA Design Library v1 — original, by Ori Cohen / IMA. Free to use in IMA. */
+:root{
+ --ima-dawn:#fff7e8;--ima-cream:#fffdf7;--ima-gold:#d99a2b;--ima-gold-2:#f4c95d;
+ --ima-ink:#2b2118;--ima-muted:#6f5d4c;--ima-rose:#c96f5a;--ima-sky:#7fb3c8;
+ --ima-leaf:#6f9e6a;--ima-night:#1d1712;--ima-line:#ead9bd;--ima-card:#ffffff;
+ --ima-radius:20px;--ima-radius-s:12px;--ima-shadow:0 10px 30px rgba(90,60,20,.14);
+ --ima-font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Hebrew",Arial,sans-serif;
+ --ima-space:16px;--ima-touch:52px;
+}
+[data-ima-theme="night"]{--ima-dawn:#1d1712;--ima-cream:#241c15;--ima-ink:#fff3dd;--ima-muted:#d8c3a5;--ima-line:#4a3826;--ima-card:#2c2118;--ima-shadow:0 10px 30px rgba(0,0,0,.4)}
+.ima-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:var(--ima-touch);padding:.7rem 1.3rem;border-radius:999px;border:2px solid transparent;background:linear-gradient(135deg,var(--ima-gold-2),var(--ima-gold));color:#2b1d05;font:700 1rem var(--ima-font);cursor:pointer;text-decoration:none}
+.ima-btn:hover{filter:brightness(1.05)} .ima-btn:focus-visible{outline:3px solid var(--ima-sky);outline-offset:2px}
+.ima-btn--ghost{background:var(--ima-card);border-color:var(--ima-line);color:var(--ima-ink)}
+.ima-btn--rose{background:linear-gradient(135deg,#e59a86,var(--ima-rose));color:#fff}
+.ima-card{background:var(--ima-card);border:1px solid var(--ima-line);border-radius:var(--ima-radius);box-shadow:var(--ima-shadow);padding:20px;color:var(--ima-ink);font-family:var(--ima-font)}
+.ima-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .8rem;border-radius:999px;background:var(--ima-dawn);border:1px solid var(--ima-line);color:var(--ima-ink);font:600 .9rem var(--ima-font)}
+.ima-input{width:100%;min-height:var(--ima-touch);padding:.7rem 1rem;border-radius:var(--ima-radius-s);border:2px solid var(--ima-line);background:var(--ima-card);color:var(--ima-ink);font:1rem var(--ima-font);box-sizing:border-box}
+.ima-input:focus{outline:3px solid var(--ima-sky);outline-offset:1px}
+.ima-hero{background:radial-gradient(120% 140% at 50% 0%,#ffe9b8 0%,var(--ima-dawn) 55%,var(--ima-cream) 100%);color:var(--ima-ink);font-family:var(--ima-font);border-radius:28px;padding:36px 22px;text-align:center}
+.ima-brick-road{height:14px;border-radius:999px;background:repeating-linear-gradient(90deg,var(--ima-gold-2) 0 34px,var(--ima-gold) 34px 38px)}
+.ima-grid{display:grid;gap:var(--ima-space);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ima-badge{display:inline-block;padding:.2rem .6rem;border-radius:999px;background:var(--ima-leaf);color:#fff;font:700 .8rem var(--ima-font)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
