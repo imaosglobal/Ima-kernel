@@ -4,49 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>קולנוע חי — אמא</title>
-<meta name="description" content="סרט חי שמשתנה לפי הצופה, הזווית והמכשיר, בלי משקפיים. המצאה של אורי כהן.">
+<meta name="description" content="אולם קולנוע חי: סרט מיוטיוב או מהמכשיר, בתוך העולם של אמא, עם שכבות עומק חיות. המצאה של אורי כהן.">
 <style>
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:#1b1035;color:#fff}
-  header{padding:16px;text-align:center} h1{margin:0 0 6px;font-size:28px} p{margin:4px 0;line-height:1.5}
-  .stage{position:relative;height:62vh;margin:8px;border-radius:18px;overflow:hidden;background:linear-gradient(#2b1a5e,#7b2d8b 55%,#f2a65a);touch-action:none}
-  .layer{position:absolute;inset:-6%;will-change:transform;pointer-events:none}
-  .stars{background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(2px 2px at 45% 55%,#ffe9b0,transparent),radial-gradient(2px 2px at 85% 45%,#fff,transparent)}
-  .sun{position:absolute;left:50%;top:52%;width:120px;height:120px;margin:-60px;border-radius:50%;background:radial-gradient(circle,#fff3c4,#f7b733 70%,transparent 72%)}
-  .hills{background:radial-gradient(120% 60% at 50% 115%,#241047 60%,transparent 61%)}
-  .caption{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-weight:700;text-shadow:0 2px 8px #000}
-  .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px}
-  button{font-size:17px;padding:12px 18px;border-radius:999px;border:0;background:#f7b733;color:#241047;font-weight:700}
-  .calm .layer{transition:transform .6s}
-  footer{padding:14px;text-align:center;opacity:.9}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#1b1035;color:#fff8e7}
+header{padding:16px;text-align:center}h1{margin:0 0 6px;font-size:28px}p{line-height:1.55}
+main{max-width:820px;margin:auto;padding:0 12px 110px}
+.hall{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(#2b1a5e,#7b2d8b 55%,#f2a65a);padding:26px 18px 34px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.layer{position:absolute;inset:-6%;will-change:transform;pointer-events:none}
+.stars{background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(2px 2px at 45% 55%,#ffe9b0,transparent),radial-gradient(2px 2px at 85% 45%,#fff,transparent)}
+.hills{background:radial-gradient(120% 60% at 50% 118%,#241047 60%,transparent 61%)}
+.screen{position:relative;z-index:2;background:#000;border:3px solid #ffd98a;border-radius:16px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center}
+.screen iframe,.screen video{width:100%;height:100%;border:0}
+.seats{position:relative;z-index:2;text-align:center;font-size:26px;letter-spacing:8px;margin-top:14px}
+.caption{position:relative;z-index:2;text-align:center;font-weight:700;text-shadow:0 2px 8px #000;margin-top:6px}
+.card{background:rgba(24,16,48,.92);border:1.5px solid #ffd98a;border-radius:22px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 8px;font-size:20px}
+button{font-size:16px;padding:12px 18px;border-radius:999px;border:0;background:#ffd98a;color:#2e1a52;font-weight:800;cursor:pointer;margin:4px 2px}
+button.ghost{background:transparent;color:#ffd98a;border:1.5px solid #ffd98a}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #ffd98a;font-size:16px;margin:6px 0;background:#fff;color:#222}
+label{display:block;line-height:1.5;margin:8px 0}
+.small{font-size:14px;opacity:.92}
+a{color:#ffd98a}
+.calm .layer{transition:transform .6s}
 </style>
 </head>
 <body>
 <header>
-  <h1>קולנוע חי</h1>
-  <p>סרט אחד שמשתנה לפי הצופה והזווית. גררו באצבע או הטו את הטלפון — בלי משקפיים.</p>
+<h1>🍿 קולנוע חי</h1>
+<p id="greet">סרט אחד, אולם חי. גררו באצבע — האולם זז איתכם, בלי משקפיים.</p>
 </header>
-<div class="stage" id="stage" aria-label="דמו קולנוע חי: שכבות עומק זזות לפי האצבע">
-  <div class="layer stars" data-depth="6"></div>
-  <div class="layer" data-depth="14"><div class="sun"></div></div>
-  <div class="layer hills" data-depth="26"></div>
-  <div class="caption">אמא, מכל זווית — כאן איתך</div>
+<main>
+<div class="hall" id="hall" aria-label="אולם קולנוע חי עם שכבות עומק">
+<div class="layer stars" data-depth="6"></div>
+<div class="layer hills" data-depth="22"></div>
+<div class="screen" id="screen"><p>🎬 המסך מחכה לסרט שלכם<br>הדביקו קישור YouTube או בחרו סרטון מהמכשיר</p></div>
+<div class="seats" aria-hidden="true">🪑🪑🪑🪑🪑</div>
+<div class="caption">אמא, מכל זווית — כאן איתך</div>
 </div>
-<div class="row">
-  <button id="tilt" type="button">הפעלת הטיה</button>
-  <button id="calm" type="button">מצב רגוע</button>
-</div>
-<footer>המצאה של אורי כהן, יוצרה של אמא · <a href="./" style="color:#ffd98a">חזרה לאמא</a></footer>
+
+<section class="card">
+<h2>סרט מיוטיוב, בתוך האולם</h2>
+<input id="yt" placeholder="קישור YouTube…">
+<button id="ytPlay" type="button">▶ הציגו באולם</button>
+<button id="full" type="button" class="ghost">מסך מלא</button>
+<button id="calm" type="button" class="ghost">מצב רגוע</button>
+<p id="ytOut" role="status"></p>
+<p class="small">מתנגן דרך הנגן הרשמי של YouTube, בהטמעה חוקית — בלי הורדה ובלי העתקה. טוב יותר מאולם רגיל: האולם עצמו חי, זז עם הצופה, ונשאר בתוך העולם של אמא.</p>
+</section>
+
+<section class="card">
+<h2>סרט מהמכשיר</h2>
+<label><input type="checkbox" id="rights" style="width:auto"> זה סרט שלי, או שיש לי רשות להציג אותו</label>
+<input type="file" id="upload" accept="video/*">
+<p class="small">הסרט נשאר במכשיר ולא עולה לשרת. בלי זכויות — לא מציגים.</p>
+</section>
+
+<p style="text-align:center">המצאה של אורי כהן, יוצרה של אמא · <a href="./world.html">🌍 העולם</a> · <a href="./music.html">🎵 מוזיקה</a> · <a href="./">💛 אמא</a></p>
+</main>
+<script src="./ima-live.js"></script>
 <script>
 (function(){
-  var stage=document.getElementById('stage'),layers=[].slice.call(stage.querySelectorAll('.layer')),calm=false;
-  function move(x,y){layers.forEach(function(l){var d=+l.dataset.depth*(calm?0.25:1);l.style.transform='translate('+(-x*d)+'px,'+(-y*d)+'px)';});}
-  stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect();move((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5);});
-  document.getElementById('calm').addEventListener('click',function(){calm=!calm;document.body.classList.toggle('calm',calm);this.textContent=calm?'מצב מלא':'מצב רגוע';move(0,0);});
-  document.getElementById('tilt').addEventListener('click',function(){
-    function on(e){if(e.gamma==null)return;move(Math.max(-.5,Math.min(.5,e.gamma/60)),Math.max(-.5,Math.min(.5,(e.beta-45)/60)));}
-    if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(function(s){if(s==='granted')window.addEventListener('deviceorientation',on);});}
-    else window.addEventListener('deviceorientation',on);
-  });
+var $=function(id){return document.getElementById(id)};
+$('greet').textContent=IMALive.greet()+' סרט אחד, אולם חי. גררו באצבע — האולם זז איתכם, בלי משקפיים.';
+var hall=$('hall'),layers=[].slice.call(hall.querySelectorAll('.layer')),calm=false;
+function move(x,y){layers.forEach(function(l){var d=+l.dataset.depth*(calm?.25:1);
+ l.style.transform='translate('+(-x*d)+'px,'+(-y*d)+'px)'})}
+hall.addEventListener('pointermove',function(e){var r=hall.getBoundingClientRect();
+ move((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});
+$('calm').onclick=function(){calm=!calm;document.body.classList.toggle('calm',calm);
+ this.textContent=calm?'מצב מלא':'מצב רגוע';move(0,0)};
+function ytId(v){var m=String(v).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:null}
+$('ytPlay').onclick=function(){var id=ytId($('yt').value);
+ if(!id){$('ytOut').textContent='לא זיהיתי קישור YouTube. נסו קישור מלא 💛';return}
+ $('screen').innerHTML='<iframe title="סרט באולם החי" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture; fullscreen" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0"></iframe>';
+ $('ytOut').textContent='הסרט באולם 🍿'};
+$('full').onclick=function(){var s=$('screen');
+ if(s.requestFullscreen)s.requestFullscreen()};
+$('upload').onchange=function(){var f=this.files[0];if(!f)return;
+ if(!$('rights').checked){$('ytOut').textContent='קודם אשרו שזה סרט שלכם או שיש רשות 💛';this.value='';return}
+ $('screen').innerHTML='<video controls autoplay src="'+URL.createObjectURL(f)+'"></video>';
+ $('ytOut').textContent='הסרט שלכם באולם 🍿'};
 })();
 </script>
 </body>

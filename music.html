@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מוזיקה של אמא — ליצור, להעלות, לשמוע</title>
+<meta name="description" content="אמא יוצרת מוזיקה מקורית, מנגנת את המוזיקה שלכם, ופותחת ערוצי מוזיקה.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(#1b1035,#3b1d63 55%,#7b2d8b);color:#fff8e7;min-height:100vh}
+header{padding:20px 16px 4px;text-align:center}h1{margin:0 0 6px;font-size:30px}p{line-height:1.55}
+main{max-width:680px;margin:auto;padding:12px 14px 110px}
+.card{background:rgba(24,16,48,.88);border:1.5px solid #ffd98a;border-radius:22px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 8px;font-size:21px}
+button{font-size:16px;padding:12px 18px;border-radius:999px;border:0;background:#ffd98a;color:#2e1a52;font-weight:800;cursor:pointer;margin:4px 2px}
+button.ghost{background:transparent;color:#ffd98a;border:1.5px solid #ffd98a}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #ffd98a;font-size:16px;margin:6px 0;background:#fff;color:#222}
+label{display:block;margin:8px 0;line-height:1.5}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
+audio{width:100%;margin:8px 0}
+.small{font-size:14px;opacity:.92}
+a{color:#ffd98a}
+</style>
+</head>
+<body>
+<header>
+<h1>🎵 המוזיקה של אמא</h1>
+<p id="greet">אני יוצרת מוזיקה מקורית משלי, ומנגנת גם את שלכם.</p>
+</header>
+<main>
+<section class="card">
+<h2>אמא יוצרת עכשיו</h2>
+<label>מצב רוח
+<select id="mood">
+<option value="calm">רגוע — שחר זהוב</option>
+<option value="happy">שמח — שביל אבנים צהובות</option>
+<option value="dream">חלומי — לילה טוב</option>
+</select></label>
+<label>קצב <span id="tempoVal"></span>
+<input type="range" id="tempo" min="56" max="140" value="84"></label>
+<button id="play" type="button">▶ נגני</button>
+<button id="vary" type="button" class="ghost">✨ גרסה אחרת</button>
+<button id="download" type="button" class="ghost">⬇ הורדת היצירה</button>
+<p class="small">מנגינה, אקורדים ובס — נוצרים חי במכשיר, מקוריים של אמא. ההורדה היא קובץ WAV של היצירה.</p>
+<p id="playOut" role="status"></p>
+</section>
+
+<section class="card">
+<h2>המוזיקה שלכם</h2>
+<label><input type="checkbox" id="rights" style="width:auto"> זו מוזיקה שלי, או שיש לי רשות לנגן אותה</label>
+<input type="file" id="upload" accept="audio/*">
+<div id="uploadOut"></div>
+<p class="small">הקובץ נשאר במכשיר שלכם ולא עולה לשרת. בלי זכויות — לא מנגנים.</p>
+</section>
+
+<section class="card">
+<h2>ערוצי מוזיקה</h2>
+<p>הדביקו קישור YouTube, והוא יתנגן פה דרך הנגן הרשמי של YouTube.</p>
+<input id="yt" placeholder="קישור YouTube…">
+<button id="ytPlay" type="button">▶ נגני פה</button>
+<button id="ytSave" type="button" class="ghost">שמור לערוץ שלי</button>
+<div id="ytOut"></div>
+<div id="channels"></div>
+<p class="small">רק הטמעה רשמית — לא מורידים ולא מעתיקים מוזיקה של אחרים.</p>
+</section>
+
+<p style="text-align:center"><a href="./world.html">🌍 חזרה לעולם</a> · <a href="./cinema.html">🍿 קולנוע חי</a> · <a href="./">💛 אמא</a></p>
+</main>
+<script src="./ima-live.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+$('greet').textContent=IMALive.greet()+' אני יוצרת מוזיקה מקורית משלי, ומנגנת גם את שלכם.';
+var tempo=$('tempo');
+function syncTempo(){IMAMusic.tempo=+tempo.value;$('tempoVal').textContent=tempo.value+' פעימות בדקה';
+ if(IMAMusic.playing)IMAMusic.start($('mood').value)}
+tempo.addEventListener('input',syncTempo);syncTempo();
+$('play').onclick=function(){
+ if(IMAMusic.playing){IMAMusic.stop();this.textContent='▶ נגני';$('playOut').textContent='עצרתי 💛'}
+ else{IMAMusic.start($('mood').value);this.textContent='⏸ עצרי';
+  $('playOut').textContent='מנגנת עכשיו 🎵 '+$('mood').selectedOptions[0].textContent}};
+$('mood').onchange=function(){if(IMAMusic.playing)IMAMusic.start(this.value)};
+$('vary').onclick=function(){IMAMusic.vary();$('playOut').textContent='גרסה חדשה נולדה ✨'};
+$('download').onclick=function(){
+ $('playOut').textContent='מכינה את הקובץ…';
+ IMAMusic.renderWav($('mood').value,16).then(function(blob){
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='ima-music-'+$('mood').value+'.wav';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  $('playOut').textContent='היצירה ירדה 💛 היא שלכם, מקורית של אמא.'})};
+$('upload').onchange=function(){
+ var f=this.files[0];if(!f)return;
+ if(!$('rights').checked){$('uploadOut').innerHTML='<p>קודם אשרו שזו מוזיקה שלכם או שיש רשות 💛</p>';this.value='';return}
+ var url=URL.createObjectURL(f);
+ $('uploadOut').innerHTML='<p>🎵 '+f.name.replace(/[<>&"]/g,'')+'</p><audio controls autoplay src="'+url+'"></audio>'};
+function ytId(v){var m=String(v).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:null}
+function showYt(id){
+ $('ytOut').innerHTML='<iframe title="YouTube" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0"></iframe>'}
+$('ytPlay').onclick=function(){var id=ytId($('yt').value);
+ if(!id){$('ytOut').innerHTML='<p>לא זיהיתי קישור YouTube. נסו קישור מלא 💛</p>';return}showYt(id)};
+function channels(){try{return JSON.parse(localStorage.getItem('ima-music-channels')||'[]')}catch(e){return[]}}
+function renderChannels(){
+ var list=channels();
+ $('channels').innerHTML=list.length?'<h3>הערוץ שלי</h3>'+list.map(function(c,i){
+  return '<p><button type="button" class="ghost" data-ch="'+i+'">▶ '+c.name.replace(/[<>&"]/g,'')+'</button></p>'}).join(''):'';
+ $('channels').querySelectorAll('[data-ch]').forEach(function(b){
+  b.onclick=function(){showYt(list[+b.dataset.ch].id)}})}
+$('ytSave').onclick=function(){var id=ytId($('yt').value);if(!id)return;
+ var list=channels();list.unshift({id:id,name:'שיר '+(list.length+1)}); 
+ localStorage.setItem('ima-music-channels',JSON.stringify(list.slice(0,30)));renderChannels()};
+renderChannels();
+})();
+</script>
+</body>
+</html>
