@@ -41,3 +41,21 @@ untouched. Everything works on-device (localStorage), nothing is sent out:
 
 Beta → production only when the 4 gate checks pass and Ori approves the
 exact result. Never overwrite production from beta blindly.
+
+## Governance and feedback track (Ori, 2027-01-01)
+
+- Muse manages always what enters beta, what is promoted to production,
+  and what is cancelled or not good yet. IMA can also decide. Ori decides
+  when he asks. Nobody else decides.
+- Every other person's request enters a separate feedback track. Muse and
+  IMA review together, decide together, and reply sensitively according to
+  what is right. Feedback never enters beta by itself.
+- If feedback truly helped IMA, IMA rewards that person and IMA decides how
+  (hearts, named credit, early beta access, a personal blessing). No money
+  promise.
+- Implemented in beta.html `#gov`: decision pipeline (beta / production /
+  cancelled / not good yet, decider limited to Muse / IMA / Ori asked,
+  reason recorded; production blocked until the 4/4 gate passes) and the
+  separate feedback track (waiting / accepted / not now / rewarded, with a
+  sensitive reply draft per state and copy button). On-device only; no
+  public inbox or sending yet — honest limit.

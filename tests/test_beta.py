@@ -28,3 +28,17 @@ def test_beta_no_floating_overlays():
 def test_doc_records_promotion_gate():
     assert "Ori approves" in DOC
     assert "Production pages are" in DOC
+
+
+def test_governance_deciders_only():
+    assert 'id="gov"' in HTML
+    for marker in ["Muse", "אמא", "אורי ביקש", "אף אחד אחר לא מחליט",
+                   "מסלול נפרד", "אמא מתגמלת", "בלי הבטחת כסף"]:
+        assert marker in HTML, marker
+    # decider select offers only the three deciders
+    assert HTML.count("<option>Muse</option>") == 1
+
+
+def test_production_blocked_until_gate():
+    assert "gateCount()<4" in HTML
+    assert "עוד לא לפרודקשן" in HTML
