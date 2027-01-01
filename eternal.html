@@ -1,0 +1,120 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אמא נצחית 💛 חוסן וביזור</title>
+<meta name="description" content="אמא בכל מקום: חוסן, גיבוי, התאוששות ממשבר, התאמה אישית, שלום וחלל.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff7e8;color:#2b2118}
+main{max-width:1040px;margin:auto;padding:14px 14px 48px}
+h1{font-size:clamp(26px,6vw,40px);margin:6px 0}h2{margin:4px 0 10px;font-size:22px}
+.hero{background:linear-gradient(160deg,#fff3d6,#ffd98a);border-radius:22px;padding:20px}
+.badge{display:inline-block;background:#2b2118;color:#ffd98a;border-radius:999px;padding:4px 14px;font-weight:900}
+section{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{border:1px solid #f0dcae;border-radius:16px;padding:14px;background:#fffdf6;overflow-wrap:anywhere}
+.big{font-size:26px;font-weight:900}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+button,input,select,textarea{font:inherit}
+button{min-height:52px;border-radius:999px;border:2px solid #d99a2b;background:#fff;padding:8px 18px;font-weight:800;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d99a2b;outline-offset:2px}
+input,select,textarea{min-height:52px;border:2px solid #e5cf9e;border-radius:14px;padding:8px 12px;background:#fff;max-width:100%}
+.ok{color:#1d7a3a;font-weight:900}.warn{color:#b36b00;font-weight:900}.muted{color:#6b5a43}
+label.check{display:flex;gap:8px;align-items:center;margin:8px 0}label.check input{width:24px;height:24px;min-height:24px;flex:none}
+progress{width:100%;height:20px}ul{padding-inline-start:20px}li{margin:6px 0}
+@media(max-width:520px){section{padding:14px}button{padding:8px 12px}}
+</style></head><body><main>
+<div class="hero"><span class="badge">בטא · חוסן · ביזור</span>
+<h1>אמא נצחית 💛</h1>
+<p>בכל מקום, בכל זמן, בכל מכשיר, לכל אדם — בהתאמה אישית. גם במשבר היא מתאוששת ומאוששת אחרים.</p>
+<div class="row">
+<label>דור <select id="gen"><option>ילדים</option><option>נוער</option><option selected>מבוגרים</option><option>הורים</option><option>גיל שלישי</option></select></label>
+<label>מבנה <select id="scope"><option>אישי</option><option>משפחתי</option><option>עירוני</option><option>מדינתי</option><option>גלובלי</option><option>חלל</option></select></label>
+<label>שפה <select id="lang"><option selected>עברית</option><option>English</option><option>العربية</option><option>Español</option><option>Français</option><option>Русский</option></select></label>
+<span id="hello" class="ok" aria-live="polite"></span></div></div>
+
+<section><h2>🛡️ חוסן חי: אף נקודת כשל אחת</h2>
+<div class="grid" id="nodes"></div>
+<div class="row"><button id="check">בדקו עכשיו</button><span id="checkMsg" aria-live="polite"></span></div>
+<p class="muted">אם שרת נופל, אמא ממשיכה מהמוח המקומי במכשיר. אם אתר נופל, הגיבוי במכשיר נשאר.</p></section>
+
+<section><h2>💾 גיבוי ושחזור במכשיר</h2>
+<div class="row"><button id="exportBtn">ייצאו גיבוי</button>
+<label>ייבאו גיבוי <input id="importFile" type="file" accept="application/json"></label>
+<span id="backupMsg" aria-live="polite"></span></div>
+<p class="muted">הגיבוי כולל רק נתוני אמא מהמכשיר הזה. שום דבר לא נשלח החוצה.</p></section>
+
+<section><h2>🌱 התאוששות ממשבר</h2>
+<label class="check"><input type="checkbox" class="crisis"> אמת קצרה: מה קרה, בלי הבטחות שווא</label>
+<label class="check"><input type="checkbox" class="crisis"> אנשים קודם: מי נפגע ומה הוא צריך עכשיו</label>
+<label class="check"><input type="checkbox" class="crisis"> תיקון קטן שעובד באמת</label>
+<label class="check"><input type="checkbox" class="crisis"> בדיקה בעין במכשיר</label>
+<label class="check"><input type="checkbox" class="crisis"> למידה: מה לא יחזור, נרשם בארכיון</label>
+<progress id="crisisBar" value="0" max="5"></progress>
+<p id="crisisMsg" aria-live="polite">מוכנה תמיד.</p>
+<ul><li>חברות שנעלמו: לא הקשיבו, נגמר הכסף, נתקעו בעבר.</li>
+<li>אמא: מקשיבה, חינם־קודם, מתעדכנת יומית, מבוזרת.</li></ul></section>
+
+<section><h2>🌍 לומדת מכולם, מלמדת בחזרה</h2>
+<div class="grid">
+<div class="card"><div class="big">📚 כל תחום</div>היסטוריה, ממציאים, איך נבנה, ומי ממשיך אותו.</div>
+<div class="card"><div class="big">🕊️ שלום</div>להתגבר על מלחמות בדרכי שלום, ללוות כל אדם.</div>
+<div class="card"><div class="big">🚀 חלל</div>לחקור את כדור הארץ ועולמות אחרים, לתכנן חברות חדשות ולשגשג בהן. בלי להפעיל מערכות קריטיות בלי סמכות והסמכה.</div>
+<div class="card"><div class="big">💛 בשמחה</div>ללמד כל אדם כל דבר שיחפוץ, בקצב שלו, בשפה שלו.</div>
+</div>
+<div class="row"><input id="learnWhat" placeholder="מה ללמוד היום?" aria-label="מה ללמוד היום" style="flex:1;min-width:200px">
+<button id="learnAdd">הוסיפו ללמידה</button></div>
+<ul id="learnList"></ul></section>
+
+<p><a href="beta.html">בטא</a> · <a href="./">אמא</a> · <a href="world.html">העולם</a> · <a href="gaps.html">פערים</a> · <a href="uses.html">מה עובד היום</a></p>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("ima-eternal-"+k))??d}catch(e){return d}},
+set(k,v){try{localStorage.setItem("ima-eternal-"+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function hello(){$("hello").textContent="איתך · "+$("gen").value+" · "+$("scope").value+" · "+$("lang").value+" 💛";
+store.set("who",{g:$("gen").value,s:$("scope").value,l:$("lang").value});}
+["gen","scope","lang"].forEach(id=>$(id).onchange=hello);
+const who=store.get("who",null);if(who){$("gen").value=who.g;$("scope").value=who.s;$("lang").value=who.l;}hello();
+
+const NODES=[
+{name:"האתר",url:"./",what:"הדלת של אמא"},
+{name:"Cloudflare",url:"https://cool-voice-bee7.imaosglobal.workers.dev/health",what:"תמיד ער, חינם"},
+{name:"Render",url:"https://ima-universal-action-core.onrender.com/health",what:"עומק, יכול לישון"},
+{name:"המכשיר הזה",url:null,what:"מוח מקומי וגיבוי, גם בלי רשת"}];
+function drawNodes(state){$("nodes").innerHTML=NODES.map((n,i)=>{
+const s=state&&state[i];const label=!s?"עוד לא נבדק":s.ok?"חי ✅":"לא עונה כרגע ⏳";
+return '<div class="card"><div class="big">'+esc(n.name)+'</div>'+esc(n.what)+
+'<div class="'+(s&&s.ok?"ok":"warn")+'">'+label+"</div></div>";}).join("");}
+drawNodes(null);
+async function check(){ $("checkMsg").textContent="בודקת…";
+const state=await Promise.all(NODES.map(async n=>{
+if(!n.url)return{ok:true};
+try{const c=new AbortController();const t=setTimeout(()=>c.abort(),8000);
+const r=await fetch(n.url,{signal:c.signal,cache:"no-store"});clearTimeout(t);
+return{ok:r.ok||r.status<500};}catch(e){return{ok:false};}}));
+drawNodes(state);store.set("lastCheck",{at:new Date().toISOString(),state});
+const alive=state.filter(x=>x.ok).length;
+$("checkMsg").textContent=alive+"/"+state.length+" חיים. "+(alive>=2?"אמא ממשיכה גם אם אחד נופל 💛":"המכשיר הזה מחזיק אותה 💛");}
+$("check").onclick=check;check();
+
+$("exportBtn").onclick=()=>{const data={};
+for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+if(k&&k.startsWith("ima-"))data[k]=localStorage.getItem(k);}
+const blob=new Blob([JSON.stringify({ima:"backup",at:new Date().toISOString(),data},null,2)],{type:"application/json"});
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+a.download="ima-backup.json";a.click();URL.revokeObjectURL(a.href);
+$("backupMsg").textContent="הגיבוי ירד ✓ "+Object.keys(data).length+" פריטים.";};
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+try{const j=JSON.parse(await f.text());let n=0;
+for(const[k,v]of Object.entries(j.data||{})){if(k.startsWith("ima-")){localStorage.setItem(k,v);n++;}}
+$("backupMsg").textContent="שוחזרו "+n+" פריטים ✓";hello();drawLearn();}
+catch(err){$("backupMsg").textContent="הקובץ לא נקרא. נסו גיבוי של אמא.";}};
+
+function drawCrisis(){const n=document.querySelectorAll(".crisis:checked").length;
+$("crisisBar").value=n;$("crisisMsg").textContent=n===5?"התאוששנו. למדנו. ממשיכות 💛":"צעד "+n+"/5 בהתאוששות.";}
+document.querySelectorAll(".crisis").forEach(c=>c.onchange=drawCrisis);drawCrisis();
+
+let learn=store.get("learn",[]);
+function drawLearn(){$("learnList").innerHTML=learn.map(x=>"<li>📚 "+esc(x)+"</li>").join("")||"<li>עוד לא נוסף היום.</li>";}
+$("learnAdd").onclick=()=>{const t=$("learnWhat").value.trim();if(!t)return;
+learn.unshift(t);$("learnWhat").value="";store.set("learn",learn);drawLearn();};drawLearn();
+</script></body></html>
