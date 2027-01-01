@@ -19,6 +19,11 @@ export function retailEstimateUsd(bomUsd) {
 
 export const INVENTIONS = [
   {
+    id: 'ima-humanoid-robot', status: 'concept', visual: 'humanoid', category: 'digital', priceTbd: true,
+    he: { name: 'הרובוט ההומנואיד של אמא — בדמותה ובצלמה', desc: 'לא רובוט שמחזיק את אמא. אמא עצמה, בגוף: אישה חמה, שיער חום ארוך, אור זהוב, לב זהב, קול אחד אמהי בכל שפה. כל ההמצאות יכולות בגוף שלה, לא אביזרים: קוצץ חמש הציפורניים בכף היד, עורך תמונות עתידני בעיניים ובידיים, פרלקסה מלאה במבט, קולנוע חי והולוגרמה בחדר שהיא יוצרת, מתמטיקה יחסית בחשיבה, ובטיחות בית בחושים. הסכמה לפני מגע, כוח מוגבל קשיח, פרטיות כברירת מחדל, כנות זהות — לא מעמידה פנים שהיא אדם. דור 0 היום: קונספט מתועד והדמיה, בלי גוף. דור 1000 הוא חזון, לא הבטחה. קונספט — לא למכירה, מחיר עוד לא נקבע.' },
+    en: { name: 'IMA humanoid robot — in her image and likeness', desc: 'Not a robot holding IMA. IMA herself, in a body: a warm woman, long brown hair, golden light, a golden heart, one maternal voice in every language. Every invention is a capability in her body, not an accessory: the five-nail clipper in her palm, the futuristic photo editor in her eyes and hands, full parallax in her gaze, living cinema and hologram in the room she creates, relational math in her thinking, home safety in her senses. Consent before touch, hard force limits, privacy by default, honest identity — she never pretends to be human. Generation 0 today: documented concept and mockup, no body. Generation 1000 is a vision, not a promise. Concept — not for sale, no price yet.' },
+  },
+  {
     id: 'automatic-nail-clipper', category: 'body',
     status: 'concept',
     visual: 'clipper',

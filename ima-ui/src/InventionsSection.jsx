@@ -51,6 +51,17 @@ function Scene({ uid, children }) {
 }
 
 const ART = {
+  humanoid: uid => <Scene uid={uid}>
+    <path d="M44 18 Q60 6 76 18 Q84 34 80 62 L72 62 Q76 34 68 24 Q60 18 52 24 Q44 34 48 62 L40 62 Q36 34 44 18 Z" fill="#6b3f22" />
+    <ellipse cx="60" cy="34" rx="13" ry="15" fill="#f4c778" />
+    <circle cx="55" cy="33" r="1.8" fill="#2e1a52" /><circle cx="65" cy="33" r="1.8" fill="#2e1a52" />
+    <path d="M55 41 Q60 45 65 41" fill="none" stroke="#8a4b2a" strokeWidth="2" strokeLinecap="round" />
+    <path d="M46 52 Q60 46 74 52 L80 88 Q60 96 40 88 Z" fill="#7c4a9e" stroke="#f4c778" strokeWidth="2" />
+    <path d="M46 56 Q32 66 28 80 M74 56 Q88 66 92 80" fill="none" stroke="#f4c778" strokeWidth="7" strokeLinecap="round" />
+    <circle cx="28" cy="82" r="5" fill="#f4c778" /><circle cx="92" cy="82" r="5" fill="#f4c778" />
+    <path d="M60 66 C54 60 47 64 49 69 C51 74 60 78 60 78 C60 78 69 74 71 69 C73 64 66 60 60 66 Z" fill="#ffd97a" />
+    <path d="M52 90 L50 102 M68 90 L70 102" stroke="#f4c778" strokeWidth="6" strokeLinecap="round" />
+  </Scene>,
   clipper: (uid, chamberLabel) => <Scene uid={uid}>
     <rect x="14" y="14" width="92" height="54" rx="16" fill="#3a2166" stroke="#f4c778" strokeWidth="2" />
     {[30, 46, 62, 78].map(x => <g key={x}>
