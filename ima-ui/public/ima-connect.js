@@ -39,8 +39,8 @@ window.IMAConnect={places:PLACES,context:ctx,url:url,
 go:function(id){var p=PLACES.find(function(x){return x.id===id});if(p)location.href=url(p)},
 setContext:function(k,v){ctx[k]=v;saveCtx()},
 github:{repo:'imaosglobal/Ima-kernel',readOnly:true,realtime_verified:false}};
-var css='#imaConnectBtn{position:fixed;inset-inline-end:12px;bottom:92px;z-index:9998;background:#2e1a52;color:#fff;border:2px solid #f2c14e;border-radius:999px;padding:10px 16px;font:700 15px system-ui;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}'
-+'#imaConnectPanel{position:fixed;inset-inline:10px;bottom:148px;z-index:9999;max-width:560px;margin:auto;max-height:72vh;overflow:auto;background:rgba(24,16,48,.97);color:#fff8e7;border:2px solid #f2c14e;border-radius:20px;padding:16px;font:15px/1.55 system-ui;display:none}'
+var css='#imaConnectBtn{position:fixed;inset-inline-end:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 256px);z-index:9998;background:#2e1a52;color:#fff;border:2px solid #f2c14e;border-radius:999px;padding:10px 16px;font:700 15px system-ui;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}'
++'#imaConnectPanel{position:fixed;inset-inline:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 316px);z-index:9999;max-width:560px;margin:auto;max-height:72vh;overflow:auto;background:rgba(24,16,48,.97);color:#fff8e7;border:2px solid #f2c14e;border-radius:20px;padding:16px;font:15px/1.55 system-ui;display:none}'
 +'#imaConnectPanel.open{display:block}#imaConnectPanel h2{margin:0 0 8px;font-size:20px}'
 +'#imaConnectPanel input{width:100%;box-sizing:border-box;padding:11px;border-radius:12px;border:1px solid #f2c14e;font-size:16px;margin:8px 0}'
 +'.ic-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ic-grid a{background:#3b2670;color:#fff;text-decoration:none;padding:11px;border-radius:13px;font-weight:650}'
