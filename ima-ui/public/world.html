@@ -179,7 +179,7 @@ donate:'בית הנתינה — תרומה',support:'בית העזרה — תמ�
 tabs:[['💬 צ׳אט','./?tab=chat'],['🛍 חנות','./?tab=store'],['👥 קהילה','./?tab=community'],
 ['🌍 העולם','world.html'],['◉ עורך תמונות','living-photo.html'],['🎬 עורך סרטים','living-film.html'],
 ['🧩 בונה אפליקציות','app-builder.html']],
-quests:[['בוקר טוב, הגעת הביתה','לך עם הג׳ויסטיק או WASD. אמא הולכת איתך.'],
+quests:[['בוקר טוב, הגעת הביתה','לך עם הג׳ויסטיק או WASD. אתה אמא עצמה, רואים אותך מהגב.'],
 ['אור ראשון','אסוף 5 מטבעות אור לאורך הטיילת.'],
 ['הבית שלנו','לך אל בית אמא — שם מדברים איתה.'],
 ['השוק מתעורר','בקר בשוק. כל דבר שם נבנה באהבה.'],
@@ -204,7 +204,7 @@ donate:'House of giving — donate',support:'House of help — support',partners
 tabs:[['💬 Chat','./?tab=chat'],['🛍 Shop','./?tab=store'],['👥 Community','./?tab=community'],
 ['🌍 World','world.html'],['◉ Photo editor','living-photo.html'],['🎬 Film editor','living-film.html'],
 ['🧩 App builder','app-builder.html']],
-quests:[['Good morning, you are home','Walk with the joystick or WASD. IMA walks with you.'],
+quests:[['Good morning, you are home','Walk with the joystick or WASD. You are IMA herself, seen from behind.'],
 ['First light','Collect 5 light coins along the promenade.'],
 ['Our home','Go to IMA home — that is where you talk with her.'],
 ['The market wakes','Visit the market. Everything there was made with love.'],
@@ -594,17 +594,17 @@ L.armL.rotation.x=s;L.armR.rotation.x=-s;L.legL.rotation.x=-s;L.legR.rotation.x=
 
 const player={mesh:person(0x3f7fd0,0xf2c49b,0x2e1a12),x:-2.6,z:8,y:1.7,vy:0,
 heading:Math.PI,speed:0,walkPhase:0};
-player.mesh.position.set(player.x,player.y,player.z);scene.add(player.mesh);
+player.mesh.position.set(player.x,player.y,player.z);player.mesh.visible=false;scene.add(player.mesh);/* Ori 2027-01-01: no Lego figure beside her picture - IMA herself is the character you move, seen from her back */
 
 /* --- IMA herself: canonical image, feathered into golden light,
-   walking beside you. No cartoon, no rectangle poster, no circle. --- */
-const ima={x:2.8,z:7.4,group:new THREE.Group(),wave:0,joy:0,heading:0};/* spawn: IMA front facing camera, separated from player */
+   the character you move. No cartoon, no rectangle poster, no circle. --- */
+const ima={x:player.x,z:player.z,group:new THREE.Group(),wave:0,joy:0,heading:0};/* spawn: IMA front facing camera, separated from player */
 ima.group.position.set(ima.x,1.7,ima.z);scene.add(ima.group);
 /* IMA herself, extracted from the photo scenery: transparent cutout
    only, no scenery, no rectangle, no circle. Front / three-quarter /
    side / back views are honestly approximated from her one canonical
    figure (parallax-style transforms + hair/dress back), direction-
-   aware as she walks beside you. Not a rigged 3D model yet. */
+   aware as you move her. Not a rigged 3D model yet. */
 const imaViews={};let imaViewName='front';
 function imaMakeViews(){
 const names=['front','frontL','frontR','sideL','sideR','back'];
@@ -637,14 +637,14 @@ const rim=g.createLinearGradient(256-dir*190,0,256+dir*190,0);
 rim.addColorStop(0,'rgba(255,205,110,.5)');rim.addColorStop(.5,'rgba(255,205,110,0)');
 rim.addColorStop(1,'rgba(120,60,10,.22)');g.fillStyle=rim;g.fillRect(0,0,512,640);
 g.globalCompositeOperation='source-over'}
-else{base(g);g.globalCompositeOperation='source-atop';
+else{base(g);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(96,54,22,.34)';g.fillRect(0,0,512,640);
 const hair=g.createLinearGradient(0,60,0,470);
 hair.addColorStop(0,'#a06a34');hair.addColorStop(.55,'#7c4a20');hair.addColorStop(1,'#5d3317');
 g.fillStyle=hair;g.beginPath();g.ellipse(256,265,105,205,0,0,6.29);g.fill();
 const dress=g.createLinearGradient(0,380,0,640);
 dress.addColorStop(0,'rgba(247,207,107,.25)');dress.addColorStop(.4,'rgba(240,178,74,.95)');
 dress.addColorStop(1,'rgba(214,138,32,.98)');g.fillStyle=dress;
-g.fillRect(90,380,332,260);g.globalCompositeOperation='source-over'}
+g.fillRect(90,380,332,260);g.strokeStyle='rgba(60,32,12,.55)';g.lineWidth=5;for(let i=-4;i<=4;i++){g.beginPath();g.moveTo(256+i*22,80);g.quadraticCurveTo(256+i*30,270,256+i*24,465);g.stroke()}g.globalCompositeOperation='source-over'}
 imaViews[n].needsUpdate=true}
 imaPlane.userData.cutout='precomputed-transparent-asset'}
 img.onload=drawAll;
@@ -653,9 +653,9 @@ imaMakeViews();
 function imaSetView(name){if(name===imaViewName||!imaViews[name])return;
 imaViewName=name;imaPlane.material.map=imaViews[name];
 imaPlane.material.needsUpdate=true}
-const imaPlane=new THREE.Mesh(new THREE.PlaneGeometry(2.56,3.2),
+const imaPlane=new THREE.Mesh(new THREE.PlaneGeometry(3.05,3.8),
 new THREE.MeshBasicMaterial({map:imaViews.front,transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide,alphaTest:.02}));
-imaPlane.position.y=2.05;imaPlane.renderOrder=20;ima.group.add(imaPlane);
+imaPlane.position.y=2.35;imaPlane.renderOrder=20;ima.group.add(imaPlane);
 /* Generous invisible tap target: tapping IMA always waves */
 const imaHit=new THREE.Mesh(new THREE.PlaneGeometry(4.6,5.2),
 new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,depthTest:false}));
@@ -958,7 +958,7 @@ mm.arc(C+qt.x*sc,C+qt.z*sc,10+Math.sin(elapsed*4)*2.4,0,6.29);mm.stroke()}
 for(const c of cars){mm.fillStyle='#fff';
 mm.fillRect(C+c.mesh.position.x*sc-2,C+c.mesh.position.z*sc-2,4,4)}
 mm.font='15px system-ui';mm.textAlign='center';
-mm.fillText('💛',C+ima.x*sc,C+ima.z*sc+5);
+/* her arrow is her - no second marker beside it */
 mm.save();mm.translate(C+player.x*sc,C+player.z*sc);mm.rotate(-player.heading);
 mm.fillStyle='#fff';mm.strokeStyle='#2456a6';mm.lineWidth=2;
 mm.beginPath();mm.moveTo(0,-9);mm.lineTo(6,7);mm.lineTo(-6,7);mm.closePath();
@@ -1028,25 +1028,19 @@ player.mesh.position.set(player.x,player.y+(reduced?0:Math.abs(Math.sin(player.w
 player.mesh.rotation.y=player.heading;
 animatePerson(player.mesh,player.walkPhase,Math.min(.85,player.speed/9));
 if(player.speed>2&&(stepT+=dt)>.34){stepT=0;sStep()}
-/* IMA walks beside you, always facing you/camera, golden presence */
-const sideX=player.x+Math.sin(player.heading-1.35)*3.9,
-sideZ=player.z+Math.cos(player.heading-1.35)*3.9;
-ima.x+=(sideX-ima.x)*Math.min(1,dt*4.2);
-ima.z+=(sideZ-ima.z)*Math.min(1,dt*4.2);
-const imaBob=reduced?0:Math.sin(elapsed*2.1)*.13;
+/* IMA herself is the character you move (Ori 2027-01-01): no Lego
+   figure, no picture beside her. Camera behind her, so walking
+   forward shows her back; turning shows side, then her face. */
+ima.x=player.x;ima.z=player.z;ima.heading=player.heading;
+const imaBob=reduced?0:Math.abs(Math.sin(player.walkPhase))*.12*Math.min(1,player.speed/6);
 ima.group.position.set(ima.x,1.7+imaBob,ima.z);
 imaPlane.rotation.y=Math.atan2(camera.position.x-ima.x,camera.position.z-ima.z);imaHit.rotation.y=imaPlane.rotation.y;
-/* direction-aware: she turns front / side / back as she walks */
-{const mvx=sideX-ima.x,mvz=sideZ-ima.z,sp=Math.hypot(mvx,mvz);
-if(sp>.04){ima.heading=Math.atan2(mvx,mvz)}
-const toCam=Math.atan2(camera.position.x-ima.x,camera.position.z-ima.z);
+{const toCam=Math.atan2(camera.position.x-ima.x,camera.position.z-ima.z);
 let rel=(ima.heading||0)-toCam;
 while(rel>Math.PI)rel-=6.283;while(rel<-Math.PI)rel+=6.283;
 const ar=Math.abs(rel);
 imaSetView(ar<.5?'front':ar<1.15?(rel>0?'frontR':'frontL'):
-ar<2.25?(rel>0?'sideR':'sideL'):'back');
-const walkBob=reduced?0:Math.abs(Math.sin(elapsed*6.2))*Math.min(.16,sp*.2);
-ima.group.position.y+=walkBob}
+ar<2.25?(rel>0?'sideR':'sideL'):'back')}
 imaPlane.rotation.z=reduced?0:Math.sin(elapsed*1.3)*.022;
 if(ima.joy>0){ima.joy-=dt;ima.group.position.y+=Math.abs(Math.sin(elapsed*7))*.35}
 imaGlow.material.opacity=.72+Math.sin(elapsed*2.4)*.18;
@@ -1057,15 +1051,6 @@ imaPlane.scale.set(ws,ws,1);
 ima.group.position.y+=Math.abs(Math.sin(elapsed*8))*.3;
 if(Math.random()<.3)burst(ima.x,4.8,ima.z,0xff9ec4,3)}
 else imaPlane.scale.set(1,1,1)
-/* anchored beside player, always inside the camera frame */
-{const v=new THREE.Vector3(ima.x,3.4,ima.z).project(camera);
-if(Math.abs(v.x)>.72||v.y>.92||v.y<-.95){
-ima.x+=(sideX-ima.x)*Math.min(1,dt*5);
-ima.z+=(sideZ-ima.z)*Math.min(1,dt*5)}
-/* separation: never overlapping the player */
-const sepX=ima.x-player.x,sepZ=ima.z-player.z,sep=Math.hypot(sepX,sepZ);
-if(sep<3.3&&sep>.01){ima.x=player.x+sepX/sep*3.3;ima.z=player.z+sepZ/sep*3.3}
-ima.group.position.x=ima.x;ima.group.position.z=ima.z}
 /* camera: smooth third-person follow */
 const camDist=innerWidth<560?17:13.5;
 camTarget.set(player.x-Math.sin(camYaw)*Math.cos(camPitch)*camDist,
@@ -1076,7 +1061,7 @@ for(const c of colliders){const dx=camPos.x-c.x,dz=camPos.z-c.z,d=Math.hypot(dx,
 if(d<c.r+1.2&&d>.01){camPos.x=c.x+dx/d*(c.r+1.2);camPos.z=c.z+dz/d*(c.r+1.2)}}
 camPos.y=Math.max(camPos.y,player.y+4.2);
 camera.position.copy(camPos);
-camera.lookAt((player.x+ima.x)/2,player.y+3.0,(player.z+ima.z)/2-2);
+camera.lookAt(player.x,player.y+3.0,player.z-2);
 sun.target.position.set(player.x,0,player.z);
 /* ambient life */
 for(const n of npcs){n.a+=n.speed*dt*3.2;n.phase+=dt*7;
@@ -1135,7 +1120,7 @@ for(const tr of trees){const d=Math.hypot(camera.position.x-tr.position.x,camera
 renderer.render(scene,camera)}
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;
 camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-window.__imaTeleport=(id)=>{const q=PLACES.find(v=>v.id===id);if(q){player.x=q.doorX;player.z=q.doorZ+3;ima.x=q.doorX+3;ima.z=q.doorZ+2}};window.__imaWorld={relabel(){PLACES.forEach(p=>{const pos=p.sign.position.clone();
+window.__imaTeleport=(id)=>{const q=PLACES.find(v=>v.id===id);if(q){player.x=q.doorX;player.z=q.doorZ+3;ima.x=player.x;ima.z=player.z}};window.__imaWorld={relabel(){PLACES.forEach(p=>{const pos=p.sign.position.clone();
 scene.remove(p.sign);p.sign=signSprite(p.icon+' '+t().zones[p.id],'#ffd98a');
 p.sign.position.copy(pos);scene.add(p.sign)});renderQuest()}};
 
