@@ -1,4 +1,12 @@
 {
+ "ability_families": [
+  "motor",
+  "cognitive",
+  "social",
+  "creative-text-image-music-video",
+  "technical",
+  "care"
+ ],
  "claim_requires_evidence": [
   "claimed-states-places-people",
   "risk-assessment",
@@ -45,6 +53,37 @@
   "medical_claim": false,
   "robot_exists": false
  },
+ "inner_life_honesty": {
+  "consciousness_claimed": false,
+  "emotion": "respond-warmly-never-claim-human-feeling-no-child-emotion-recognition",
+  "imagination": "simulation-and-creation-labelled-never-memory-or-fact",
+  "operational_awareness_only": true,
+  "proven_agi_claimed": false,
+  "sentient_claimed": false
+ },
+ "learning_pipeline": [
+  "sources-with-provenance-rights-consent",
+  "explain-back-risks-and-never-do",
+  "practice-simulation-sandbox-supervised",
+  "measured-evaluation-failures-published",
+  "graduated-trust-per-place-per-person",
+  "teach-back-invent-as-hypothesis-with-falsifier",
+  "beta-first-rollback-always",
+  "learn-how-to-learn"
+ ],
+ "medical_super_assistant": {
+  "called_doctor": false,
+  "capability_only_after_clinical_evaluation": true,
+  "diagnosis_by_robot": false,
+  "emergency_guide_cpr_aed_call_humans": true,
+  "every_field_knowledge": true,
+  "licensed_human_responsible": true,
+  "medical_data_isolated_never_training": true,
+  "realtime_measurement_with_consent": true,
+  "red_flags_escalate_immediately": true,
+  "treatment_or_dosage_by_robot": false,
+  "triage_support_not_authority": true
+ },
  "must": [
   "consent-before-touch",
   "withdrawal-stops-immediately",
@@ -66,7 +105,10 @@
   "place-profile-loaded-before-acting",
   "regulated-professions-assist-only",
   "skill-claimed-only-after-learning-pipeline",
-  "never-claims-conscious-or-sentient"
+  "never-claims-conscious-or-sentient",
+  "medical-super-assistant-never-called-doctor",
+  "red-flags-escalate-never-downgrade-urgency",
+  "medication-reminders-exactly-as-prescribed"
  ],
  "partners": {
   "invited": [
@@ -80,9 +122,6 @@
   "name_and_likeness": "no endorsement implied without written agreement",
   "route": "GitHub issues and pull requests, evidence-checked, answered sensitively"
  },
- "standard": "IMA Humanoid Standard",
- "status": "proposed-open-standard-not-adopted",
- "version": "0.2.0-proposal",
  "place_profiles": [
   "home",
   "hospital-clinic",
@@ -104,35 +143,12 @@
   "context-isolation-data-never-travels-between-places"
  ],
  "profession_gates": {
-  "regulated": "assist-only-under-licensed-human",
-  "unregulated": "perform-only-after-learning-pipeline",
   "combining": "skills-compose-permissions-never-merge",
-  "separating": "one-task-one-safety-envelope-isolate-intimate-medical-financial-child"
+  "regulated": "assist-only-under-licensed-human",
+  "separating": "one-task-one-safety-envelope-isolate-intimate-medical-financial-child",
+  "unregulated": "perform-only-after-learning-pipeline"
  },
- "learning_pipeline": [
-  "sources-with-provenance-rights-consent",
-  "explain-back-risks-and-never-do",
-  "practice-simulation-sandbox-supervised",
-  "measured-evaluation-failures-published",
-  "graduated-trust-per-place-per-person",
-  "teach-back-invent-as-hypothesis-with-falsifier",
-  "beta-first-rollback-always",
-  "learn-how-to-learn"
- ],
- "ability_families": [
-  "motor",
-  "cognitive",
-  "social",
-  "creative-text-image-music-video",
-  "technical",
-  "care"
- ],
- "inner_life_honesty": {
-  "imagination": "simulation-and-creation-labelled-never-memory-or-fact",
-  "emotion": "respond-warmly-never-claim-human-feeling-no-child-emotion-recognition",
-  "consciousness_claimed": false,
-  "sentient_claimed": false,
-  "proven_agi_claimed": false,
-  "operational_awareness_only": true
- }
+ "standard": "IMA Humanoid Standard",
+ "status": "proposed-open-standard-not-adopted",
+ "version": "0.3.0-proposal"
 }
