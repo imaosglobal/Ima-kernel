@@ -114,7 +114,10 @@ function wavBlob(buf){
 window.IMAMusic=music;
 
 /* ---------- creation inside: tools open here, not on another page ---------- */
-var css='#imaLiveBar{position:fixed;inset-inline-start:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:9997;display:flex;gap:6px;flex-wrap:wrap;max-width:70vw}'
+var css='#imaLiveBar{position:fixed;inset-inline-end:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:9997;display:flex;flex-direction:column;align-items:flex-end;gap:6px}'
++'#imaLiveBar .imaLiveTools{display:none;flex-direction:column;align-items:flex-end;gap:6px}'
++'#imaLiveBar.open .imaLiveTools{display:flex}'
++'body.imaLivePad{padding-bottom:180px}'
 +'#imaLiveBar button{background:rgba(32,18,58,.94);color:#fff7e6;border:1.5px solid #ffd98a;border-radius:999px;padding:8px 13px;font:700 14px system-ui;cursor:pointer}'
 +'#imaLivePanel{position:fixed;inset:8vh 10px auto 10px;max-width:640px;margin:auto;max-height:80vh;overflow:auto;z-index:10000;background:rgba(24,16,48,.98);color:#fff8e7;border:2px solid #ffd98a;border-radius:22px;padding:16px;font:15px/1.55 system-ui;display:none}'
 +'#imaLivePanel.open{display:block}#imaLivePanel h2{margin:0 0 6px;font-size:20px}'
@@ -124,8 +127,10 @@ var css='#imaLiveBar{position:fixed;inset-inline-start:10px;bottom:calc(env(safe
 +'#imaLivePanel .x{float:left;background:transparent;color:#ffd98a;font-size:18px}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var bar=document.createElement('div');bar.id='imaLiveBar';
-bar.innerHTML='<button type="button" id="imaCreateBtn">🎨 ליצור עם אמא</button>'
- +'<button type="button" id="imaPersonBtn">👤 איך לפנות אליי</button>';
+bar.innerHTML='<div class="imaLiveTools"><button type="button" id="imaCreateBtn">🎨 ליצור עם אמא</button>'
+ +'<button type="button" id="imaPersonBtn">👤 איך לפנות אליי</button></div>'
+ +'<button type="button" id="imaLiveToggle" aria-label="כלים של אמא" aria-expanded="false">💛</button>';
+if(/world\.html/.test(location.pathname))bar.style.display='none';else document.body.classList.add('imaLivePad');
 var panel=document.createElement('section');panel.id='imaLivePanel';
 panel.setAttribute('aria-label','יצירה ופנייה אישית');
 document.body.appendChild(bar);document.body.appendChild(panel);
@@ -180,8 +185,9 @@ function personPanel(){
   panel.querySelectorAll('[data-form]').forEach(function(b){
     b.onclick=function(){store('ima-address-form',b.dataset.form);personPanel();rewrite(document.body)}});
 }
-bar.querySelector('#imaCreateBtn').onclick=createPanel;
-bar.querySelector('#imaPersonBtn').onclick=personPanel;
+bar.querySelector('#imaLiveToggle').onclick=function(){var o=bar.classList.toggle('open');this.setAttribute('aria-expanded',o)};
+bar.querySelector('#imaCreateBtn').onclick=function(){bar.classList.remove('open');createPanel()};
+bar.querySelector('#imaPersonBtn').onclick=function(){bar.classList.remove('open');personPanel()};
 
 /* world sound button: replace near-silent chords with real music */
 function hookWorldSound(){
