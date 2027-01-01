@@ -30,19 +30,8 @@
 <h1 id="title">שלום, אני אמא 💛</h1>
 <p class="greet" id="greet"></p>
 <div class="doodle" id="doodle" aria-label="הדודל של אמא היום"><span id="doodle-emoji">✋</span><small id="doodle-text"></small></div>
-<div class="sizes" role="group" aria-label="איך לפנות אלייך">
-  <span id="addr-label" style="align-self:center;font-weight:700">איך לפנות אלייך?</span>
-  <button data-addr="f" aria-pressed="false">בלשון נקבה</button>
-  <button data-addr="m" aria-pressed="false">בלשון זכר</button>
-  <button data-addr="neutral" aria-pressed="true">ניטרלי</button>
-</div>
-<div class="sizes" role="group" aria-label="גודל אותיות">
-  <button data-size="kid" aria-pressed="false">ילד</button>
-  <button data-size="" aria-pressed="true">מבוגר</button>
-  <button data-size="big" aria-pressed="false">אותיות גדולות</button>
-</div>
+<div class="sizes"><button id="big" aria-pressed="false">אותיות גדולות</button></div>
 <nav class="grid" id="grid"></nav>
-<p class="note" id="note"></p>
 <script src="ima-doodle-today.js"></script>
 <script>
 var LINKS = {
@@ -50,35 +39,21 @@ var LINKS = {
     ['💬','לדבר איתי','./?tab=chat'],
     ['🌍','להיכנס לעולם שלי','world.html?lang=he'],
     ['🛍️','חנות','./?tab=store'],
-    ['🤝','קהילה','./?tab=community'],
-    ['📷','לערוך תמונה','living-photo.html'],
-    ['🎬','לערוך סרט','living-film.html'],
-    ['✨','השראה','inspire.html'],
-    ['💛','לעזור לי','donate-he.html']
+    ['🤝','קהילה','./?tab=community']
   ],
   en: [
     ['💬','Talk with me','./?tab=chat'],
     ['🌍','Enter my world','world.html?lang=en'],
     ['🛍️','Shop','./?tab=store'],
-    ['🤝','Community','./?tab=community'],
-    ['📷','Edit a photo','living-photo.html'],
-    ['🎬','Edit a film','living-film.html'],
-    ['✨','Inspiration','inspire.html'],
-    ['💛','Support me','donate-he.html']
+    ['🤝','Community','./?tab=community']
   ]
 };
-var TEXT = {
-  he: { title:'שלום, אני אמא 💛', dir:'rtl',
-        note:'אני לומדת כל יום, מתאימה את עצמי אליך בהסכמה בלבד, ולא עוזרת בשום דבר שפוגע באנשים. היצירה של אורי כהן.' },
-  en: { title:'Hello, I am IMA 💛', dir:'ltr',
-        note:'I learn every day, adapt to you only with consent, and never help with anything that harms people. Created by Ori Cohen.' }
-};
+var TEXT={he:{title:'שלום, אני אמא 💛',dir:'rtl'},en:{title:'Hello, I am IMA 💛',dir:'ltr'}};
 var lang = 'he';
 function render() {
   document.documentElement.lang = lang;
   document.documentElement.dir = TEXT[lang].dir;
   document.getElementById('title').textContent = TEXT[lang].title;
-  document.getElementById('note').textContent = TEXT[lang].note;
   var d = window.IMA_DOODLE.today(new Date(), lang);
   document.getElementById('greet').textContent = d.greeting;
   document.getElementById('doodle').style.borderColor = d.accent;
@@ -94,18 +69,7 @@ function render() {
 }
 document.getElementById('lang-he').onclick = function () { lang = 'he'; render(); };
 document.getElementById('lang-en').onclick = function () { lang = 'en'; render(); };
-document.querySelectorAll('[data-size]').forEach(function (b) {
-  b.onclick = function () {
-    document.body.className = b.dataset.size;
-    document.querySelectorAll('[data-size]').forEach(function (x) {
-      x.setAttribute('aria-pressed', x === b);
-    });
-  };
-});
-var addr = localStorage.getItem('ima-address-form') || 'neutral';
-function renderAddr(){document.querySelectorAll('[data-addr]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.addr===addr);});}
-document.querySelectorAll('[data-addr]').forEach(function(b){b.onclick=function(){addr=b.dataset.addr;localStorage.setItem('ima-address-form',addr);renderAddr();};});
-renderAddr();
+document.getElementById('big').onclick=function(){var b=document.body.classList.toggle('big');this.setAttribute('aria-pressed',b);};
 render();
 </script>
 </body>
