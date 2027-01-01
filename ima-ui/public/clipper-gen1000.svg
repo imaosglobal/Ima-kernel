@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="דור 1000 של קוצץ חמש הציפורניים — יד על משטח זהוב רך">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101b3c"/><stop offset="0.55" stop-color="#3a2166"/>
+      <stop offset="1" stop-color="#f4a259"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.82" cy="0.38" r="0.55">
+      <stop offset="0" stop-color="#ffe9b0" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="palm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe3ae"/><stop offset="0.5" stop-color="#f4c778"/>
+      <stop offset="1" stop-color="#d98a3d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#sky)"/>
+  <rect width="800" height="1000" fill="url(#sun)"/>
+  <g fill="#ffe9b0"><circle cx="120" cy="140" r="3"/><circle cx="240" cy="90" r="2"/><circle cx="620" cy="120" r="3"/><circle cx="700" cy="230" r="2"/><circle cx="90" cy="300" r="2"/></g>
+  <path d="M0 640 Q200 540 400 610 Q620 690 800 580 L800 1000 L0 1000 Z" fill="url(#palm)"/>
+  <path d="M0 720 Q240 630 460 700 Q650 760 800 680" fill="none" stroke="#fff3d6" stroke-width="5" opacity="0.65"/>
+  <path d="M0 810 Q260 720 500 790 Q680 840 800 780" fill="none" stroke="#b96a24" stroke-width="4" opacity="0.45"/>
+  <!-- hand resting on the warm surface -->
+  <g fill="#f2c49b" stroke="#c98a5a" stroke-width="3">
+    <path d="M150 860 Q170 700 300 640 L560 520 Q600 505 615 535 Q628 562 590 585 L430 675 Q560 610 640 575 Q675 560 690 590 Q702 618 665 640 L470 735 Q580 700 650 680 Q685 672 692 700 Q698 728 660 745 L430 810 Q520 800 590 795 Q625 793 628 820 Q630 848 590 855 L360 880 Q220 895 150 860 Z"/>
+    <path d="M300 640 Q250 560 285 500 Q305 468 340 485 Q375 502 365 560 Q358 615 390 650 Z"/>
+  </g>
+  <!-- five sensing lights at the fingertips -->
+  <g fill="#fff3d6">
+    <circle cx="322" cy="492" r="16" opacity="0.55"/><circle cx="322" cy="492" r="7"/>
+    <circle cx="608" cy="540" r="16" opacity="0.55"/><circle cx="608" cy="540" r="7"/>
+    <circle cx="682" cy="598" r="16" opacity="0.55"/><circle cx="682" cy="598" r="7"/>
+    <circle cx="684" cy="690" r="16" opacity="0.55"/><circle cx="684" cy="690" r="7"/>
+    <circle cx="620" cy="808" r="16" opacity="0.55"/><circle cx="620" cy="808" r="7"/>
+  </g>
+  <text x="400" y="120" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="800" fill="#ffffff">דור 1000</text>
+  <text x="400" y="168" text-anchor="middle" font-family="sans-serif" font-size="27" fill="#ffe9b0">יד שמחזיקה יד</text>
+</svg>
