@@ -49,9 +49,9 @@
   }
   function store(key, fallback) {
     try { var v = g.localStorage && g.localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
-    catch (_e) { return fallback; }
+    catch { return fallback; }
   }
-  function save(key, value) { try { g.localStorage && g.localStorage.setItem(key, JSON.stringify(value)); } catch {} }
+  function save(key, value) { try { g.localStorage && g.localStorage.setItem(key, JSON.stringify(value)); } catch { /* best-effort */ } }
   function addPartner(name, osId, offer) {
     var list = store('ima-os-partners', []);
     var item = { name: String(name || '').trim(), os: osId || 'web', offer: String(offer || '').trim(), stage: 'proposed', at: new Date().toISOString() };
