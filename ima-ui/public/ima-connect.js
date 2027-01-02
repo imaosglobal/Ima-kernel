@@ -4,9 +4,9 @@
 var BASE=location.pathname.indexOf('/Ima-kernel/')>=0?'/Ima-kernel/':'./';
 var lang=(new URLSearchParams(location.search).get('lang')||localStorage.getItem('ima-site-language')||document.documentElement.lang||'he').slice(0,2);
 var he=lang==='he';
-var ctx={};try{ctx=JSON.parse(localStorage.getItem('ima-context-v1')||'{}')}catch(e){}
+var ctx={};try{ctx=JSON.parse(localStorage.getItem('ima-context-v1')||'{}')}catch { /* best-effort */ }
 ctx.lang=lang;ctx.currency=ctx.currency||(he?'ILS':'USD');
-function saveCtx(){try{localStorage.setItem('ima-context-v1',JSON.stringify(ctx))}catch(e){}}
+function saveCtx(){try{localStorage.setItem('ima-context-v1',JSON.stringify(ctx))}catch { /* best-effort */ }}
 saveCtx();
 var PLACES=[
 {id:'chat',icon:'💬',he:'בית אמא — צ׳אט',en:'IMA home — chat',href:'./?tab=chat',tool:'chat'},

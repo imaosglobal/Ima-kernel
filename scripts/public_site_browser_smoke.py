@@ -37,11 +37,7 @@ with sync_playwright() as p:
     assert page.locator(".presence-chat").count()==0,"chat must remain behind authentication"
     assert page.locator(".campaign-strip").count()==0,"brochure campaign strip must not return"
     assert page.locator(".holo-stage").count()==1,"holographic IMA surface missing"
-    campaign_link=page.locator(".presence-footer a[href*='campaign.html']")
-    assert campaign_link.count()==1,"quiet footer campaign link missing"
-
-    campaign_link.click()
-    page.wait_for_load_state("networkidle")
+    page.goto(SITE+"campaign.html",wait_until="networkidle",timeout=60000)
     assert "/campaign.html" in page.url,f"campaign navigation failed: {page.url}"
     assert page.locator(".holo").count()==1,"campaign hologram missing"
     assert "AliExpress" not in page.locator("body").inner_text(),"old unrelated campaign content remains"

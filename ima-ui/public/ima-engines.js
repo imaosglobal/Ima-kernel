@@ -9,7 +9,7 @@ const kind=/Quest|Oculus|VR/i.test(ua)?'vr':/SmartTV|Tizen|webOS|BRAVIA/i.test(u
  /PlayStation|Xbox|Nintendo/i.test(ua)?'console':(touch&&Math.min(w,h)>=600)?'tablet':
  touch?'phone':'desktop';
 let gpu='unknown';try{const c=document.createElement('canvas');const gl=c.getContext('webgl2')||c.getContext('webgl');
- if(gl){const e=gl.getExtension('WEBGL_debug_renderer_info');gpu=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):'webgl'}}catch(e){}
+ if(gl){const e=gl.getExtension('WEBGL_debug_renderer_info');gpu=e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):'webgl'}}catch { /* best-effort */ }
 const device={kind,touch,width:w,height:h,dpr:devicePixelRatio||1,
  orientation:w>=h?'landscape':'portrait',gpu,webgl2:!!window.WebGL2RenderingContext,
  webgpu:!!navigator.gpu,webxr:!!navigator.xr,gamepad:!!navigator.getGamepads,

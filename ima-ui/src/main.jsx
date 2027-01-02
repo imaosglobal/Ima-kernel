@@ -65,13 +65,13 @@ class EntryBoundary extends React.Component {
   static getDerivedStateFromError(error) { return { failed: true, message: String(error && error.message || error) }; }
   componentDidCatch(error) {
     console.error('IMA entry render failed', error);
-    try { localStorage.setItem('ima-last-boot-error', JSON.stringify({ at: new Date().toISOString(), message: String(error && error.message || error) })); } catch (e) { /* private mode */ }
+    try { localStorage.setItem('ima-last-boot-error', JSON.stringify({ at: new Date().toISOString(), message: String(error && error.message || error) })); } catch { /* private mode */ }
     try {
       if (!sessionStorage.getItem('ima-boot-recovered') && window.__imaHardRetry) {
         sessionStorage.setItem('ima-boot-recovered', '1');
         window.__imaHardRetry();
       }
-    } catch (e) { /* storage unavailable: manual retry below */ }
+    } catch { /* storage unavailable: manual retry below */ }
   }
   render() {
     if (!this.state.failed) return this.props.children;
@@ -94,6 +94,6 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
       localStorage.setItem('ima-last-boot-ok', new Date().toISOString());
       localStorage.removeItem('ima-last-boot-error');
     }
-  } catch (e) { /* private mode */ }
+  } catch { /* private mode */ }
 }));
 enhanceAccessibility();

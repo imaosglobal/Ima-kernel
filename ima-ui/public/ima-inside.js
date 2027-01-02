@@ -1,3 +1,4 @@
+/* global openImaChat */
 
 /* IMA-INSIDE v1: rooms + chat stay inside world; short maternal answers; consent learning; silent daily self-check */
 (function(){
@@ -13,7 +14,7 @@ const style=document.createElement('style');style.textContent=`
 document.head.appendChild(style);
 const room=document.createElement('section');room.id='imaRoom';room.setAttribute('aria-live','polite');document.body.appendChild(room);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const store=(k,v)=>{try{v===undefined?0:localStorage.setItem(k,JSON.stringify(v));return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const store=(k,v)=>{try{v===undefined?0:localStorage.setItem(k,JSON.stringify(v));return JSON.parse(localStorage.getItem(k)||'null')}catch {return null}};
 function show(title,body){room.innerHTML='<button class="x" aria-label="סגור">✕</button><h2>'+title+'</h2>'+body;room.classList.add('open');room.querySelector('.x').onclick=()=>room.classList.remove('open')}
 const ROOMS={
 home:['🏠 בית אמא','<p>אני כאן. בוא נדבר פה, בתוך העולם.</p><button data-a="chat">לדבר איתי 💛</button>'],
@@ -62,5 +63,5 @@ if(panel){const lab=document.createElement('label');lab.style.cssText='display:b
 /* silent daily self-check: once a day, local only, no user noise */
 try{const today=new Date().toISOString().slice(0,10);
  if(store('ima-daily-check')!==today){store('ima-daily-check',today);
-  store('ima-daily-report',{date:today,rooms:Object.keys(ROOMS).length,chat:!!panel,tabs:document.querySelectorAll('#tabs a').length})}}catch(e){}
+  store('ima-daily-report',{date:today,rooms:Object.keys(ROOMS).length,chat:!!panel,tabs:document.querySelectorAll('#tabs a').length})}}catch { /* best-effort */ }
 })();

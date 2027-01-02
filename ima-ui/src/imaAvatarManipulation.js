@@ -69,7 +69,6 @@ export function snapOffset(offset, rect, viewport) {
 // Two-finger pinch (distance ratio -> scale) + rotate (angle delta).
 export function pinchTransform(start, a, b) {
   const dist = Math.hypot(b.x - a.x, b.y - a.y);
-  const angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
   return {
     scale: clampScale(start.scale * (start.dist > 0 ? dist / start.dist : 1)),
     yaw: clampYaw((start.yaw ?? 0) + ((a.x + b.x) / 2 - (start.midX ?? (a.x + b.x) / 2)) * 0.35),
