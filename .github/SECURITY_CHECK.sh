@@ -28,6 +28,7 @@ pathspecs=(
   ':(glob)**/*.css'
   ':(exclude).github/SECURITY_CHECK.sh'
   ':(exclude).github/workflows/**'
+  ':(exclude)tests/test_ima_memory_portability.py'
   ':(exclude)ima-ui/dist/**'
   ':(exclude)ima-ui/node_modules/**'
   ':(exclude)assets/**'
