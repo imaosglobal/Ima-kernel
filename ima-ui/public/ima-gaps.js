@@ -41,7 +41,7 @@ return{text,prompt:`אמא ומיוז, משימת היום: ${text} בדקו ב�
 function invent(r){const s=r===undefined?seed():Math.floor(r*100000);
 const a=pick(assets,s),b=pick(assets,s*13+5),u=pick(uses,s*29+3);
 return a===b?`המצאה: ${a} משתפרת בעצמה כל יום, ${u}.`:`המצאה: ${a} + ${b}, יחד, ${u}. בונים פרוסה קטנה, מודדים, ורק אז מכריזים.`}
-function markDone(){try{const k='ima-gap-done',d=new Date().toISOString().slice(0,10);const a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(d))a.push(d);localStorage.setItem(k,JSON.stringify(a))}catch(e){}}
-function streakText(){try{const a=JSON.parse(localStorage.getItem('ima-gap-done')||'[]');return a.length?`סיימנו ${a.length} ימי בדיקה במכשיר הזה.`:'עוד לא סומן יום שהסתיים במכשיר הזה.'}catch(e){return''}}
+function markDone(){try{const k='ima-gap-done',d=new Date().toISOString().slice(0,10);const a=JSON.parse(localStorage.getItem(k)||'[]');if(!a.includes(d))a.push(d);localStorage.setItem(k,JSON.stringify(a))}catch { /* best-effort */ }}
+function streakText(){try{const a=JSON.parse(localStorage.getItem('ima-gap-done')||'[]');return a.length?`סיימנו ${a.length} ימי בדיקה במכשיר הזה.`:'עוד לא סומן יום שהסתיים במכשיר הזה.'}catch {return''}}
 window.IMAGaps={surfaces,ideas,learn,today,invent,markDone,streakText};
 })();
