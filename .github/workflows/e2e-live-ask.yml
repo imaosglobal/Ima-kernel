@@ -122,9 +122,9 @@ jobs:
         run: |
           set -euo pipefail
           curl --fail-with-body --silent --show-error --connect-timeout 20 --max-time 60 https://raw.githubusercontent.com/imaosglobal/Ima-kernel/main/ima-ui/src/PublicApp.jsx -o PublicApp.jsx
-          grep -Fq "IMA_LOGO" PublicApp.jsx
-          grep -Fq "user?.picture || IMA_LOGO" PublicApp.jsx
+          grep -Fq "IMA_FACE" PublicApp.jsx
+          grep -Fq "ImaAvatar" PublicApp.jsx
           grep -Fq "conversation:messages.slice(-20)" PublicApp.jsx
-          echo "IMA_CHAT_LOGO=true"
-          echo "GOOGLE_USER_AVATAR=true"
+          echo "IMA_CHAT_IDENTITY_ASSET=true"
+          echo "IMA_CANONICAL_AVATAR=true"
           echo "FRONTEND_CONVERSATION_CONTEXT=true"
