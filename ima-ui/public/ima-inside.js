@@ -1,3 +1,4 @@
+/* global openImaChat */
 
 /* IMA-INSIDE v1: rooms + chat stay inside world; short maternal answers; consent learning; silent daily self-check */
 (function(){
