@@ -8,7 +8,20 @@ patterns='(BEGIN (RSA|OPENSSH|EC|DSA) PRIVATE KEY|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-
 # Scan tracked source/config files only. Generated snapshots, vendored assets,
 # and this detector itself intentionally contain example secret patterns.
 # Workflow additions have a separate community-contribution secret gate.
-if git grep -nIE "$patterns" --   ':(exclude).github/SECURITY_CHECK.sh'   ':(exclude).github/workflows/**'   ':(exclude)startup/ima_memory.json'   ':(exclude)establish_ima_global_rights.sh'   ':(exclude)assets/**'   ':(exclude)ima-ui/node_modules/**'   ':(exclude)**/*.lock'   ':(exclude)**/*.pyc'   ':(exclude)**/*.glb'   ':(exclude)**/*.svg'   ':(exclude)**/*.png'   ':(exclude)**/*.jpg'   ':(exclude)**/*.jpeg'   ':(exclude)**/*.gif'   ':(exclude)**/*.webp'   ':(exclude)**/*.ico'   ':(exclude)ima-ui/dist/**'   ':(exclude)**/*.min.js'; then
+source_files="$(git ls-files -z | grep -zE '\\.(py|js|mjs|cjs|ts|tsx|jsx|json|ya?ml|toml|ini|sh|env|conf|cfg|html|css)
+  echo "SECRET_SCAN=FAIL"
+  exit 1
+fi
+
+echo "SECRET_SCAN=PASS"
+ | grep -zEv '(^|/)(package-lock\\.json|yarn\\.lock|pnpm-lock\\.yaml)
+  echo "SECRET_SCAN=FAIL"
+  exit 1
+fi
+
+echo "SECRET_SCAN=PASS"
+ || true)"
+if [ -n "$source_files" ] && printf '%s' "$source_files" | xargs -0 git grep -nIE "$patterns" --;
   echo "SECRET_SCAN=FAIL"
   exit 1
 fi
