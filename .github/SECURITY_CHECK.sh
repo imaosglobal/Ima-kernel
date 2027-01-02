@@ -32,6 +32,8 @@ pathspecs=(
   ':(exclude)ima-ui/dist/**'
   ':(exclude)ima-ui/node_modules/**'
   ':(exclude)assets/**'
+  ':(exclude)startup/ima_memory.json'
+  ':(exclude)establish_ima_global_rights.sh'
   ':(exclude)**/*.min.js'
   ':(exclude)**/*.lock'
   ':(exclude)**/*.pyc'
