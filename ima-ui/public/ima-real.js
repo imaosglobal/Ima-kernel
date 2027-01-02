@@ -1,3 +1,4 @@
+/* global module */
 /* IMA — warm and connected to the real world. Ori, 2027-01-01:
    "זה עדיין נראה מכני מדי ולא מחובר לעולם בפועל..."
    So she stops sounding like a form. Inside the conversation (chat page
@@ -102,13 +103,13 @@
     try {
       if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null');
       localStorage.setItem(k, JSON.stringify(v));
-    } catch (e) { return null; }
+    } catch (_e) { return null; }
   }
   function firstName() {
     try {
       var u = JSON.parse(localStorage.getItem('ima-google-user') || 'null') || {};
       return String(u.name || '').trim().split(/\s+/)[0] || '';
-    } catch (e) { return ''; }
+    } catch (_e) { return ''; }
   }
   var turns = 0;
 
