@@ -8,8 +8,8 @@
 'use strict';
 if(window.IMALive)return;
 var BASE=location.pathname.indexOf('/Ima-kernel/')>=0?'/Ima-kernel/':'./';
-function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
-function googleUser(){try{return JSON.parse(localStorage.getItem('ima-google-user')||'null')}catch(e){return null}}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch {return null}}
+function googleUser(){try{return JSON.parse(localStorage.getItem('ima-google-user')||'null')}catch {return null}}
 function person(){
   var u=googleUser()||{},name=String(u.name||'').trim(),first=name.split(/\s+/)[0]||'';
   var email=String(u.email||'').toLowerCase();
