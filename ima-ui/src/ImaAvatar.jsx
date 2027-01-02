@@ -73,6 +73,11 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   const techTier = bestTier(detectCapabilities());
   React.useEffect(()=>{ applyDailyFavicon(); },[]);
   const proactive = proactiveBubble({ hour: new Date().getHours(), dismissed: bubbleDismissed, reminderDue, improvedToday });
+  const gesture = useRef(null);
+  const pointers = useRef(new Map());
+  const [isGesturing, setIsGesturing] = useState(false);
+  const lastTapAt = useRef(0);
+  const suppressClick = useRef(false);
   useEffect(() => { // blink + gaze-follow, rAF-throttled, budget-gated
     if (!budget.animate) return undefined;
     let alive = true; let timer;
@@ -90,11 +95,6 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
     return () => { alive = false; clearTimeout(timer); cancelAnimationFrame(raf); window.removeEventListener('pointermove', onMove); };
   }, [budget.animate, budget.blink, budget.gaze, isGesturing]);
   const shownReaction = reaction || reactionFor(null, { achievement, distress });
-  const gesture = useRef(null);
-  const pointers = useRef(new Map());
-  const [isGesturing, setIsGesturing] = useState(false);
-  const lastTapAt = useRef(0);
-  const suppressClick = useRef(false);
   const safeState = wakePhase || (IMA_AVATAR_STATES.includes(state) ? state : 'idle');
   // No flash (Ori 2026-12-29 screenshot): a stored personal scene
   // (space/spacecraft) must never paint on the public entry and then
