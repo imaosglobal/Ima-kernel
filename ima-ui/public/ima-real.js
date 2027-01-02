@@ -103,13 +103,13 @@
     try {
       if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null');
       localStorage.setItem(k, JSON.stringify(v));
-    } catch (_e) { return null; }
+    } catch { return null; }
   }
   function firstName() {
     try {
       var u = JSON.parse(localStorage.getItem('ima-google-user') || 'null') || {};
       return String(u.name || '').trim().split(/\s+/)[0] || '';
-    } catch (_e) { return ''; }
+    } catch { return ''; }
   }
   var turns = 0;
 
