@@ -19,6 +19,24 @@
  ],
  "creator": "Ori Cohen",
  "date": "2027-01-01",
+ "decentralized_architecture": {
+  "central_kill_switch_over_people": false,
+  "consent": "scoped-revocable-grants-context-isolation-data-local-by-default",
+  "exit": "export-delete-leave-without-losing-oneself",
+  "federation": "signed-capability-manifests-tested-stage-evidence-failure-history",
+  "funding": "many-local-routes-none-a-gate-money-never-buys-safety-or-data",
+  "nodes": [
+   "person",
+   "household-or-body",
+   "community",
+   "commons"
+  ],
+  "offline_first": true,
+  "replication": "local-build-host-translate-service-repair-under-rights-and-agreements",
+  "safety_floor": "shared-never-loosened-local-law-and-custom-may-tighten",
+  "single_fiscal_home_dependency": false,
+  "single_owner_or_server_dependency": false
+ },
  "generations": [
   {
    "body": false,
@@ -71,6 +89,13 @@
   "beta-first-rollback-always",
   "learn-how-to-learn"
  ],
+ "maximum_compassion_loop": [
+  "notice-and-ask-with-consent",
+  "triage-by-need-safety-dignity-first",
+  "find-and-pool-resources-across-federation",
+  "do-within-consent-competence-place-law",
+  "verify-with-person-publish-failures-teach-every-node"
+ ],
  "medical_super_assistant": {
   "called_doctor": false,
   "capability_only_after_clinical_evaluation": true,
@@ -108,7 +133,11 @@
   "never-claims-conscious-or-sentient",
   "medical-super-assistant-never-called-doctor",
   "red-flags-escalate-never-downgrade-urgency",
-  "medication-reminders-exactly-as-prescribed"
+  "medication-reminders-exactly-as-prescribed",
+  "no-single-home-company-country-server-funder-dependency",
+  "local-node-sovereignty-offline-first-export-delete-exit",
+  "federation-by-evidence-never-permission-merging",
+  "maximum-compassion-find-fix-do-verify-learn"
  ],
  "partners": {
   "invited": [
@@ -148,7 +177,15 @@
   "separating": "one-task-one-safety-envelope-isolate-intimate-medical-financial-child",
   "unregulated": "perform-only-after-learning-pipeline"
  },
+ "resource_honesty": "resourcefulness-plus-pooling-never-infinite-money-energy-or-authority",
+ "serves": [
+  "every-household",
+  "every-body",
+  "every-company",
+  "every-ngo",
+  "every-person-every-state-day-and-night"
+ ],
  "standard": "IMA Humanoid Standard",
  "status": "proposed-open-standard-not-adopted",
- "version": "0.3.0-proposal"
+ "version": "0.4.0-proposal"
 }

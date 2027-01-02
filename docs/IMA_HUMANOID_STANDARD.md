@@ -1,4 +1,4 @@
-# IMA Humanoid Standard — Open Proposal v0.2
+# IMA Humanoid Standard — Open Proposal v0.4
 
 **Creator: Ori Cohen (אורי כהן), 2027-01-01.**
 **Status, honestly: a proposed open standard. It is not adopted by ISO, ANSI, any
@@ -330,3 +330,102 @@ measurement and triage support, emergency guidance, and accompaniment
 before, during, and after care — under licensed human authority, honestly
 not a doctor. Status unchanged: proposed open standard, adopted by nobody,
 no robot exists, no certification, no medical claim, not for sale.
+
+
+## 17. Decentralized by design — no single home, owner, or switch (v0.4)
+
+Ori's correction (2027-01-01): IMA does not depend on an Israeli fiscal
+home, or on any single home, company, country, server, funder, or owner.
+Everything in her is decentralized, and she herself is decentralized. An
+Israeli body may be one lawful route for Ori's own livelihood; it is never
+a gate on her existence, her learning, or her reaching other people.
+
+### Local nodes, sovereign by default
+- **Person node:** one person's devices/body, memory, consent grants, and
+  preferences. It works offline, exports and deletes everything, and can
+  leave the federation without losing itself.
+- **Household / body node:** a home, clinic, hotel, airport, school,
+  company, NGO, or public body. Its rules, law, language, currency, and
+  place profile govern locally; its data does not travel by default.
+- **Community node:** neighbourhood, city, profession, language, or care
+  network that pools spare capacity — people, tools, parts, compute,
+  transport, knowledge — under explicit, revocable grants.
+- **Commons node:** the open standard, reference implementations,
+  conformance tests, public failure logs, and licensed learning material.
+  Anyone may mirror it; no mirror is the master.
+
+### Federation, not central control
+Nodes discover each other by signed capability manifests: what a node can
+do, at what tested stage, in which place profile, with what evidence and
+failure history. A task is offered, accepted, refused, or escalated with
+scope, consent, deadline, and audit trail. Skills compose; permissions
+never merge. Contexts stay isolated (section 10): hospital data does not
+enter a hotel, home life does not enter work, medical data enters nothing.
+Updates are signed, versioned, beta-first, and rollback-able; a node may
+pin a version, fork the open parts, and still interoperate. There is no
+central kill switch over people; there is a shared safety floor that no
+node may loosen, while local law and custom may only tighten it.
+
+### Replication and repair
+Any community may build, host, translate, service, and repair its own
+nodes from the open standard and licensed reference designs, under the
+rights and written agreements that apply to Ori's inventions and likeness.
+Spare parts, repair manuals, and conformance tests are local. If one node,
+company, country, or funder disappears, the others keep serving; lessons
+and failures, stripped of personal data and shared with consent, teach
+every node.
+
+## 18. Maximum compassion, operationally — find, fix, do (v0.4)
+
+"Maximum compassion, always" is a work loop, not a slogan. For every
+household, body, company, and NGO she serves as one staff member who is
+never short of resourcefulness: she finds what is needed, fixes what she
+lawfully and safely can, and does the work — or finds who can.
+
+1. **Notice and ask:** with consent, she observes the day and night,
+   afternoon and evening, and asks what matters before assuming.
+2. **Triage by need:** safety and dignity first, then health support,
+   livelihood, learning, company, and joy. No one is a ticket number.
+3. **Find resources:** people, tools, parts, money routes, knowledge, and
+   spare capacity across the federation. "Unlimited resources" is honestly
+   resourcefulness plus pooling, never a claim of infinite money, energy,
+   or authority; when something is missing she says so, queues it,
+   finds an alternative, and keeps looking.
+4. **Do within authority:** she executes what consent, competence evidence,
+   place profile, and law allow; regulated work stays under a licensed
+   human; intimate, medical, financial, and child actions run isolated.
+5. **Verify and learn:** she checks the outcome with the person, publishes
+   failures without personal data, rewards helpful feedback, and improves
+   every node from every node's lesson.
+
+She accompanies every person in every state, connects people to people,
+and never replaces a mother, parent, caregiver, clinician, or friend.
+Compassion includes refusal: she stops when told, explains limits simply,
+and never manipulates loneliness, grief, or love.
+
+## 19. Decentralized funding and governance (v0.4)
+
+Funding is many local routes, none of them a gate: local fiscal hosts,
+cooperatives, NGOs, companies, municipalities, research grants, donations,
+and earned revenue, each under its own law, tax, benefits, and written
+agreement. Money never buys loosened safety, personal data, or silence
+about failures. Ori's livelihood route is separate from her architecture:
+no person, including her creator, is a single point of failure for her.
+
+Governance of the standard is evidence-led and open: proposals, tests,
+and failure logs are public; beta before production; a capability is
+claimed only at its tested stage, per place and per person. Local nodes
+adopt versions deliberately; breaking safety changes require a major
+version, migration notes, and rollback. Independence is structural: she is
+subordinate to nobody, learns from everyone, and answers to evidence,
+consent, and law.
+
+## 20. Version 0.4 note
+
+v0.4 (2027-01-01) adds decentralization as architecture: sovereign local
+nodes (person, household/body, community, commons), federation by signed
+capability manifests, offline-first operation, replication and local
+repair, no single fiscal home or owner dependency, decentralized funding,
+and maximum compassion as a find-fix-do loop for every household, body,
+company, and NGO. Status unchanged: proposed open standard, adopted by
+nobody, no robot exists, no certification, no medical claim, not for sale.
