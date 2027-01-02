@@ -4,7 +4,7 @@
 export const VOICE_PREF_KEY='ima-voice-pref-v1';
 export const DEFAULT_VOICE_PREF={voiceURI:'',pitch:1,rate:1,volume:1,muted:false,autoSpeak:true};
 export function loadVoicePref(storage){try{return {...DEFAULT_VOICE_PREF,...JSON.parse((storage||localStorage).getItem(VOICE_PREF_KEY)||'{}')};}catch{return {...DEFAULT_VOICE_PREF};}}
-export function saveVoicePref(pref,storage){const clean={...DEFAULT_VOICE_PREF,...pref,pitch:clamp(pref.pitch,0.5,2),rate:clamp(pref.rate,0.5,2),volume:clamp(pref.volume,0,1)};try{(storage||localStorage).setItem(VOICE_PREF_KEY,JSON.stringify(clean));}catch{}return clean;}
+export function saveVoicePref(pref,storage){const clean={...DEFAULT_VOICE_PREF,...pref,pitch:clamp(pref.pitch,0.5,2),rate:clamp(pref.rate,0.5,2),volume:clamp(pref.volume,0,1)};try{(storage||localStorage).setItem(VOICE_PREF_KEY,JSON.stringify(clean));}catch{/* best-effort */}return clean;}
 function clamp(v,min,max){const n=Number(v);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):1;}
 export function voicesForLang(voices=[],lang='he'){const base=String(lang).split('-')[0];const match=voices.filter(v=>String(v.lang||'').toLowerCase().startsWith(base));return {voices:match.length?match:voices,declaredFallback:!match.length};}
 export function pickVoice(voices=[],lang='he',pref=DEFAULT_VOICE_PREF){const {voices:list}=voicesForLang(voices,lang);return list.find(v=>v.voiceURI===pref.voiceURI)||list[0]||null;}
