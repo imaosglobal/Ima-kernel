@@ -55,15 +55,14 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   const [awake, setAwake] = useState(false);
   const [bubbleDismissed, setBubbleDismissed] = useState(false);
   // Waking (Ori 11:01): hero presence wakes — sleeping, stretch, greeting.
-  const [wakePhase, setWakePhase] = useState(size === 'hero' ? 'sleeping' : null);
+  const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const [wakePhase, setWakePhase] = useState(() => size === 'hero' && !prefersReducedMotion ? 'sleeping' : null);
   useEffect(() => {
-    if (size !== 'hero') return undefined;
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) { setWakePhase(null); return undefined; }
+    if (size !== 'hero' || prefersReducedMotion) return undefined;
     const a = setTimeout(() => setWakePhase('waking'), 900);
     const b = setTimeout(() => setWakePhase(null), 2600);
     return () => { clearTimeout(a); clearTimeout(b); };
-  }, [size]);
+  }, [size, prefersReducedMotion]);
   const budget = motionBudget({ reducedMotion: typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches });
   const adornment = seasonalAdornment(season, seasonOptIn);
   const sceneName = sceneFor(scene);
@@ -84,15 +83,16 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
       const el = ref.current; if (!el) return;
       const r = el.getBoundingClientRect(); const c = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
       setAwake(isAwake({ x: e.clientX, y: e.clientY }, c));
-      if (budget.gaze && !gesture.current) { const g = gazeOffset({ x: e.clientX, y: e.clientY }, c);
+      if (budget.gaze && !isGesturing) { const g = gazeOffset({ x: e.clientX, y: e.clientY }, c);
         el.style.setProperty('--ima-gaze-x', `${g.x}px`); el.style.setProperty('--ima-gaze-y', `${g.y}px`); }
     }); };
     window.addEventListener('pointermove', onMove, { passive: true });
     return () => { alive = false; clearTimeout(timer); cancelAnimationFrame(raf); window.removeEventListener('pointermove', onMove); };
-  }, [budget.animate, budget.blink, budget.gaze]);
+  }, [budget.animate, budget.blink, budget.gaze, isGesturing]);
   const shownReaction = reaction || reactionFor(null, { achievement, distress });
   const gesture = useRef(null);
   const pointers = useRef(new Map());
+  const [isGesturing, setIsGesturing] = useState(false);
   const lastTapAt = useRef(0);
   const suppressClick = useRef(false);
   const safeState = wakePhase || (IMA_AVATAR_STATES.includes(state) ? state : 'idle');
@@ -178,6 +178,7 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
   }
   function onPointerDown(e) {
     if (!canMove) return;
+    setIsGesturing(true);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     e.currentTarget.setPointerCapture?.(e.pointerId);
     if (pointers.current.size === 2) {
@@ -228,7 +229,10 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
         lastTapAt.current = 0;
       } else lastTapAt.current = now;
     }
-    if (pointers.current.size === 0) gesture.current = null;
+    if (pointers.current.size === 0) {
+      gesture.current = null;
+      setIsGesturing(false);
+    }
   }
   function onKeyDown(e) {
     if (!canMove) return;
