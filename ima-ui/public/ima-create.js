@@ -1,3 +1,4 @@
+/* global module */
 /* IMA creation router — Ori, 2027-01-01.
    "תוסיף לה עוד אפשרויות יצירה של כל דבר שהוא ובמקום להציג את זה
     בלשוניות שהכל פשוט יפעל בתוך הצ׳אט איתה לפי מה שמבקשים ליצור...
@@ -54,7 +55,7 @@
 
   function clean(t) { return String(t || '').trim().replace(/\s+/g, ' '); }
 
-  function topicOf(text, typeWord) {
+  function topicOf(text) {
     var m = text.match(/(?:על|בנושא|בשביל|about|for|of)\s+(.+)$/i)
       || text.match(/.*\sל(?!י(?:\s|$)|נו(?:\s|$)|יצור(?:\s|$))([^\s]+(?:\s+.+)?)$/);
     var topic = m ? clean(m[1]) : '';
@@ -95,8 +96,8 @@
   if (window.IMACreate) return;
 
   /* ---------- on-device drafts + learning (nothing leaves) ---------- */
-  function load(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (e) { return fallback; } }
-  function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+  function load(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (_e) { return fallback; } }
+  function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
   function learn(r) {
     var l = load(LEARN_KEY, { counts: {}, newTypes: [] });
     l.counts[r.type] = (l.counts[r.type] || 0) + 1;
