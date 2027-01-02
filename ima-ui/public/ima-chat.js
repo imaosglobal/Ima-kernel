@@ -1,3 +1,4 @@
+/* global module */
 /* IMA chat that operates — Ori, 2027-01-01.
    "היא לא צריכה להציג את זה שיש מחשב אישי אלא פשוט להפעיל אותו
     בתוך הצ׳אט שלה... הצ׳אט לא נפתח בלחיצה עליה אלא מופיע כלשונית...
@@ -29,7 +30,7 @@
       var v = Function('"use strict";return(' + s + ')')();
       if (typeof v !== 'number' || !isFinite(v)) return null;
       return Math.round(v * 1e10) / 1e10;
-    } catch (e) { return null; }
+    } catch (_e) { return null; }
   }
 
   function reminderDue(text, now) {
@@ -121,8 +122,8 @@
   if (window.IMAChat) return;
 
   /* ---------- workspace: same store as her computer, on-device ---------- */
-  function load() { try { return JSON.parse(localStorage.getItem(WORKSPACE_KEY) || '[]'); } catch (e) { return []; } }
-  function save(items) { try { localStorage.setItem(WORKSPACE_KEY, JSON.stringify(items)); } catch (e) {} }
+  function load() { try { return JSON.parse(localStorage.getItem(WORKSPACE_KEY) || '[]'); } catch (_e) { return []; } }
+  function save(items) { try { localStorage.setItem(WORKSPACE_KEY, JSON.stringify(items)); } catch {} }
   function addItem(kind, text, due) {
     var item = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 8),
       kind: kind, text: String(text).slice(0, 4000), due: due ? due.toISOString() : null,
@@ -134,7 +135,7 @@
       var u = JSON.parse(localStorage.getItem('ima-google-user') || 'null') || {};
       var first = String(u.name || '').trim().split(/\s+/)[0] || '';
       return { first: first, creator: String(u.email || '').toLowerCase() === 'imaosglobal@gmail.com' };
-    } catch (e) { return { first: '', creator: false }; }
+    } catch (_e) { return { first: '', creator: false }; }
   }
   function base() { return location.pathname.indexOf('/Ima-kernel/') >= 0 ? '/Ima-kernel/' : './'; }
 
@@ -407,7 +408,7 @@
     if (f) loadImageFile(f);
   });
 
-  function run(cmd, raw) {
+  function run(cmd) {
     var items, found;
     switch (cmd.action) {
       case 'greet': say('שלום 💛 טוב שבאת. מה נעשה יחד?'); return true;
@@ -418,7 +419,7 @@
       case 'timer': {
         var ms = cmd.amount * (cmd.unit === 's' ? 1000 : 60000);
         say('⏱ טיימר ל־' + cmd.amount + (cmd.unit === 's' ? ' שניות' : ' דקות') + ' — אני כאן, אגיד כשיגיע הזמן.');
-        setTimeout(function () { open(); say('⏰ הזמן הגיע 💛'); try { new AudioContext().resume(); } catch (e) {} }, ms);
+        setTimeout(function () { open(); say('⏰ הזמן הגיע 💛'); try { new AudioContext().resume(); } catch {} }, ms);
         return true;
       }
       case 'add': {
@@ -472,7 +473,7 @@
   function askBrain(text) {
     var typing = say('…');
     var token = null;
-    try { token = localStorage.getItem('ima-public-session-token'); } catch (e) {}
+    try { token = localStorage.getItem('ima-public-session-token'); } catch {}
     function call(tok) {
       return fetch(BRAIN + '/ima-api/chat', {
         method: 'POST',
@@ -487,7 +488,7 @@
     }
     var session = token ? Promise.resolve(token)
       : fetch(BRAIN + '/ima-api/session').then(function (r) { return r.json(); })
-          .then(function (d) { try { localStorage.setItem('ima-public-session-token', d.token); } catch (e) {} return d.token; });
+          .then(function (d) { try { localStorage.setItem('ima-public-session-token', d.token); } catch {} return d.token; });
     session.then(call).then(function (d) {
       var reply = d && (d.response || (d.answer && d.answer.response));
       typing.textContent = reply || 'אני כאן 💛 לא הצלחתי לענות על זה עכשיו — נסו לנסח אחרת, או בקשו ממני לעשות משהו כאן.';
