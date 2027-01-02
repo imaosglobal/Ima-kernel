@@ -240,7 +240,7 @@
         result = convertText(ta.value, from.value, to.value);
         pre.hidden = false; pre.textContent = result.slice(0, 6000);
         dl.hidden = false;
-      } catch (_e) {
+      } catch {
         pre.hidden = false;
         pre.textContent = 'לא הצלחתי להמיר ככה — בדקו שהקלט באמת ' + from.value + '.';
         dl.hidden = true;
@@ -318,7 +318,7 @@
     bubble('אני לומדת מהחנויות כל יום, ומטמיעה את זה בעצמי — בלי להעתיק, בלי פרסומות 💛 היום: ' + today.category + '.');
     var c = card();
     var learned = [];
-    try { learned = JSON.parse(localStorage.getItem('ima-store-learned') || '[]'); } catch {}
+    try { learned = JSON.parse(localStorage.getItem('ima-store-learned') || '[]'); } catch { /* best-effort */ }
     c.innerHTML = '<b>🏪 מה החנויות עושות — ומה אני עושה</b><ul>' +
       STORE_LEARNING.map(function (s) {
         return '<li><b>' + esc(s.category) + '</b> (' + esc(s.stores) + '): ' + esc(s.pattern) +
@@ -330,15 +330,15 @@
       '<button type="button" class="add ghost">להוסיף ללמידה</button></div>';
     c.querySelector('.learn').onclick = function () {
       if (learned.indexOf(today.category) < 0) learned.push(today.category);
-      try { localStorage.setItem('ima-store-learned', JSON.stringify(learned)); } catch {}
+      try { localStorage.setItem('ima-store-learned', JSON.stringify(learned)); } catch { /* best-effort */ }
       bubble('נרשם 💛 למדתי ' + learned.length + ' תחומים מהחנויות עד היום, ואני ממשיכה כל יום.');
     };
     c.querySelector('.add').onclick = function () {
       var v = c.querySelector('.note').value.trim(); if (!v) return;
       var notes = [];
-      try { notes = JSON.parse(localStorage.getItem('ima-store-notes') || '[]'); } catch {}
+      try { notes = JSON.parse(localStorage.getItem('ima-store-notes') || '[]'); } catch { /* best-effort */ }
       notes.push({ text: v.slice(0, 300), at: new Date().toISOString() });
-      try { localStorage.setItem('ima-store-notes', JSON.stringify(notes)); } catch {}
+      try { localStorage.setItem('ima-store-notes', JSON.stringify(notes)); } catch { /* best-effort */ }
       c.querySelector('.note').value = '';
       bubble('תודה 💛 הוספתי ללמידה שלי: ' + v.slice(0, 80));
     };
