@@ -61,18 +61,24 @@ export function ImaChatStandard(props) {
   const lastImaIdx = messages.map((m, i) => m.role === 'ima' ? i : -1).filter(i => i >= 0).pop() ?? -1;
   const [reveal, setReveal] = useState(null);
   useEffect(() => {
-    if (lastImaIdx < 0 || busy || reduced) { setReveal(null); return; }
+    if (lastImaIdx < 0 || busy || reduced) {
+      const reset = setTimeout(() => setReveal(null), 0);
+      return () => clearTimeout(reset);
+    }
     const text = messages[lastImaIdx].text || '';
-    if (text.length < 80) { setReveal(null); return; }
+    if (text.length < 80) {
+      const reset = setTimeout(() => setReveal(null), 0);
+      return () => clearTimeout(reset);
+    }
     let state = { text, shown: 0, startedAt: performance.now(), charsPerSecond: 110, done: false };
-    setReveal({ idx: lastImaIdx, shown: 0 });
+    const start = setTimeout(() => setReveal({ idx: lastImaIdx, shown: 0 }), 0);
     const id = setInterval(() => {
       state = revealStep(state, performance.now());
       setReveal(state.done ? null : { idx: lastImaIdx, shown: state.shown });
       if (state.done) clearInterval(id);
     }, 40);
-    return () => clearInterval(id);
-  }, [lastImaIdx, busy]); // eslint-disable-line
+    return () => { clearTimeout(start); clearInterval(id); };
+  }, [lastImaIdx, busy, reduced, messages]);
 
   useEffect(() => {
     const on = () => { setOnline(true); const q = loadQueue(storage); if (q.length) { clearQueue(storage); setQueue([]); q.forEach(item => onSend(item.text)); } };
