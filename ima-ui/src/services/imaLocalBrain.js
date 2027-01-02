@@ -145,7 +145,7 @@ export function voiceCommandReply(message, personalization={}, storage){
   if(!isVoice) return null;
   const store=storage||(typeof localStorage!=='undefined'?localStorage:null);
   let pref={voiceURI:'',pitch:1,rate:1,volume:1,muted:false,autoSpeak:true};
-  try{pref={...pref,...JSON.parse(store?.getItem(VOICE_PREF_KEY)||'{}')}}catch{}
+  try{pref={...pref,...JSON.parse(store?.getItem(VOICE_PREF_KEY)||'{}')}}catch{/* best-effort */}
   const lang=detectLang(text,personalization);
   let label=null;
   const set=(patch,he,en)=>{pref={...pref,...patch};label=lang==='he'?he:en};
@@ -167,6 +167,6 @@ export function voiceCommandReply(message, personalization={}, storage){
     ? 'אני יכולה לשנות את הקול שלי כאן בצ׳אט: בקשי לאט יותר, מהר יותר, רך יותר, חם ואימהי, רגוע, שמח, רציני, חזק יותר, שקט, או חזרה לקול הרגיל שלי.'
     : 'I can change my voice here in the chat: ask for slower, faster, softer, warm and motherly, calm, cheerful, serious, louder, mute, or back to my usual voice.';
   pref.pitch=clamp(Number(pref.pitch)||1,0.5,2);pref.rate=clamp(Number(pref.rate)||1,0.5,2);pref.volume=clamp(Number(pref.volume??1),0,1);
-  try{store?.setItem(VOICE_PREF_KEY,JSON.stringify(pref))}catch{}
+  try{store?.setItem(VOICE_PREF_KEY,JSON.stringify(pref))}catch{/* best-effort */}
   return label+'.';
 }
