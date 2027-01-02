@@ -5,7 +5,7 @@ import { IMA_PRODUCTS } from './services/storeAdapter';
 import { computerStrings } from './computerHome';
 import { chatComputerStrings } from './chatComputer';
 import {
-  CURRENCY_STORAGE_KEY, deviceRegion, formatPrice, resolveCurrency, translator,
+  CURRENCY_STORAGE_KEY, formatPrice, resolveCurrency, translator,
 } from './localization';
 
 // Inline cards she acts with inside the chat (Ori, 2026-12-22): her
@@ -87,4 +87,3 @@ export function PresenceBar({ lang, imaName, onSpeak }) {
   </div>;
 }
 
-export { deviceRegion };
