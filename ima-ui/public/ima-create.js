@@ -96,8 +96,8 @@
   if (window.IMACreate) return;
 
   /* ---------- on-device drafts + learning (nothing leaves) ---------- */
-  function load(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (_e) { return fallback; } }
-  function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
+  function load(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch { return fallback; } }
+  function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* best-effort */ } }
   function learn(r) {
     var l = load(LEARN_KEY, { counts: {}, newTypes: [] });
     l.counts[r.type] = (l.counts[r.type] || 0) + 1;
