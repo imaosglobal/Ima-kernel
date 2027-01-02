@@ -14,6 +14,9 @@ jobs:
   autonomy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # Test-only deterministic secret; production secrets remain deployment-managed.
+      IMA_SESSION_SECRET: ci-autonomy-session-secret-v1
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
