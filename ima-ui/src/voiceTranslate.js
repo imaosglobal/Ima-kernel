@@ -58,7 +58,7 @@ export function speakText(text, code) {
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = tag;
   const voices = window.speechSynthesis.getVoices();
-  let pref={};try{pref=JSON.parse(localStorage.getItem('ima-voice-pref-v1')||'{}')}catch{}
+  let pref={};try{pref=JSON.parse(localStorage.getItem('ima-voice-pref-v1')||'{}')}catch{/* best-effort */}
   if(pref.muted)return false;
   utter.pitch=Math.min(2,Math.max(.5,Number(pref.pitch)||1));
   utter.rate=Math.min(2,Math.max(.5,Number(pref.rate)||1));
