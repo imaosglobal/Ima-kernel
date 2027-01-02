@@ -28,9 +28,9 @@ import { dailySelfUpdate, placeAccent, reactionBubble, talkPulse, LONG_PRESS_MS 
 // so message rows and the header never break (prop overrides).
 // Honest 3D: no rigged model exists yet (duck placeholder, never
 // render); interactive shell, rigged GLB drops into data-avatar-renderer.
-export const IMA_AVATAR_STATES = FULL_BODY_STATES;
+const IMA_AVATAR_STATES = FULL_BODY_STATES;
 
-export function openImaChat() {
+function openImaChat() {
   window.dispatchEvent(new CustomEvent('ima-open-chat'));
 }
 
@@ -107,10 +107,10 @@ export function ImaAvatar({ lang = 'he', state = 'idle', customName, onTalk, siz
       if (!rawPatch) return;
       // Personal scene only after Google sign-in; before that a chat
       // command may change her state, never her public image/space.
-      let signedIn = false; try { signedIn = Boolean(window.localStorage.getItem('ima-google-user')); } catch {}
+      let signedIn = false; try { signedIn = Boolean(window.localStorage.getItem('ima-google-user')); } catch { /* storage unavailable */ }
       const patch = signedIn ? rawPatch : { actionState: rawPatch.actionState };
       setLiving(prev => { const next = { ...prev, ...patch, props: { ...(prev.props||{}), ...(patch.props||{}) } };
-        try { window.localStorage.setItem('ima-living-character-v1', JSON.stringify(next)); } catch {} return next; }); };
+        try { window.localStorage.setItem('ima-living-character-v1', JSON.stringify(next)); } catch { /* storage unavailable */ } return next; }); };
     window.addEventListener('ima-character-command', onCmd);
     return () => window.removeEventListener('ima-character-command', onCmd);
   }, []);
