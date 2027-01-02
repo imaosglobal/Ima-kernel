@@ -28,5 +28,5 @@ export function dailyTechCheck(date=new Date(),caps=detectCapabilities(),assets=
 // Embed API for others: any site/app/game can host her and drive her state.
 export const CHARACTER_API_EVENTS=['ima-character-command','ima-character-state','ima-doodle','ima-voice'];
 export function embedSnippet(origin='https://imaosglobal.github.io/Ima-kernel'){
-  return `<script src="${origin}/embed/ima-embed.js" data-ima-character="doodle" async><\/script>`;
+  return `<script src="${origin}/embed/ima-embed.js" data-ima-character="doodle" async><${'/'}script>`;
 }
