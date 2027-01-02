@@ -88,7 +88,7 @@ export function startCanonicalPresence() {
     const up = () => {
       document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up);
       el.classList.remove('is-floating-drag'); unit.classList.remove('is-floating-drag');
-      try { localStorage.setItem(FLOAT_KEY, JSON.stringify({ x: Number(unit.dataset.floatX || 0), y: Number(unit.dataset.floatY || 0) })); } catch {}
+      try { localStorage.setItem(FLOAT_KEY, JSON.stringify({ x: Number(unit.dataset.floatX || 0), y: Number(unit.dataset.floatY || 0) })); } catch { /* best-effort */ }
     };
     document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
   }, true);
