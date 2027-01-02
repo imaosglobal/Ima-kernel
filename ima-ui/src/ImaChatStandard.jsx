@@ -36,11 +36,11 @@ function Markdown({ text, copyLabel, copiedLabel }) {
 }
 
 export function ImaChatStandard(props) {
-  const { lang, user, imaName, messages, busy, listening, input, setInput,
+  const { lang, user, messages, busy, listening, input, setInput,
     onSend, onVoice, voiceTarget, setVoiceTarget, voiceOptions, offers,
     computerChips, renderCard, onShareDelight, delightLabel, delightPrompt,
     delightPromptLabel, voiceNote, emptyText, placeholder, sendLabel, thinkingLabel,
-    voiceLabel, onReplaceMessages, characterState, inputRef } = props;
+    voiceLabel, onReplaceMessages, inputRef } = props;
   const { strings: cs, fallbackDeclared } = chatStrings(lang);
   const storage = window.localStorage;
   const [history, setHistory] = useState(() => loadHistory(storage));
