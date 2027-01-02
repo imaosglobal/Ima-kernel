@@ -86,7 +86,7 @@ var music={ctx:null,gain:null,timer:null,bar:0,mood:'calm',tempo:null,seed:7,pla
      self.bar++;self.timer=setTimeout(playBar,(60/m.tempo)*4000)}
    playBar();return true;
  },
- stop:function(keep){this.playing=false;if(this.timer)clearTimeout(this.timer);this.timer=null},
+ stop:function(){this.playing=false;if(this.timer)clearTimeout(this.timer);this.timer=null},
  vary:function(){this.seed=Math.floor(Math.random()*100000);if(this.playing)this.start(this.mood);return this.seed},
  renderWav:function(moodName,seconds){
    var m=Object.assign({},MOODS[moodName]||MOODS.calm);if(this.tempo)m.tempo=this.tempo;
