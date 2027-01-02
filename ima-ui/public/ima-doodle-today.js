@@ -113,7 +113,7 @@
         ';border-radius:14px;padding:8px 12px;font:500 14px system-ui;box-shadow:0 2px 10px rgba(0,0,0,.18)';
       b.addEventListener('click', function () { cap.hidden = !cap.hidden; });
       document.body.appendChild(cap); document.body.appendChild(b);
-    } catch (e) { /* doodle never breaks her */ }
+    } catch (_e) { /* doodle never breaks her */ }
   }
   window.IMA_DOODLE = { today: doodleToday, apply: apply };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
